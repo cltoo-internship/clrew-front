@@ -1,0 +1,92 @@
+---
+description: clrew-front workspace rules
+alwaysApply: true
+---
+# Clrew Front Rule
+
+## 프로젝트 성격
+- clrew 프론트다. 아직 도메인·인증·외부 연동(결제/지도/분석/대기열/웹뷰)이 없고, API 에이전트·에러 처리·i18n·디자인 토큰·UI 프리미티브 골격만 있다.
+- 백엔드 짝은 clrew-api (`NEXT_PUBLIC_API_URL`, 기본 `http://localhost:8080`). 응답은 항상 `{ status, message, error, data, statusFlag }` 봉투다.
+
+## 기본 원칙
+- 작업 전 관련 백엔드/프론트 프로젝트의 `.cursor/rules/*.mdc` 내용을 먼저 확인해.
+- 루트의 커스터마이즈된 `tsconfig`, `tailwind.config.ts`를 확인하고 실제 정의된 alias, screens(mobile/tablet/container/desktop), spacing, radius 토큰만 사용해. 없는 값은 `rounded-[14px]`처럼 arbitrary value를 사용해. `sm`, `md` 같은 Tailwind 기본 screen 은 정의되어 있지 않아 안 먹는다.
+- CSS 파일을 따로 만들지 말고 Tailwind만 사용해. 전역 토큰(CSS 변수)만 `app/[locale]/globals.css` 에 둔다.
+- 피그마 export CSS/이미지는 픽셀을 그대로 박지 말고 반응형으로 조정하고, 프로젝트에 이미 있는 Tailwind 폰트 토큰(`text-title-bold-16`, `text-body-regular-14` …)을 우선 사용해.
+- `any`는 웬만하면 쓰지 말고 차라리 타입 오류를 남겨. `as any`, `as never`는 가급적 쓰지 말고 타입 구조를 바로잡아. `// @ts-ignore`는 쓰지 말고 오류 위치를 그대로 드러내.
+- import는 항상 `@/` 절대경로를 써.
+- util 성격은 `util` 폴더의 기존 유틸을 우선 사용해 (`cn`, enum-utils, module-utils, date-util, value-util …).
+- 기본적으로 로컬라이제이션은 내가 따로 요청할 때만 적용해 (문구는 한국어 기본).
+- 모달은 내가 만들라고 할 때만 만들어.
+- 서버 응답 양식에 없는 항목은 화면에 표시하지 마.
+- 주석은 코드 자체로 직관적으로 이해하기 어려운 곳에 꼭 달고, 나머지는 판단하에 달아.
+- 피그마 CSS를 반영할 때 검정 배경 버튼에 글자가 안 보이는 오류가 자주 났으니 배경/글자 대비를 꼭 확인해 (`cn` 은 시맨틱 폰트 클래스와 text-color 충돌을 막아 둔 상태).
+- 커밋 메시지에는 작업 배경, 주요 변경사항, 상세 구현, 변경 유형, 영향 범위를 써줘.
+- 작업 완료 후 빌드/타입체크는 내가 직접 하니까 하지 마. 나한테 하라고만 얘기해줘.
+
+## 관리자/클라이언트 구조
+- `app/[locale]/dashboard/`는 관리자, `app/[locale]/(public)/`은 클라이언트다.
+- 같은 주제는 관리자/클라이언트 양쪽에 대응 구조가 있어야 한다.
+- 타입과 enum은 이곳저곳에 만들지 말고 `api.d.ts`를 먼저 확인한 뒤 `core/주제/types.ts` 또는 `core/주제/enums.ts` 파일로 모아 정의해. enum 은 `util/enum-utils.ts` 의 `EnumObject` 패턴(`core/types.ts` 의 `CommonLanguageTypes` 예시)을 따른다.
+- `typeSafeGet/Post/Put` 계열 함수에서는 generated 타입을 가능한 그대로 활용해.
+- `api.d.ts`는 `/public/generated/types/api.d.ts`에 있어. `bun gen`(predev/prebuild)이 백엔드 `/v3/api-docs` 에서 생성한다. 백엔드가 갱신됐다고 하면 이 파일을 다시 리로드해서 읽어.
+- 백엔드가 꺼져 있으면 `bun gen` 이 `lib/api-types.placeholder.d.ts`(헬스체크·공통 봉투만) 를 복사한다. placeholder 상태에서 실제 도메인 API 코드를 짜지 마 — 백엔드를 띄우고 `bun gen` 으로 진짜 타입을 받은 뒤 작업해. placeholder 파일을 직접 고쳐 타입을 흉내내지 마.
+- `api.d.ts`가 최신이 아니면(필요한 타입이 없으면) 작업을 중단하고 나한테 요청해. 내가 백엔드 돌리고 `bun run dev` 해서 갱신할게.
+- 백엔드를 같이 작업해서 `api.d.ts` 갱신이 예정된 경우에는 재생성 후 생길 스키마를 기준으로 코드를 짜되, 그 사이 타입 오류는 그냥 남겨둬. `as` 강제 캐스팅으로 오류를 숨기지 마.
+- enum 파일명은 `CTxxx`처럼 짓지 말고 `enums.ts` 등 일반 이름을 사용해. 서버는 숫자값이 아니라 key string을 받는다.
+
+## Form / Component 규칙
+- CRUD 중 C, U 는 Formik 패턴(`formik.setFieldTouched()`를 `formik.setFieldValue()`보다 먼저 호출)으로 작성해.
+- 렌더링 비용과 props 참조 안정성을 확인해 `React.memo`, `useMemo`, `useCallback`을 적합한 곳에만 적용한다. 모든 컴포넌트·값·함수에 일괄 적용하지 말고, 비용이 큰 계산이나 memoized 자식에 전달되는 객체·콜백처럼 실제 재렌더링 감소 효과가 있는 경우를 우선한다.
+- 컴포넌트 안의 `useEffect`에 장황한 로직을 쓰지 마. 조건 분기, 스토리지 읽기/쓰기, 여러 setState, API 호출이 섞인 effect나 그에 딸린 state·핸들러는 `hooks/` 아래 공통 훅으로 빼고, 컴포넌트에는 훅 호출과 반환값만 남겨.
+  - 훅 하나는 관심사 하나만 맡고(예: `useHealthCheck`), 이름에 그 관심사가 드러나게 지어.
+  - 훅에는 `hooks/**/__tests__`에 테스트를 같이 둬. `renderHook` 기준으로 순수 계산·상태 전이를 검증해 (예: `hooks/__tests__/use-is-first-render.test.tsx`).
+  - 같은 계산이 두 페이지에 있으면 복붙하지 말고 공통 훅(또는 순수 함수 + 얇은 훅)으로 합쳐.
+- 버튼은 공통 `Button`(`components/ui/button.tsx`), 텍스트는 `Text`(`components/ui/textual.tsx`), 입력은 `Input` 을 사용해. 새 스타일은 variant 로 추가한다.
+- 상위 컴포넌트에서 이미 준 CSS는 하위에서 중복 적용하지 마.
+- 컴포넌트 선언은 `export default function ...`보다 `const Component = (...) => {}` 후 `export default Component` 형태를 우선해.
+- 이 프로젝트에서는 `next/image` 대신 `<img />`를 사용해.
+- SVG는 `components/icons.tsx` 의 `Icons` 에 모아두고 currentColor 를 쓴다. 범용 아이콘은 lucide-react 를 먼저 찾아본다.
+
+## API / Agent 규칙
+- `tanstackquery`는 내가 특별히 말하지 않는 한 쓰지 마 (QueryProvider 는 있지만 기본은 agent + useState 훅 패턴).
+- API 호출은 `lib/agent/wrapper/{도메인}/{도메인}-agent.ts` 에 만들고 `type-safe-agent.ts`에 이미 만들어둔 `typeSafeGet/Post/Put/Patch/Delete` 를 사용해. 비슷한 함수를 새로 만들지 마. `lib/agent/agent.ts` 의 `requests` 를 직접 호출하지 마.
+- 페이지에서 API 호출 에러는 `handleApiErrorToast`로 처리해. 네트워크 실패·서버 문구·필드별 문구(errorMessages)를 알아서 토스트로 보여준다.
+- 리스트 조회 API 파라미터는 page(0부터)/size/sort 의 서버 페이징(`core/types.ts` 의 `ServerPagination`)을 따른다.
+- API 호출 함수는 아래 패턴처럼 `try/catch/finally`를 유지하고, agent가 이미 throw하면 다시 `throw error` 하지 마 (예: `hooks/agent-query/use-health-check.ts`).
+
+```ts
+const fetchSomething = async () => {
+  try {
+    setLoading(true);
+    const response = await SomeAgent.getSomething();
+
+    if (response.data) {
+      setData(response.data);
+    }
+
+    if (response.error) {
+      handleApiErrorToast(response.error);
+    }
+  } catch (error) {
+    handleApiErrorToast(error);
+  } finally {
+    setLoading(false);
+  }
+};
+```
+
+## 라우팅 / 표시 규칙
+- `router.push(\`/${locale}/signin\`)` 대신 `router.push('/signin')`를 사용해. locale redirect는 middleware가 처리해.
+- 금액 표시는 `util/value-util.ts` 의 `formatNumberWithCommasSafely` 를 쓴다.
+- 내가 준 규칙 외의 CSS나 패턴은 임의로 추가하지 말고, 기존 소스를 먼저 검증해서 따라.
+
+## 클라이언트 에러 로그 정책
+- 전역 렌더링/JS 에러(`app/[locale]/error.tsx`, `components/global-error-listener.tsx`)는 프론트 내부 `/api/error-log`(route handler, console.error → Vercel/서버 로그)로만 보낸다. 노이즈 격리 + 백엔드 장애 시에도 기록 가능.
+- 비즈니스 로직이 얽혀 백엔드 로그와 상관관계 분석이 필요한 오류는 백엔드에 수집 API 를 따로 만들어 보낸다 (아직 없음).
+- `/api/error-log`는 파일이 `app/[locale]/api/` 밑에 있어서 middleware 307 리다이렉트로 `/ko/api/error-log`에 도달하는 구조다. fetch에 locale을 붙이지 마.
+
+## 규칙 파일 관리
+- 도메인 지식이 늘어나면 이 파일에 이어붙이지 말고 `.cursor/rules/<도메인>.mdc` (alwaysApply: false, 설명 기반 자동 첨부) 를 새로 만들고, `.claude/rules/<도메인>.md` 도 같이 만들어줘 (`paths` 로 해당 소스 경로 지정).
+- 소스 수정으로 이 문서 내용과 실제 코드가 달라지면(구조·경로·규칙 변경 등), 그 작업에서 이 mdc도 함께 업데이트해줘.
+- 이 mdc를 수정하면 Claude Code용 `.claude/rules/clrew-front-rule.md` 도 같은 내용으로 맞춰줘.

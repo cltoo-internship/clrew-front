@@ -1,0 +1,45 @@
+name: clrew-front CI
+
+# main/dev 푸시와 PR 에서 타입체크 · 린트 · 단위 테스트 · 빌드. 배포(Vercel 등)는 각 팀이 붙인다.
+on:
+  push:
+    branches: [ "main", "dev" ]
+  pull_request:
+    branches: [ "main", "dev" ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # 러너에는 백엔드가 없어 `bun gen` 이 placeholder 스키마로 대체된다
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      NEXT_PUBLIC_API_URL: http://localhost:8080
+      NEXT_PUBLIC_SWAGGER_ENDPOINT: /v3/api-docs
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install
+        run: bun install
+
+      - name: Generate API types (placeholder fallback)
+        run: bun gen
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Unit tests
+        run: bun run test
+
+      - name: Build
+        run: bun run build

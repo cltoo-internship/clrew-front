@@ -1,0 +1,14 @@
+# libraries
+node_modules/
+
+# build artifacts
+.next/
+build/
+dist/
+out/
+coverage/
+*.tsbuildinfo
+
+# logs
+logs/
+*.log

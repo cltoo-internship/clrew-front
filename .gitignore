@@ -1,0 +1,40 @@
+#### 어드민 : idsRecommendedHotelsContainingModule={false} isCdhildContainingModule={true} isRdateOptionContainingModule={true} isAdminReservationDetailPage={true}
+###### 트립보드 : isdRecommendedHotelsContainingModule={true} isdChildContainingModule={false} isRdateOptionContainingModule={false} isAdminReservationDetailPage={false}
+##################### dependencies #############
+node_modules/
+
+#### testing
+/coverage
+
+### production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# build
+.next/
+*.tsbuildinfo
+
+######
+# environment variables
+.env
+.env.development
+.env*.local
+
+# generated
+# types 폴더는 무시하지 않음
+/public/generated/types/*
+# .gitkeep 파일은 무시하지 않음
+!/public/generated/types/.gitkeep
+
+/.idea
+/.vscode
+
+*.iml
+
+## Claude Code (rules는 공유, agents/개인 설정은 각자)
+/.claude/agents/
+/.claude/settings.local.json
+/CLAUDE.local.md
