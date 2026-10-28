@@ -42,6 +42,26 @@ export interface SearchDateRangeType {
 
 export type SearchDateSingleType = Date | null;
 
+// 백엔드 공통 응답 봉투. 도메인 API 가 api.d.ts 에 생기기 전(mock 단계)에만 직접 쓴다.
+export interface ApiEnvelope<T> {
+  status: string;
+  message?: string;
+  error?: ApiError;
+  data?: T;
+  statusFlag: boolean;
+}
+
+// Spring Page 직렬화 결과 (CustomPageImpl)
+export interface PageResponse<T> {
+  content: T[];
+  totalElements: number;
+  totalPages: number;
+  number: number;
+  size: number;
+  first: boolean;
+  last: boolean;
+}
+
 // 서버 페이징 공통 파라미터 (Spring Pageable: page 는 0부터)
 export interface ServerPagination {
   page: number;

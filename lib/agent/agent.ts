@@ -1,13 +1,18 @@
 import queryString from "query-string";
 
+import { ACCESS_TOKEN_COOKIE_NAME } from "@/constants/auth";
+import { getCookieSafely } from "@/util/cookie-util";
 import { throwErrorIfResIsError } from "@/util/error-utils";
 
 const API_ROOT = process.env.NEXT_PUBLIC_API_URL ?? "";
 
-// 기본 헤더. 인증을 붙이면 여기서 Authorization 헤더를 더한다 (예: Bearer 토큰을 쿠키/로컬스토리지에서 읽어 추가).
-const getHeaders = (): Record<string, string> => ({
-  "Content-Type": "application/json",
-});
+const getHeaders = (): Record<string, string> => {
+  const accessToken = getCookieSafely(ACCESS_TOKEN_COOKIE_NAME);
+  return {
+    "Content-Type": "application/json",
+    ...(accessToken && { Authorization: `Bearer ${accessToken}` }),
+  };
+};
 
 // 기본 요청 객체. 직접 쓰지 말고 type-safe-agent.ts 의 typeSafeGet/Post/... 를 통해 호출한다.
 const requests = {

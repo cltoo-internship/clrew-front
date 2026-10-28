@@ -38,6 +38,14 @@
     --modal-bg: 217 91% 5%;
     --white: 0 0% 100%;
 
+    /* Brand (클러너스 라임) */
+    --brand-50: 91 100% 95%;
+    --brand-100: 95 100% 86%;
+    --brand-200: 95 100% 79%;
+    --brand-300: 95 100% 69%;
+    --brand-400: 95 100% 63%;
+    --brand-500: 95 100% 54%;
+
     /* Blue */
     --blue-50: 198 100% 97%;
     --blue-100: 196 100% 94%;
@@ -151,6 +159,7 @@
 }
 
 body {
+  word-break: keep-all;
   overflow-x: hidden;
   overflow-anchor: none !important;
   /* 웹 모바일 화면에서 더블 클릭시 확대 방지 */

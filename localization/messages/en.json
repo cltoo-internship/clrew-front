@@ -5,13 +5,6 @@
     "cancel": "Cancel",
     "home": "Go home"
   },
-  "Home": {
-    "title": "clrew-front",
-    "description": "clrew front built on Next.js 14 + Tailwind + next-intl. Use the health check to confirm the API connection.",
-    "checkHealth": "API health check",
-    "healthOk": "API connected",
-    "healthFail": "API connection failed"
-  },
   "NotFound": {
     "title": "Please check the address",
     "description": "The page you requested could not be found. It may have been moved or deleted."

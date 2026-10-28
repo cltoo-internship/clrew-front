@@ -3,7 +3,10 @@ import { forwardRef } from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { DEFAULT_TEXT_SIZE_VARIANTS, TEXT_SIZE_VARIANTS } from "@/components/ui/textual";
+import {
+  DEFAULT_TEXT_SIZE_VARIANTS,
+  TEXT_SIZE_VARIANTS,
+} from "@/components/ui/textual";
 import { cn } from "@/util/other-utils";
 
 /*
@@ -25,11 +28,22 @@ const buttonVariants = cva(
         solid: "bg-gray-50 text-gray-600",
         destructive: "bg-red-500 text-white hover:bg-red-600",
         ghost: "",
+        ink: "bg-gray-950 text-white hover:bg-gray-800",
+        neon: "bg-brand-500 text-gray-950 hover:bg-brand-400",
+        secondary: "bg-gray-50 text-gray-950 hover:bg-gray-100",
+        line: "border border-gray-200 bg-white text-gray-950 hover:bg-gray-25",
+      },
+      size: {
+        default: "",
+        lg: "h-14 w-full rounded-8 px-4 py-0",
+        md: "h-12 w-full rounded-8 px-4 py-0",
+        sm: "h-9 rounded-full px-3.5 py-0",
       },
       fontSize: TEXT_SIZE_VARIANTS,
     },
     defaultVariants: {
       variant: "black",
+      size: "default",
       fontSize: DEFAULT_TEXT_SIZE_VARIANTS,
     },
   },
@@ -48,24 +62,33 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     {
       className,
       variant,
+      size,
       fontSize,
       asChild = false,
       iconLeft,
       iconRight,
+      children,
       ...props
     },
     ref,
   ) => {
     const Comp = asChild ? Slot : "button";
+    // Slot 은 자식이 정확히 하나여야 해서 asChild 일 때는 아이콘 없이 자식만 넘긴다
     return (
       <Comp
-        className={cn(buttonVariants({ variant, fontSize, className }))}
+        className={cn(buttonVariants({ variant, size, fontSize, className }))}
         ref={ref}
         {...props}
       >
-        {iconLeft && iconLeft}
-        {props.children}
-        {iconRight && iconRight}
+        {asChild ? (
+          children
+        ) : (
+          <>
+            {iconLeft}
+            {children}
+            {iconRight}
+          </>
+        )}
       </Comp>
     );
   },

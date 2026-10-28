@@ -1,12 +1,17 @@
 import { notFound } from "next/navigation";
 import { getRequestConfig } from "next-intl/server";
 
-import { locales } from "./config";
+import { DEFAULT_LOCALE, locales } from "./config";
 
+// 기본 로케일(ko) 문구 위에 해당 로케일 문구를 덮는다. 번역이 없는 네임스페이스는 ko 로 보인다.
 export default getRequestConfig(async ({ locale }) => {
   if (!locales.includes(locale as (typeof locales)[number])) notFound();
 
+  const defaultMessages = (await import(`./messages/${DEFAULT_LOCALE}.json`))
+    .default;
+  const localeMessages = (await import(`./messages/${locale}.json`)).default;
+
   return {
-    messages: (await import(`./messages/${locale}.json`)).default,
+    messages: { ...defaultMessages, ...localeMessages },
   };
 });

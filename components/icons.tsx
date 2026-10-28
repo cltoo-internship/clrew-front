@@ -4,11 +4,84 @@ import { cn } from "@/util/other-utils";
 
 type IconProps = React.SVGProps<SVGSVGElement> & { size?: number };
 
+const stadiumPath = (cx: number, cy: number, length: number, r: number) =>
+  `M ${cx} ${cy + r} H ${cx + length / 2} A ${r} ${r} 0 0 0 ${
+    cx + length / 2
+  } ${cy - r} H ${cx - length / 2} A ${r} ${r} 0 0 0 ${cx - length / 2} ${
+    cy + r
+  } Z`;
+
+const TRACK_RING_RADII = [28, 24, 20, 16];
+
 /*
  * 프로젝트 공통 SVG 아이콘 모음. 새 SVG 는 여기에 추가하고 컴포넌트 안에 <svg> 를 직접 쓰지 않는다.
  * 색은 currentColor 를 써서 부모의 text-* 색을 따르게 한다. 범용 아이콘은 lucide-react 를 먼저 찾아본다.
  */
 export const Icons = {
+  logo: ({ size = 20, className, ...props }: IconProps) => (
+    <svg
+      width={size * 1.6}
+      height={size}
+      viewBox="0 0 32 20"
+      aria-hidden="true"
+      className={cn("shrink-0", className)}
+      {...props}
+    >
+      <path
+        d={stadiumPath(16, 10, 14, 7.5)}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3"
+      />
+      <path
+        d={stadiumPath(16, 10, 14, 7.5)}
+        pathLength={100}
+        fill="none"
+        className="stroke-brand-500"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeDasharray="0 62 30 100"
+      />
+    </svg>
+  ),
+  // 인증카드 트랙. progress(0~1) 만큼 바깥 레인을 accent 색으로 칠한다
+  track: ({
+    progress,
+    ringClassName,
+    accentClassName,
+    className,
+    ...props
+  }: IconProps & {
+    progress: number;
+    ringClassName: string;
+    accentClassName: string;
+  }) => (
+    <svg
+      viewBox="0 0 120 64"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <g fill="none" strokeWidth="1" className={ringClassName}>
+        {TRACK_RING_RADII.map(r => (
+          <path key={r} d={stadiumPath(60, 32, 56, r)} stroke="currentColor" />
+        ))}
+      </g>
+      <g fill="none" className={accentClassName}>
+        {progress > 0 && (
+          <path
+            d={stadiumPath(60, 32, 56, 26)}
+            pathLength={100}
+            stroke="currentColor"
+            strokeWidth="3.4"
+            strokeLinecap="round"
+            strokeDasharray={`${progress * 100} 100`}
+          />
+        )}
+        <path d="M 60 48 V 60" stroke="currentColor" strokeWidth="1.4" />
+      </g>
+    </svg>
+  ),
   spinner: ({ className, ...props }: IconProps) => (
     <svg
       role="img"

@@ -4,7 +4,7 @@ import { Suspense } from "react";
 
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale } from "next-intl/server";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { Toaster as SonnerToaster } from "sonner";
 
 import GlobalErrorListener from "@/components/global-error-listener";
@@ -22,21 +22,21 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const siteMetadata = {
-  title: "clrew-front",
-  description: "Next.js 14 + Tailwind + next-intl 기반 clrew 프론트",
-};
+const SITE_TITLE = "Together, CLRUNNERS!";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Metadata");
+  const description = t("description");
+
   return {
     metadataBase: new URL(baseUrl),
-    title: siteMetadata.title,
-    description: siteMetadata.description,
+    title: SITE_TITLE,
+    description,
     openGraph: {
       type: "website",
-      siteName: siteMetadata.title,
-      title: siteMetadata.title,
-      description: siteMetadata.description,
+      siteName: SITE_TITLE,
+      title: SITE_TITLE,
+      description,
       url: baseUrl,
     },
   };
@@ -48,8 +48,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const locale = await getLocale();
-  const messages = (await import(`../../localization/messages/${locale}.json`))
-    .default;
+  const messages = await getMessages();
 
   return (
     <html lang={locale}>
@@ -66,7 +65,7 @@ export default async function RootLayout({
           </QueryProvider>
           {/* 공통 토스트: 에러는 handleApiErrorToast → toast(), 그 외 간단 알림은 sonner */}
           <Toaster />
-          <SonnerToaster position="bottom-right" />
+          <SonnerToaster position="bottom-center" />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -3,17 +3,290 @@
     "or": "또는",
     "confirm": "확인",
     "cancel": "취소",
-    "home": "홈 화면으로"
+    "home": "홈 화면으로",
+    "back": "뒤로",
+    "close": "닫기",
+    "clear": "지우기",
+    "share": "공유",
+    "all": "전체",
+    "login": "로그인",
+    "loginAction": "로그인하기",
+    "signupAction": "회원가입하기"
   },
-  "Home": {
-    "title": "clrew-front",
-    "description": "Next.js 14 + Tailwind + next-intl 기반 clrew 프론트입니다. 백엔드 헬스체크로 API 연결을 확인합니다.",
-    "checkHealth": "API 헬스체크",
-    "healthOk": "API 연결 성공",
-    "healthFail": "API 연결 실패"
+  "Metadata": {
+    "description": "같은 대회를 준비하는 러너들과 정보 나누고 함께 달려요"
   },
   "NotFound": {
     "title": "주소를 다시 확인해주세요",
     "description": "해당 페이지의 주소가 잘못 입력되었거나, 변경 혹은 삭제되어 요청한 페이지를 찾을 수 없어요"
+  },
+  "Enums": {
+    "RaceRegistrationStatus": {
+      "OPEN": "접수 중",
+      "CLOSING_SOON": "마감 임박",
+      "CLOSED": "접수 마감",
+      "FINISHED": "대회 종료"
+    },
+    "RaceRegion": {
+      "SEOUL": "서울",
+      "GYEONGGI": "경기",
+      "INCHEON": "인천",
+      "DAEGU": "대구",
+      "GANGWON": "강원"
+    },
+    "RaceSort": {
+      "RECOMMENDED": "추천순",
+      "START_AT": "D-day 가까운 순"
+    },
+    "CertificationTemplate": {
+      "TRACK": "트랙",
+      "LIME": "라임",
+      "PAPER": "페이퍼"
+    }
+  },
+  "RelativeTime": {
+    "justNow": "방금",
+    "minutesAgo": "{count}분 전",
+    "hoursAgo": "{count}시간 전",
+    "yesterday": "어제",
+    "daysAgo": "{count}일 전"
+  },
+  "RaceFormat": {
+    "dday": "{days, plural, =0 {D-DAY} other {D-#}}",
+    "ended": "종료",
+    "mission": "{distanceKm}km 달리기",
+    "registrationUntil": "~ {date} {time}"
+  },
+  "Validation": {
+    "emailRequired": "이메일을 입력해주세요.",
+    "emailInvalid": "이메일 형식이 올바르지 않습니다.",
+    "passwordRequired": "비밀번호를 입력해주세요.",
+    "passwordLength": "비밀번호는 {min}자 이상 {max}자 이하로 입력해주세요.",
+    "nameRequired": "닉네임을 입력해주세요.",
+    "nameTooLong": "닉네임이 너무 깁니다.",
+    "agreeTermsRequired": "이용약관에 동의해 주세요.",
+    "agreePrivacyRequired": "개인정보 수집·이용에 동의해 주세요.",
+    "categoryRequired": "카테고리를 골라 주세요.",
+    "titleRequired": "제목을 입력해주세요.",
+    "titleTooLong": "제목은 {max}자 이하로 입력해주세요.",
+    "contentRequired": "내용을 입력해주세요.",
+    "contentTooLong": "내용은 {max}자 이하로 입력해주세요.",
+    "commentRequired": "댓글을 입력해주세요.",
+    "commentTooLong": "댓글은 {max}자 이하로 입력해주세요.",
+    "raceRequired": "인증할 이벤트를 골라 주세요.",
+    "distanceRequired": "거리를 입력해주세요.",
+    "distanceInvalid": "거리를 확인해 주세요.",
+    "durationRequired": "시간을 입력해주세요.",
+    "durationInvalid": "시간은 30:00 또는 1:05:00 처럼 입력해 주세요."
+  },
+  "RootHeader": {
+    "myMenu": "내 메뉴",
+    "memberName": "{name}님",
+    "logout": "로그아웃"
+  },
+  "LoginSheet": {
+    "title": "로그인이 필요해요",
+    "keepBrowsing": "둘러보기 계속"
+  },
+  "RaceRow": {
+    "certification": "인증"
+  },
+  "CertificationCard": {
+    "runDate": "{date} 러닝"
+  },
+  "CertificationFeedItem": {
+    "me": "나"
+  },
+  "CheerReactions": {
+    "pickEmoji": "응원 이모지 고르기"
+  },
+  "HomeCarousel": {
+    "personalizedTitle": "함께 달리는 러너들",
+    "recommendedTitle": "지금 인증 중인 러너들",
+    "personalizedCaption": "참여 이벤트 최신",
+    "recommendedCaption": "추천 · {raceShortName}"
+  },
+  "GuestIntro": {
+    "eyebrow": "이벤트별 러너 커뮤니티",
+    "title": "같은 대회를 준비하는 러너들과<br></br>정보 나누고 함께 달려요",
+    "description": "로그인하면 관심 이벤트를 모아 보고, 러닝을 인증해 챌린지에 참여할 수 있어요."
+  },
+  "MyChallenge": {
+    "certify": "챌린지 인증하러 가기",
+    "emptyTitle": "{name}님, 첫 챌린지를 시작해 볼까요?",
+    "emptyDescription": "러닝을 인증하면 그 이벤트의 챌린지에 참여돼요. 관심 있는 이벤트는 북마크해 두면 여기 모여요.",
+    "challengeTitle": "챌린지 참여 이벤트",
+    "interestTitle": "관심 이벤트",
+    "count": "{count}개",
+    "challengeMeta": "{mission} · 인증 {count}명",
+    "interestMeta": "{date} · 관심 {count}명",
+    "view": "보기",
+    "community": "커뮤니티",
+    "interestNote": "챌린지에 참여한 이벤트는 위에만 보여요(관심 등록은 그대로)."
+  },
+  "RaceList": {
+    "title": "대회·이벤트",
+    "searchEntry": "이벤트명, 장소, 지역으로 찾기",
+    "region": "지역",
+    "emptyTitle": "이 지역엔 열린 이벤트가 없어요",
+    "emptyDescription": "다른 지역을 골라 보세요."
+  },
+  "RaceSearch": {
+    "inputLabel": "이벤트 검색",
+    "placeholder": "이벤트명, 장소, 지역",
+    "idleTitle": "어떤 대회를 찾으세요?",
+    "idleDescription": "이벤트명, 장소, 지역으로 찾아보세요.",
+    "resultCount": "‘{keyword}’ 결과 {count}개",
+    "emptyTitle": "찾는 이벤트가 아직 없어요",
+    "emptyDescription": "지금은 클투에 올라온 대회·이벤트만 있어요."
+  },
+  "RaceDetail": {
+    "infoTab": "정보 나눠요",
+    "runTab": "함께 달려요",
+    "loginReason": "{raceShortName} 커뮤니티에서 글을 쓰고, 관심 이벤트를 등록하고, 러닝을 인증하려면 로그인해 주세요.",
+    "thisRace": "이 대회",
+    "linkCopied": "링크를 복사했어요",
+    "notFoundTitle": "이벤트를 찾을 수 없어요",
+    "notFoundDescription": "주소를 다시 확인해 주세요.",
+    "interestRunners": "관심 러너",
+    "challengeCertifications": "챌린지 인증",
+    "people": "{count}명",
+    "interestAdded": "관심 이벤트에 등록했어요",
+    "interestRemoved": "관심 이벤트에서 뺐어요"
+  },
+  "RaceOverview": {
+    "schedule": "일정",
+    "location": "장소",
+    "distances": "종목",
+    "course": "코스",
+    "registration": "접수",
+    "startTime": "{date} {time} 출발",
+    "weekday": "{weekday}요일"
+  },
+  "RaceActions": {
+    "apply": "참가 신청하기",
+    "raceEnded": "대회 종료",
+    "registrationClosed": "접수 마감",
+    "interested": "관심 등록됨",
+    "addInterest": "관심 등록"
+  },
+  "CommunityInfo": {
+    "searchLabel": "게시물 검색",
+    "searchPlaceholder": "제목으로 찾기",
+    "write": "작성하기",
+    "afterRaceOpened": "{category} 카테고리가 열렸어요",
+    "afterRaceDescription": "대회를 마친 러너들의 이야기를 모아 봐요",
+    "afterRaceView": "{category} 보기",
+    "lockedTitle": "{category} 카테고리는 대회가 끝나면 열려요",
+    "lockedDescription": "{date} 대회가 끝난 뒤 쓸 수 있어요.",
+    "emptyTitle": "아직 글이 없어요",
+    "emptyDescription": "궁금한 걸 먼저 물어보세요. 같은 대회 러너들이 답해 줄 거예요."
+  },
+  "ChallengeRun": {
+    "endedNotice": "대회가 끝나 새 러닝 인증은 받지 않아요. 지난 인증은 계속 볼 수 있어요.",
+    "certified": "이 챌린지는 인증했어요",
+    "certify": "러닝 인증하기",
+    "feedTitle": "챌린지 인증 피드",
+    "latestFirst": "최신 순",
+    "emptyTitle": "아직 인증이 없어요",
+    "emptyDescription": "첫 번째로 러닝을 인증해 보세요."
+  },
+  "ChallengeGoal": {
+    "mission": "챌린지 미션",
+    "endedAt": "{date} 종료",
+    "untilRace": "대회일까지 {dday}",
+    "goal": "/ 목표 {goalCount}명 인증",
+    "finalGoal": "/ 목표 {goalCount}명 · 최종",
+    "endedCheer": "함께 달려 준 러너들, 수고했어요!",
+    "remainingCheer": "{remaining}명만 더 인증하면 목표 달성! 오늘 같이 뛰어요",
+    "achievedCheer": "목표 달성! 다음 목표까지 계속 달려요"
+  },
+  "PostNew": {
+    "title": "게시물 작성",
+    "board": "{raceName} · 정보 나눠요",
+    "category": "카테고리",
+    "lockedCategory": "{category} 카테고리는 대회가 끝난 뒤({date}) 열려요.",
+    "titlePlaceholder": "제목",
+    "contentPlaceholder": "교통, 준비물, 코스, 물품 보관처럼 같은 대회 러너와 나누고 싶은 이야기를 적어 주세요.",
+    "contentLabel": "본문",
+    "privacyNotice": "연락처·계좌번호·배번 사진처럼 개인정보가 보이는 내용은 올리지 말아 주세요.",
+    "submit": "등록하기"
+  },
+  "PostDetail": {
+    "loginReason": "댓글은 로그인한 러너만 쓸 수 있어요. 읽기는 누구나 돼요.",
+    "notFoundTitle": "게시글을 찾을 수 없어요",
+    "notFoundDescription": "삭제되었거나 주소가 잘못되었어요.",
+    "meta": "{time} · 조회 {viewCount}",
+    "comments": "댓글 {count}",
+    "commentPlaceholder": "댓글 달기",
+    "commentLabel": "댓글",
+    "submit": "등록",
+    "loginToComment": "로그인하면 댓글을 쓸 수 있어요"
+  },
+  "Certify": {
+    "title": "러닝 인증",
+    "raceStep": "인증할 이벤트",
+    "autoSelected": "자동 선택됨",
+    "mission": "챌린지 미션",
+    "missionPlaceholder": "이벤트를 고르면 보여요",
+    "alreadyCertified": "이 챌린지는 이미 인증했어요. 챌린지마다 한 번만 인증할 수 있어요.",
+    "imageStep": "인증카드 이미지",
+    "imageAside": "사진 1장 · 선택",
+    "removePhoto": "사진 빼기",
+    "uploadPhoto": "사진 올리기",
+    "photoHint": "사진 위에 기록이 얹혀요.",
+    "templateHint": "사진이 없으면 기본 템플릿으로 만들어요.",
+    "templateLabel": "기본 템플릿",
+    "runStep": "러닝 정보",
+    "runDate": "러닝 날짜",
+    "today": "오늘 {date}",
+    "distance": "거리",
+    "distanceLabel": "거리 km",
+    "duration": "시간",
+    "pace": "평균 페이스",
+    "paceAside": "/km · 자동 계산",
+    "shorterThanMission": "미션({mission})보다 짧은 기록이에요.",
+    "notice": "인증하면 이 이벤트가 <b>챌린지 참여 이벤트</b>와 <b>관심 이벤트</b>에 함께 담겨요. 챌린지마다 한 번만 인증할 수 있어요.",
+    "submit": "인증하기",
+    "certifiedRace": "인증 완료"
+  },
+  "CertificationComplete": {
+    "eyebrow": "인증 완료",
+    "title": "{raceShortName} 챌린지<br></br><highlight>{order}번째</highlight>인증 러너예요",
+    "savedNote": "챌린지 참여 이벤트와 관심 이벤트에 담았어요.",
+    "viewHistory": "챌린지 인증 내역 보러가기"
+  },
+  "SignIn": {
+    "title": "로그인",
+    "description": "로그인하면 원래 보던 화면으로 돌아가요.",
+    "email": "이메일",
+    "password": "비밀번호",
+    "noAccount": "아직 회원이 아니신가요?",
+    "signup": "회원가입"
+  },
+  "SignUp": {
+    "title": "회원가입",
+    "email": "이메일",
+    "password": "비밀번호",
+    "passwordPlaceholder": "{min}자 이상",
+    "name": "닉네임",
+    "namePlaceholder": "게시글·인증 피드에 보여요",
+    "agreeTerms": "이용약관 동의 (필수)",
+    "agreePrivacy": "개인정보 수집·이용 동의 (필수)",
+    "submit": "가입하기"
+  },
+  "DashboardMenu": {
+    "home": "홈",
+    "races": "대회"
+  },
+  "DashboardRaces": {
+    "title": "대회",
+    "race": "대회",
+    "schedule": "일정",
+    "location": "지역 · 장소",
+    "registration": "접수",
+    "interest": "관심",
+    "certification": "인증",
+    "empty": "열린 대회가 없어요."
   }
 }

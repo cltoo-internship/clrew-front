@@ -1,6 +1,6 @@
-import animate from "tailwindcss-animate";
 import typography from "@tailwindcss/typography";
 import defaultTheme from "tailwindcss/defaultTheme";
+import animate from "tailwindcss-animate";
 
 import type { Config } from "tailwindcss";
 
@@ -15,6 +15,7 @@ const config = {
     "./pages/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
     "./app/**/*.{ts,tsx}",
+    "./core/**/*.{ts,tsx}",
   ],
   prefix: "",
   theme: {
@@ -67,6 +68,14 @@ const config = {
           foreground: "hsl(var(--card-foreground))",
         },
         // Design System Colors (globals.css 의 --blue-50 ... 과 1:1)
+        brand: {
+          50: "hsl(var(--brand-50))",
+          100: "hsl(var(--brand-100))",
+          200: "hsl(var(--brand-200))",
+          300: "hsl(var(--brand-300))",
+          400: "hsl(var(--brand-400))",
+          500: "hsl(var(--brand-500))",
+        },
         blue: {
           50: "hsl(var(--blue-50))",
           100: "hsl(var(--blue-100))",
@@ -158,44 +167,158 @@ const config = {
       },
       // Design System Typography: text-{역할}-{굵기}-{px}
       fontSize: {
-        "display-bold-36": ["36px", { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "700" }],
-        "display-semibold-36": ["36px", { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "600" }],
-        "display-bold-28": ["28px", { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "700" }],
-        "headline-bold-24": ["24px", { lineHeight: "32px", letterSpacing: "-0.02em", fontWeight: "700" }],
-        "headline-semibold-22": ["22px", { lineHeight: "28px", letterSpacing: "-0.02em", fontWeight: "600" }],
-        "headline-bold-20": ["20px", { lineHeight: "28px", letterSpacing: "-0.02em", fontWeight: "700" }],
-        "headline-semibold-20": ["20px", { lineHeight: "28px", letterSpacing: "-0.02em", fontWeight: "600" }],
-        "title-bold-22": ["22px", { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "700" }],
-        "title-bold-20": ["20px", { lineHeight: "26px", letterSpacing: "-0.02em", fontWeight: "700" }],
-        "title-bold-18": ["18px", { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "700" }],
-        "title-bold-16": ["16px", { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "700" }],
-        "title-semibold-20": ["20px", { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "600" }],
-        "title-semibold-18": ["18px", { lineHeight: "24px", letterSpacing: "-0.02em", fontWeight: "600" }],
-        "title-semibold-17": ["17px", { lineHeight: "22px", letterSpacing: "-0.02em", fontWeight: "600" }],
-        "title-semibold-16": ["16px", { lineHeight: "22px", letterSpacing: "-0.02em", fontWeight: "600" }],
-        "title-semibold-14": ["14px", { lineHeight: "20px", letterSpacing: "-0.02em", fontWeight: "600" }],
-        "body-regular-18": ["18px", { lineHeight: "24px", letterSpacing: "-0.02em", fontWeight: "400" }],
-        "body-regular-17": ["17px", { lineHeight: "22px", letterSpacing: "-0.02em", fontWeight: "400" }],
-        "body-regular-16": ["16px", { lineHeight: "24px", letterSpacing: "-0.02em", fontWeight: "400" }],
-        "body-medium-16": ["16px", { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "500" }],
-        "body-regular-15": ["15px", { lineHeight: "20px", letterSpacing: "-0.02em", fontWeight: "400" }],
-        "body-medium-15": ["15px", { lineHeight: "20px", letterSpacing: "-0.02em", fontWeight: "500" }],
-        "body-regular-14": ["14px", { lineHeight: "22px", letterSpacing: "-0.02em", fontWeight: "400" }],
-        "body-regular-13": ["13px", { lineHeight: "20px", letterSpacing: "-0.02em", fontWeight: "400" }],
-        "body-medium-12": ["12px", { lineHeight: "16px", letterSpacing: "0em", fontWeight: "500" }],
-        "body-regular-12": ["12px", { lineHeight: "16px", letterSpacing: "-0.02em", fontWeight: "400" }],
-        "label-semibold-15": ["15px", { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "600" }],
-        "label-medium-14": ["14px", { lineHeight: "20px", letterSpacing: "-0.02em", fontWeight: "500" }],
-        "label-semibold-13": ["13px", { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "600" }],
-        "label-medium-13": ["13px", { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "500" }],
-        "label-regular-13": ["13px", { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "400" }],
-        "label-semibold-12": ["12px", { lineHeight: "auto", letterSpacing: "0em", fontWeight: "600" }],
-        "label-semibold-10": ["10px", { lineHeight: "auto", letterSpacing: "0em", fontWeight: "600" }],
-        "caption-semibold-12": ["12px", { lineHeight: "auto", letterSpacing: "0em", fontWeight: "600" }],
-        "caption-regular-12": ["12px", { lineHeight: "22px", letterSpacing: "0em", fontWeight: "400" }],
-        "caption-semibold-11": ["11px", { lineHeight: "auto", letterSpacing: "0em", fontWeight: "600" }],
-        "caption-regular-11": ["11px", { lineHeight: "auto", letterSpacing: "0em", fontWeight: "400" }],
-        "caption-regular-10": ["10px", { lineHeight: "auto", letterSpacing: "0em", fontWeight: "400" }],
+        "display-bold-36": [
+          "36px",
+          { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "700" },
+        ],
+        "display-semibold-36": [
+          "36px",
+          { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "600" },
+        ],
+        "display-bold-28": [
+          "28px",
+          { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "700" },
+        ],
+        "headline-bold-24": [
+          "24px",
+          { lineHeight: "32px", letterSpacing: "-0.02em", fontWeight: "700" },
+        ],
+        "headline-semibold-22": [
+          "22px",
+          { lineHeight: "28px", letterSpacing: "-0.02em", fontWeight: "600" },
+        ],
+        "headline-bold-20": [
+          "20px",
+          { lineHeight: "28px", letterSpacing: "-0.02em", fontWeight: "700" },
+        ],
+        "headline-semibold-20": [
+          "20px",
+          { lineHeight: "28px", letterSpacing: "-0.02em", fontWeight: "600" },
+        ],
+        "title-bold-22": [
+          "22px",
+          { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "700" },
+        ],
+        "title-bold-20": [
+          "20px",
+          { lineHeight: "26px", letterSpacing: "-0.02em", fontWeight: "700" },
+        ],
+        "title-bold-18": [
+          "18px",
+          { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "700" },
+        ],
+        "title-bold-16": [
+          "16px",
+          { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "700" },
+        ],
+        "title-semibold-20": [
+          "20px",
+          { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "600" },
+        ],
+        "title-semibold-18": [
+          "18px",
+          { lineHeight: "24px", letterSpacing: "-0.02em", fontWeight: "600" },
+        ],
+        "title-semibold-17": [
+          "17px",
+          { lineHeight: "22px", letterSpacing: "-0.02em", fontWeight: "600" },
+        ],
+        "title-semibold-16": [
+          "16px",
+          { lineHeight: "22px", letterSpacing: "-0.02em", fontWeight: "600" },
+        ],
+        "title-semibold-14": [
+          "14px",
+          { lineHeight: "20px", letterSpacing: "-0.02em", fontWeight: "600" },
+        ],
+        "body-regular-18": [
+          "18px",
+          { lineHeight: "24px", letterSpacing: "-0.02em", fontWeight: "400" },
+        ],
+        "body-regular-17": [
+          "17px",
+          { lineHeight: "22px", letterSpacing: "-0.02em", fontWeight: "400" },
+        ],
+        "body-regular-16": [
+          "16px",
+          { lineHeight: "24px", letterSpacing: "-0.02em", fontWeight: "400" },
+        ],
+        "body-medium-16": [
+          "16px",
+          { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "500" },
+        ],
+        "body-regular-15": [
+          "15px",
+          { lineHeight: "20px", letterSpacing: "-0.02em", fontWeight: "400" },
+        ],
+        "body-medium-15": [
+          "15px",
+          { lineHeight: "20px", letterSpacing: "-0.02em", fontWeight: "500" },
+        ],
+        "body-regular-14": [
+          "14px",
+          { lineHeight: "22px", letterSpacing: "-0.02em", fontWeight: "400" },
+        ],
+        "body-regular-13": [
+          "13px",
+          { lineHeight: "20px", letterSpacing: "-0.02em", fontWeight: "400" },
+        ],
+        "body-medium-12": [
+          "12px",
+          { lineHeight: "16px", letterSpacing: "0em", fontWeight: "500" },
+        ],
+        "body-regular-12": [
+          "12px",
+          { lineHeight: "16px", letterSpacing: "-0.02em", fontWeight: "400" },
+        ],
+        "label-semibold-15": [
+          "15px",
+          { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "600" },
+        ],
+        "label-medium-14": [
+          "14px",
+          { lineHeight: "20px", letterSpacing: "-0.02em", fontWeight: "500" },
+        ],
+        "label-semibold-13": [
+          "13px",
+          { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "600" },
+        ],
+        "label-medium-13": [
+          "13px",
+          { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "500" },
+        ],
+        "label-regular-13": [
+          "13px",
+          { lineHeight: "auto", letterSpacing: "-0.02em", fontWeight: "400" },
+        ],
+        "label-semibold-12": [
+          "12px",
+          { lineHeight: "auto", letterSpacing: "0em", fontWeight: "600" },
+        ],
+        "label-semibold-10": [
+          "10px",
+          { lineHeight: "auto", letterSpacing: "0em", fontWeight: "600" },
+        ],
+        "caption-semibold-12": [
+          "12px",
+          { lineHeight: "auto", letterSpacing: "0em", fontWeight: "600" },
+        ],
+        "caption-regular-12": [
+          "12px",
+          { lineHeight: "22px", letterSpacing: "0em", fontWeight: "400" },
+        ],
+        "caption-semibold-11": [
+          "11px",
+          { lineHeight: "auto", letterSpacing: "0em", fontWeight: "600" },
+        ],
+        "caption-regular-11": [
+          "11px",
+          { lineHeight: "auto", letterSpacing: "0em", fontWeight: "400" },
+        ],
+        "caption-regular-10": [
+          "10px",
+          { lineHeight: "auto", letterSpacing: "0em", fontWeight: "400" },
+        ],
       },
       borderRadius: {
         ...defaultTheme.borderRadius,

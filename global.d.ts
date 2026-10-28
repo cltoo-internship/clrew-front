@@ -1,6 +1,6 @@
-import en from "./localization/messages/en.json";
+import ko from "./localization/messages/ko.json";
 
-type Messages = typeof en;
+type Messages = typeof ko;
 
 declare global {
   // eslint-disable-next-line @typescript-eslint/no-empty-object-type

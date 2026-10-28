@@ -4,11 +4,15 @@ import * as React from "react";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { cn, isPathActive } from "@/util/other-utils";
 
 // 관리자 사이드바 메뉴. 도메인이 늘면 여기에 추가한다 (경로는 locale 없이 적는다. middleware 가 붙여준다)
-const MENUS = [{ label: "홈", href: "/dashboard" }];
+const MENUS = [
+  { key: "home", href: "/dashboard" },
+  { key: "races", href: "/dashboard/races" },
+] as const;
 
 /*
  * 관리자(dashboard) 공통 레이아웃: 좌측 사이드바 + 콘텐츠.
@@ -19,6 +23,7 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const t = useTranslations("DashboardMenu");
   const pathname = usePathname() ?? "";
   // /ko/dashboard/... → /dashboard/... (locale 제거 후 메뉴 활성 비교)
   const pathWithoutLocale = pathname.replace(/^\/[a-z]{2}(?=\/|$)/, "");
@@ -40,7 +45,7 @@ export default function DashboardLayout({
                   "bg-gray-100 text-black",
               )}
             >
-              {menu.label}
+              {t(menu.key)}
             </Link>
           ))}
         </nav>
