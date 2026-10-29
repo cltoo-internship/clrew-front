@@ -1,10 +1,15 @@
-import { CertificationTemplate, CheerEmoji } from "@/core/challenge/enums";
+import {
+  CertificationTemplate,
+  CheerEmoji,
+  CheerEmojiTypes,
+} from "@/core/challenge/enums";
+import { CertificationCardDesign } from "@/core/challenge/types";
 import { RaceDetail } from "@/core/race/types";
 import { MOCK_ME_ID } from "@/lib/mock/mock-member";
 
 /*
  * mock 서버의 테이블. 핸들러(mock-race / mock-community / mock-challenge)는 여기만 읽고 쓴다.
- * 날짜는 2026-10-10 기준 실제 대회 일정, 인원·글·인증은 샘플이다.
+ * 날짜는 실제 대회 일정, 인원·글·인증은 샘플이다. MBN 서울마라톤은 목표(50명)를 막 채운 상태다.
  */
 const MINUTE_MS = 60 * 1000;
 const DAY_MINUTES = 60 * 24;
@@ -14,7 +19,9 @@ const minutesAgo = (minutes: number) =>
 
 const mockImage = (name: string) => `/images/mock/${name}.jpg`;
 
-type MockRace = Omit<RaceDetail, "interestedByMe"> & { recommendRank: number };
+type MockRace = Omit<RaceDetail, "interestedByMe" | "joinedByMe"> & {
+  recommendRank: number;
+};
 
 export const races: MockRace[] = [
   {
@@ -32,7 +39,6 @@ export const races: MockRace[] = [
     imageUrl: mockImage("finish-zone"),
     introduction:
       "의암호를 한 바퀴 도는 가을 마라톤. 풀코스 입문 대회로 많이 나가요.",
-    course: "의암호 순환 · 완만한 오르막 2곳",
     missionDistanceKm: 10,
     interestCount: 233,
     certificationCount: 148,
@@ -52,8 +58,7 @@ export const races: MockRace[] = [
     registrationUrl: null,
     imageUrl: mockImage("race-legs"),
     introduction: "상암에서 출발해 서울 도심을 지나는 가을 메이저 대회.",
-    course: "상암 → 도심 → 잠실 방향 · 평지 위주",
-    missionDistanceKm: 10,
+    missionDistanceKm: 5,
     interestCount: 412,
     certificationCount: 287,
     recommendRank: 2,
@@ -73,10 +78,9 @@ export const races: MockRace[] = [
     imageUrl: mockImage("finisher"),
     introduction:
       "광화문광장에서 출발하는 10km·하프 대회. 도심 코스라 첫 하프로도 많이 골라요.",
-    course: "광화문 출발 · 도심 순환 · 평지",
     missionDistanceKm: 5,
-    interestCount: 128,
-    certificationCount: 41,
+    interestCount: 86,
+    certificationCount: 50,
     recommendRank: 3,
   },
   {
@@ -93,7 +97,6 @@ export const races: MockRace[] = [
     registrationUrl: null,
     imageUrl: mockImage("group-street"),
     introduction: "고양종합운동장을 출발해 호수공원 주변을 달려요.",
-    course: "운동장 출발 · 호수공원 순환",
     missionDistanceKm: 5,
     interestCount: 57,
     certificationCount: 19,
@@ -113,7 +116,6 @@ export const races: MockRace[] = [
     registrationUrl: null,
     imageUrl: mockImage("crew-track"),
     introduction: "여의도공원에서 한강변으로 나가는 대회.",
-    course: "여의도공원 → 한강변 왕복",
     missionDistanceKm: 5,
     interestCount: 64,
     certificationCount: 23,
@@ -133,7 +135,6 @@ export const races: MockRace[] = [
     registrationUrl: null,
     imageUrl: mockImage("night-crew"),
     introduction: "인천아시아드주경기장을 출발하는 인천 대표 마라톤.",
-    course: "주경기장 출발 · 서구 일대",
     missionDistanceKm: 5,
     interestCount: 9,
     certificationCount: 0,
@@ -154,8 +155,7 @@ export const races: MockRace[] = [
     imageUrl: mockImage("race-feet"),
     introduction:
       "여의도 한강공원을 달리는 서울 시민 마라톤. 5km부터 하프까지 첫 대회로도 많이 나가요.",
-    course: "한강변 왕복 · 평지",
-    missionDistanceKm: 5,
+    missionDistanceKm: 10,
     interestCount: 86,
     certificationCount: 32,
     recommendRank: 1,
@@ -174,7 +174,6 @@ export const races: MockRace[] = [
     registrationUrl: "https://example.com/races/daegu/apply",
     imageUrl: mockImage("path-runner"),
     introduction: "대구 도심을 달리는 봄 시즌 첫 메이저.",
-    course: "스타디움 출발 · 도심 순환",
     missionDistanceKm: 10,
     interestCount: 23,
     certificationCount: 6,
@@ -189,12 +188,11 @@ export const races: MockRace[] = [
     location: "광화문광장",
     region: "SEOUL",
     distances: ["풀", "10km"],
-    registrationStatus: "CLOSED",
+    registrationStatus: "UPCOMING",
     registrationEndAt: null,
     registrationUrl: null,
     imageUrl: mockImage("seoul-aerial"),
     introduction: "광화문에서 출발하는 봄 시즌 메이저 대회.",
-    course: "광화문 → 잠실 · 도심",
     missionDistanceKm: 10,
     interestCount: 140,
     certificationCount: 52,
@@ -202,10 +200,13 @@ export const races: MockRace[] = [
   },
 ];
 
-// 인증하면 관심 이벤트에도 자동으로 담긴다 (정책). 그래서 인증한 1·2·3 도 들어 있다.
+// 인증하면 관심 이벤트에도 자동으로 담긴다 (정책). 그래서 인증한 1·4·5 도 들어 있다.
 export const interests: { memberId: number; raceId: number }[] = [
-  1, 2, 3, 7, 8,
+  1, 2, 3, 4, 5, 7,
 ].map(raceId => ({ memberId: MOCK_ME_ID, raceId }));
+
+// '대회에서 나가기' 한 대회. 다시 관심 등록하거나 인증하면 지운다
+export const leaves: { memberId: number; raceId: number }[] = [];
 
 const POST_CATEGORY_NAMES = ["대회 정보", "준비·교통", "잡담", "후기"];
 const REVIEW_CATEGORY_INDEX = 3;
@@ -231,6 +232,7 @@ type MockPost = {
   title: string;
   content: string;
   viewCount: number;
+  imageUrls: string[];
   createdAt: string;
   updatedAt: string | null;
 };
@@ -244,6 +246,7 @@ const post = (
   content: string,
   viewCount: number,
   minutes: number,
+  images: string[] = [],
 ): MockPost => ({
   id,
   communityId,
@@ -252,6 +255,7 @@ const post = (
   title,
   content,
   viewCount,
+  imageUrls: images.map(mockImage),
   createdAt: minutesAgo(minutes),
   updatedAt: null,
 });
@@ -326,6 +330,7 @@ export const posts: MockPost[] = [
     "25km까지는 계획한 페이스였는데 30km 이후 다리가 무거워졌어요. 그래도 완주!",
     412,
     DAY_MINUTES,
+    ["finish-zone", "cherry-path"],
   ),
   post(
     8,
@@ -336,6 +341,7 @@ export const posts: MockPost[] = [
     "물품 보관은 7시 반 전에 가면 줄이 짧았어요. 셔틀은 춘천역 앞에서 탔어요.",
     187,
     DAY_MINUTES * 2,
+    ["group-street"],
   ),
   post(
     9,
@@ -443,10 +449,10 @@ export const comments: MockComment[] = [
 
 type MockCertification = {
   id: number;
-  raceId: number;
+  raceIds: number[];
   memberId: number;
   imageUrl: string | null;
-  template: CertificationTemplate;
+  card: CertificationCardDesign;
   distanceKm: number;
   durationSeconds: number;
   createdAt: string;
@@ -454,80 +460,90 @@ type MockCertification = {
   reactions: { emoji: CheerEmoji; othersCount: number; memberIds: number[] }[];
 };
 
+const cardDesign = (
+  template: CertificationTemplate,
+): CertificationCardDesign => ({
+  template,
+  ratio: "FEED",
+  showRecord: true,
+  showRaceName: true,
+  decorations: [],
+});
+
 const certification = (
   id: number,
-  raceId: number,
+  raceIds: number[],
   memberId: number,
   image: string | null,
-  template: CertificationTemplate,
   distanceKm: number,
   durationSeconds: number,
   minutes: number,
   reactions: Partial<Record<CheerEmoji, number>>,
 ): MockCertification => ({
   id,
-  raceId,
+  raceIds,
   memberId,
   imageUrl: image ? mockImage(image) : null,
-  template,
+  card: cardDesign(image ? "PHOTO" : "NEON"),
   distanceKm,
   durationSeconds,
   createdAt: minutesAgo(minutes),
-  reactions: Object.entries(reactions).map(([emoji, othersCount]) => ({
-    emoji: emoji as CheerEmoji,
-    othersCount,
-    memberIds: [],
-  })),
+  reactions: Object.values(CheerEmojiTypes)
+    .filter(({ value }) => reactions[value])
+    .map(({ value }) => ({
+      emoji: value,
+      othersCount: reactions[value] ?? 0,
+      memberIds: [],
+    })),
 });
 
 export const certifications: MockCertification[] = [
-  certification(1, 3, 7, "bridge-night", "TRACK", 5.2, 1788, 7, {
+  certification(1, [3], 7, "bridge-night", 5.2, 1788, 7, {
     FIRE: 12,
     CLAP: 4,
     MUSCLE: 2,
   }),
-  certification(2, 3, 3, null, "LIME", 5.0, 2045, 40, {
-    PARTY: 9,
-    THUMBS_UP: 3,
-  }),
-  certification(3, 3, 2, "river-runner", "TRACK", 10.1, 3492, DAY_MINUTES, {
+  certification(2, [3], 3, null, 5.0, 2045, 40, { PARTY: 9, THUMBS_UP: 3 }),
+  certification(3, [3, 2], 2, null, 10.1, 3492, DAY_MINUTES, {
     FIRE: 21,
-    BOLT: 6,
-    CLAP: 5,
+    CLAP: 9,
+    HEART: 6,
   }),
-  certification(
-    4,
-    3,
-    MOCK_ME_ID,
-    "riverside-path",
-    "TRACK",
-    6.1,
-    2200,
-    DAY_MINUTES * 2,
-    { FIRE: 17, HEART: 5 },
-  ),
-  certification(5, 3, 5, null, "TRACK", 7.0, 2180, DAY_MINUTES * 2 + 30, {
-    MUSCLE: 8,
-    GOLD_MEDAL: 2,
+  certification(4, [3], 5, "riverside-path", 6.1, 2200, DAY_MINUTES * 2, {
+    FIRE: 17,
+    CLAP: 3,
+    MUSCLE: 5,
   }),
-  certification(6, 3, 4, "cherry-path", "TRACK", 5.0, 2010, DAY_MINUTES * 3, {
+  certification(5, [3], 4, "cherry-path", 5.0, 2010, DAY_MINUTES * 3, {
     FIRE: 15,
-    LAUGH: 3,
+    HEART_EYES: 3,
   }),
-  certification(7, 2, 6, "jamsil-river", "TRACK", 10.2, 3450, 3, { FIRE: 4 }),
-  certification(8, 2, 8, null, "TRACK", 12.0, 4120, 25, { MUSCLE: 6 }),
-  certification(9, 2, MOCK_ME_ID, null, "PAPER", 10.0, 3300, DAY_MINUTES * 4, {
+  certification(6, [2], 6, "jamsil-river", 10.2, 3450, 3, { FIRE: 4 }),
+  certification(7, [2], 8, null, 12.0, 4120, 25, { MUSCLE: 6 }),
+  certification(8, [4], MOCK_ME_ID, "waterfront", 5.4, 1862, DAY_MINUTES * 8, {
     CLAP: 3,
   }),
-  certification(10, 7, 9, "waterfront", "TRACK", 5.0, 1872, 10, { FIRE: 3 }),
-  certification(11, 7, 10, null, "LIME", 5.3, 1731, 60, { CLAP: 5 }),
-  certification(12, 7, 11, "sunset-duo", "TRACK", 6.0, 2282, DAY_MINUTES, {
+  certification(
+    9,
+    [5],
+    MOCK_ME_ID,
+    "path-runner",
+    4.6,
+    1630,
+    DAY_MINUTES * 11,
+    {
+      FIRE: 2,
+    },
+  ),
+  certification(10, [7], 9, "waterfront", 10.0, 3672, 10, { FIRE: 3 }),
+  certification(11, [7], 10, null, 10.3, 3531, 60, { CLAP: 5 }),
+  certification(12, [7], 11, "sunset-duo", 11.0, 4082, DAY_MINUTES, {
     HEART: 7,
   }),
-  certification(13, 1, 7, "finish-zone", "TRACK", 10.5, 3600, DAY_MINUTES * 4, {
+  certification(13, [1], 7, "finish-zone", 10.5, 3600, DAY_MINUTES * 6, {
     FIRE: 9,
   }),
-  certification(14, 1, MOCK_ME_ID, null, "LIME", 10.0, 3730, DAY_MINUTES * 5, {
+  certification(14, [1], MOCK_ME_ID, null, 10.0, 3730, DAY_MINUTES * 9, {
     CLAP: 4,
   }),
 ];

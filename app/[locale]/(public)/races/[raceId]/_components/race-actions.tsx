@@ -1,9 +1,9 @@
-import { Bookmark, ExternalLink } from "lucide-react";
+import { Bookmark } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { RaceDetail } from "@/core/race/types";
-import { isRaceEnded, isRegistrationOpen } from "@/core/race/utils";
+import { isRegistrationOpen } from "@/core/race/utils";
 
 interface RaceActionsProps {
   race: RaceDetail;
@@ -16,7 +16,7 @@ export const RaceActions = ({ race, onToggleInterest }: RaceActionsProps) => {
   const canApply = isRegistrationOpen(race) && race.registrationUrl;
 
   return (
-    <div className="grid grid-cols-[1.4fr_1fr] gap-2 px-5 pt-3.5">
+    <div className="grid grid-cols-2 gap-2 px-5 pt-4">
       {canApply ? (
         <Button asChild variant="ink" size="md" fontSize="16_bold">
           <a
@@ -24,12 +24,12 @@ export const RaceActions = ({ race, onToggleInterest }: RaceActionsProps) => {
             target="_blank"
             rel="noopener noreferrer"
           >
-            {t("apply")} <ExternalLink size={16} />
+            {t("apply")}
           </a>
         </Button>
       ) : (
         <Button variant="ink" size="md" fontSize="16_bold" disabled>
-          {t(isRaceEnded(race.startAt) ? "raceEnded" : "registrationClosed")}
+          {t("registrationClosed")}
         </Button>
       )}
       <Button
@@ -39,7 +39,7 @@ export const RaceActions = ({ race, onToggleInterest }: RaceActionsProps) => {
         aria-pressed={interested}
         onClick={onToggleInterest}
       >
-        <Bookmark size={18} fill={interested ? "currentColor" : "none"} />
+        {interested && <Bookmark size={18} fill="currentColor" />}
         {t(interested ? "interested" : "addInterest")}
       </Button>
     </div>

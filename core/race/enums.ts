@@ -1,7 +1,7 @@
 import { EnumObject } from "@/util/enum-utils";
 
-// 화면 문구는 localization/messages/ko.json 의 Enums.<이름>.<value>
 export const RaceRegistrationStatusTypes = {
+  UPCOMING: { value: "UPCOMING", tagClassName: "bg-gray-50 text-gray-700" },
   OPEN: { value: "OPEN", tagClassName: "bg-green-50 text-green-800" },
   CLOSING_SOON: {
     value: "CLOSING_SOON",

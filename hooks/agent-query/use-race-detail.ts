@@ -46,13 +46,10 @@ export function useRaceDetail(raceId: number) {
         ? await RaceAgent.addInterest(raceId)
         : await RaceAgent.removeInterest(raceId);
 
+      // 홈 목록 포함 여부(joinedByMe)는 인증 여부와 엮여 있어 서버 값으로 다시 받는다
       if (response.statusFlag) {
-        setRace({
-          ...race,
-          interestedByMe: interested,
-          interestCount: race.interestCount + (interested ? 1 : -1),
-        });
         toast(t(interested ? "interestAdded" : "interestRemoved"));
+        await fetchRace();
       }
 
       if (response.error) {
@@ -63,5 +60,22 @@ export function useRaceDetail(raceId: number) {
     }
   };
 
-  return { race, isLoading, toggleInterest };
+  const leaveRace = async () => {
+    try {
+      const response = await RaceAgent.leaveRace(raceId);
+
+      if (response.statusFlag) {
+        toast(t("left"));
+        await fetchRace();
+      }
+
+      if (response.error) {
+        handleApiErrorToast(response.error);
+      }
+    } catch (error) {
+      handleApiErrorToast(error);
+    }
+  };
+
+  return { race, isLoading, toggleInterest, leaveRace };
 }

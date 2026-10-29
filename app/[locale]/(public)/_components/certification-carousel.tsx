@@ -2,61 +2,45 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { CertificationCard } from "@/components/challenge/certification-card";
-import { Avatar } from "@/components/ui/avatar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useHomeCertificationFeed } from "@/hooks/agent-query/use-home-certification-feed";
-import { useRelativeTimeFormatter } from "@/hooks/use-relative-time-formatter";
+
+const CARD_CLASS_NAME = "aspect-[260/168] w-3/5 shrink-0";
 
 export const CertificationCarousel = () => {
   const t = useTranslations("HomeCarousel");
-  const formatRelativeTime = useRelativeTimeFormatter();
   const { feed, isLoading } = useHomeCertificationFeed();
 
   if (!isLoading && !feed?.certifications.length) return null;
 
   return (
-    <section className="pt-7">
+    <section className="pt-6">
       <div className="mb-3 flex items-baseline justify-between px-5">
-        <h2 className="text-title-bold-16">
+        <h2 className="text-title-bold-18">
           {t(feed?.personalized ? "personalizedTitle" : "recommendedTitle")}
         </h2>
-        {feed && (
-          <span className="text-label-semibold-12 text-gray-500">
-            {feed.personalized
-              ? t("personalizedCaption")
-              : t("recommendedCaption", {
-                  raceShortName: feed.recommendedRaceShortName,
-                })}
-          </span>
-        )}
+        <span className="text-body-regular-12 text-gray-500">
+          {t(feed?.personalized ? "personalizedCaption" : "recommendedCaption")}
+        </span>
       </div>
-      <div className="scrollbar-hide flex gap-3 overflow-x-auto px-5 pb-1">
+      <div className="scrollbar-hide flex snap-x gap-3 overflow-x-auto px-5 pb-1">
         {isLoading
-          ? Array.from({ length: 3 }, (_, i) => (
+          ? Array.from({ length: 2 }, (_, i) => (
               <Skeleton
                 key={i}
-                className="aspect-[4/5] w-[132px] shrink-0 rounded-[10px] bg-gray-100"
+                className={`${CARD_CLASS_NAME} rounded-16 bg-gray-100`}
               />
             ))
           : feed?.certifications.map(certification => (
               <Link
                 key={certification.id}
                 href={`/races/${certification.raceId}?tab=run`}
-                className="w-[132px] shrink-0"
+                className="snap-start"
               >
-                <CertificationCard certification={certification} compact />
-                <div className="mt-2 flex items-center gap-1.5">
-                  <Avatar
-                    name={certification.memberName}
-                    className="size-5 text-[9px]"
-                  />
-                  <span className="flex-1 truncate text-label-semibold-12">
-                    {certification.memberName}
-                  </span>
-                  <span className="text-body-regular-12 text-gray-500">
-                    {formatRelativeTime(certification.createdAt)}
-                  </span>
-                </div>
+                <CertificationCard
+                  certification={certification}
+                  className={CARD_CLASS_NAME}
+                />
               </Link>
             ))}
       </div>

@@ -6,7 +6,11 @@ import {
   SignupRequest,
   SignupResponse,
 } from "@/core/auth/types";
-import { MyProfile } from "@/core/member/types";
+import {
+  MemberNameAvailability,
+  MyProfile,
+  OnboardingRequest,
+} from "@/core/member/types";
 import {
   createMockAccessToken,
   MockApiError,
@@ -61,14 +65,34 @@ const members: MockMember[] = [
     password: "password1234",
     name: "예린",
   },
-].map(member => ({
-  ...member,
-  role: "USER" as const,
-  createdAt: "2026-09-01T10:00:00",
-}));
+].map(
+  (member): MockMember => ({
+    ...member,
+    role: "USER",
+    createdAt: "2026-09-01T10:00:00",
+    runningPace: member.id === MOCK_ME_ID ? "FROM_5_TO_6" : null,
+    interestKeywords:
+      member.id === MOCK_ME_ID ? ["HALF_10K", "TRAVEL_RUN"] : [],
+  }),
+);
 
 export const findMemberName = (memberId: number) =>
   members.find(member => member.id === memberId)?.name ?? null;
+
+const isNameTaken = (name: string) => members.some(m => m.name === name.trim());
+
+const findMe = () => {
+  const memberId = requireLoggedInMemberId();
+  const member = members.find(m => m.id === memberId);
+  if (!member) {
+    throw new MockApiError(
+      StatusCodes.UNAUTHORIZED,
+      "E001",
+      "로그인을 해주세요.",
+    );
+  }
+  return member;
+};
 
 export const MemberMock = {
   login: ({ email, password }: LoginRequest): LoginResponse => {
@@ -97,6 +121,13 @@ export const MemberMock = {
         "이미 가입된 이메일입니다.",
       );
     }
+    if (isNameTaken(name)) {
+      throw new MockApiError(
+        StatusCodes.CONFLICT,
+        "E005",
+        "이미 사용 중인 닉네임입니다.",
+      );
+    }
     const member: MockMember = {
       id: Math.max(...members.map(m => m.id)) + 1,
       email: email.trim(),
@@ -104,22 +135,25 @@ export const MemberMock = {
       name: name.trim(),
       role: "USER",
       createdAt: new Date().toISOString(),
+      runningPace: null,
+      interestKeywords: [],
     };
     members.push(member);
     return { memberId: member.id };
   },
 
   getMyProfile: (): MyProfile => {
-    const memberId = requireLoggedInMemberId();
-    const member = members.find(m => m.id === memberId);
-    if (!member) {
-      throw new MockApiError(
-        StatusCodes.UNAUTHORIZED,
-        "E001",
-        "로그인을 해주세요.",
-      );
-    }
-    const { password: _password, ...profile } = member;
+    const { password: _password, ...profile } = findMe();
     return profile;
+  },
+
+  checkNameAvailable: (name: string): MemberNameAvailability => ({
+    available: !isNameTaken(name),
+  }),
+
+  saveOnboarding: ({ interestKeywords, runningPace }: OnboardingRequest) => {
+    const member = findMe();
+    member.interestKeywords = interestKeywords;
+    member.runningPace = runningPace;
   },
 };

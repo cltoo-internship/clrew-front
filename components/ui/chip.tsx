@@ -5,19 +5,37 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/util/other-utils";
 
 const chipVariants = cva(
-  "inline-flex h-[34px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-label-medium-14 transition-colors disabled:cursor-not-allowed disabled:opacity-40",
+  "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40",
   {
     variants: {
       variant: {
         filled: "bg-gray-50 text-gray-800",
         outline: "border border-gray-200 bg-white text-gray-800",
+        dark: "border border-gray-700 text-white",
+        cheer: "border border-gray-100 bg-white tabular-nums text-gray-700",
+      },
+      size: {
+        md: "h-9 px-3.5 text-label-medium-14",
+        sm: "h-8 px-3 text-label-semibold-12",
+        xs: "h-7 px-2.5 text-label-semibold-13",
       },
       selected: {
         true: "border-transparent bg-gray-800 font-semibold text-white",
-        false: "",
       },
     },
-    defaultVariants: { variant: "filled", selected: false },
+    compoundVariants: [
+      {
+        variant: "dark",
+        selected: true,
+        className: "border-white bg-white text-gray-950",
+      },
+      {
+        variant: "cheer",
+        selected: true,
+        className: "border-brand-500 bg-brand-100 text-gray-950",
+      },
+    ],
+    defaultVariants: { variant: "filled", size: "md" },
   },
 );
 
@@ -26,16 +44,16 @@ interface ChipProps
     VariantProps<typeof chipVariants> {}
 
 const Chip = forwardRef<HTMLButtonElement, ChipProps>(
-  ({ className, variant, selected, ...props }, ref) => (
+  ({ className, variant, size, selected, ...props }, ref) => (
     <button
       ref={ref}
       type="button"
-      aria-pressed={!!selected}
-      className={cn(chipVariants({ variant, selected }), className)}
+      aria-pressed={selected ?? undefined}
+      className={cn(chipVariants({ variant, size, selected }), className)}
       {...props}
     />
   ),
 );
 Chip.displayName = "Chip";
 
-export { Chip };
+export { Chip, chipVariants };

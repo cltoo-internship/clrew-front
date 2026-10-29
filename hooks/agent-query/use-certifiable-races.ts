@@ -4,14 +4,19 @@ import { CertifiableRace } from "@/core/challenge/types";
 import { ChallengeAgent } from "@/lib/agent/wrapper/challenge/challenge-agent";
 import { handleApiErrorToast } from "@/util/error-utils";
 
-export function useCertifiableRaces(enabled: boolean) {
+export function useCertifiableRaces(
+  includeRaceId: number | null,
+  enabled: boolean,
+) {
   const [races, setRaces] = useState<CertifiableRace[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   const fetchRaces = useCallback(async () => {
     try {
       setIsLoading(true);
-      const response = await ChallengeAgent.getCertifiableRaces();
+      const response = await ChallengeAgent.getCertifiableRaces({
+        includeRaceId: includeRaceId ?? undefined,
+      });
 
       if (response.data) {
         setRaces(response.data);
@@ -25,7 +30,7 @@ export function useCertifiableRaces(enabled: boolean) {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [includeRaceId]);
 
   useEffect(() => {
     if (enabled) fetchRaces();

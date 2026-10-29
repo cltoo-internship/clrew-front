@@ -106,3 +106,16 @@ export const formatHourMinute = (dateLike: string | Date): string => {
   if (!d) return "";
   return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
 };
+
+// 달력 한 달 칸. 1일 앞의 빈칸은 null, month 는 Date 처럼 0부터
+export const getMonthCalendarDays = (
+  year: number,
+  month: number,
+): (number | null)[] => {
+  const firstWeekday = new Date(year, month, 1).getDay();
+  const lastDate = new Date(year, month + 1, 0).getDate();
+  return [
+    ...Array.from({ length: firstWeekday }, () => null),
+    ...Array.from({ length: lastDate }, (_, i) => i + 1),
+  ];
+};

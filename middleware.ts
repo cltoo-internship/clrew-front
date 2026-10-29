@@ -5,7 +5,7 @@ import {
   localePrefix,
   locales,
   pathnames,
-} from "./localization/config";
+} from "@/localization/config";
 
 /*
  * 로케일 처리만 한다: /signin → /ko/signin 처럼 locale 이 없는 경로를 307 로 보낸다.

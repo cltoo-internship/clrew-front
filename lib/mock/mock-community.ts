@@ -8,8 +8,10 @@ import {
   CommunityPostSummary,
   CreateCommunityCommentResponse,
   CreateCommunityPostResponse,
+  REVIEW_POST_IMAGE_MAX_COUNT,
+  REVIEW_POST_IMAGE_MIN_COUNT,
 } from "@/core/community/types";
-import { isRaceEnded } from "@/core/race/utils";
+import { isReviewOpen } from "@/core/race/utils";
 import { PageResponse } from "@/core/types";
 import {
   mockBadRequest,
@@ -48,16 +50,26 @@ const toSummary = (post: (typeof posts)[number]): CommunityPostSummary => ({
   createdAt: post.createdAt,
 });
 
-// 후기처럼 대회가 끝난 뒤에만 쓸 수 있는 말머리를 막는다
-const validateCategory = (communityId: number, categoryId: number | null) => {
+// 후기처럼 대회 당일 00시부터 쓸 수 있는 말머리를 막고, 후기는 참여 인증 사진 1~3장을 받는다
+const validateCategory = (
+  communityId: number,
+  { communityPostCategoryId: categoryId, images }: CommunityPostRequest,
+) => {
   if (categoryId === null) return;
   const category = postCategories.find(
     c => c.id === categoryId && c.communityId === communityId,
   );
   if (!category) throw mockBadRequest("말머리가 올바르지 않습니다.");
   const race = races.find(r => r.communityId === communityId);
-  if (category.afterRaceOnly && race && !isRaceEnded(race.startAt)) {
-    throw mockBadRequest("이 말머리는 대회가 끝난 뒤 쓸 수 있어요.");
+  if (!category.afterRaceOnly) return;
+  if (race && !isReviewOpen(race.startAt)) {
+    throw mockBadRequest("후기는 대회 당일 00시부터 쓸 수 있어요.");
+  }
+  if (
+    images.length < REVIEW_POST_IMAGE_MIN_COUNT ||
+    images.length > REVIEW_POST_IMAGE_MAX_COUNT
+  ) {
+    throw mockBadRequest("대회 참여 인증 사진을 1~3장 올려 주세요.");
   }
 };
 
@@ -79,7 +91,12 @@ export const CommunityMock = {
           !communityPostCategoryId ||
           p.communityPostCategoryId === communityPostCategoryId,
       )
-      .filter(p => !query || p.title.includes(query))
+      .filter(
+        p =>
+          !query ||
+          p.title.includes(query) ||
+          !!toSummary(p).communityPostCategoryName?.includes(query),
+      )
       .sort((a, b) => b.id - a.id);
     return toPage(matched.map(toSummary), page, size);
   },
@@ -91,6 +108,7 @@ export const CommunityMock = {
       ...toSummary(post),
       communityId: post.communityId,
       content: post.content,
+      imageUrls: post.imageUrls,
       updatedAt: post.updatedAt,
     };
   },
@@ -100,7 +118,7 @@ export const CommunityMock = {
     request: CommunityPostRequest,
   ): CreateCommunityPostResponse => {
     const memberId = requireLoggedInMemberId();
-    validateCategory(communityId, request.communityPostCategoryId);
+    validateCategory(communityId, request);
     const id = nextId(posts);
     posts.push({
       id,
@@ -110,6 +128,7 @@ export const CommunityMock = {
       title: request.title.trim(),
       content: request.content.trim(),
       viewCount: 0,
+      imageUrls: request.images.map(image => URL.createObjectURL(image)),
       createdAt: new Date().toISOString(),
       updatedAt: null,
     });

@@ -27,7 +27,7 @@ export const Avatar = ({ name, className }: AvatarProps) => {
     <span
       aria-hidden="true"
       className={cn(
-        "grid size-7 shrink-0 place-items-center rounded-full text-[11px] font-bold text-gray-800",
+        "grid size-7 shrink-0 place-items-center rounded-full text-caption-semibold-11 text-gray-800",
         getAvatarTone(displayName),
         className,
       )}

@@ -1,6 +1,7 @@
 "use client";
 
-import { Info, Lock } from "lucide-react";
+import { Info, Plus, X } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import { BottomActionBar } from "@/components/layout/bottom-action-bar";
@@ -8,121 +9,187 @@ import { NavBar } from "@/components/layout/nav-bar";
 import { Loading } from "@/components/loading";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
+import { ImagePicker } from "@/components/ui/image-picker";
+import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
+import { Textarea } from "@/components/ui/textarea";
 import {
   COMMUNITY_POST_CONTENT_MAX_LENGTH,
   COMMUNITY_POST_TITLE_MAX_LENGTH,
-  CommunityPostCategory,
+  REVIEW_POST_IMAGE_MAX_COUNT,
+  REVIEW_POST_IMAGE_MIN_COUNT,
 } from "@/core/community/types";
-import { isRaceEnded } from "@/core/race/utils";
+import { isReviewOpen } from "@/core/race/utils";
 import { useCommunityPostCategories } from "@/hooks/agent-query/use-community-post-categories";
 import { useCreateCommunityPost } from "@/hooks/agent-query/use-create-community-post";
 import { useRaceDetail } from "@/hooks/agent-query/use-race-detail";
+import { useObjectUrl } from "@/hooks/use-object-url";
 import { useRequireLoginPage } from "@/hooks/use-require-login-page";
-import { formatMonthDayWithWeekday } from "@/util/date-util";
 import { changeFormikField } from "@/util/formik-util";
+
+const PhotoThumb = ({
+  file,
+  onRemove,
+}: {
+  file: File;
+  onRemove: () => void;
+}) => {
+  const t = useTranslations("PostNew");
+  const url = useObjectUrl(file);
+  return (
+    <div className="relative size-20 overflow-hidden rounded-8 bg-gray-100">
+      {url && <img src={url} alt="" className="size-full object-cover" />}
+      <Button
+        variant="ink"
+        size="icon-xs"
+        aria-label={t("removePhoto")}
+        onClick={onRemove}
+        className="absolute right-1 top-1"
+      >
+        <X size={12} strokeWidth={3} />
+      </Button>
+    </div>
+  );
+};
 
 const CommunityPostNewPage = ({ params }: { params: { raceId: string } }) => {
   const t = useTranslations("PostNew");
   const raceId = Number(params.raceId);
+  const initialCategoryId = Number(useSearchParams().get("categoryId")) || null;
   const { isReady } = useRequireLoginPage();
   const { race } = useRaceDetail(raceId);
   const { categories } = useCommunityPostCategories(race?.communityId);
-  const formik = useCreateCommunityPost(raceId, race?.communityId);
+  const reviewCategory = categories.find(c => c.afterRaceOnly);
+  const formik = useCreateCommunityPost({
+    raceId,
+    communityId: race?.communityId,
+    reviewCategoryId: reviewCategory?.id,
+    initialCategoryId,
+  });
 
   if (!isReady || !race) {
     return (
       <>
-        <NavBar left="close" title={t("title")} />
+        <NavBar title={t("title")} />
         <Loading className="flex-1" />
       </>
     );
   }
 
-  const ended = isRaceEnded(race.startAt);
-  const isLocked = (category: CommunityPostCategory) =>
-    category.afterRaceOnly && !ended;
-  const lockedCategory = categories.find(isLocked);
+  const { values } = formik;
+  const reviewOpen = isReviewOpen(race.startAt);
+  const isReview =
+    !!reviewCategory && values.communityPostCategoryId === reviewCategory.id;
 
   return (
     <>
-      <NavBar left="close" title={t("title")} />
+      <NavBar title={t("title")} />
       <form
         id="post-form"
         onSubmit={formik.handleSubmit}
-        className="flex-1 px-5 pb-5"
+        className="grid flex-1 content-start gap-6 px-5 pb-5 pt-3"
       >
-        <p className="pt-1 text-label-semibold-12 text-gray-500">
-          {t("board", { raceName: race.name })}
-        </p>
-
-        <fieldset className="mt-4">
-          <legend className="mb-2 text-title-semibold-14 text-gray-800">
+        <fieldset>
+          <legend className="mb-2 text-title-semibold-14">
             {t("category")}
           </legend>
-          <div className="flex flex-wrap gap-2">
-            {categories.map(category => {
-              const locked = isLocked(category);
-              return (
-                <Chip
-                  key={category.id}
-                  disabled={locked}
-                  selected={
-                    formik.values.communityPostCategoryId === category.id
-                  }
-                  onClick={() =>
-                    changeFormikField(
-                      formik,
-                      "communityPostCategoryId",
-                      category.id,
-                    )
-                  }
-                >
-                  {category.name}
-                  {locked && <Lock size={13} />}
-                </Chip>
-              );
-            })}
+          <div className="flex flex-wrap gap-1.5">
+            {categories.map(category => (
+              <Chip
+                key={category.id}
+                disabled={category.afterRaceOnly && !reviewOpen}
+                selected={values.communityPostCategoryId === category.id}
+                onClick={() =>
+                  changeFormikField(
+                    formik,
+                    "communityPostCategoryId",
+                    category.id,
+                  )
+                }
+              >
+                {category.name}
+              </Chip>
+            ))}
           </div>
-          {lockedCategory && (
-            <p className="mt-2 text-body-regular-12 text-gray-500">
-              {t("lockedCategory", {
-                category: lockedCategory.name,
-                date: formatMonthDayWithWeekday(race.startAt),
-              })}
-            </p>
-          )}
         </fieldset>
 
-        <div className="mt-5">
-          <label className="flex h-[52px] items-center gap-2 rounded-8 border border-gray-200 px-3.5 focus-within:border-gray-950">
-            <input
-              name="title"
-              value={formik.values.title}
-              onChange={e => changeFormikField(formik, "title", e.target.value)}
-              maxLength={COMMUNITY_POST_TITLE_MAX_LENGTH}
-              placeholder={t("titlePlaceholder")}
-              aria-label={t("titlePlaceholder")}
-              className="min-w-0 flex-1 bg-transparent text-title-semibold-16 outline-none placeholder:text-gray-300"
-            />
-            <span className="text-body-regular-12 tabular-nums text-gray-400">
-              {formik.values.title.length}/{COMMUNITY_POST_TITLE_MAX_LENGTH}
-            </span>
-          </label>
-          <textarea
+        <label>
+          <span className="mb-2 block text-title-semibold-14">
+            {t("titleLabel")}
+          </span>
+          <Input
+            variant="filled"
+            name="title"
+            value={values.title}
+            onChange={e => changeFormikField(formik, "title", e.target.value)}
+            maxLength={COMMUNITY_POST_TITLE_MAX_LENGTH}
+            placeholder={t("titlePlaceholder")}
+            className="pr-16"
+            rightElement={
+              <span className="text-body-regular-12 tabular-nums text-gray-400">
+                {values.title.length}/{COMMUNITY_POST_TITLE_MAX_LENGTH}
+              </span>
+            }
+          />
+        </label>
+
+        <label>
+          <span className="mb-2 block text-title-semibold-14">
+            {t("contentLabel")}
+          </span>
+          <Textarea
             name="content"
-            value={formik.values.content}
+            value={values.content}
             onChange={e => changeFormikField(formik, "content", e.target.value)}
             maxLength={COMMUNITY_POST_CONTENT_MAX_LENGTH}
             placeholder={t("contentPlaceholder")}
-            aria-label={t("contentLabel")}
-            className="mt-2.5 block min-h-[220px] w-full resize-none rounded-8 border border-gray-200 p-3.5 text-body-regular-15 leading-relaxed outline-none placeholder:text-gray-300 focus:border-gray-950"
           />
-        </div>
+        </label>
 
-        <Notice icon={Info} className="mt-3">
-          {t("privacyNotice")}
-        </Notice>
+        {isReview && (
+          <section>
+            <h3 className="mb-2 text-title-semibold-14">
+              {t("photosLabel", {
+                min: REVIEW_POST_IMAGE_MIN_COUNT,
+                max: REVIEW_POST_IMAGE_MAX_COUNT,
+              })}
+            </h3>
+            <div className="flex gap-2">
+              {values.images.map((file, index) => (
+                <PhotoThumb
+                  key={`${file.name}-${index}`}
+                  file={file}
+                  onRemove={() =>
+                    changeFormikField(
+                      formik,
+                      "images",
+                      values.images.filter((_, i) => i !== index),
+                    )
+                  }
+                />
+              ))}
+              {values.images.length < REVIEW_POST_IMAGE_MAX_COUNT && (
+                <ImagePicker
+                  aria-label={t("addPhoto")}
+                  onSelect={file =>
+                    changeFormikField(formik, "images", [
+                      ...values.images,
+                      file,
+                    ])
+                  }
+                  className="grid size-20 place-items-center rounded-8 border border-dashed border-gray-300 text-gray-400"
+                >
+                  <Plus size={22} />
+                </ImagePicker>
+              )}
+            </div>
+            <p className="mt-2 text-body-regular-12 text-gray-500">
+              {t("photosHint")}
+            </p>
+          </section>
+        )}
+
+        <Notice icon={Info}>{t("privacyNotice")}</Notice>
       </form>
 
       <BottomActionBar>

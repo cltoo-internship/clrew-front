@@ -8,24 +8,30 @@ import * as yup from "yup";
 import {
   COMMUNITY_POST_CONTENT_MAX_LENGTH,
   COMMUNITY_POST_TITLE_MAX_LENGTH,
+  CommunityPostFormValues,
+  REVIEW_POST_IMAGE_MAX_COUNT,
+  REVIEW_POST_IMAGE_MIN_COUNT,
 } from "@/core/community/types";
 import { CommunityAgent } from "@/lib/agent/wrapper/community/community-agent";
 import { handleApiErrorToast } from "@/util/error-utils";
 
-interface CommunityPostFormValues {
-  communityPostCategoryId: number | null;
-  title: string;
-  content: string;
+interface CreateCommunityPostOptions {
+  raceId: number;
+  communityId: number | undefined;
+  reviewCategoryId: number | undefined;
+  initialCategoryId: number | null;
 }
 
-export function useCreateCommunityPost(
-  raceId: number,
-  communityId: number | undefined,
-) {
+export function useCreateCommunityPost({
+  raceId,
+  communityId,
+  reviewCategoryId,
+  initialCategoryId,
+}: CreateCommunityPostOptions) {
   const t = useTranslations("Validation");
   const router = useRouter();
 
-  // 와이어프레임 기준 말머리·제목·본문 셋 다 필수 (백엔드는 말머리 선택)
+  // 화면에서는 말머리 · 제목 · 본문 모두 필수다 (백엔드는 말머리 선택)
   const postSchema = useMemo(
     () =>
       yup.object({
@@ -49,18 +55,40 @@ export function useCreateCommunityPost(
             COMMUNITY_POST_CONTENT_MAX_LENGTH,
             t("contentTooLong", { max: COMMUNITY_POST_CONTENT_MAX_LENGTH }),
           ),
+        images: yup.array().test(
+          "review-images",
+          t("reviewImagesRequired", {
+            min: REVIEW_POST_IMAGE_MIN_COUNT,
+            max: REVIEW_POST_IMAGE_MAX_COUNT,
+          }),
+          (images = [], { parent }) =>
+            parent.communityPostCategoryId !== reviewCategoryId ||
+            (images.length >= REVIEW_POST_IMAGE_MIN_COUNT &&
+              images.length <= REVIEW_POST_IMAGE_MAX_COUNT),
+        ),
       }),
-    [t],
+    [t, reviewCategoryId],
   );
 
   return useFormik<CommunityPostFormValues>({
-    initialValues: { communityPostCategoryId: null, title: "", content: "" },
+    initialValues: {
+      communityPostCategoryId: initialCategoryId,
+      title: "",
+      content: "",
+      images: [],
+    },
     validationSchema: postSchema,
     validateOnMount: true,
     onSubmit: async values => {
       if (!communityId) return;
       try {
-        const response = await CommunityAgent.createPost(communityId, values);
+        const response = await CommunityAgent.createPost(communityId, {
+          ...values,
+          images:
+            values.communityPostCategoryId === reviewCategoryId
+              ? values.images
+              : [],
+        });
 
         if (response.data) {
           router.replace(

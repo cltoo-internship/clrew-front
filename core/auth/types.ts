@@ -14,6 +14,8 @@ export interface SignupRequest {
   email: string;
   password: string;
   name: string;
+  // [선택] 대회 · 챌린지 추천 알림 (백엔드에 아직 없음)
+  marketingAgreed: boolean;
 }
 
 export interface SignupResponse {
@@ -23,3 +25,9 @@ export interface SignupResponse {
 export const PASSWORD_MIN_LENGTH = 8;
 export const PASSWORD_MAX_LENGTH = 24;
 export const MEMBER_NAME_MAX_LENGTH = 33;
+
+export interface SignUpFormValues extends SignupRequest {
+  passwordConfirm: string;
+  nameChecked: boolean;
+  agreeTerms: boolean;
+}

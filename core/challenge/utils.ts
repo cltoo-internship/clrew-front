@@ -1,3 +1,4 @@
+import { MyCertification } from "@/core/challenge/types";
 import { pad2 } from "@/util/date-util";
 
 // "28:51" | "1:08:40" → 초. 형식이 틀리면 null
@@ -27,3 +28,21 @@ export const formatPace = (distanceKm: number, durationSeconds: number) => {
 };
 
 export const formatDistance = (distanceKm: number) => distanceKm.toFixed(2);
+
+// 미션까지 남은 거리. 4.6km / 5km 미션 → "0.4"
+export const formatRemainingDistance = (
+  distanceKm: number,
+  missionDistanceKm: number,
+) =>
+  String(Math.max(0, Math.round((missionDistanceKm - distanceKm) * 10) / 10));
+
+export const summarizeMyCertifications = (
+  certifications: MyCertification[],
+) => {
+  const results = certifications.flatMap(c => c.results);
+  return {
+    totalCount: certifications.length,
+    successCount: results.filter(r => r.succeeded).length,
+    shortfallCount: results.filter(r => !r.succeeded).length,
+  };
+};

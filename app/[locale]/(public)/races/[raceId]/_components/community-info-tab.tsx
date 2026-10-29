@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { Pencil, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
@@ -8,13 +8,12 @@ import { PostRow } from "@/components/community/post-row";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Tag } from "@/components/ui/tag";
+import { Input } from "@/components/ui/input";
 import { RaceDetail } from "@/core/race/types";
-import { isRaceEnded } from "@/core/race/utils";
+import { isReviewOpen, isRaceEnded } from "@/core/race/utils";
 import { useCommunityPostCategories } from "@/hooks/agent-query/use-community-post-categories";
 import { useCommunityPosts } from "@/hooks/agent-query/use-community-posts";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
-import { formatMonthDayWithWeekday } from "@/util/date-util";
 
 interface CommunityInfoTabProps {
   race: RaceDetail;
@@ -28,7 +27,7 @@ export const CommunityInfoTab = ({
   const t = useTranslations("CommunityInfo");
   const tCommon = useTranslations("Common");
   const router = useRouter();
-  const ended = isRaceEnded(race.startAt);
+  const reviewOpen = isReviewOpen(race.startAt);
   const [categoryId, setCategoryId] = useState<number | undefined>();
   const [keyword, setKeyword] = useState("");
   const debouncedKeyword = useDebouncedValue(keyword.trim());
@@ -37,37 +36,21 @@ export const CommunityInfoTab = ({
     communityPostCategoryId: categoryId,
     keyword: debouncedKeyword || undefined,
   });
-
-  const selectedCategory = categories.find(c => c.id === categoryId);
-  const afterRaceCategory = categories.find(c => c.afterRaceOnly);
-  const isLockedCategory = selectedCategory?.afterRaceOnly && !ended;
+  const reviewCategory = categories.find(c => c.afterRaceOnly);
 
   return (
-    <>
-      <div className="flex gap-2 px-5 pt-3.5">
-        <label className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-8 bg-gray-25 px-3">
-          <Search size={16} />
-          <input
-            value={keyword}
-            onChange={e => setKeyword(e.target.value)}
-            aria-label={t("searchLabel")}
-            placeholder={t("searchPlaceholder")}
-            className="min-w-0 flex-1 bg-transparent text-body-regular-14 outline-none placeholder:text-gray-400"
-          />
-        </label>
-        <Button
-          variant="ink"
-          fontSize="14_bold"
-          className="h-10 shrink-0 rounded-full px-3.5 py-0"
-          onClick={() =>
-            requireLogin(() => router.push(`/races/${race.id}/posts/new`))
-          }
-        >
-          <Pencil size={16} strokeWidth={2.2} /> {t("write")}
-        </Button>
-      </div>
+    <div className="px-5 pb-6 pt-4">
+      <Input
+        variant="filled"
+        value={keyword}
+        onChange={e => setKeyword(e.target.value)}
+        aria-label={t("searchLabel")}
+        placeholder={t("searchPlaceholder")}
+        leftElement={<Search size={16} className="text-gray-400" />}
+        className="h-11 text-body-regular-14"
+      />
 
-      <div className="scrollbar-hide flex gap-1.5 overflow-x-auto px-5 pb-0.5 pt-2.5">
+      <div className="scrollbar-hide -mx-5 flex gap-1.5 overflow-x-auto px-5 pt-3">
         <Chip
           selected={categoryId === undefined}
           onClick={() => setCategoryId(undefined)}
@@ -78,55 +61,55 @@ export const CommunityInfoTab = ({
           <Chip
             key={category.id}
             selected={categoryId === category.id}
+            disabled={category.afterRaceOnly && !reviewOpen}
             onClick={() => setCategoryId(category.id)}
           >
             {category.name}
           </Chip>
         ))}
       </div>
+      {reviewCategory && !reviewOpen && (
+        <p className="mt-2 text-body-regular-12 text-gray-500">
+          {t("reviewOpensOnRaceDay", { category: reviewCategory.name })}
+        </p>
+      )}
 
-      <div className="px-5 pb-8">
-        {ended && afterRaceCategory && categoryId !== afterRaceCategory.id && (
-          <button
-            type="button"
-            onClick={() => setCategoryId(afterRaceCategory.id)}
-            className="mb-0.5 mt-2.5 flex w-full items-center gap-3 rounded-[14px] bg-gray-950 px-4 py-3.5 text-left text-white"
+      {reviewCategory && isRaceEnded(race.startAt) && (
+        <section className="mt-3 rounded-16 bg-gray-950 p-4 text-white">
+          <h3 className="text-title-bold-16">{t("reviewPromptTitle")}</h3>
+          <p className="mt-1 text-body-regular-12 text-gray-400">
+            {t("reviewPromptDescription")}
+          </p>
+          <Button
+            variant="neon"
+            size="sm"
+            fontSize="14_bold"
+            className="mt-3"
+            onClick={() =>
+              requireLogin(() =>
+                router.push(
+                  `/races/${race.id}/posts/new?categoryId=${reviewCategory.id}`,
+                ),
+              )
+            }
           >
-            <span className="flex-1">
-              <span className="block text-title-bold-16">
-                {t("afterRaceOpened", { category: afterRaceCategory.name })}
-              </span>
-              <span className="text-body-regular-12 text-gray-400">
-                {t("afterRaceDescription")}
-              </span>
-            </span>
-            <Tag tone="neon">
-              {t("afterRaceView", { category: afterRaceCategory.name })}
-            </Tag>
-          </button>
-        )}
+            {t("writeReview", { category: reviewCategory.name })}
+          </Button>
+        </section>
+      )}
 
+      <div className="mt-2 divide-y divide-gray-50">
         {posts.map(post => (
           <PostRow key={post.id} raceId={race.id} post={post} />
         ))}
-
-        {!isLoading && posts.length === 0 && (
-          <EmptyState
-            title={
-              isLockedCategory
-                ? t("lockedTitle", { category: selectedCategory?.name })
-                : t("emptyTitle")
-            }
-            description={
-              isLockedCategory
-                ? t("lockedDescription", {
-                    date: formatMonthDayWithWeekday(race.startAt),
-                  })
-                : t("emptyDescription")
-            }
-          />
-        )}
       </div>
-    </>
+
+      {!isLoading && posts.length === 0 && (
+        <EmptyState
+          title={t("emptyTitle")}
+          description={t("emptyDescription")}
+        />
+      )}
+    </div>
   );
 };

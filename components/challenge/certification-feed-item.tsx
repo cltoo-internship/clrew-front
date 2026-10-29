@@ -2,11 +2,12 @@ import { useTranslations } from "next-intl";
 
 import { CertificationCard } from "@/components/challenge/certification-card";
 import { CheerReactions } from "@/components/challenge/cheer-reactions";
+import { RunRecordStats } from "@/components/challenge/run-record-stats";
 import { Avatar } from "@/components/ui/avatar";
 import { Tag } from "@/components/ui/tag";
 import { CheerEmoji } from "@/core/challenge/enums";
 import { Certification } from "@/core/challenge/types";
-import { useRelativeTimeFormatter } from "@/hooks/use-relative-time-formatter";
+import { formatMonthDayWithWeekday } from "@/util/date-util";
 
 interface CertificationFeedItemProps {
   certification: Certification;
@@ -18,9 +19,8 @@ export const CertificationFeedItem = ({
   onToggleReaction,
 }: CertificationFeedItemProps) => {
   const t = useTranslations("CertificationFeedItem");
-  const formatRelativeTime = useRelativeTimeFormatter();
   return (
-    <article className="border-t border-gray-50 py-4">
+    <article className="py-4">
       <div className="mb-2.5 flex items-center gap-2">
         <Avatar name={certification.memberName} />
         <span className="text-title-semibold-14">
@@ -28,14 +28,19 @@ export const CertificationFeedItem = ({
         </span>
         {certification.mine && <Tag>{t("me")}</Tag>}
         <span className="ml-auto text-body-regular-12 tabular-nums text-gray-500">
-          {formatRelativeTime(certification.createdAt)}
+          {t("runDate", {
+            date: formatMonthDayWithWeekday(certification.runDate),
+          })}
         </span>
       </div>
-      <CertificationCard
-        certification={certification}
-        showRace={false}
-        className="aspect-[4/3]"
-      />
+      <CertificationCard certification={certification} />
+      {certification.card.template === "PHOTO" && (
+        <RunRecordStats
+          distanceKm={certification.distanceKm}
+          durationSeconds={certification.durationSeconds}
+          className="mt-3"
+        />
+      )}
       <div className="mt-3">
         <CheerReactions
           reactions={certification.reactions}

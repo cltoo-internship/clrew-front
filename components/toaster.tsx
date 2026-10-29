@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/toast";
 import { useToast } from "@/hooks/use-toast";
 
-// toast({ title, variant }) 로 띄운 토스트를 렌더링한다. app/[locale]/layout.tsx 에 한 번만 둔다.
 export function Toaster() {
   const { toasts } = useToast();
 
@@ -31,7 +30,7 @@ export function Toaster() {
             key={id}
             {...props}
             variant={variant}
-            className="flex w-full max-w-[345px] flex-row mobile:max-w-[400px]"
+            className="flex w-full max-w-sm flex-row"
           >
             {variant === "warning" ? (
               // 밝은 amber 배경(bg-yellow-50)에서는 흰 원 아이콘이 묻히므로, currentColor 기반 아이콘을 amber 톤 배지에 올린다

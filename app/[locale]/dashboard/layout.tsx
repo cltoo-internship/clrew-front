@@ -18,11 +18,7 @@ const MENUS = [
  * 관리자(dashboard) 공통 레이아웃: 좌측 사이드바 + 콘텐츠.
  * 인증을 붙이면 여기서(또는 middleware 에서) 로그인 여부를 확인한다.
  */
-export default function DashboardLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   const t = useTranslations("DashboardMenu");
   const pathname = usePathname() ?? "";
   // /ko/dashboard/... → /dashboard/... (locale 제거 후 메뉴 활성 비교)
@@ -30,7 +26,7 @@ export default function DashboardLayout({
 
   return (
     <div className="flex min-h-dvh">
-      <aside className="hidden w-[240px] shrink-0 flex-col border-r border-gray-100 p-4 tablet:flex">
+      <aside className="hidden w-60 shrink-0 flex-col border-r border-gray-100 p-4 tablet:flex">
         <Link href="/" className="mb-6 text-title-bold-18">
           Admin
         </Link>
@@ -53,4 +49,6 @@ export default function DashboardLayout({
       <main className="flex-1 p-6">{children}</main>
     </div>
   );
-}
+};
+
+export default DashboardLayout;

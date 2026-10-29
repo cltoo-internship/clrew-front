@@ -2,7 +2,7 @@
 
 import Error from "next/error";
 
-export default function NotFound() {
+const NotFound = () => {
   return (
     <html lang="en">
       <body>
@@ -10,4 +10,6 @@ export default function NotFound() {
       </body>
     </html>
   );
-}
+};
+
+export default NotFound;

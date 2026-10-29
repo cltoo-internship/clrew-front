@@ -1,0 +1,112 @@
+import { Camera, ChevronRight } from "lucide-react";
+import Link from "next/link";
+import { useTranslations } from "next-intl";
+
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { isRaceEnded } from "@/core/race/utils";
+import { useMyRaces } from "@/hooks/agent-query/use-my-races";
+import { useRaceFormatter } from "@/hooks/use-race-formatter";
+
+const CertifyButton = () => {
+  const t = useTranslations("MyRaces");
+  return (
+    <Button asChild variant="neon" size="md" fontSize="16_bold">
+      <Link href="/certify">
+        <Camera size={18} strokeWidth={2.2} /> {t("certify")}
+      </Link>
+    </Button>
+  );
+};
+
+export const MyRacesCard = ({ memberName }: { memberName: string }) => {
+  const t = useTranslations("MyRaces");
+  const { formatDday } = useRaceFormatter();
+  const { challengeRaces, interestRaces, isLoading } = useMyRaces();
+
+  if (isLoading) {
+    return <Skeleton className="h-64 rounded-16 bg-gray-100" />;
+  }
+
+  if (challengeRaces.length === 0 && interestRaces.length === 0) {
+    return (
+      <section className="rounded-16 bg-gray-950 p-5 text-white">
+        <h2 className="text-title-bold-16">
+          {t("emptyTitle", { name: memberName })}
+        </h2>
+        <p className="mb-3.5 mt-1 text-body-regular-12 text-gray-400">
+          {t("emptyDescription")}
+        </p>
+        <Button asChild variant="neon" size="md" fontSize="16_bold">
+          <Link href="/races/search">{t("browse")}</Link>
+        </Button>
+      </section>
+    );
+  }
+
+  return (
+    <section className="rounded-16 bg-gray-950 p-5 text-white">
+      {challengeRaces.length > 0 && (
+        <>
+          <h2 className="text-title-bold-16">
+            {t("challengeTitle", { name: memberName })}
+          </h2>
+          <ul className="mb-3 mt-2">
+            {challengeRaces.map(race => (
+              <li key={race.raceId}>
+                <Link
+                  href={`/races/${race.raceId}?tab=run`}
+                  className="flex items-center gap-3 py-2"
+                >
+                  <span className="w-9 shrink-0 text-label-semibold-12 tabular-nums text-brand-500">
+                    {formatDday(race.startAt)}
+                  </span>
+                  <span className="flex-1 truncate text-label-medium-14">
+                    {race.name}
+                  </span>
+                  <span className="text-body-regular-12 tabular-nums text-gray-400">
+                    {t("mission", { distanceKm: race.missionDistanceKm })}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <CertifyButton />
+        </>
+      )}
+
+      {interestRaces.length > 0 && (
+        <>
+          {challengeRaces.length > 0 && (
+            <div className="my-4 h-px bg-[rgba(255,255,255,0.12)]" />
+          )}
+          <h2 className="text-title-bold-16">{t("interestTitle")}</h2>
+          <ul className="mt-2">
+            {interestRaces.map(race => (
+              <li key={race.raceId} className="flex items-center gap-3 py-2">
+                {isRaceEnded(race.startAt) ? (
+                  <span className="w-9 shrink-0">
+                    <span className="rounded-4 bg-gray-600 px-1.5 py-0.5 text-caption-semibold-11 text-gray-200">
+                      {t("ended")}
+                    </span>
+                  </span>
+                ) : (
+                  <span className="w-9 shrink-0 text-label-semibold-12 tabular-nums text-brand-500">
+                    {formatDday(race.startAt)}
+                  </span>
+                )}
+                <span className="flex-1 text-label-medium-14">{race.name}</span>
+                <Link
+                  href={`/races/${race.raceId}`}
+                  className="flex h-8 shrink-0 items-center gap-0.5 rounded-8 border border-gray-600 px-2.5 text-label-semibold-12"
+                >
+                  {t("community")} <ChevronRight size={14} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </section>
+  );
+};

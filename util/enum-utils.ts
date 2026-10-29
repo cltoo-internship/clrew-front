@@ -7,6 +7,7 @@ export interface EnumEntry {
   bgColor?: string;
   textColor?: string;
   tagClassName?: string;
+  aspectClassName?: string;
 }
 
 export type EnumObject = Record<string, EnumEntry>;

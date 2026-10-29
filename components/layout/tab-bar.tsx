@@ -1,0 +1,44 @@
+import { Home, MessageSquare, UserRound } from "lucide-react";
+import Link from "next/link";
+import { useTranslations } from "next-intl";
+
+import { cn } from "@/util/other-utils";
+
+type TabBarItem = "home" | "community" | "my";
+
+// 커뮤니티는 이벤트마다 있어서, 탭은 이벤트를 고르는 전체 이벤트 목록으로 보낸다
+const TABS = [
+  { value: "home", href: "/", icon: Home },
+  { value: "community", href: "/races/search", icon: MessageSquare },
+  { value: "my", href: "/my", icon: UserRound },
+] as const;
+
+interface TabBarProps {
+  active: TabBarItem;
+  action?: React.ReactNode;
+}
+
+export const TabBar = ({ active, action }: TabBarProps) => {
+  const t = useTranslations("TabBar");
+  return (
+    <div className="sticky bottom-0 z-20 bg-white">
+      {action && <div className="px-5 pb-3 pt-2">{action}</div>}
+      <nav className="grid grid-cols-3 border-t border-gray-100 pb-[env(safe-area-inset-bottom)]">
+        {TABS.map(({ value, href, icon: Icon }) => (
+          <Link
+            key={value}
+            href={href}
+            aria-current={active === value ? "page" : undefined}
+            className={cn(
+              "flex h-14 flex-col items-center justify-center gap-0.5 text-caption-semibold-11",
+              active === value ? "text-gray-950" : "text-gray-400",
+            )}
+          >
+            <Icon size={22} strokeWidth={active === value ? 2.2 : 1.8} />
+            {t(value)}
+          </Link>
+        ))}
+      </nav>
+    </div>
+  );
+};

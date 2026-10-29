@@ -13,7 +13,7 @@ import {
   requireLoggedInMemberId,
   toPage,
 } from "@/lib/mock/mock-api";
-import { certifications, interests, races } from "@/lib/mock/mock-db";
+import { certifications, interests, leaves, races } from "@/lib/mock/mock-db";
 
 // 서버가 지역 이름으로도 검색해 준다고 가정한다
 const REGION_NAMES: Record<RaceRegion, string> = {
@@ -46,10 +46,42 @@ const toSummary = (race: (typeof races)[number]): RaceSummary => ({
 const isInterested = (memberId: number | null, raceId: number) =>
   interests.some(i => i.memberId === memberId && i.raceId === raceId);
 
+const hasLeft = (memberId: number, raceId: number) =>
+  leaves.some(l => l.memberId === memberId && l.raceId === raceId);
+
+export const hasCertified = (memberId: number | null, raceId: number) =>
+  certifications.some(
+    c => c.memberId === memberId && c.raceIds.includes(raceId),
+  );
+
+export const isChallengeParticipant = (memberId: number, raceId: number) =>
+  hasCertified(memberId, raceId) && !hasLeft(memberId, raceId);
+
+export const isJoined = (memberId: number | null, raceId: number) =>
+  memberId !== null &&
+  (isInterested(memberId, raceId) || isChallengeParticipant(memberId, raceId));
+
+const clearLeave = (memberId: number, raceId: number) => {
+  const index = leaves.findIndex(
+    l => l.memberId === memberId && l.raceId === raceId,
+  );
+  if (index >= 0) leaves.splice(index, 1);
+};
+
 export const addInterest = (memberId: number, raceId: number) => {
+  clearLeave(memberId, raceId);
   if (isInterested(memberId, raceId)) return;
   interests.push({ memberId, raceId });
   findRace(raceId).interestCount += 1;
+};
+
+const removeInterest = (memberId: number, raceId: number) => {
+  const index = interests.findIndex(
+    i => i.memberId === memberId && i.raceId === raceId,
+  );
+  if (index < 0) return;
+  interests.splice(index, 1);
+  findRace(raceId).interestCount -= 1;
 };
 
 export const RaceMock = {
@@ -81,9 +113,11 @@ export const RaceMock = {
 
   getRace: (raceId: number): RaceDetail => {
     const { recommendRank: _recommendRank, ...race } = findRace(raceId);
+    const memberId = findLoggedInMemberId();
     return {
       ...race,
-      interestedByMe: isInterested(findLoggedInMemberId(), raceId),
+      interestedByMe: isInterested(memberId, raceId),
+      joinedByMe: isJoined(memberId, raceId),
     };
   },
 
@@ -92,31 +126,36 @@ export const RaceMock = {
   },
 
   removeInterest: (raceId: number) => {
-    const memberId = requireLoggedInMemberId();
-    const index = interests.findIndex(
-      i => i.memberId === memberId && i.raceId === raceId,
-    );
-    if (index < 0) return;
-    interests.splice(index, 1);
-    findRace(raceId).interestCount -= 1;
+    removeInterest(requireLoggedInMemberId(), raceId);
   },
 
-  // 챌린지에 참여한(인증한) 대회는 홈에서 챌린지 쪽에만 보이므로 뺀다
+  // 홈 참여 챌린지 · 관심 이벤트 목록에서 한 번에 뺀다. 인증 기록과 글·댓글은 그대로 둔다
+  leaveRace: (raceId: number) => {
+    const memberId = requireLoggedInMemberId();
+    removeInterest(memberId, raceId);
+    if (!hasLeft(memberId, raceId)) leaves.push({ memberId, raceId });
+  },
+
+  // 위쪽 참여 챌린지에 보이는 대회(진행 중인 참여 챌린지)는 뺀다. 종료된 대회는 뒤에 둔다
   getMyInterestRaces: (): MyInterestRace[] => {
     const memberId = requireLoggedInMemberId();
-    const certifiedRaceIds = new Set(
-      certifications.filter(c => c.memberId === memberId).map(c => c.raceId),
-    );
     return interests
-      .filter(i => i.memberId === memberId && !certifiedRaceIds.has(i.raceId))
+      .filter(i => i.memberId === memberId)
       .map(i => findRace(i.raceId))
-      .filter(race => !isRaceEnded(race.startAt))
-      .sort((a, b) => a.startAt.localeCompare(b.startAt))
+      .filter(
+        race =>
+          isRaceEnded(race.startAt) ||
+          !isChallengeParticipant(memberId, race.id),
+      )
+      .sort(
+        (a, b) =>
+          Number(isRaceEnded(a.startAt)) - Number(isRaceEnded(b.startAt)) ||
+          a.startAt.localeCompare(b.startAt),
+      )
       .map(race => ({
         raceId: race.id,
-        shortName: race.shortName,
+        name: race.name,
         startAt: race.startAt,
-        interestCount: race.interestCount,
       }));
   },
 };

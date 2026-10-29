@@ -4,6 +4,8 @@ type Props = {
   children: ReactNode;
 };
 
-export default function RootLayout({ children }: Props) {
+const RootLayout = ({ children }: Props) => {
   return children;
-}
+};
+
+export default RootLayout;

@@ -4,11 +4,8 @@ import { useEffect } from "react";
 
 import { CLIENT_GLOBAL_ERROR_LOG_HEADER } from "@/constants/error-log";
 
-/*
- * 전역 런타임 JS 에러(window error)·처리되지 않은 Promise 거부를 프론트 내부 /api/error-log 로 보낸다.
- * (렌더링 중 컴포넌트 오류는 app/[locale]/error.tsx 가 담당)
- * fetch 에 locale 을 붙이지 않는다. middleware 가 /ko/api/error-log 로 보내준다.
- */
+// 렌더링 밖의 런타임 에러와 처리되지 않은 Promise 거부를 서버 로그로 보낸다.
+// locale 없이 보내도 middleware 가 /ko/api/error-log 로 넘겨준다.
 const GlobalErrorListener = () => {
   useEffect(() => {
     const handleError = (event: ErrorEvent) => {
@@ -24,9 +21,7 @@ const GlobalErrorListener = () => {
           stack: event.error?.stack,
           time: new Date().toISOString(),
         }),
-      }).catch(() => {
-        // 로그 전송 실패는 무시 (무한 루프 방지)
-      });
+      }).catch(() => undefined);
     };
 
     const handleUnhandledRejection = (event: PromiseRejectionEvent) => {
@@ -38,9 +33,7 @@ const GlobalErrorListener = () => {
           reason: String(event.reason),
           time: new Date().toISOString(),
         }),
-      }).catch(() => {
-        // 로그 전송 실패는 무시
-      });
+      }).catch(() => undefined);
     };
 
     window.addEventListener("error", handleError);

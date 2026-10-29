@@ -18,10 +18,12 @@ const SignInPage = () => {
   const formik = useSignIn(redirect);
   return (
     <>
-      <NavBar left="close" />
-      <main className="flex-1 px-5 pt-2">
+      <NavBar title={t("title")} />
+      <main className="flex-1 px-5 pt-3">
         <Wordmark />
-        <h2 className="mb-1 mt-4 text-title-bold-22">{t("title")}</h2>
+        <h2 className="mb-2 mt-4 text-title-bold-22">
+          {t.rich("headline", { br: () => <br /> })}
+        </h2>
         <p className="text-body-regular-14 text-gray-500">{t("description")}</p>
 
         <form onSubmit={formik.handleSubmit} className="mt-6 grid gap-4">
@@ -30,7 +32,7 @@ const SignInPage = () => {
             label={t("email")}
             type="email"
             autoComplete="email"
-            placeholder="runner@example.com"
+            placeholder={t("emailPlaceholder")}
             value={formik.values.email}
             onChange={e => changeFormikField(formik, "email", e.target.value)}
             error={getFormikFieldError(formik, "email")}
@@ -53,19 +55,16 @@ const SignInPage = () => {
             size="lg"
             disabled={formik.isSubmitting}
           >
-            {t("title")}
+            {t("submit")}
           </Button>
         </form>
 
-        <p className="mt-4 text-center text-body-regular-14 text-gray-500">
-          {t("noAccount")}{" "}
-          <Link
-            href={getAuthPath("/signup", redirect)}
-            className="font-semibold text-gray-950 underline underline-offset-2"
-          >
-            {t("signup")}
-          </Link>
-        </p>
+        <Link
+          href={getAuthPath("/signup", redirect)}
+          className="mt-4 block text-center text-label-semibold-12 text-gray-700"
+        >
+          {t("signup")}
+        </Link>
       </main>
     </>
   );

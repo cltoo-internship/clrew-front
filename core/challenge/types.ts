@@ -1,15 +1,26 @@
-import { CertificationTemplate, CheerEmoji } from "@/core/challenge/enums";
+import {
+  CardDecorationKind,
+  CertificationCardRatio,
+  CertificationTemplate,
+  CheerEmoji,
+} from "@/core/challenge/enums";
 import { ServerPagination } from "@/core/types";
 
 /*
- * 챌린지(함께 달려요)·러닝 인증 API 는 아직 백엔드에 없다. 와이어프레임 기준 예상 응답이며,
+ * 챌린지(함께 달려요) · 러닝 인증 API 는 아직 백엔드에 없어 예상 응답으로 정의했다.
  * 백엔드가 생기면 api.d.ts 의 components["schemas"][...] 별칭으로 바꾼다.
  */
+
+// 목표 인원은 5명 단위로, 채우면 다음 5명으로 올라간다. 미션 거리를 채운 인증만 센다.
+export const CHALLENGE_GOAL_STEP = 5;
+
 export interface ChallengeSummary {
   raceId: number;
   missionDistanceKm: number;
   certificationCount: number;
   goalCount: number;
+  // 마지막 인증으로 목표를 막 채웠으면 그 목표와 마지막으로 기여한 러너
+  achievedGoal: { goalCount: number; contributorName: string | null } | null;
   certifiedByMe: boolean;
 }
 
@@ -19,6 +30,23 @@ export interface CertificationReaction {
   reactedByMe: boolean;
 }
 
+// x, y 는 카드 안 위치(%)
+export interface CardDecoration {
+  kind: CardDecorationKind;
+  text: string;
+  x: number;
+  y: number;
+}
+
+export interface CertificationCardDesign {
+  template: CertificationTemplate;
+  ratio: CertificationCardRatio;
+  showRecord: boolean;
+  showRaceName: boolean;
+  decorations: CardDecoration[];
+}
+
+// raceId · raceShortName · missionDistanceKm 은 조회한 대회 기준 (홈 피드는 첫 번째 대회)
 export interface Certification {
   id: number;
   raceId: number;
@@ -27,7 +55,7 @@ export interface Certification {
   memberId: number;
   memberName: string | null;
   imageUrl: string | null;
-  template: CertificationTemplate;
+  card: CertificationCardDesign;
   runDate: string;
   distanceKm: number;
   durationSeconds: number;
@@ -45,32 +73,82 @@ export interface HomeCertificationFeed {
 
 export interface MyChallengeRace {
   raceId: number;
-  shortName: string;
+  name: string;
   startAt: string;
   missionDistanceKm: number;
-  certificationCount: number;
 }
 
+// 러닝 인증 화면에 보이는 참여 중인 챌린지
 export interface CertifiableRace {
   raceId: number;
   name: string;
-  shortName: string;
   startAt: string;
   missionDistanceKm: number;
-  certifiedByMe: boolean;
+  myCertification: {
+    runDate: string;
+    distanceKm: number;
+    succeeded: boolean;
+  } | null;
+}
+
+export interface CertifiableRaceSearchParams {
+  // 이벤트 상세에서 들어오면 참여 전이어도 그 대회를 목록에 넣는다
+  includeRaceId?: number;
 }
 
 export type CertificationSearchParams = Partial<ServerPagination>;
 
-// multipart 로 보낸다 (image 는 선택)
+// multipart 로 보낸다 (image 는 선택). 같은 미션의 챌린지 여러 개를 한 번에 인증한다
 export interface CertificationRequest {
+  raceIds: number[];
   distanceKm: number;
   durationSeconds: number;
-  template: CertificationTemplate;
+  card: CertificationCardDesign;
   image: File | null;
 }
 
 export interface CreateCertificationResponse {
   certificationId: number;
-  certificationOrder: number;
+  // 미션 거리를 채웠는지. 못 채워도 인증은 저장되고 챌린지에는 '−' 로 표시된다
+  succeeded: boolean;
+  races: { raceId: number; name: string }[];
 }
+
+export interface ChallengeResult {
+  raceId: number;
+  raceName: string;
+  raceShortName: string;
+  missionDistanceKm: number;
+  succeeded: boolean;
+}
+
+// 본인만 볼 수 있고 수정 · 삭제할 수 없다
+export interface MyCertification {
+  id: number;
+  imageUrl: string | null;
+  card: CertificationCardDesign;
+  runDate: string;
+  distanceKm: number;
+  durationSeconds: number;
+  results: ChallengeResult[];
+}
+
+export interface CertificationFormValues {
+  raceIds: number[];
+  distanceKm: string;
+  duration: string;
+  image: File | null;
+  card: CertificationCardDesign;
+}
+
+export type CertificationCardData = Pick<
+  Certification,
+  | "raceShortName"
+  | "missionDistanceKm"
+  | "memberName"
+  | "imageUrl"
+  | "card"
+  | "runDate"
+  | "distanceKm"
+  | "durationSeconds"
+>;

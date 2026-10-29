@@ -38,6 +38,7 @@ const toggleReactionLocally = (
 export function useCertifications(raceId: number) {
   const { sessionKey } = useMyProfile();
   const [certifications, setCertifications] = useState<Certification[]>([]);
+  const [totalCount, setTotalCount] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
 
   const fetchCertifications = useCallback(async () => {
@@ -50,6 +51,7 @@ export function useCertifications(raceId: number) {
 
       if (response.data) {
         setCertifications(response.data.content);
+        setTotalCount(response.data.totalElements);
       }
 
       if (response.error) {
@@ -94,5 +96,5 @@ export function useCertifications(raceId: number) {
     }
   };
 
-  return { certifications, isLoading, toggleReaction };
+  return { certifications, totalCount, isLoading, toggleReaction };
 }

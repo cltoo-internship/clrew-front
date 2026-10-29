@@ -1,14 +1,31 @@
-import React, { forwardRef, InputHTMLAttributes } from "react";
+import React, { forwardRef, InputHTMLAttributes, useId } from "react";
 
-import { type FieldError } from "react-hook-form";
-
-import { cn } from "@/util/other-utils";
+import { cva, type VariantProps } from "class-variance-authority";
 
 import { Text } from "@/components/ui/textual";
+import { cn } from "@/util/other-utils";
 
-interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+export const inputVariants = cva(
+  "w-full appearance-none focus:outline-none disabled:cursor-not-allowed",
+  {
+    variants: {
+      variant: {
+        outline:
+          "rounded-12 border border-gray-300 px-4 py-3 text-body-regular-16 focus:ring-2 focus:ring-blue-400 disabled:bg-gray-100 aria-[invalid=true]:border-red-400",
+        filled:
+          "h-12 rounded-8 bg-gray-25 px-3.5 text-body-regular-15 placeholder:text-gray-400 focus:ring-2 focus:ring-gray-950 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-400",
+      },
+    },
+    defaultVariants: { variant: "outline" },
+  },
+);
+
+interface InputProps
+  extends InputHTMLAttributes<HTMLInputElement>,
+    VariantProps<typeof inputVariants> {
+  containerClassName?: string;
   label?: string;
-  error?: FieldError;
+  error?: { message?: string };
   requiredTag?: boolean;
   rightElement?: React.ReactNode;
   rightExternalElement?: React.ReactNode;
@@ -18,6 +35,8 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   (
     {
+      variant,
+      containerClassName,
       label,
       error,
       rightElement,
@@ -25,20 +44,22 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       className = "",
       requiredTag,
       leftElement,
+      id,
       ...props
     },
     ref,
   ) => {
+    const generatedId = useId();
+    const inputId = id ?? generatedId;
+    const errorId = `${inputId}-error`;
+
     return (
-      <div className="w-full">
+      <div className={cn("w-full", containerClassName)}>
         {label && (
-          <label htmlFor={props.id} className="mb-1 block">
-            <Text
-              size="14_medium_150%"
-              className="tracking-[-0.28px] text-gray-700"
-            >
+          <label htmlFor={inputId} className="mb-1 block">
+            <Text size="14_medium_150%" className="text-gray-700">
               {label}
-              {requiredTag && <span className="ml-[2px] text-red-500">*</span>}
+              {requiredTag && <span className="ml-0.5 text-red-500">*</span>}
             </Text>
           </label>
         )}
@@ -50,13 +71,15 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           )}
           <input
             ref={ref}
-            data-error={!!error}
+            id={inputId}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? errorId : undefined}
             className={cn(
-              "w-full rounded-[12px] border border-gray-300 px-4 py-3 text-[16px] font-normal tracking-[-0.32px] focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:cursor-not-allowed disabled:bg-gray-100 data-[error=true]:border-red-400",
+              inputVariants({ variant }),
               leftElement && "pl-10",
+              rightElement && "pr-12",
               className,
             )}
-            style={{ WebkitAppearance: "none" }}
             {...props}
           />
           {rightElement && (
@@ -71,7 +94,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           )}
         </div>
         {error && (
-          <Text size="12_normal_150%" className="mt-1 text-red-400">
+          <Text
+            id={errorId}
+            size="12_normal_150%"
+            className="mt-1 text-red-400"
+          >
             {error.message}
           </Text>
         )}

@@ -1,6 +1,5 @@
 "use client";
 
-import { Send } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { CategoryTag } from "@/components/community/category-tag";
@@ -8,7 +7,9 @@ import { BottomActionBar } from "@/components/layout/bottom-action-bar";
 import { NavBar } from "@/components/layout/nav-bar";
 import { Loading } from "@/components/loading";
 import { Avatar } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Input } from "@/components/ui/input";
 import { COMMUNITY_COMMENT_MAX_LENGTH } from "@/core/community/types";
 import { useCommunityComments } from "@/hooks/agent-query/use-community-comments";
 import { useCommunityPostDetail } from "@/hooks/agent-query/use-community-post-detail";
@@ -17,7 +18,6 @@ import { useRaceDetail } from "@/hooks/agent-query/use-race-detail";
 import { useRelativeTimeFormatter } from "@/hooks/use-relative-time-formatter";
 import { useRequireLogin } from "@/hooks/use-require-login";
 import { changeFormikField } from "@/util/formik-util";
-import { cn } from "@/util/other-utils";
 
 const CommunityPostPage = ({
   params,
@@ -38,7 +38,7 @@ const CommunityPostPage = ({
   if (!post) {
     return (
       <>
-        <NavBar title={race?.shortName} />
+        <NavBar title={t("title")} />
         {isRaceLoading || (race && isLoading) ? (
           <Loading className="flex-1" />
         ) : (
@@ -55,7 +55,7 @@ const CommunityPostPage = ({
 
   return (
     <>
-      <NavBar title={race?.shortName} />
+      <NavBar title={t("title")} />
       <main className="flex-1">
         <article className="px-5 pt-2">
           <CategoryTag name={post.communityPostCategoryName} />
@@ -73,6 +73,18 @@ const CommunityPostPage = ({
           <p className="mt-4 whitespace-pre-line text-body-regular-16">
             {post.content}
           </p>
+          {post.imageUrls.length > 0 && (
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              {post.imageUrls.map(url => (
+                <img
+                  key={url}
+                  src={url}
+                  alt=""
+                  className="aspect-square w-full rounded-8 bg-gray-100 object-cover"
+                />
+              ))}
+            </div>
+          )}
         </article>
 
         <div className="mt-6 h-2 bg-gray-25" />
@@ -111,7 +123,8 @@ const CommunityPostPage = ({
             onSubmit={formik.handleSubmit}
             className="flex flex-1 items-center gap-2"
           >
-            <input
+            <Input
+              variant="filled"
               name="content"
               value={formik.values.content}
               onChange={e =>
@@ -120,28 +133,28 @@ const CommunityPostPage = ({
               maxLength={COMMUNITY_COMMENT_MAX_LENGTH}
               placeholder={t("commentPlaceholder")}
               aria-label={t("commentLabel")}
-              className="h-11 min-w-0 flex-1 rounded-8 border border-gray-200 px-3.5 text-body-regular-15 outline-none focus:border-gray-950"
+              containerClassName="min-w-0 flex-1"
+              className="h-11"
             />
-            <button
+            <Button
               type="submit"
-              aria-label={t("submit")}
+              variant="ink"
+              fontSize="14_bold"
               disabled={!canSubmit}
-              className={cn(
-                "grid size-11 place-items-center",
-                canSubmit ? "text-gray-950" : "text-gray-300",
-              )}
+              className="h-11 rounded-8 px-4 py-0"
             >
-              <Send size={22} strokeWidth={2} />
-            </button>
+              {t("submit")}
+            </Button>
           </form>
         ) : (
-          <button
-            type="button"
+          <Button
+            variant="secondary"
+            fontSize={null}
             onClick={() => requireLogin()}
-            className="h-11 flex-1 rounded-8 border border-gray-200 px-3.5 text-left text-body-regular-14 text-gray-500"
+            className="h-11 flex-1 justify-start rounded-8 bg-gray-25 px-3.5 py-0 text-body-regular-14 text-gray-400"
           >
             {t("loginToComment")}
-          </button>
+          </Button>
         )}
       </BottomActionBar>
     </>

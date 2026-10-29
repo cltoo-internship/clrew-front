@@ -30,6 +30,12 @@ const config = {
       padding: "2rem",
     },
     extend: {
+      maxWidth: {
+        app: "30rem",
+      },
+      spacing: {
+        safe: "max(1.25rem, env(safe-area-inset-bottom))",
+      },
       colors: {
         black: "hsl(var(--black))",
         "modal-bg": "hsl(var(--modal-bg))",

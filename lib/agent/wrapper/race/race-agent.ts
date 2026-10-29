@@ -25,6 +25,11 @@ export const RaceAgent = {
       RaceMock.removeInterest(raceId),
     ),
 
+  leaveRace: (raceId: number) =>
+    mockApi("delete", "/api/v1/client/races/{raceId}/members/me", () =>
+      RaceMock.leaveRace(raceId),
+    ),
+
   getMyInterestRaces: () =>
     mockApi("get", "/api/v1/client/members/me/interest-races", () =>
       RaceMock.getMyInterestRaces(),

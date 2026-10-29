@@ -9,18 +9,14 @@ import {
 } from "@/components/ui/textual";
 import { cn } from "@/util/other-utils";
 
-/*
- * 공통 버튼. 새 버튼 스타일이 필요하면 여기 variant 를 추가하고, 페이지에서 <button> 을 직접 만들지 않는다.
- * 색은 tailwind.config.ts 의 토큰(blue/gray/black/white...)만 쓴다. 배경/글자 대비(검정 배경 + 검정 글자)를 항상 확인.
- */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md px-10 py-5 outline-none ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         primary: "bg-blue-600 text-white hover:bg-blue-700",
         "primary-outline":
-          "border border-solid border-blue-600 px-6 text-blue-600 hover:bg-blue-50",
+          "border border-solid border-blue-600 text-blue-600 hover:bg-blue-50",
         black: "bg-black text-white hover:bg-gray-600",
         outline:
           "border border-black text-black hover:border-gray-600 hover:text-gray-600",
@@ -32,15 +28,26 @@ const buttonVariants = cva(
         neon: "bg-brand-500 text-gray-950 hover:bg-brand-400",
         secondary: "bg-gray-50 text-gray-950 hover:bg-gray-100",
         line: "border border-gray-200 bg-white text-gray-950 hover:bg-gray-25",
+        option:
+          "justify-start gap-3 whitespace-normal rounded-12 border border-gray-100 bg-white text-left text-gray-950 disabled:bg-gray-25 disabled:text-gray-400 aria-checked:border-brand-500 aria-checked:bg-brand-50",
       },
       size: {
-        default: "",
-        lg: "h-14 w-full rounded-8 px-4 py-0",
-        md: "h-12 w-full rounded-8 px-4 py-0",
-        sm: "h-9 rounded-full px-3.5 py-0",
+        default: "px-10 py-5",
+        lg: "h-14 w-full rounded-8 px-4",
+        md: "h-12 w-full rounded-8 px-4",
+        sm: "h-9 rounded-full px-3.5",
+        row: "h-12 w-full justify-start rounded-none text-left",
+        tile: "flex-col gap-1 rounded-8",
+        icon: "size-11 rounded-full",
+        "icon-sm": "size-8 rounded-full",
+        "icon-xs": "size-5 rounded-full",
       },
       fontSize: TEXT_SIZE_VARIANTS,
     },
+    compoundVariants: [
+      { variant: "primary-outline", size: "default", className: "px-6" },
+      { variant: "option", size: "default", className: "px-3.5 py-3" },
+    ],
     defaultVariants: {
       variant: "black",
       size: "default",
@@ -68,6 +75,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       iconLeft,
       iconRight,
       children,
+      type,
       ...props
     },
     ref,
@@ -78,6 +86,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <Comp
         className={cn(buttonVariants({ variant, size, fontSize, className }))}
         ref={ref}
+        type={asChild ? type : type ?? "button"}
         {...props}
       >
         {asChild ? (

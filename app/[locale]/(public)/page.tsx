@@ -1,34 +1,32 @@
 "use client";
 
 import { CertificationCarousel } from "@/app/[locale]/(public)/_components/certification-carousel";
-import { GuestIntroCard } from "@/app/[locale]/(public)/_components/guest-intro-card";
-import { MyChallengeCard } from "@/app/[locale]/(public)/_components/my-challenge-card";
+import { MyRacesCard } from "@/app/[locale]/(public)/_components/my-races-card";
 import { RaceListSection } from "@/app/[locale]/(public)/_components/race-list-section";
+import { RaceSearchLink } from "@/app/[locale]/(public)/_components/race-search-link";
 import { RootHeader } from "@/components/layout/root-header";
-import { Skeleton } from "@/components/ui/skeleton";
+import { TabBar } from "@/components/layout/tab-bar";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
 
 const HomePage = () => {
-  const { myProfile, isLoaded } = useMyProfile();
+  const { myProfile } = useMyProfile();
 
   return (
     <>
       <RootHeader />
       <main className="flex-1 pb-8">
-        <div className="px-5">
-          {!isLoaded && (
-            <Skeleton className="h-[200px] rounded-16 bg-gray-100" />
-          )}
-          {isLoaded &&
-            (myProfile ? (
-              <MyChallengeCard memberName={myProfile.name} />
-            ) : (
-              <GuestIntroCard />
-            ))}
-        </div>
+        {myProfile && (
+          <div className="px-5 pt-2">
+            <MyRacesCard memberName={myProfile.name} />
+          </div>
+        )}
         <CertificationCarousel />
+        <div className="px-5 pt-6">
+          <RaceSearchLink />
+        </div>
         <RaceListSection />
       </main>
+      <TabBar active="home" />
     </>
   );
 };

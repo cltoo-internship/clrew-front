@@ -13,10 +13,6 @@ const stadiumPath = (cx: number, cy: number, length: number, r: number) =>
 
 const TRACK_RING_RADII = [28, 24, 20, 16];
 
-/*
- * 프로젝트 공통 SVG 아이콘 모음. 새 SVG 는 여기에 추가하고 컴포넌트 안에 <svg> 를 직접 쓰지 않는다.
- * 색은 currentColor 를 써서 부모의 text-* 색을 따르게 한다. 범용 아이콘은 lucide-react 를 먼저 찾아본다.
- */
 export const Icons = {
   logo: ({ size = 20, className, ...props }: IconProps) => (
     <svg

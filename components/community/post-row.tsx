@@ -1,5 +1,5 @@
-import { Eye, MessageCircle } from "lucide-react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 
 import { CategoryTag } from "@/components/community/category-tag";
 import { CommunityPostSummary } from "@/core/community/types";
@@ -11,28 +11,23 @@ interface PostRowProps {
 }
 
 export const PostRow = ({ raceId, post }: PostRowProps) => {
+  const t = useTranslations("PostRow");
   const formatRelativeTime = useRelativeTimeFormatter();
   return (
     <Link
       href={`/races/${raceId}/posts/${post.id}`}
-      className="flex flex-col gap-1.5 py-3 [&+&]:border-t [&+&]:border-gray-50"
+      className="flex flex-col items-start gap-1.5 py-3.5"
     >
-      <div className="flex items-center gap-1.5">
-        <CategoryTag name={post.communityPostCategoryName} />
-        <span className="text-body-regular-12 text-gray-700">
-          {post.memberName}
-        </span>
-      </div>
-      <p className="truncate text-body-medium-15">{post.title}</p>
-      <div className="flex items-center gap-2 text-body-regular-12 tabular-nums text-gray-500">
-        <span>{formatRelativeTime(post.createdAt)}</span>
-        <span className="flex items-center gap-0.5">
-          <Eye size={13} /> {post.viewCount}
-        </span>
-        <span className="ml-auto flex items-center gap-0.5 text-gray-700">
-          <MessageCircle size={14} /> {post.commentCount}
-        </span>
-      </div>
+      <CategoryTag name={post.communityPostCategoryName} />
+      <p className="w-full truncate text-title-bold-16">{post.title}</p>
+      <p className="text-body-regular-12 tabular-nums text-gray-500">
+        {t("meta", {
+          name: post.memberName ?? "",
+          time: formatRelativeTime(post.createdAt),
+          viewCount: post.viewCount,
+          commentCount: post.commentCount,
+        })}
+      </p>
     </Link>
   );
 };

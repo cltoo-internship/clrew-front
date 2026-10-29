@@ -4,26 +4,29 @@ import { useFormik } from "formik";
 import { useTranslations } from "next-intl";
 import * as yup from "yup";
 
-import { CertificationTemplate } from "@/core/challenge/enums";
-import { CreateCertificationResponse } from "@/core/challenge/types";
+import {
+  CertificationCardDesign,
+  CertificationFormValues,
+  CreateCertificationResponse,
+} from "@/core/challenge/types";
 import { parseDuration } from "@/core/challenge/utils";
 import { ChallengeAgent } from "@/lib/agent/wrapper/challenge/challenge-agent";
 import { handleApiErrorToast } from "@/util/error-utils";
 
-interface CertificationFormValues {
-  raceId: number | null;
-  image: File | null;
-  template: CertificationTemplate;
-  distanceKm: string;
-  duration: string;
-}
+const DEFAULT_CARD_DESIGN: CertificationCardDesign = {
+  template: "NEON",
+  ratio: "FEED",
+  showRecord: true,
+  showRaceName: true,
+  decorations: [],
+};
 
 export function useCreateCertification(presetRaceId: number | null) {
   const t = useTranslations("Validation");
   const certificationSchema = useMemo(
     () =>
       yup.object({
-        raceId: yup.number().nullable().required(t("raceRequired")),
+        raceIds: yup.array().min(1, t("raceRequired")),
         distanceKm: yup
           .string()
           .required(t("distanceRequired"))
@@ -44,28 +47,26 @@ export function useCreateCertification(presetRaceId: number | null) {
 
   const formik = useFormik<CertificationFormValues>({
     initialValues: {
-      raceId: presetRaceId,
-      image: null,
-      template: "TRACK",
+      raceIds: presetRaceId ? [presetRaceId] : [],
       distanceKm: "",
       duration: "",
+      image: null,
+      card: DEFAULT_CARD_DESIGN,
     },
     validationSchema: certificationSchema,
     validateOnMount: true,
     onSubmit: async values => {
       const durationSeconds = parseDuration(values.duration);
-      if (values.raceId === null || durationSeconds === null) return;
+      if (durationSeconds === null) return;
 
       try {
-        const response = await ChallengeAgent.createCertification(
-          values.raceId,
-          {
-            distanceKm: Number(values.distanceKm),
-            durationSeconds,
-            template: values.template,
-            image: values.image,
-          },
-        );
+        const response = await ChallengeAgent.createCertification({
+          raceIds: values.raceIds,
+          distanceKm: Number(values.distanceKm),
+          durationSeconds,
+          card: values.card,
+          image: values.image,
+        });
 
         if (response.data) {
           setResult(response.data);

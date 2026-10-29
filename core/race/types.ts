@@ -6,7 +6,7 @@ import {
 import { ServerPagination } from "@/core/types";
 
 /*
- * 대회 API 는 아직 백엔드에 없다 (clrew-api 는 RaceService 만 있음). 와이어프레임 기준으로 예상 응답을 정의했고,
+ * 대회 API 는 아직 백엔드에 없어(clrew-api 는 RaceService 만 있음) 예상 응답으로 정의했다.
  * 백엔드가 생기면 api.d.ts 의 components["schemas"][...] 별칭으로 바꾼다.
  */
 export interface RaceSummary {
@@ -25,12 +25,13 @@ export interface RaceSummary {
 export interface RaceDetail extends RaceSummary {
   communityId: number;
   introduction: string;
-  course: string;
   distances: string[];
   registrationEndAt: string | null;
   registrationUrl: string | null;
   missionDistanceKm: number;
   interestedByMe: boolean;
+  // 홈의 참여 챌린지 · 관심 이벤트 목록에 들어 있는지 ('대회에서 나가기' 대상)
+  joinedByMe: boolean;
 }
 
 export interface RaceSearchParams extends Partial<ServerPagination> {
@@ -39,9 +40,9 @@ export interface RaceSearchParams extends Partial<ServerPagination> {
   sortType?: RaceSort;
 }
 
+// 종료된 대회도 포함한다
 export interface MyInterestRace {
   raceId: number;
-  shortName: string;
+  name: string;
   startAt: string;
-  interestCount: number;
 }

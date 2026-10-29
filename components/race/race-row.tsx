@@ -1,4 +1,3 @@
-import { Bookmark, Flag } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
@@ -10,44 +9,30 @@ import { formatNumberWithCommasSafely } from "@/util/value-util";
 
 export const RaceRow = ({ race }: { race: RaceSummary }) => {
   const t = useTranslations("RaceRow");
-  const tRegion = useTranslations("Enums.RaceRegion");
   return (
-    <Link
-      href={`/races/${race.id}`}
-      className="flex items-stretch gap-3.5 py-3 [&+&]:border-t [&+&]:border-gray-50"
-    >
-      <div className="relative size-[76px] shrink-0 overflow-hidden rounded-12 bg-gray-100">
+    <Link href={`/races/${race.id}`} className="flex items-center gap-3 py-2">
+      <div className="relative size-20 shrink-0 overflow-hidden rounded-8 bg-gray-100">
         <img
           src={race.imageUrl}
           alt=""
           loading="lazy"
           className="size-full object-cover"
         />
-        <DdayBadge
-          startAt={race.startAt}
-          className="absolute left-1.5 top-1.5"
-        />
+        <DdayBadge startAt={race.startAt} className="absolute left-1 top-1" />
       </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <p className="truncate text-body-medium-15">{race.name}</p>
-        <p className="flex min-w-0 gap-1.5 text-body-regular-12 tabular-nums text-gray-500">
-          <span className="shrink-0 font-semibold text-gray-700">
-            {formatMonthDayWithWeekday(race.startAt)}
-          </span>
-          <span className="truncate">
-            {tRegion(race.region)} {race.location}
-          </span>
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <p className="truncate text-title-bold-16">{race.name}</p>
+        <p className="truncate text-body-regular-12 tabular-nums text-gray-500">
+          {formatMonthDayWithWeekday(race.startAt)} · {race.location}
         </p>
-        <div className="mt-auto flex items-center gap-1.5 text-body-regular-12 tabular-nums text-gray-700">
+        <div className="flex items-center gap-2 text-body-regular-12 tabular-nums text-gray-500">
           <RegistrationStatusTag status={race.registrationStatus} />
-          <span className="flex items-center gap-[3px]">
-            <Bookmark size={13} />{" "}
-            {formatNumberWithCommasSafely(race.interestCount)}
-          </span>
-          <span className="flex items-center gap-[3px]">
-            <Flag size={13} /> {t("certification")}{" "}
-            {formatNumberWithCommasSafely(race.certificationCount)}
-          </span>
+          {t("counts", {
+            interest: formatNumberWithCommasSafely(race.interestCount),
+            certification: formatNumberWithCommasSafely(
+              race.certificationCount,
+            ),
+          })}
         </div>
       </div>
     </Link>
