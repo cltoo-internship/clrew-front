@@ -23,7 +23,6 @@ import { formatMonthDayWithWeekday } from "@/util/date-util";
 
 const MyPage = () => {
   const t = useTranslations("My");
-  const tEnums = useTranslations("Enums");
   const { isReady } = useRequireLoginPage();
   const { myProfile } = useMyProfile();
   const { certifications, isLoading } = useMyCertifications(isReady);
@@ -33,16 +32,6 @@ const MyPage = () => {
   }
 
   const summary = summarizeMyCertifications(certifications);
-  const profileDetails = [
-    myProfile.runningPace &&
-      t("pace", { pace: tEnums(`RunningPace.${myProfile.runningPace}`) }),
-    myProfile.interestKeywords.length > 0 &&
-      t("keywords", {
-        keywords: myProfile.interestKeywords
-          .map(k => tEnums(`RunningKeyword.${k}`))
-          .join(", "),
-      }),
-  ].filter(Boolean);
   const stats = [
     {
       label: t("totalCount"),
@@ -68,11 +57,6 @@ const MyPage = () => {
           <Avatar name={myProfile.name} className="size-14 text-xl" />
           <div className="min-w-0">
             <p className="text-title-bold-18">{myProfile.name}</p>
-            {profileDetails.length > 0 && (
-              <p className="text-body-regular-12 text-gray-500">
-                {profileDetails.join(" · ")}
-              </p>
-            )}
           </div>
         </section>
 

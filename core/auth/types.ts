@@ -1,26 +1,12 @@
-// clrew-api module/auth/dto 와 1:1
-export interface LoginRequest {
-  email: string;
-  password: string;
-}
+import { components } from "@/public/generated/types/api";
 
-export interface LoginResponse {
-  accessToken: string;
-  tokenType: string;
-  expiresIn: number;
-}
+export type LoginRequest = components["schemas"]["LoginRequest"];
 
-export interface SignupRequest {
-  email: string;
-  password: string;
-  name: string;
-  // [선택] 대회 · 챌린지 추천 알림 (백엔드에 아직 없음)
-  marketingAgreed: boolean;
-}
+export type LoginResponse = components["schemas"]["LoginResponse"];
 
-export interface SignupResponse {
-  memberId: number;
-}
+export type SignupRequest = components["schemas"]["SignupRequest"];
+
+export type SignupResponse = components["schemas"]["SignupResponse"];
 
 export const PASSWORD_MIN_LENGTH = 8;
 export const PASSWORD_MAX_LENGTH = 24;

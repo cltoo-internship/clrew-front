@@ -13,8 +13,6 @@ import { ApiRequestError } from "@/util/error-utils";
  */
 const MOCK_LATENCY_MS = 200;
 
-const MOCK_TOKEN_PREFIX = "mock-token-";
-
 export class MockApiError extends Error {
   constructor(
     readonly status: number,
@@ -31,15 +29,19 @@ export const mockNotFound = (message: string) =>
 export const mockBadRequest = (message: string) =>
   new MockApiError(StatusCodes.BAD_REQUEST, "E005", message);
 
-export const createMockAccessToken = (memberId: number) =>
-  `${MOCK_TOKEN_PREFIX}${memberId}`;
-
-// 서버가 Authorization 헤더로 로그인 회원을 찾는 것을 흉내낸다
+// 로그인은 clrew-api 에 연동됐다. 서버처럼 access token(JWT) 의 sub 로 로그인 회원을 찾는다 (서명 검증은 하지 않는다)
 export const findLoggedInMemberId = (): number | null => {
-  const token = getCookieSafely(ACCESS_TOKEN_COOKIE_NAME);
-  if (!token?.startsWith(MOCK_TOKEN_PREFIX)) return null;
-  const memberId = Number(token.slice(MOCK_TOKEN_PREFIX.length));
-  return Number.isInteger(memberId) ? memberId : null;
+  const payload = getCookieSafely(ACCESS_TOKEN_COOKIE_NAME)?.split(".")[1];
+  if (!payload) return null;
+  try {
+    const { sub } = JSON.parse(
+      atob(payload.replace(/-/g, "+").replace(/_/g, "/")),
+    );
+    const memberId = Number(sub);
+    return Number.isInteger(memberId) ? memberId : null;
+  } catch {
+    return null;
+  }
 };
 
 export const requireLoggedInMemberId = (): number => {

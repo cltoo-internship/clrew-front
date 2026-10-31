@@ -1,22 +1,10 @@
 import { RunningKeyword, RunningPace } from "@/core/member/enums";
 import { RaceSummary } from "@/core/race/types";
+import { components } from "@/public/generated/types/api";
 
-// clrew-api module/member/dto/MyProfileResponse 와 1:1. runningPace · interestKeywords 는 온보딩 값으로 백엔드에 아직 없다
-export interface MyProfile {
-  id: number;
-  email: string;
-  name: string;
-  role: "USER" | "ADMIN";
-  createdAt: string;
-  runningPace: RunningPace | null;
-  interestKeywords: RunningKeyword[];
-}
+export type MyProfile = components["schemas"]["MyProfileResponse"];
 
-export interface MemberNameAvailability {
-  available: boolean;
-}
-
-// 관심 대회를 관심 이벤트로 바로 등록할지는 정해지지 않아 id 만 보낸다
+// 온보딩 API 는 백엔드에 아직 없어 mock 으로 응답한다. 관심 대회를 관심 이벤트로 바로 등록할지는 정해지지 않아 id 만 보낸다
 export interface OnboardingRequest {
   interestKeywords: RunningKeyword[];
   runningPace: RunningPace | null;
