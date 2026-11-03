@@ -51,7 +51,8 @@ export function useSignUp(redirect: string | null) {
         .required(t("nameRequired"))
         .max(MEMBER_NAME_MAX_LENGTH, t("nameTooLong")),
       nameChecked: yup.boolean().oneOf([true], t("nameCheckRequired")),
-      agreeTerms: yup.boolean().oneOf([true], t("agreeTermsRequired")),
+      agreeServiceTerms: yup.boolean().oneOf([true], t("agreeTermsRequired")),
+      agreePrivacyPolicy: yup.boolean().oneOf([true], t("agreeTermsRequired")),
     });
   }, [t]);
 
@@ -62,7 +63,8 @@ export function useSignUp(redirect: string | null) {
       passwordConfirm: "",
       name: "",
       nameChecked: false,
-      agreeTerms: false,
+      agreeServiceTerms: false,
+      agreePrivacyPolicy: false,
       marketingAgreed: false,
     },
     validationSchema: signUpSchema,

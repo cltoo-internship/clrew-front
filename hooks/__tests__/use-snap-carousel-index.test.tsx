@@ -1,0 +1,33 @@
+import { act, renderHook } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+
+import {
+  getSnapIndex,
+  useSnapCarouselIndex,
+} from "@/hooks/use-snap-carousel-index";
+
+describe("getSnapIndex", () => {
+  it("스크롤 위치를 가장 가까운 장 순서로 바꾸고 범위를 벗어나지 않는다", () => {
+    expect(getSnapIndex(0, 390, 4)).toBe(0);
+    expect(getSnapIndex(200, 390, 4)).toBe(1);
+    expect(getSnapIndex(780, 390, 4)).toBe(2);
+    expect(getSnapIndex(5000, 390, 4)).toBe(3);
+    expect(getSnapIndex(-30, 390, 4)).toBe(0);
+    expect(getSnapIndex(100, 0, 4)).toBe(0);
+  });
+});
+
+describe("useSnapCarouselIndex", () => {
+  it("스크롤하면 현재 장 순서가 바뀐다", () => {
+    const { result } = renderHook(() => useSnapCarouselIndex(4));
+    const container = document.createElement("div");
+    Object.defineProperty(container, "clientWidth", { value: 390 });
+    container.scrollLeft = 780;
+    (result.current.containerRef as { current: HTMLDivElement }).current =
+      container;
+
+    expect(result.current.index).toBe(0);
+    act(() => result.current.handleScroll());
+    expect(result.current.index).toBe(2);
+  });
+});

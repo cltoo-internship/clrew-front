@@ -7,9 +7,11 @@ import { RaceSearchLink } from "@/app/[locale]/(public)/_components/race-search-
 import { RootHeader } from "@/components/layout/root-header";
 import { TabBar } from "@/components/layout/tab-bar";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
+import { useRedirectToIntroOnFirstVisit } from "@/hooks/use-intro-seen";
 
 const HomePage = () => {
   const { myProfile } = useMyProfile();
+  useRedirectToIntroOnFirstVisit();
 
   return (
     <>

@@ -12,7 +12,12 @@ import {
   CertifiableRace,
   CertificationFormValues,
 } from "@/core/challenge/types";
-import { formatPace, parseDuration } from "@/core/challenge/utils";
+import {
+  formatDistanceInput,
+  formatDurationInput,
+  formatPace,
+  parseDuration,
+} from "@/core/challenge/utils";
 import { formatMonthDayWithWeekday } from "@/util/date-util";
 import { changeFormikField } from "@/util/formik-util";
 
@@ -94,7 +99,7 @@ export const RunRecordStep = ({
                   changeFormikField(
                     formik,
                     "distanceKm",
-                    e.target.value.replace(/[^\d.]/g, ""),
+                    formatDistanceInput(e.target.value),
                   )
                 }
                 inputMode="decimal"
@@ -113,11 +118,11 @@ export const RunRecordStep = ({
                   changeFormikField(
                     formik,
                     "duration",
-                    e.target.value.replace(/[^\d:]/g, ""),
+                    formatDurationInput(e.target.value),
                   )
                 }
                 inputMode="numeric"
-                placeholder="00:00"
+                placeholder="00:00:00"
                 className={RECORD_INPUT_CLASS_NAME}
               />
             </label>

@@ -15,5 +15,6 @@ export const MEMBER_NAME_MAX_LENGTH = 33;
 export interface SignUpFormValues extends SignupRequest {
   passwordConfirm: string;
   nameChecked: boolean;
-  agreeTerms: boolean;
+  agreeServiceTerms: boolean;
+  agreePrivacyPolicy: boolean;
 }

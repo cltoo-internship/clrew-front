@@ -1,13 +1,28 @@
 import { MyCertification } from "@/core/challenge/types";
 import { pad2 } from "@/util/date-util";
 
-// "28:51" | "1:08:40" → 초. 형식이 틀리면 null
+// "00:28:51" | "01:08:40" → 초. 시:분:초가 다 채워지지 않았거나 분·초가 59를 넘으면 null
 export const parseDuration = (value: string): number | null => {
-  if (!/^\d{1,2}(:\d{1,2}){1,2}$/.test(value)) return null;
-  const parts = value.split(":").map(Number);
-  if (parts.slice(1).some(part => part >= 60)) return null;
-  const seconds = parts.reduce((total, part) => total * 60 + part, 0);
-  return seconds > 0 ? seconds : null;
+  if (!/^\d{2}:\d{2}:\d{2}$/.test(value)) return null;
+  const [hours, minutes, seconds] = value.split(":").map(Number);
+  if (minutes > 59 || seconds > 59) return null;
+  const totalSeconds = hours * 3600 + minutes * 60 + seconds;
+  return totalSeconds > 0 ? totalSeconds : null;
+};
+
+// 숫자만 받아 시:분:초 자리에 콜론을 넣는다. "1234" → "12:34", "002848" → "00:28:48"
+export const formatDurationInput = (value: string) =>
+  value
+    .replace(/\D/g, "")
+    .slice(0, 6)
+    .replace(/(\d{2})(?=\d)/g, "$1:");
+
+// 숫자와 소수점 하나만 남기고 소수 둘째 자리까지 자른다. "5.205" → "5.20", "1..5" → "1.5"
+export const formatDistanceInput = (value: string) => {
+  const [integer, ...fractions] = value.replace(/[^\d.]/g, "").split(".");
+  return fractions.length === 0
+    ? integer
+    : `${integer}.${fractions.join("").slice(0, 2)}`;
 };
 
 // 1788 → "29:48", 4120 → "1:08:40"

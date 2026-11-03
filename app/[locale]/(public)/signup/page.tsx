@@ -11,7 +11,11 @@ import { PASSWORD_MIN_LENGTH } from "@/core/auth/types";
 import { useSignUp } from "@/hooks/agent-query/use-sign-up";
 import { changeFormikField, getFormikFieldError } from "@/util/formik-util";
 
-const AGREEMENTS = ["agreeTerms", "marketingAgreed"] as const;
+const AGREEMENTS = [
+  "agreeServiceTerms",
+  "agreePrivacyPolicy",
+  "marketingAgreed",
+] as const;
 
 const SignUpPage = () => {
   const t = useTranslations("SignUp");

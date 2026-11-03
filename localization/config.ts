@@ -15,6 +15,11 @@ export const pathnames = {
   "/certify": "/certify",
   "/signin": "/signin",
   "/signup": "/signup",
+  "/intro": "/intro",
+  "/onboarding": "/onboarding",
+  "/my": "/my",
+  "/my/certifications/[certificationId]":
+    "/my/certifications/[certificationId]",
   "/dashboard": "/dashboard",
   "/dashboard/races": "/dashboard/races",
   "/not-found": "/not-found",

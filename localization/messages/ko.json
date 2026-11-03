@@ -103,7 +103,7 @@
     "distanceRequired": "거리를 입력해주세요.",
     "distanceInvalid": "거리를 확인해 주세요.",
     "durationRequired": "시간을 입력해주세요.",
-    "durationInvalid": "시간은 30:00 또는 1:05:00 처럼 입력해 주세요.",
+    "durationInvalid": "시간은 00:30:00 처럼 시:분:초로 입력해 주세요. 분 · 초는 59까지예요.",
     "passwordCombination": "비밀번호는 영문과 숫자를 함께 써 주세요.",
     "passwordConfirmRequired": "비밀번호를 한 번 더 입력해 주세요.",
     "passwordMismatch": "비밀번호가 서로 달라요.",
@@ -376,7 +376,8 @@
     "namePlaceholder": "커뮤니티에서 쓸 닉네임",
     "checkName": "중복 확인",
     "nameChecked": "확인 완료",
-    "agreeTerms": "[필수] 이용약관 · 개인정보 수집 및 이용 동의",
+    "agreeServiceTerms": "[필수] 이용약관 동의",
+    "agreePrivacyPolicy": "[필수] 개인정보 수집 및 이용 동의",
     "marketingAgreed": "[선택] 대회 · 챌린지 추천 알림 받기",
     "submit": "가입하고 시작하기"
   },
@@ -457,5 +458,47 @@
   },
   "RaceFilter": {
     "region": "지역"
+  },
+  "Intro": {
+    "login": "로그인",
+    "browse": "둘러보기",
+    "pageIndicator": "{total}장 중 {current}번째",
+    "brand": {
+      "line1": "같은 대회,",
+      "line2": "같이 달리다",
+      "description": "러닝 대회를 함께 준비하는",
+      "descriptionLead": "러너 커뮤니티, "
+    },
+    "raceSearch": {
+      "title": "가고 싶은 대회,\n함께 찾고!",
+      "description": "관심 대회의 일정 · 코스 · 접수 정보와\n러너들의 이야기를 한눈에 봐요."
+    },
+    "challenge": {
+      "title": "목표는 다 같이,\n함께 인증!",
+      "description": "대회별 챌린지에 오늘의 러닝을 인증하고\n다른 러너와 목표 인원을 채워요."
+    },
+    "card": {
+      "title": "달린 기록은\n함께 나누고!",
+      "description": "인증카드로 내 러닝을 남기고\n러너들과 응원을 주고받아요."
+    },
+    "raceSearchVisual": {
+      "query": "서울 마라톤",
+      "backRaceName": "2026 JTBC 서울마라톤",
+      "status": "접수 중",
+      "raceName": "2026 MBN 서울마라톤",
+      "raceMeta": "11.15(일) · 광화문광장 · 관심 86"
+    },
+    "challengeVisual": {
+      "label": "챌린지 미션",
+      "mission": "5km 달리기",
+      "certified": "47명 인증",
+      "goal": "목표 50명",
+      "runners": "+44명 함께 달리는 중"
+    },
+    "cardVisual": {
+      "meta": "10.27 · MBN 서울마라톤",
+      "badge": "✓ 챌린지 성공",
+      "cheer": "응원 +21"
+    }
   }
 }
