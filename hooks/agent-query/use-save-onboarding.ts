@@ -3,30 +3,39 @@ import { useRouter } from "next/navigation";
 
 import { OnboardingFormValues } from "@/core/member/types";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
+import { useSaveGuestOnboarding } from "@/hooks/use-guest-onboarding";
 import { MemberAgent } from "@/lib/agent/wrapper/member/member-agent";
 import { handleApiErrorToast } from "@/util/error-utils";
 import { getSafeRedirect } from "@/util/redirect-util";
 
-// 모든 항목이 선택이라 검증 없이 저장한다. 페이스를 건너뛰면 키워드 · 관심 대회만 저장한다
+// 모든 항목이 선택이라 검증 없이 저장한다. 페이스를 건너뛰면 키워드만 저장한다.
+// 회원은 서버에, 비로그인은 이 브라우저에 저장한다.
 export function useSaveOnboarding(redirect: string | null) {
   const router = useRouter();
-  const { reloadMyProfile } = useMyProfile();
+  const { isLoggedIn, reloadMyProfile } = useMyProfile();
+  const saveGuestOnboarding = useSaveGuestOnboarding();
+
+  const leaveOnboarding = () => router.replace(getSafeRedirect(redirect));
 
   const saveOnboarding = async ({
     interestKeywords,
     runningPace,
-    bookmarkedRaces,
   }: OnboardingFormValues) => {
+    if (!isLoggedIn) {
+      saveGuestOnboarding({ interestKeywords, runningPace });
+      leaveOnboarding();
+      return;
+    }
+
     try {
       const response = await MemberAgent.saveOnboarding({
         interestKeywords,
         runningPace: runningPace ?? undefined,
-        bookmarkedRaceIds: bookmarkedRaces.map(race => race.id),
       });
 
       if (response.statusFlag) {
         await reloadMyProfile();
-        router.replace(getSafeRedirect(redirect));
+        leaveOnboarding();
       }
 
       if (response.error) {
@@ -41,13 +50,9 @@ export function useSaveOnboarding(redirect: string | null) {
     initialValues: {
       interestKeywords: [],
       runningPace: null,
-      bookmarkedRaces: [],
     },
     onSubmit: saveOnboarding,
   });
-
-  const leaveOnboardingWithoutSaving = () =>
-    router.replace(getSafeRedirect(redirect));
 
   const saveOnboardingWithoutRunningPace = async () => {
     formik.setSubmitting(true);
@@ -57,7 +62,7 @@ export function useSaveOnboarding(redirect: string | null) {
 
   return {
     formik,
-    leaveOnboardingWithoutSaving,
+    leaveOnboardingWithoutSaving: leaveOnboarding,
     saveOnboardingWithoutRunningPace,
   };
 }

@@ -37,3 +37,7 @@ export function formatNumberWithCommasSafely(amount: number | null | undefined):
     return String(amount ?? 0);
   }
 }
+
+export const joinWithMiddleDot = (
+  ...parts: (string | null | undefined)[]
+): string => parts.filter(part => part?.trim()).join(" · ");

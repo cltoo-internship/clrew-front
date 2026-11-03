@@ -52,16 +52,18 @@
       "FEED": "피드"
     },
     "RunningKeyword": {
-      "FULL_MARATHON": "풀코스 마라톤",
-      "HALF_10K": "하프 · 10km",
-      "BEGINNER_5K": "5km 입문",
-      "TRAIL": "트레일 러닝",
-      "CITY_RUN": "시티런",
-      "NIGHT_RUN": "야간 러닝",
-      "TRAVEL_RUN": "✈ 여행 러닝",
-      "PERSONAL_BEST": "기록 단축",
-      "CREW": "크루 · 함께 달리기",
-      "FIRST_RACE": "대회 첫 출전"
+      "DISTANCE_5K": "5km",
+      "DISTANCE_10K": "10km",
+      "DISTANCE_HALF": "하프",
+      "DISTANCE_FULL": "풀코스",
+      "OVERSEAS_MARATHON_TRIP": "✈ 해외 마라톤 여행",
+      "DOMESTIC_RUN_TRIP": "국내 런트립",
+      "TRAIL_RUNNING": "트레일 러닝",
+      "THEMED_BRAND_RUN": "이색 · 브랜드 런",
+      "GROUP_RUN": "함께 달리기",
+      "RUNNING_CLASS": "러닝 클래스",
+      "OFFICIAL_RACE": "공식 대회",
+      "FAMILY_KIDS": "가족 · 키즈"
     },
     "RunningPace": {
       "OVER_7": "7'00\" 이상",
@@ -223,7 +225,6 @@
   "CommunityInfo": {
     "searchLabel": "게시물 검색",
     "searchPlaceholder": "제목 · 카테고리로 게시물 검색",
-    "reviewOpensOnRaceDay": "'{category}' 카테고리는 대회 당일 00시부터 열려요",
     "reviewPromptTitle": "대회 어떠셨어요?",
     "reviewPromptDescription": "다음에 나갈 러너에게 정말 도움이 돼요!",
     "writeReview": "{category} 작성하기",
@@ -381,8 +382,7 @@
     "namePlaceholder": "커뮤니티에서 쓸 닉네임",
     "checkName": "중복 확인",
     "nameChecked": "확인 완료",
-    "agreeServiceTerms": "[필수] 이용약관 동의",
-    "agreePrivacyPolicy": "[필수] 개인정보 수집 및 이용 동의",
+    "agreeTerms": "[필수] 이용약관 · 개인정보 수집 및 이용 동의",
     "marketingAgreed": "[선택] 대회 · 챌린지 추천 알림 받기",
     "submit": "가입하고 시작하기"
   },
@@ -393,7 +393,11 @@
     "introDescription": "관심 키워드와 평소 페이스만 알려주세요. 30초면 끝나요.",
     "keywordTitle": "어떤 러닝에 관심 있어요?",
     "keywordDescription": "여러 개 골라도 돼요. 추천 대회와 인증카드에 반영돼요.",
-    "travelNotice": "'여행 러닝'을 고르면 대회와 함께 떠나는 클투 여행 상품도 추천해 드려요.",
+    "keywordGroup": {
+      "DISTANCE": "거리",
+      "STYLE": "러닝 스타일"
+    },
+    "travelNotice": "'해외 마라톤 여행'이나 '국내 런트립'을 고르면 클투 런투어 · 런트립 상품도 함께 추천해 드려요.",
     "next": "다음",
     "paceTitle": "평소 러닝 페이스는 어느 정도예요?",
     "paceDescription": {
@@ -402,31 +406,57 @@
       "FROM_5_TO_6": "대회 기록도 신경 써요",
       "UNDER_5": "기록 단축이 목표예요"
     },
-    "raceTitle": "관심 있는 대회 (선택)",
-    "racePlaceholder": "대회 이름으로 찾기",
-    "removeRace": "{name} 빼기",
     "submit": "맞춤 대회 보러가기"
   },
   "My": {
     "title": "마이",
     "pace": "평균 페이스 {pace}",
     "keywords": "관심 {keywords}",
-    "totalCount": "총 인증",
-    "successCount": "챌린지 성공 ✓",
-    "shortfallCount": "거리 미달 −",
+    "bookmarkedCount": "관심 이벤트",
+    "certificationCount": "챌린지 총 인증",
+    "challengeRaceCount": "함께 달린 이벤트",
     "times": "{count}회",
     "items": "{count}개",
-    "historyTitle": "인증 내역",
-    "latestFirst": "최신 순",
-    "emptyTitle": "아직 인증 기록이 없어요",
-    "emptyDescription": "러닝을 인증하면 여기에 모여요."
+    "communityTitle": "내 커뮤니티 활동",
+    "myPosts": "내가 쓴 게시물",
+    "myCommentedPosts": "내가 댓글 단 게시물",
+    "bookmarkedTitle": "관심 이벤트",
+    "challengeTitle": "챌린지 인증 내역",
+    "myCertificationCount": "내 인증 {count}회",
+    "ended": "종료",
+    "expand": "{title} 펼치기",
+    "collapse": "{title} 접기"
   },
-  "RunningCalendar": {
-    "title": "러닝 달력",
-    "prevMonth": "이전 달",
-    "nextMonth": "다음 달",
-    "success": "챌린지 성공",
-    "shortfall": "거리 미달(−)"
+  "MyCommunity": {
+    "title": "내 커뮤니티 활동",
+    "tab": {
+      "posts": "내가 쓴 글 {count}",
+      "comments": "댓글 단 글 {count}"
+    },
+    "empty": {
+      "posts": "아직 쓴 게시물이 없어요",
+      "comments": "아직 댓글 단 게시물이 없어요"
+    },
+    "browseCommunity": "커뮤니티 둘러보기",
+    "myComment": "내 댓글 · {content}",
+    "commentCount": "댓글 {count}"
+  },
+  "MyChallenge": {
+    "notFoundTitle": "인증 기록을 찾을 수 없어요",
+    "ended": "종료",
+    "ongoingSummary": "{joinedWeek}주차부터 참여 · 지금 {currentWeek}주차",
+    "endedSummary": "8주 완주 · 주간 목표 {achieved}/{total}주 달성",
+    "progressLabel": "8주 중 {achieved}주 주간 목표 달성",
+    "certificationCount": "총 인증",
+    "totalDistance": "누적 거리",
+    "achievedWeeks": "주간 목표 달성",
+    "times": "{count}회",
+    "weeks": "{count}주",
+    "recordTitle": "내 인증 기록",
+    "latestWeekFirst": "최신 주차 순",
+    "weekTitle": "{week}주차 · {mission}",
+    "weekProgress": "{count}/{goal}",
+    "weekAchieved": "{count}/{goal} 달성"
   },
   "ChallengeResultRow": {
     "succeeded": "{name} · {mission}",

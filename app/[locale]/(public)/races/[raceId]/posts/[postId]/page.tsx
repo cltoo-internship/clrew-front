@@ -18,6 +18,7 @@ import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
 import { useRaceDetail } from "@/hooks/agent-query/use-race-detail";
 import { useRelativeTimeFormatter } from "@/hooks/use-relative-time-formatter";
 import { useRequireLogin } from "@/hooks/use-require-login";
+import { useScrollToHash } from "@/hooks/use-scroll-to-hash";
 import { formatDateTimeCompact } from "@/util/date-util";
 import { changeFormikField } from "@/util/formik-util";
 
@@ -35,6 +36,7 @@ const CommunityPostPage = ({
   );
   const { post, isLoading } = useCommunityPostDetail(race?.communityId, postId);
   const { comments, formik } = useCommunityComments(race?.communityId, postId);
+  useScrollToHash(comments.length > 0);
   const requireLogin = useRequireLogin(t("loginReason"));
 
   if (!post) {
@@ -101,6 +103,7 @@ const CommunityPostPage = ({
           {comments.map(comment => (
             <div
               key={comment.id}
+              id={`comment-${comment.id}`}
               className="flex items-start gap-2.5 border-t border-gray-50 py-3"
             >
               <Avatar name={comment.memberName} />

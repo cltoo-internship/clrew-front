@@ -133,6 +133,44 @@ export interface MyCertification {
   results: ChallengeResult[];
 }
 
+// 8주 커리큘럼: 대회일 기준 56일(7일 × 8주). 1~7주차는 주 3회, 8주차는 대회 당일 1회 인증하면 주간 목표 달성
+export const CHALLENGE_WEEK_COUNT = 8;
+
+// 마이 · 챌린지 인증 내역: 한 번이라도 인증한 대회
+export interface MyChallengeHistoryRace {
+  raceId: number;
+  name: string;
+  startAt: string;
+  myCertificationCount: number;
+}
+
+export type MyChallengeWeekCertification = Pick<
+  MyCertification,
+  "id" | "imageUrl" | "card" | "runDate" | "distanceKm" | "durationSeconds"
+> & { reactions: CertificationReaction[] };
+
+export interface MyChallengeWeek {
+  week: number;
+  missionTitle: string;
+  goalCount: number;
+  certifications: MyChallengeWeekCertification[];
+}
+
+// 대회별 인증 기록. weeks 는 인증이 있는 주차만 최신 주차부터 담는다. 대회가 끝났으면 currentWeek 는 null
+export interface MyChallengeRecord {
+  raceId: number;
+  name: string;
+  shortName: string;
+  startAt: string;
+  missionDistanceKm: number;
+  joinedWeek: number;
+  currentWeek: number | null;
+  certificationCount: number;
+  totalDistanceKm: number;
+  achievedWeeks: number[];
+  weeks: MyChallengeWeek[];
+}
+
 export interface CertificationFormValues {
   raceIds: number[];
   distanceKm: string;

@@ -5,6 +5,7 @@ import { DdayBadge } from "@/components/race/dday-badge";
 import { RegistrationStatusTag } from "@/components/race/registration-status-tag";
 import { RaceSummary } from "@/core/race/types";
 import { formatMonthDayWithWeekday } from "@/util/date-util";
+import { joinWithMiddleDot } from "@/util/value-util";
 
 export const RaceRow = ({ race }: { race: RaceSummary }) => {
   const t = useTranslations("RaceRow");
@@ -22,7 +23,10 @@ export const RaceRow = ({ race }: { race: RaceSummary }) => {
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <p className="truncate text-title-bold-16">{race.name}</p>
         <p className="truncate text-body-regular-12 tabular-nums text-gray-500">
-          {formatMonthDayWithWeekday(race.startAt)} · {race.location}
+          {joinWithMiddleDot(
+            formatMonthDayWithWeekday(race.startAt),
+            race.location,
+          )}
         </p>
         <div className="flex items-center gap-2">
           <RegistrationStatusTag status={race.registrationStatus} />

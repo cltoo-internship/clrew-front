@@ -11,7 +11,8 @@ export type CommunityPostSummary =
 export type CommunityPostDetail =
   components["schemas"]["CommunityPostDetailResponse"];
 
-export type CommunityComment = components["schemas"]["CommunityCommentResponse"];
+export type CommunityComment =
+  components["schemas"]["CommunityCommentResponse"];
 
 // keyword 는 제목 · 말머리 이름 부분 일치
 export interface CommunityPostSearchParams extends Partial<ServerPagination> {
@@ -31,6 +32,20 @@ export type CreateCommunityPostResponse =
 
 export type CreateCommunityCommentResponse =
   components["schemas"]["CreateCommunityCommentResponse"];
+
+export type MyCommunityActivity =
+  components["schemas"]["MyCommunityActivityResponse"];
+
+export type MyCommunityPost = components["schemas"]["MyCommunityPostResponse"];
+
+// 내가 댓글 단 게시물 (게시물당 한 줄, 내 최신 댓글 기준 최신 순)
+export type MyCommentedPost = components["schemas"]["MyCommentedPostResponse"];
+
+export type MyCommunityActivitySearchParams = Partial<ServerPagination>;
+
+export const MyCommunityActivityTabs = ["posts", "comments"] as const;
+
+export type MyCommunityActivityTab = (typeof MyCommunityActivityTabs)[number];
 
 export const COMMUNITY_POST_TITLE_MAX_LENGTH = 40;
 export const REVIEW_POST_IMAGE_MIN_COUNT = 1;

@@ -2,10 +2,20 @@ import {
   CommunityCommentRequest,
   CommunityPostRequest,
   CommunityPostSearchParams,
+  MyCommunityActivitySearchParams,
 } from "@/core/community/types";
 import { typeSafeGet, typeSafePost } from "@/lib/agent/type-safe-agent";
 
 export const CommunityAgent = {
+  getMyActivity: () =>
+    typeSafeGet("/api/v1/client/members/me/community-activity"),
+
+  getMyPosts: (params: MyCommunityActivitySearchParams) =>
+    typeSafeGet("/api/v1/client/members/me/community-posts", params),
+
+  getMyCommentedPosts: (params: MyCommunityActivitySearchParams) =>
+    typeSafeGet("/api/v1/client/members/me/community-comments", params),
+
   getPostCategories: (communityId: number) =>
     typeSafeGet("/api/v1/public/communities/{communityId}/post-categories", {
       communityId,

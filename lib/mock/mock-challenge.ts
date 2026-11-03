@@ -9,12 +9,17 @@ import {
   ChallengeResult,
   CertificationSearchParams,
   CHALLENGE_GOAL_STEP,
+  CHALLENGE_WEEK_COUNT,
   ChallengeSummary,
   CreateCertificationResponse,
   HomeCertificationFeed,
   MyCertification,
+  MyChallengeHistoryRace,
   MyChallengeRace,
+  MyChallengeRecord,
+  MyChallengeWeek,
 } from "@/core/challenge/types";
+import { getChallengeWeek } from "@/core/challenge/utils";
 import { isCertificationClosed, isRaceEnded } from "@/core/race/utils";
 import { PageResponse } from "@/core/types";
 import {
@@ -37,6 +42,19 @@ import {
 import { dateToYmdStr } from "@/util/date-util";
 
 const HOME_FEED_SIZE = 6;
+const WEEKLY_GOAL_COUNT = 3;
+const RACE_DAY_GOAL_COUNT = 1;
+
+const WEEK_MISSION_TITLES = [
+  "나의 러닝 목표 설정하기",
+  "나만의 페이스 찾아보기",
+  "새로운 러닝 코스 달려보기",
+  "지난 러닝 기록과 비교해 보기",
+  "평소보다 긴 거리 도전하기",
+  "대회 당일 장비로 달려보기",
+  "컨디션 조절하며 달리기",
+  "대회에서 나의 목표 달성하기",
+];
 
 type CertificationRow = (typeof certifications)[number];
 
@@ -126,6 +144,18 @@ const getAchievedGoal = (raceId: number, certificationCount: number) => {
   };
 };
 
+const getWeekGoalCount = (week: number) =>
+  week === CHALLENGE_WEEK_COUNT ? RACE_DAY_GOAL_COUNT : WEEKLY_GOAL_COUNT;
+
+// 커리큘럼 기간 전에 한 인증은 1주차로 센다
+const getCertificationWeek = (row: CertificationRow, startAt: string) =>
+  getChallengeWeek(startAt, new Date(row.createdAt)) ?? 1;
+
+const findMyRaceCertifications = (memberId: number, raceId: number) =>
+  certifications
+    .filter(c => c.memberId === memberId && c.raceIds.includes(raceId))
+    .sort(latestFirst);
+
 const getActiveChallengeRaces = (memberId: number) =>
   races.filter(
     r => !isRaceEnded(r.startAt) && isChallengeParticipant(memberId, r.id),
@@ -197,6 +227,81 @@ export const ChallengeMock = {
         startAt: race.startAt,
         missionDistanceKm: race.missionDistanceKm,
       })),
+
+  getMyChallengeHistory: (): MyChallengeHistoryRace[] => {
+    const memberId = requireLoggedInMemberId();
+    return races
+      .map(race => ({
+        raceId: race.id,
+        name: race.name,
+        startAt: race.startAt,
+        myCertificationCount: findMyRaceCertifications(memberId, race.id)
+          .length,
+      }))
+      .filter(race => race.myCertificationCount > 0);
+  },
+
+  getMyChallengeRecord: (raceId: number): MyChallengeRecord => {
+    const memberId = requireLoggedInMemberId();
+    const viewerCertifications = findMyRaceCertifications(memberId, raceId);
+    if (viewerCertifications.length === 0) {
+      throw mockNotFound("인증 기록을 찾을 수 없습니다.");
+    }
+    const race = findRace(raceId);
+    const byWeek = new Map<number, CertificationRow[]>();
+    viewerCertifications.forEach(row => {
+      const week = getCertificationWeek(row, race.startAt);
+      byWeek.set(week, [...(byWeek.get(week) ?? []), row]);
+    });
+    const weeks: MyChallengeWeek[] = [...byWeek.entries()]
+      .sort(([a], [b]) => b - a)
+      .map(([week, rows]) => ({
+        week,
+        missionTitle: WEEK_MISSION_TITLES[week - 1],
+        goalCount: getWeekGoalCount(week),
+        certifications: rows.map(row => {
+          const {
+            id,
+            imageUrl,
+            card,
+            runDate,
+            distanceKm,
+            durationSeconds,
+            reactions,
+          } = toCertification(row, memberId, raceId);
+          return {
+            id,
+            imageUrl,
+            card,
+            runDate,
+            distanceKm,
+            durationSeconds,
+            reactions,
+          };
+        }),
+      }));
+
+    return {
+      raceId,
+      name: race.name,
+      shortName: race.shortName,
+      startAt: race.startAt,
+      missionDistanceKm: race.missionDistanceKm,
+      joinedWeek: Math.min(...byWeek.keys()),
+      currentWeek: isRaceEnded(race.startAt)
+        ? null
+        : getChallengeWeek(race.startAt),
+      certificationCount: viewerCertifications.length,
+      totalDistanceKm: viewerCertifications.reduce(
+        (sum, row) => sum + row.distanceKm,
+        0,
+      ),
+      achievedWeeks: weeks
+        .filter(w => w.certifications.length >= w.goalCount)
+        .map(w => w.week),
+      weeks,
+    };
+  },
 
   getCertifiableRaces: ({
     includeRaceId,

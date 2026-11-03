@@ -8,19 +8,42 @@ export const MemberRoleTypes = {
 export type MemberRole = keyof typeof MemberRoleTypes;
 
 export const RunningKeywordTypes = {
-  FULL_MARATHON: { value: "FULL_MARATHON" },
-  HALF_10K: { value: "HALF_10K" },
-  BEGINNER_5K: { value: "BEGINNER_5K" },
-  TRAIL: { value: "TRAIL" },
-  CITY_RUN: { value: "CITY_RUN" },
-  NIGHT_RUN: { value: "NIGHT_RUN" },
-  TRAVEL_RUN: { value: "TRAVEL_RUN" },
-  PERSONAL_BEST: { value: "PERSONAL_BEST" },
-  CREW: { value: "CREW" },
-  FIRST_RACE: { value: "FIRST_RACE" },
+  DISTANCE_5K: { value: "DISTANCE_5K" },
+  DISTANCE_10K: { value: "DISTANCE_10K" },
+  DISTANCE_HALF: { value: "DISTANCE_HALF" },
+  DISTANCE_FULL: { value: "DISTANCE_FULL" },
+  OVERSEAS_MARATHON_TRIP: { value: "OVERSEAS_MARATHON_TRIP" },
+  DOMESTIC_RUN_TRIP: { value: "DOMESTIC_RUN_TRIP" },
+  TRAIL_RUNNING: { value: "TRAIL_RUNNING" },
+  THEMED_BRAND_RUN: { value: "THEMED_BRAND_RUN" },
+  GROUP_RUN: { value: "GROUP_RUN" },
+  RUNNING_CLASS: { value: "RUNNING_CLASS" },
+  OFFICIAL_RACE: { value: "OFFICIAL_RACE" },
+  FAMILY_KIDS: { value: "FAMILY_KIDS" },
 } as const satisfies EnumObject;
 
 export type RunningKeyword = keyof typeof RunningKeywordTypes;
+
+export const RunningKeywordGroups = {
+  DISTANCE: ["DISTANCE_5K", "DISTANCE_10K", "DISTANCE_HALF", "DISTANCE_FULL"],
+  STYLE: [
+    "OVERSEAS_MARATHON_TRIP",
+    "DOMESTIC_RUN_TRIP",
+    "TRAIL_RUNNING",
+    "THEMED_BRAND_RUN",
+    "GROUP_RUN",
+    "RUNNING_CLASS",
+    "OFFICIAL_RACE",
+    "FAMILY_KIDS",
+  ],
+} as const satisfies Record<string, readonly RunningKeyword[]>;
+
+export type RunningKeywordGroup = keyof typeof RunningKeywordGroups;
+
+export const RUN_TRIP_KEYWORDS: readonly RunningKeyword[] = [
+  "OVERSEAS_MARATHON_TRIP",
+  "DOMESTIC_RUN_TRIP",
+];
 
 export const RunningPaceTypes = {
   OVER_7: { value: "OVER_7" },

@@ -4,47 +4,79 @@ import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { ChallengeResultRow } from "@/app/[locale]/(public)/my/_components/challenge-result-row";
-import { RunningCalendar } from "@/app/[locale]/(public)/my/_components/running-calendar";
+import { CollapsibleSection } from "@/app/[locale]/(public)/my/_components/collapsible-section";
+import { MyRaceRow } from "@/app/[locale]/(public)/my/_components/my-race-row";
 import { TabBar } from "@/components/layout/tab-bar";
 import { Loading } from "@/components/loading";
 import { Avatar } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
-import { EmptyState } from "@/components/ui/empty-state";
-import {
-  formatDistance,
-  formatDuration,
-  formatPace,
-  summarizeMyCertifications,
-} from "@/core/challenge/utils";
+import { sortRacesUpcomingFirst } from "@/core/race/utils";
+import { useMyBookmarkedRaces } from "@/hooks/agent-query/use-my-bookmarked-races";
 import { useMyCertifications } from "@/hooks/agent-query/use-my-certifications";
+import { useMyChallengeHistory } from "@/hooks/agent-query/use-my-challenge-history";
+import { useMyCommunityActivity } from "@/hooks/agent-query/use-my-community-activity";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
 import { useRequireLoginPage } from "@/hooks/use-require-login-page";
-import { formatMonthDayWithWeekday } from "@/util/date-util";
+import { joinWithMiddleDot } from "@/util/value-util";
 
 const MyPage = () => {
   const t = useTranslations("My");
+  const tEnums = useTranslations("Enums");
   const { isReady } = useRequireLoginPage();
   const { myProfile } = useMyProfile();
-  const { certifications, isLoading } = useMyCertifications(isReady);
+  const { certifications } = useMyCertifications(isReady);
+  const { races: bookmarkedRaces } = useMyBookmarkedRaces(isReady);
+  const { races: challengeRaces } = useMyChallengeHistory(isReady);
+  const { activity } = useMyCommunityActivity(isReady);
 
   if (!isReady || !myProfile) {
     return <Loading className="flex-1" />;
   }
 
-  const summary = summarizeMyCertifications(certifications);
+  // 챌린지 인증 내역과 겹치는 이벤트는 챌린지 인증 내역에만 보인다
+  const challengeRaceIds = new Set(challengeRaces.map(r => r.raceId));
+  const visibleBookmarkedRaces = sortRacesUpcomingFirst(
+    bookmarkedRaces.filter(r => !challengeRaceIds.has(r.raceId)),
+  );
+  const sortedChallengeRaces = sortRacesUpcomingFirst(challengeRaces);
+
+  const profileMeta = joinWithMiddleDot(
+    myProfile.runningPace &&
+      t("pace", { pace: tEnums(`RunningPace.${myProfile.runningPace}`) }),
+    myProfile.interestKeywords.length > 0
+      ? t("keywords", {
+          keywords: myProfile.interestKeywords
+            .map(keyword => tEnums(`RunningKeyword.${keyword}`))
+            .join(", "),
+        })
+      : null,
+  );
+
   const stats = [
     {
-      label: t("totalCount"),
-      value: t("times", { count: summary.totalCount }),
+      label: t("bookmarkedCount"),
+      value: t("items", { count: bookmarkedRaces.length }),
     },
     {
-      label: t("successCount"),
-      value: t("items", { count: summary.successCount }),
+      label: t("certificationCount"),
+      value: t("times", { count: certifications.length }),
     },
     {
-      label: t("shortfallCount"),
-      value: t("items", { count: summary.shortfallCount }),
+      label: t("challengeRaceCount"),
+      value: t("items", { count: challengeRaces.length }),
+    },
+  ];
+
+  const communityLinks = [
+    {
+      tab: "posts",
+      label: t("myPosts"),
+      count: activity?.postCount,
+    },
+    {
+      tab: "comments",
+      label: t("myCommentedPosts"),
+      count: activity?.commentedPostCount,
     },
   ];
 
@@ -58,6 +90,11 @@ const MyPage = () => {
           <Avatar name={myProfile.name} className="size-14 text-xl" />
           <div className="min-w-0">
             <p className="text-title-bold-18">{myProfile.name}</p>
+            {profileMeta && (
+              <p className="mt-0.5 text-body-regular-12 text-gray-500">
+                {profileMeta}
+              </p>
+            )}
           </div>
         </section>
 
@@ -72,65 +109,64 @@ const MyPage = () => {
           </dl>
         </Card>
 
-        <div className="mt-6">
-          <RunningCalendar certifications={certifications} />
-        </div>
-
         <section className="mt-6 border-t border-gray-100 pt-5">
-          <div className="flex items-baseline justify-between">
-            <h2 className="text-title-bold-18">{t("historyTitle")}</h2>
-            <span className="text-body-regular-12 text-gray-500">
-              {t("latestFirst")}
-            </span>
-          </div>
-          {certifications.map(certification => (
-            <Link
-              key={certification.id}
-              href={`/my/certifications/${certification.id}`}
-              className="flex items-center gap-3 py-3"
-            >
-              {certification.imageUrl ? (
-                <img
-                  src={certification.imageUrl}
-                  alt=""
-                  className="size-16 shrink-0 rounded-8 bg-gray-100 object-cover"
-                />
-              ) : (
-                <span className="grid size-16 shrink-0 place-items-center rounded-8 bg-brand-500 text-title-bold-16 tabular-nums">
-                  {formatDistance(certification.distanceKm)}
-                </span>
-              )}
-              <span className="grid min-w-0 flex-1 gap-1">
-                <span className="text-title-bold-16 tabular-nums">
-                  {formatMonthDayWithWeekday(certification.runDate)}
-                </span>
-                <span className="text-body-regular-12 tabular-nums text-gray-500">
-                  {formatDistance(certification.distanceKm)}km ·{" "}
-                  {formatDuration(certification.durationSeconds)} ·{" "}
-                  {formatPace(
-                    certification.distanceKm,
-                    certification.durationSeconds,
-                  )}
-                  /km
-                </span>
-                {certification.results.map(result => (
-                  <ChallengeResultRow
-                    key={result.raceId}
-                    result={result}
-                    distanceKm={certification.distanceKm}
-                  />
-                ))}
-              </span>
-              <ChevronRight size={16} className="shrink-0 text-gray-400" />
-            </Link>
-          ))}
-          {!isLoading && certifications.length === 0 && (
-            <EmptyState
-              title={t("emptyTitle")}
-              description={t("emptyDescription")}
-            />
-          )}
+          <h2 className="text-title-bold-18">{t("communityTitle")}</h2>
+          <ul className="mt-2 divide-y divide-gray-50">
+            {communityLinks.map(({ tab, label, count }) => (
+              <li key={tab}>
+                <Link
+                  href={`/my/community?tab=${tab}`}
+                  className="flex items-center py-3.5 text-label-medium-14"
+                >
+                  <span className="flex-1">{label}</span>
+                  <span className="text-title-semibold-14 tabular-nums">
+                    {count}
+                  </span>
+                  <ChevronRight size={16} className="ml-1 text-gray-400" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
+
+        <div className="mt-6 grid gap-6">
+          <CollapsibleSection
+            title={t("bookmarkedTitle")}
+            count={visibleBookmarkedRaces.length}
+          >
+            <ul className="mt-2 divide-y divide-gray-50">
+              {visibleBookmarkedRaces.map(race => (
+                <li key={race.raceId}>
+                  <MyRaceRow
+                    href={`/races/${race.raceId}`}
+                    name={race.name}
+                    startAt={race.startAt}
+                  />
+                </li>
+              ))}
+            </ul>
+          </CollapsibleSection>
+
+          <CollapsibleSection
+            title={t("challengeTitle")}
+            count={certifications.length}
+          >
+            <ul className="mt-2 divide-y divide-gray-50">
+              {sortedChallengeRaces.map(race => (
+                <li key={race.raceId}>
+                  <MyRaceRow
+                    href={`/my/challenges/${race.raceId}`}
+                    name={race.name}
+                    startAt={race.startAt}
+                    meta={t("myCertificationCount", {
+                      count: race.myCertificationCount,
+                    })}
+                  />
+                </li>
+              ))}
+            </ul>
+          </CollapsibleSection>
+        </div>
       </main>
       <TabBar active="my" />
     </>

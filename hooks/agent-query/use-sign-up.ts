@@ -18,7 +18,7 @@ import { MemberAgent } from "@/lib/agent/wrapper/member/member-agent";
 import { handleApiErrorToast } from "@/util/error-utils";
 import { changeFormikField } from "@/util/formik-util";
 
-// 가입하면 같은 계정으로 바로 로그인하고 온보딩으로 보낸다
+// 가입하면 같은 계정으로 바로 로그인하고 맞춤 대회 찾기(S3)로 보낸다
 export function useSignUp(redirect: string | null) {
   const t = useTranslations("Validation");
   const router = useRouter();
@@ -51,8 +51,7 @@ export function useSignUp(redirect: string | null) {
         .required(t("nameRequired"))
         .max(MEMBER_NAME_MAX_LENGTH, t("nameTooLong")),
       nameChecked: yup.boolean().oneOf([true], t("nameCheckRequired")),
-      agreeServiceTerms: yup.boolean().oneOf([true], t("agreeTermsRequired")),
-      agreePrivacyPolicy: yup.boolean().oneOf([true], t("agreeTermsRequired")),
+      agreeTerms: yup.boolean().oneOf([true], t("agreeTermsRequired")),
     });
   }, [t]);
 
@@ -63,8 +62,7 @@ export function useSignUp(redirect: string | null) {
       passwordConfirm: "",
       name: "",
       nameChecked: false,
-      agreeServiceTerms: false,
-      agreePrivacyPolicy: false,
+      agreeTerms: false,
       marketingAgreed: false,
     },
     validationSchema: signUpSchema,

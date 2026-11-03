@@ -6,6 +6,7 @@ import { RaceDetail } from "@/core/race/types";
 import { isRaceEnded } from "@/core/race/utils";
 import { useRaceFormatter } from "@/hooks/use-race-formatter";
 import { formatMonthDay, formatMonthDayWithWeekday } from "@/util/date-util";
+import { joinWithMiddleDot } from "@/util/value-util";
 
 interface RaceOverviewProps {
   race: RaceDetail;
@@ -19,7 +20,7 @@ export const RaceOverview = ({ race, showDetails }: RaceOverviewProps) => {
     { label: t("schedule"), value: formatMonthDayWithWeekday(race.startAt) },
     { label: t("location"), value: race.location },
     { label: t("registration"), value: formatRegistrationPeriod(race) },
-  ];
+  ].filter(({ value }) => value?.trim());
 
   return (
     <>
@@ -39,7 +40,10 @@ export const RaceOverview = ({ race, showDetails }: RaceOverviewProps) => {
           ) : (
             <DdayBadge startAt={race.startAt} />
           )}
-          {formatMonthDayWithWeekday(race.startAt)} · {race.location}
+          {joinWithMiddleDot(
+            formatMonthDayWithWeekday(race.startAt),
+            race.location,
+          )}
         </p>
         <h2 className="mt-2 text-title-bold-22">{race.name}</h2>
       </div>

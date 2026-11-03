@@ -32,6 +32,18 @@ export const ChallengeAgent = {
       ChallengeMock.getMyChallengeRaces(),
     ),
 
+  getMyChallengeHistory: () =>
+    mockApi("get", "/api/v1/client/members/me/challenge-history", () =>
+      ChallengeMock.getMyChallengeHistory(),
+    ),
+
+  getMyChallengeRecord: (raceId: number) =>
+    mockApi(
+      "get",
+      "/api/v1/client/members/me/challenge-races/{raceId}/certifications",
+      () => ChallengeMock.getMyChallengeRecord(raceId),
+    ),
+
   getCertifiableRaces: (params: CertifiableRaceSearchParams) =>
     mockApi("get", "/api/v1/client/members/me/certifiable-races", () =>
       ChallengeMock.getCertifiableRaces(params),

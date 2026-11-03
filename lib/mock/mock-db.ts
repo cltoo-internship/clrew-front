@@ -20,7 +20,7 @@ const minutesAgo = (minutes: number) =>
 const mockImage = (name: string) => `/images/mock/${name}.jpg`;
 
 // 챌린지·커뮤니티·관심 대회 mock 이 읽는 대회 행. 실제 대회 API 응답 타입은 core/race/types.ts 에 있다
-type MockRace = {
+export type MockRace = {
   id: number;
   communityId: number;
   name: string;
@@ -324,6 +324,28 @@ export const certifications: MockCertification[] = [
   certification(14, [1], MOCK_ME_ID, null, 10.0, 3730, DAY_MINUTES * 9, {
     CLAP: 4,
   }),
+  // 마이 · 대회별 인증 기록이 주차별로 보이도록 가민 런 코리아에 여러 주에 걸친 내 인증을 둔다
+  certification(15, [4], MOCK_ME_ID, "bridge-night", 5.2, 1788, DAY_MINUTES, {
+    FIRE: 18,
+    CLAP: 3,
+  }),
+  certification(16, [4], MOCK_ME_ID, null, 6.0, 2104, DAY_MINUTES * 2, {
+    FIRE: 9,
+  }),
+  certification(17, [4], MOCK_ME_ID, null, 8.1, 2860, DAY_MINUTES * 4, {
+    CLAP: 6,
+    FIRE: 2,
+  }),
+  certification(
+    18,
+    [4],
+    MOCK_ME_ID,
+    "riverside-path",
+    5.0,
+    1755,
+    DAY_MINUTES * 10,
+    { MUSCLE: 4 },
+  ),
 ];
 
 export const nextId = (rows: { id: number }[]) =>

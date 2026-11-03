@@ -11,6 +11,19 @@ export const getDaysUntilRace = (startAt: string, today: Date = new Date()) =>
 export const isRaceEnded = (startAt: string, today: Date = new Date()) =>
   getDaysUntilRace(startAt, today) < 0;
 
+// 진행 중인 대회는 D-day 가까운 순, 끝난 대회는 그 뒤에 최근 순
+export const sortRacesUpcomingFirst = <T extends { startAt: string }>(
+  races: T[],
+  today: Date = new Date(),
+) => {
+  const upcoming = races.filter(r => !isRaceEnded(r.startAt, today));
+  const ended = races.filter(r => isRaceEnded(r.startAt, today));
+  return [
+    ...upcoming.sort((a, b) => a.startAt.localeCompare(b.startAt)),
+    ...ended.sort((a, b) => b.startAt.localeCompare(a.startAt)),
+  ];
+};
+
 // 후기는 대회 당일 00시부터 쓸 수 있다
 export const isReviewOpen = (startAt: string, today: Date = new Date()) =>
   getDaysUntilRace(startAt, today) <= 0;

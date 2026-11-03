@@ -38,6 +38,9 @@ export const CommunityInfoTab = ({
     keyword: debouncedKeyword || undefined,
   });
   const reviewCategory = categories.find(c => c.afterRaceOnly);
+  const visibleCategories = categories.filter(
+    c => !c.afterRaceOnly || reviewOpen,
+  );
 
   return (
     <div className="px-5 pb-6 pt-4">
@@ -58,22 +61,16 @@ export const CommunityInfoTab = ({
         >
           {tCommon("all")}
         </Chip>
-        {categories.map(category => (
+        {visibleCategories.map(category => (
           <Chip
             key={category.id}
             selected={categoryId === category.id}
-            disabled={category.afterRaceOnly && !reviewOpen}
             onClick={() => setCategoryId(category.id)}
           >
             {category.name}
           </Chip>
         ))}
       </div>
-      {reviewCategory && !reviewOpen && (
-        <p className="mt-2 text-body-regular-12 text-gray-500">
-          {t("reviewOpensOnRaceDay", { category: reviewCategory.name })}
-        </p>
-      )}
 
       {reviewCategory && isRaceEnded(race.startAt) && (
         <Card asChild tone="dark" padding="md" className="mt-3">

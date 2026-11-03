@@ -3,9 +3,10 @@ import { Text } from "@/components/ui/textual";
 interface EmptyStateProps {
   title: string;
   description?: string;
+  action?: React.ReactNode;
 }
 
-export const EmptyState = ({ title, description }: EmptyStateProps) => (
+export const EmptyState = ({ title, description, action }: EmptyStateProps) => (
   <div className="py-[60px] text-center">
     <p className="text-body-regular-15 text-gray-500">{title}</p>
     {description && (
@@ -13,5 +14,6 @@ export const EmptyState = ({ title, description }: EmptyStateProps) => (
         {description}
       </Text>
     )}
+    {action && <div className="mt-4 flex justify-center">{action}</div>}
   </div>
 );

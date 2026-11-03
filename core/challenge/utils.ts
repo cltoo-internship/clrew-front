@@ -1,4 +1,5 @@
-import { MyCertification } from "@/core/challenge/types";
+import { CHALLENGE_WEEK_COUNT } from "@/core/challenge/types";
+import { getDaysUntilRace } from "@/core/race/utils";
 import { pad2 } from "@/util/date-util";
 
 // "00:28:51" | "01:08:40" → 초. 시:분:초가 다 채워지지 않았거나 분·초가 59를 넘으면 null
@@ -51,13 +52,11 @@ export const formatRemainingDistance = (
 ) =>
   String(Math.max(0, Math.round((missionDistanceKm - distanceKm) * 10) / 10));
 
-export const summarizeMyCertifications = (
-  certifications: MyCertification[],
-) => {
-  const results = certifications.flatMap(c => c.results);
-  return {
-    totalCount: certifications.length,
-    successCount: results.filter(r => r.succeeded).length,
-    shortfallCount: results.filter(r => !r.succeeded).length,
-  };
+const DAYS_PER_WEEK = 7;
+
+// 1주차 D-55 ~ D-49 … 8주차 D-6 ~ 대회 당일. 기간 밖이면 null
+export const getChallengeWeek = (startAt: string, date: Date = new Date()) => {
+  const daysUntilRace = getDaysUntilRace(startAt, date);
+  const week = CHALLENGE_WEEK_COUNT - Math.floor(daysUntilRace / DAYS_PER_WEEK);
+  return daysUntilRace >= 0 && week >= 1 ? week : null;
 };

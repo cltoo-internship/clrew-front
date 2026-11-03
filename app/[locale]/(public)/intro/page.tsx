@@ -133,7 +133,7 @@ const IntroPage = () => {
             isBrandSlide ? "text-gray-200" : "text-gray-700",
           )}
         >
-          <Link href="/" onClick={markIntroSeen}>
+          <Link href="/onboarding" onClick={markIntroSeen}>
             {t("browse")}
           </Link>
         </Button>
