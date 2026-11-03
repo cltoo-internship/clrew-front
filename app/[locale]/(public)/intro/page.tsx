@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
+import { HalftoneBackdrop } from "@/app/[locale]/(public)/intro/_components/halftone-backdrop";
 import {
   CertificationCardVisual,
   ChallengeVisual,
@@ -27,11 +28,19 @@ const IntroPage = () => {
   const markIntroSeen = useMarkIntroSeen();
   const { containerRef, index, handleScroll } =
     useSnapCarouselIndex(SLIDE_COUNT);
+  const isBrandSlide = index === 0;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-gray-25">
+    <div className="relative isolate flex min-h-dvh flex-col bg-gray-25">
+      <HalftoneBackdrop
+        paused={!isBrandSlide}
+        className={cn(
+          "absolute inset-0 -z-10 transition-opacity duration-500",
+          !isBrandSlide && "opacity-0",
+        )}
+      />
       <header className="px-5 pt-5">
-        <Wordmark height={21} />
+        <Wordmark height={21} tone={isBrandSlide ? "light" : "default"} />
       </header>
 
       <div
@@ -39,8 +48,8 @@ const IntroPage = () => {
         onScroll={handleScroll}
         className="scrollbar-hide flex flex-1 snap-x snap-mandatory overflow-x-auto overscroll-x-contain"
       >
-        <section className="flex w-full shrink-0 snap-start flex-col justify-center px-8">
-          <h1 className="text-[40px] font-bold leading-[1.35]">
+        <section className="flex w-full shrink-0 snap-start flex-col justify-end px-8 pb-6">
+          <h1 className="text-[40px] font-bold leading-[1.35] text-white">
             {t("brand.line1")}
             <br />
             {t("brand.line2")}
@@ -52,11 +61,11 @@ const IntroPage = () => {
               className="ml-2 inline-block"
             />
           </h1>
-          <p className="mt-5 text-body-regular-16 text-gray-600">
+          <p className="mt-5 text-body-regular-16 text-gray-200">
             {t("brand.description")}
             <br />
             {t("brand.descriptionLead")}
-            <span className="font-medium text-gray-950">
+            <span className="font-medium text-brand-500">
               Together, CLRUNNERS!
             </span>
           </p>
@@ -91,14 +100,21 @@ const IntroPage = () => {
               key={slide}
               className={cn(
                 "h-1.5 rounded-[3px] transition-all",
-                slide === index ? "w-[18px] bg-gray-950" : "w-1.5 bg-gray-200",
+                slide === index ? "w-[18px]" : "w-1.5",
+                isBrandSlide
+                  ? slide === index
+                    ? "bg-brand-500"
+                    : "bg-white/30"
+                  : slide === index
+                  ? "bg-gray-950"
+                  : "bg-gray-200",
               )}
             />
           ))}
         </div>
         <Button
           asChild
-          variant="black"
+          variant={isBrandSlide ? "neon" : "black"}
           size="lg"
           fontSize="16_bold"
           className="mt-12 rounded-12"
@@ -112,7 +128,10 @@ const IntroPage = () => {
           variant="ghost"
           size="md"
           fontSize={null}
-          className="mt-2 text-label-medium-14 text-gray-700 underline"
+          className={cn(
+            "mt-2 text-label-medium-14 underline",
+            isBrandSlide ? "text-gray-200" : "text-gray-700",
+          )}
         >
           <Link href="/" onClick={markIntroSeen}>
             {t("browse")}
