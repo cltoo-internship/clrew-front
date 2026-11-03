@@ -52,6 +52,12 @@ export const formatRemainingDistance = (
 ) =>
   String(Math.max(0, Math.round((missionDistanceKm - distanceKm) * 10) / 10));
 
+// 마감 일시는 서버 응답(certificationClosedAt)을 기준으로 판단한다
+export const isCertificationClosed = (
+  certificationClosedAt: string,
+  now: Date = new Date(),
+) => now.getTime() > new Date(certificationClosedAt).getTime();
+
 const DAYS_PER_WEEK = 7;
 
 // 1주차 D-55 ~ D-49 … 8주차 D-6 ~ 대회 당일. 기간 밖이면 null

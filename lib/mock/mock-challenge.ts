@@ -19,8 +19,11 @@ import {
   MyChallengeRecord,
   MyChallengeWeek,
 } from "@/core/challenge/types";
-import { getChallengeWeek } from "@/core/challenge/utils";
-import { isCertificationClosed, isRaceEnded } from "@/core/race/utils";
+import {
+  getChallengeWeek,
+  isCertificationClosed,
+} from "@/core/challenge/utils";
+import { isRaceEnded } from "@/core/race/utils";
 import { PageResponse } from "@/core/types";
 import {
   findLoggedInMemberId,
@@ -57,6 +60,10 @@ const WEEK_MISSION_TITLES = [
 ];
 
 type CertificationRow = (typeof certifications)[number];
+
+// 서버 ChallengeSchedule.findCertificationClosedAt 과 같은 값: 대회 당일 23:59
+const getCertificationClosedAt = (startAt: string) =>
+  `${dateToYmdStr(new Date(startAt))}T23:59:00`;
 
 const getGoalCount = (certificationCount: number) =>
   (Math.floor(certificationCount / CHALLENGE_GOAL_STEP) + 1) *
@@ -171,6 +178,7 @@ export const ChallengeMock = {
       goalCount: getGoalCount(race.certificationCount),
       achievedGoal: getAchievedGoal(raceId, race.certificationCount),
       certifiedByMe: hasCertified(findLoggedInMemberId(), raceId),
+      certificationClosedAt: getCertificationClosedAt(race.startAt),
     };
   },
 
@@ -308,7 +316,7 @@ export const ChallengeMock = {
   }: CertifiableRaceSearchParams): CertifiableRace[] => {
     const memberId = requireLoggedInMemberId();
     return races
-      .filter(r => !isCertificationClosed(r.startAt))
+      .filter(r => !isCertificationClosed(getCertificationClosedAt(r.startAt)))
       .filter(r => r.id === includeRaceId || isJoined(memberId, r.id))
       .sort((a, b) => a.startAt.localeCompare(b.startAt))
       .map(race => {
@@ -341,7 +349,11 @@ export const ChallengeMock = {
     if (new Set(targetRaces.map(r => r.missionDistanceKm)).size > 1) {
       throw mockBadRequest("목표가 같은 챌린지끼리만 함께 인증할 수 있어요.");
     }
-    if (targetRaces.some(r => isCertificationClosed(r.startAt))) {
+    if (
+      targetRaces.some(r =>
+        isCertificationClosed(getCertificationClosedAt(r.startAt)),
+      )
+    ) {
       throw mockBadRequest("인증이 마감된 챌린지가 있어요.");
     }
     if (targetRaces.some(r => hasCertified(memberId, r.id))) {

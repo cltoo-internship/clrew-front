@@ -235,7 +235,7 @@
     "meta": "{name} · {time} · 조회 {viewCount} · 댓글 {commentCount}"
   },
   "ChallengeRun": {
-    "closed": "인증 마감 · {date} 23:59",
+    "closed": "인증 마감 · {date} {time}",
     "certified": "이 챌린지는 인증했어요",
     "certify": "러닝 인증하기",
     "feedTitle": "챌린지 인증 피드",
@@ -258,7 +258,7 @@
     "closedTitle": "챌린지가 끝났어요",
     "finalCount": "최종 인증",
     "achievedGoal": "달성한 목표",
-    "closedDescription": "대회 전날인 {date} 23:59에 인증과 집계가 마감됐어요. 함께 달려 주셔서 고마워요!"
+    "closedDescription": "대회 당일인 {date} {time}에 인증과 집계가 마감됐어요. 함께 달려 주셔서 고마워요!"
   },
   "PostNew": {
     "title": "게시글 작성",

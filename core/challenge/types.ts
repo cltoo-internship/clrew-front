@@ -22,6 +22,8 @@ export interface ChallengeSummary {
   // 마지막 인증으로 목표를 막 채웠으면 그 목표와 마지막으로 기여한 러너
   achievedGoal: { goalCount: number; contributorName: string | null } | null;
   certifiedByMe: boolean;
+  // 인증 · 집계 마감 일시. 프론트에서 계산하지 않고 이 값을 쓴다
+  certificationClosedAt: string;
 }
 
 export interface CertificationReaction {

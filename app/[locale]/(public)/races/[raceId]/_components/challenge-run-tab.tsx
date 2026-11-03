@@ -7,14 +7,11 @@ import { CertificationFeedItem } from "@/components/challenge/certification-feed
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { CheerEmoji } from "@/core/challenge/enums";
+import { isCertificationClosed } from "@/core/challenge/utils";
 import { RaceDetail } from "@/core/race/types";
-import {
-  getCertificationDeadline,
-  isCertificationClosed,
-} from "@/core/race/utils";
 import { useCertifications } from "@/hooks/agent-query/use-certifications";
 import { useChallenge } from "@/hooks/agent-query/use-challenge";
-import { formatMonthDayWithWeekday } from "@/util/date-util";
+import { formatHourMinute, formatMonthDayWithWeekday } from "@/util/date-util";
 
 interface ChallengeRunTabProps {
   race: RaceDetail;
@@ -27,10 +24,11 @@ export const ChallengeRunTab = ({
 }: ChallengeRunTabProps) => {
   const t = useTranslations("ChallengeRun");
   const router = useRouter();
-  const closed = isCertificationClosed(race.startAt);
   const { challenge } = useChallenge(race.id);
   const { certifications, totalCount, isLoading, toggleReaction } =
     useCertifications(race.id);
+  const closed =
+    !!challenge && isCertificationClosed(challenge.certificationClosedAt);
 
   const handleToggleReaction = (certificationId: number, emoji: CheerEmoji) =>
     requireLogin(() => toggleReaction(certificationId, emoji));
@@ -38,39 +36,38 @@ export const ChallengeRunTab = ({
   return (
     <div className="px-5 pb-6 pt-4">
       {challenge && (
-        <ChallengeGoalCard
-          challenge={challenge}
-          startAt={race.startAt}
-          closed={closed}
-        />
-      )}
+        <>
+          <ChallengeGoalCard challenge={challenge} closed={closed} />
 
-      <div className="mt-3">
-        {closed ? (
-          <Button variant="secondary" size="md" fontSize="16_bold" disabled>
-            {t("closed", {
-              date: formatMonthDayWithWeekday(
-                getCertificationDeadline(race.startAt),
-              ),
-            })}
-          </Button>
-        ) : challenge?.certifiedByMe ? (
-          <Button variant="ink" size="md" fontSize="16_bold" disabled>
-            <Check size={18} strokeWidth={2.6} /> {t("certified")}
-          </Button>
-        ) : (
-          <Button
-            variant="ink"
-            size="md"
-            fontSize="16_bold"
-            onClick={() =>
-              requireLogin(() => router.push(`/certify?raceId=${race.id}`))
-            }
-          >
-            <Camera size={18} strokeWidth={2.2} /> {t("certify")}
-          </Button>
-        )}
-      </div>
+          <div className="mt-3">
+            {closed ? (
+              <Button variant="secondary" size="md" fontSize="16_bold" disabled>
+                {t("closed", {
+                  date: formatMonthDayWithWeekday(
+                    challenge.certificationClosedAt,
+                  ),
+                  time: formatHourMinute(challenge.certificationClosedAt),
+                })}
+              </Button>
+            ) : challenge.certifiedByMe ? (
+              <Button variant="ink" size="md" fontSize="16_bold" disabled>
+                <Check size={18} strokeWidth={2.6} /> {t("certified")}
+              </Button>
+            ) : (
+              <Button
+                variant="ink"
+                size="md"
+                fontSize="16_bold"
+                onClick={() =>
+                  requireLogin(() => router.push(`/certify?raceId=${race.id}`))
+                }
+              >
+                <Camera size={18} strokeWidth={2.2} /> {t("certify")}
+              </Button>
+            )}
+          </div>
+        </>
+      )}
 
       <div className="mt-6 flex items-baseline justify-between">
         <h3 className="text-title-bold-18">{t("feedTitle")}</h3>

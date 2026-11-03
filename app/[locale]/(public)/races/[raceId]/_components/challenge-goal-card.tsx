@@ -2,13 +2,11 @@ import { useTranslations } from "next-intl";
 
 import { Card } from "@/components/ui/card";
 import { CHALLENGE_GOAL_STEP, ChallengeSummary } from "@/core/challenge/types";
-import { getCertificationDeadline } from "@/core/race/utils";
 import { useRaceFormatter } from "@/hooks/use-race-formatter";
-import { formatMonthDayWithWeekday } from "@/util/date-util";
+import { formatHourMinute, formatMonthDayWithWeekday } from "@/util/date-util";
 
 interface ChallengeGoalCardProps {
   challenge: ChallengeSummary;
-  startAt: string;
   closed: boolean;
 }
 
@@ -21,12 +19,12 @@ const Figure = ({ label, value }: { label: string; value: string }) => (
 
 export const ChallengeGoalCard = ({
   challenge,
-  startAt,
   closed,
 }: ChallengeGoalCardProps) => {
   const t = useTranslations("ChallengeGoal");
   const { formatMission } = useRaceFormatter();
-  const { certificationCount, goalCount, achievedGoal } = challenge;
+  const { certificationCount, goalCount, achievedGoal, certificationClosedAt } =
+    challenge;
   const mission = formatMission(challenge.missionDistanceKm);
   const remaining = goalCount - certificationCount;
 
@@ -52,9 +50,8 @@ export const ChallengeGoalCard = ({
           </div>
           <p className="mt-3 text-body-regular-12 text-gray-300">
             {t("closedDescription", {
-              date: formatMonthDayWithWeekday(
-                getCertificationDeadline(startAt),
-              ),
+              date: formatMonthDayWithWeekday(certificationClosedAt),
+              time: formatHourMinute(certificationClosedAt),
             })}
           </p>
         </section>

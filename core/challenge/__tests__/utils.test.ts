@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   formatDistanceInput,
   formatDurationInput,
+  isCertificationClosed,
   parseDuration,
 } from "@/core/challenge/utils";
 
@@ -34,5 +35,14 @@ describe("challenge utils", () => {
     expect(parseDuration("00:60:00")).toBeNull();
     expect(parseDuration("00:28:60")).toBeNull();
     expect(parseDuration("28:48")).toBeNull();
+  });
+
+  it("isCertificationClosed 는 서버가 준 마감 일시가 지나야 true 다", () => {
+    const isClosedAt = (now: string) =>
+      isCertificationClosed("2026-11-15T23:59:00", new Date(now));
+
+    expect(isClosedAt("2026-11-15T08:00:00")).toBe(false);
+    expect(isClosedAt("2026-11-15T23:59:00")).toBe(false);
+    expect(isClosedAt("2026-11-16T00:00:00")).toBe(true);
   });
 });
