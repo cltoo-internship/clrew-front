@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { NavBar } from "@/components/layout/nav-bar";
 import { OnboardingProgress } from "@/components/member/onboarding-progress";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
 import { Input } from "@/components/ui/input";
 import { RunningKeywordTypes, RunningPaceTypes } from "@/core/member/enums";
@@ -83,12 +84,14 @@ const OnboardingPage = () => {
 
         {step === 1 ? (
           <>
-            <div className="mt-5 rounded-12 bg-brand-50 px-4 py-3">
-              <p className="text-title-semibold-14">{t("introTitle")}</p>
-              <p className="mt-0.5 text-body-regular-12 text-gray-600">
-                {t("introDescription")}
-              </p>
-            </div>
+            <Card asChild tone="tint" radius="12" padding="sm" className="mt-5">
+              <div>
+                <p className="text-title-semibold-14">{t("introTitle")}</p>
+                <p className="mt-0.5 text-body-regular-12 text-gray-600">
+                  {t("introDescription")}
+                </p>
+              </div>
+            </Card>
             <h2 className="mt-5 text-title-bold-22">{t("keywordTitle")}</h2>
             <p className="mt-1 text-body-regular-14 text-gray-500">
               {t("keywordDescription")}

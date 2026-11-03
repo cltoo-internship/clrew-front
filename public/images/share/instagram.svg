@@ -1,0 +1,15 @@
+<svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Graphic">
+<rect width="56" height="56" rx="28" fill="url(#paint0_linear_0_4)"/>
+<path id="Shape" d="M23 16.25H33C36.7279 16.25 39.75 19.2721 39.75 23V33C39.75 36.7279 36.7279 39.75 33 39.75H23C19.2721 39.75 16.25 36.7279 16.25 33V23C16.25 19.2721 19.2721 16.25 23 16.25Z" stroke-width="2.5" stroke="white"/>
+<path id="Ellipse" d="M32.25 28C32.25 30.3472 30.3472 32.25 28 32.25C25.6528 32.25 23.75 30.3472 23.75 28C23.75 25.6528 25.6528 23.75 28 23.75C30.3472 23.75 32.25 25.6528 32.25 28Z" stroke-width="2.5" stroke="white"/>
+<circle id="Ellipse_2" cx="35.5" cy="20.5" r="1.5" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_4" x1="8" y1="48" x2="48" y2="8" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD94D"/>
+<stop offset="0.5" stop-color="#FA4073"/>
+<stop offset="1" stop-color="#8C40F2"/>
+</linearGradient>
+</defs>
+</svg>

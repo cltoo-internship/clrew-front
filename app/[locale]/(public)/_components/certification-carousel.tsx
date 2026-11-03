@@ -28,7 +28,7 @@ export const CertificationCarousel = () => {
           ? Array.from({ length: 2 }, (_, i) => (
               <Skeleton
                 key={i}
-                className={`${CARD_CLASS_NAME} rounded-16 bg-gray-100`}
+                className={`${CARD_CLASS_NAME} rounded-8 bg-gray-100`}
               />
             ))
           : feed?.certifications.map(certification => (

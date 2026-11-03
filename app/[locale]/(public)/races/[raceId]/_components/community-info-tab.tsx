@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 
 import { PostRow } from "@/components/community/post-row";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
@@ -75,27 +76,29 @@ export const CommunityInfoTab = ({
       )}
 
       {reviewCategory && isRaceEnded(race.startAt) && (
-        <section className="mt-3 rounded-16 bg-gray-950 p-4 text-white">
-          <h3 className="text-title-bold-16">{t("reviewPromptTitle")}</h3>
-          <p className="mt-1 text-body-regular-12 text-gray-400">
-            {t("reviewPromptDescription")}
-          </p>
-          <Button
-            variant="neon"
-            size="sm"
-            fontSize="14_bold"
-            className="mt-3"
-            onClick={() =>
-              requireLogin(() =>
-                router.push(
-                  `/races/${race.id}/posts/new?categoryId=${reviewCategory.id}`,
-                ),
-              )
-            }
-          >
-            {t("writeReview", { category: reviewCategory.name })}
-          </Button>
-        </section>
+        <Card asChild tone="dark" padding="md" className="mt-3">
+          <section>
+            <h3 className="text-title-bold-16">{t("reviewPromptTitle")}</h3>
+            <p className="mt-1 text-body-regular-12 text-gray-400">
+              {t("reviewPromptDescription")}
+            </p>
+            <Button
+              variant="neon"
+              size="sm"
+              fontSize="14_bold"
+              className="mt-3"
+              onClick={() =>
+                requireLogin(() =>
+                  router.push(
+                    `/races/${race.id}/posts/new?categoryId=${reviewCategory.id}`,
+                  ),
+                )
+              }
+            >
+              {t("writeReview", { category: reviewCategory.name })}
+            </Button>
+          </section>
+        </Card>
       )}
 
       <div className="mt-2 divide-y divide-gray-50">

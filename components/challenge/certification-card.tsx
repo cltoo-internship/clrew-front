@@ -282,23 +282,27 @@ export const CertificationCard = ({
     ),
   }[card.template];
 
+  // cqw 는 가장 가까운 "조상" 컨테이너 기준이라, 바깥 div 를 컨테이너로 두고 모서리는 안쪽 div 에 준다.
+  // 피그마 인증카드 모서리는 카드 너비의 약 4.1% 다 (228px 카드 → 9.4px)
   return (
     <div
       className={cn(
-        "relative w-full overflow-hidden rounded-[6.5cqw] [container-type:inline-size]",
+        "relative w-full [container-type:inline-size]",
         CertificationCardRatioTypes[card.ratio].aspectClassName,
         className,
       )}
     >
-      {content}
-      {card.decorations.map((decoration, index) => (
-        <CardDecorationView
-          key={index}
-          decoration={decoration}
-          className="absolute -translate-x-1/2 -translate-y-1/2"
-          style={{ left: `${decoration.x}%`, top: `${decoration.y}%` }}
-        />
-      ))}
+      <div className="absolute inset-0 overflow-hidden rounded-[4.1cqw]">
+        {content}
+        {card.decorations.map((decoration, index) => (
+          <CardDecorationView
+            key={index}
+            decoration={decoration}
+            className="absolute -translate-x-1/2 -translate-y-1/2"
+            style={{ left: `${decoration.x}%`, top: `${decoration.y}%` }}
+          />
+        ))}
+      </div>
     </div>
   );
 };

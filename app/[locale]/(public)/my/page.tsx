@@ -9,6 +9,7 @@ import { RunningCalendar } from "@/app/[locale]/(public)/my/_components/running-
 import { TabBar } from "@/components/layout/tab-bar";
 import { Loading } from "@/components/loading";
 import { Avatar } from "@/components/ui/avatar";
+import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import {
   formatDistance,
@@ -60,14 +61,16 @@ const MyPage = () => {
           </div>
         </section>
 
-        <dl className="mt-4 grid grid-cols-3 rounded-12 bg-gray-25 py-4 text-center">
-          {stats.map(({ label, value }) => (
-            <div key={label}>
-              <dd className="text-title-bold-20 tabular-nums">{value}</dd>
-              <dt className="text-body-regular-12 text-gray-500">{label}</dt>
-            </div>
-          ))}
-        </dl>
+        <Card asChild radius="12" padding="none">
+          <dl className="mt-4 grid grid-cols-3 py-4 text-center">
+            {stats.map(({ label, value }) => (
+              <div key={label}>
+                <dd className="text-title-bold-20 tabular-nums">{value}</dd>
+                <dt className="text-body-regular-12 text-gray-500">{label}</dt>
+              </div>
+            ))}
+          </dl>
+        </Card>
 
         <div className="mt-6">
           <RunningCalendar certifications={certifications} />

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
 import { CheerEmoji, CheerEmojiTypes } from "@/core/challenge/enums";
 import { CertificationReaction } from "@/core/challenge/types";
@@ -52,33 +53,35 @@ export const CheerReactions = ({
         </Chip>
       </div>
       {isPickerOpen && (
-        <div className="mt-2 rounded-12 bg-gray-25 p-3">
-          <p className="text-body-regular-12 text-gray-500">
-            {t("pickerHint")}
-          </p>
-          <div role="group" className="mt-2 grid grid-cols-5 gap-1.5">
-            {CHEER_EMOJIS.map(emoji => {
-              const reaction = findReaction(emoji);
-              return (
-                <Button
-                  key={emoji}
-                  variant="ghost"
-                  size="tile"
-                  aria-pressed={!!reaction?.reactedByMe}
-                  onClick={() => onToggle(emoji)}
-                  className="h-14 tabular-nums aria-pressed:bg-brand-100"
-                >
-                  <span className="text-xl leading-none">
-                    {CheerEmojiTypes[emoji].optionLabel}
-                  </span>
-                  <span className="mt-1 text-caption-semibold-11 text-gray-600">
-                    {reaction?.count ?? 0}
-                  </span>
-                </Button>
-              );
-            })}
+        <Card asChild radius="12" padding="none" className="mt-2 p-3">
+          <div>
+            <p className="text-body-regular-12 text-gray-500">
+              {t("pickerHint")}
+            </p>
+            <div role="group" className="mt-2 grid grid-cols-5 gap-1.5">
+              {CHEER_EMOJIS.map(emoji => {
+                const reaction = findReaction(emoji);
+                return (
+                  <Button
+                    key={emoji}
+                    variant="ghost"
+                    size="tile"
+                    aria-pressed={!!reaction?.reactedByMe}
+                    onClick={() => onToggle(emoji)}
+                    className="h-14 tabular-nums aria-pressed:bg-brand-100"
+                  >
+                    <span className="text-xl leading-none">
+                      {CheerEmojiTypes[emoji].optionLabel}
+                    </span>
+                    <span className="mt-1 text-caption-semibold-11 text-gray-600">
+                      {reaction?.count ?? 0}
+                    </span>
+                  </Button>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        </Card>
       )}
     </div>
   );

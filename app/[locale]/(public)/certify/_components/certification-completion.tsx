@@ -1,12 +1,15 @@
+import { useState } from "react";
+
 import { Check, ChevronRight, Minus } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
 
 import { CertificationCard } from "@/components/challenge/certification-card";
+import { CertificationShareSheet } from "@/components/challenge/certification-share-sheet";
 import { NavBar } from "@/components/layout/nav-bar";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Tag } from "@/components/ui/tag";
 import {
   CertificationCardData,
@@ -18,7 +21,6 @@ import {
   formatPace,
   formatRemainingDistance,
 } from "@/core/challenge/utils";
-import { shareUrl } from "@/util/share-util";
 
 interface CertificationCompletionProps {
   result: CreateCertificationResponse;
@@ -32,12 +34,7 @@ export const CertificationCompletion = ({
   const t = useTranslations("CertificationCompletion");
   const router = useRouter();
   const { distanceKm, durationSeconds, missionDistanceKm } = cardData;
-  const firstRaceId = result.races[0]?.raceId;
-
-  const shareCard = async () => {
-    const url = `${window.location.origin}/races/${firstRaceId}?tab=run`;
-    if ((await shareUrl(url)) === "copied") toast(t("linkCopied"));
-  };
+  const [isShareSheetOpen, setIsShareSheetOpen] = useState(false);
 
   return (
     <>
@@ -85,44 +82,48 @@ export const CertificationCompletion = ({
             </ul>
           </>
         ) : (
-          <section className="mt-5 rounded-16 bg-gray-25 p-5 text-left">
-            <h3 className="text-title-bold-16">{t("shortfallTitle")}</h3>
-            <Tag className="mt-2 bg-red-50 text-red-600">
-              {t("shortfall", {
-                distanceKm: formatRemainingDistance(
-                  distanceKm,
-                  missionDistanceKm,
-                ),
-              })}
-            </Tag>
-            <ul className="mt-3">
-              {result.races.map(race => (
-                <li
-                  key={race.raceId}
-                  className="flex items-center gap-2 rounded-8 bg-white px-3 py-2.5 text-label-medium-14"
-                >
-                  <Minus size={16} className="text-gray-400" /> {race.name}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-3 text-body-regular-12 text-gray-600">
-              {t("shortfallDescription", {
-                distanceKm: formatRemainingDistance(
-                  distanceKm,
-                  missionDistanceKm,
-                ),
-              })}
-            </p>
-            <div className="mt-3 flex items-baseline justify-between rounded-12 bg-brand-500 px-4 py-3 tabular-nums">
-              <span className="text-title-bold-18">
-                {formatDistance(distanceKm)} km
-              </span>
-              <span className="text-body-regular-12">
-                {formatDuration(durationSeconds)} ·{" "}
-                {formatPace(distanceKm, durationSeconds)}/km
-              </span>
-            </div>
-          </section>
+          <Card asChild className="mt-5 text-left">
+            <section>
+              <h3 className="text-title-bold-16">{t("shortfallTitle")}</h3>
+              <Tag className="mt-2 bg-red-50 text-red-600">
+                {t("shortfall", {
+                  distanceKm: formatRemainingDistance(
+                    distanceKm,
+                    missionDistanceKm,
+                  ),
+                })}
+              </Tag>
+              <ul className="mt-3">
+                {result.races.map(race => (
+                  <li
+                    key={race.raceId}
+                    className="flex items-center gap-2 rounded-8 bg-white px-3 py-2.5 text-label-medium-14"
+                  >
+                    <Minus size={16} className="text-gray-400" /> {race.name}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-body-regular-12 text-gray-600">
+                {t("shortfallDescription", {
+                  distanceKm: formatRemainingDistance(
+                    distanceKm,
+                    missionDistanceKm,
+                  ),
+                })}
+              </p>
+              <Card asChild tone="brand" radius="12" padding="sm">
+                <div className="mt-3 flex items-baseline justify-between tabular-nums">
+                  <span className="text-title-bold-18">
+                    {formatDistance(distanceKm)} km
+                  </span>
+                  <span className="text-body-regular-12">
+                    {formatDuration(durationSeconds)} ·{" "}
+                    {formatPace(distanceKm, durationSeconds)}/km
+                  </span>
+                </div>
+              </Card>
+            </section>
+          </Card>
         )}
       </main>
 
@@ -136,7 +137,11 @@ export const CertificationCompletion = ({
             >
               {t("viewHistory")}
             </Button>
-            <Button variant="line" size="lg" onClick={shareCard}>
+            <Button
+              variant="line"
+              size="lg"
+              onClick={() => setIsShareSheetOpen(true)}
+            >
               {t("shareCard")}
             </Button>
           </>
@@ -159,6 +164,11 @@ export const CertificationCompletion = ({
           </>
         )}
       </div>
+      <CertificationShareSheet
+        open={isShareSheetOpen}
+        onOpenChange={setIsShareSheetOpen}
+        certification={cardData}
+      />
     </>
   );
 };

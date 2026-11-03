@@ -8,6 +8,7 @@ export interface EnumEntry {
   textColor?: string;
   tagClassName?: string;
   aspectClassName?: string;
+  icon?: string;
 }
 
 export type EnumObject = Record<string, EnumEntry>;
@@ -179,7 +180,12 @@ export function getTagClassName<E extends EnumObject>(
 export function getUIConfig<E extends EnumObject>(
   obj: E,
   valueOrKey?: string | keyof E,
-): { label: string; bgColor?: string; textColor?: string; tagClassName?: string } | null {
+): {
+  label: string;
+  bgColor?: string;
+  textColor?: string;
+  tagClassName?: string;
+} | null {
   const entry = getEntry(obj, valueOrKey);
   if (!entry) return null;
   const { optionLabel, bgColor, textColor, tagClassName } = entry;

@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 
 import { DdayBadge } from "@/components/race/dday-badge";
+import { Card } from "@/components/ui/card";
 import { RaceDetail } from "@/core/race/types";
 import { isRaceEnded } from "@/core/race/utils";
 import { useRaceFormatter } from "@/hooks/use-race-formatter";
@@ -44,16 +45,18 @@ export const RaceOverview = ({ race, showDetails }: RaceOverviewProps) => {
       </div>
 
       {showDetails && (
-        <dl className="mx-5 mt-4 rounded-12 bg-gray-25 px-4 py-1.5">
-          {rows.map(({ label, value }) => (
-            <div key={label} className="flex gap-4 py-1.5">
-              <dt className="w-14 shrink-0 text-body-regular-12 text-gray-500">
-                {label}
-              </dt>
-              <dd className="text-body-regular-14 tabular-nums">{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <Card asChild radius="12" padding="none">
+          <dl className="mx-5 mt-4 px-4 py-1.5">
+            {rows.map(({ label, value }) => (
+              <div key={label} className="flex gap-4 py-1.5">
+                <dt className="w-14 shrink-0 text-body-regular-12 text-gray-500">
+                  {label}
+                </dt>
+                <dd className="text-body-regular-14 tabular-nums">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Card>
       )}
     </>
   );

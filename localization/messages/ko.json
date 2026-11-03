@@ -354,10 +354,9 @@
     "shortfall": "목표까지 {distanceKm}km",
     "shortfallDescription": "목표까지 {distanceKm}km 남았지만, 오늘의 도전도 소중한 기록이에요. 인증카드는 마이에서 확인할 수 있어요!",
     "viewHistory": "챌린지 인증 내역 보러가기",
-    "shareCard": "인증카드 공유하기 (인스타 · 카톡)",
+    "shareCard": "인증카드 공유하기",
     "viewMy": "마이에서 인증 내역 보기",
-    "confirm": "확인",
-    "linkCopied": "링크를 복사했어요"
+    "confirm": "확인"
   },
   "SignIn": {
     "title": "로그인",
@@ -445,8 +444,7 @@
     "succeeded": "챌린지 성공",
     "shortfall": "거리 미달",
     "immutableNotice": "인증 기록과 인증카드는 수정하거나 삭제할 수 없어요.",
-    "shareCard": "인증카드 공유하기 (인스타 · 카톡)",
-    "linkCopied": "링크를 복사했어요"
+    "shareCard": "인증카드 공유하기"
   },
   "DashboardMenu": {
     "races": "대회"
@@ -523,5 +521,18 @@
     "imageUrl": "대표 이미지 주소",
     "cancel": "취소",
     "save": "저장하기"
+  },
+  "CertificationShareSheet": {
+    "title": "인증카드 공유하기",
+    "description": "오늘의 러닝을 자랑해 보세요!"
+  },
+  "ImageShareSheet": {
+    "KAKAO": "카카오톡",
+    "INSTAGRAM": "인스타그램",
+    "SAVE": "저장하기",
+    "close": "닫기",
+    "saved": "사진을 저장했어요!",
+    "shareUnsupported": "이 브라우저는 바로 공유할 수 없어서 사진으로 저장했어요.",
+    "failed": "이미지를 만들지 못했어요. 다시 시도해 주세요."
   }
 }
