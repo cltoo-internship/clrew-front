@@ -6,15 +6,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 
+import { Wordmark } from "@/components/layout/wordmark";
 import { RequireLogin } from "@/components/member/require-login";
 import { useLoadMyProfile } from "@/hooks/agent-query/use-load-my-profile";
 import { cn, isPathActive } from "@/util/other-utils";
 
 // 관리자 사이드바 메뉴. 도메인이 늘면 여기에 추가한다 (경로는 locale 없이 적는다. middleware 가 붙여준다)
-const MENUS = [
-  { key: "home", href: "/dashboard" },
-  { key: "races", href: "/dashboard/races" },
-] as const;
+const MENUS = [{ key: "races", href: "/dashboard/races" }] as const;
 
 /*
  * 관리자(dashboard) 공통 레이아웃: 좌측 사이드바 + 콘텐츠.
@@ -32,8 +30,8 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
     <RequireLogin role="ADMIN">
       <div className="flex min-h-dvh">
         <aside className="hidden w-60 shrink-0 flex-col border-r border-gray-100 p-4 tablet:flex">
-          <Link href="/" className="mb-6 text-title-bold-18">
-            Admin
+          <Link href="/" className="mb-6 self-start">
+            <Wordmark height={28} />
           </Link>
           <nav className="flex flex-col gap-1">
             {MENUS.map(menu => (
