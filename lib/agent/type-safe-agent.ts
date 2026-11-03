@@ -28,7 +28,11 @@ type RequestBody<
   requestBody: { content: { "application/json": infer B } };
 }
   ? B
-  : never;
+  : paths[T][M] extends {
+        requestBody: { content: { "multipart/form-data": unknown } };
+      }
+    ? FormData
+    : never;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type RequestParams = Record<string, any>;

@@ -1,67 +1,36 @@
 import { ServerPagination } from "@/core/types";
+import { components } from "@/public/generated/types/api";
 
-/*
- * clrew-api module/community/dto 와 1:1. 백엔드를 띄워 bun gen 하면 components["schemas"][...] 별칭으로 바꾼다.
- * 백엔드에 아직 없는 필드: CommunityPostCategory.afterRaceOnly, CommunityPostSearchParams.keyword
- */
-export interface CommunityPostCategory {
-  id: number;
-  name: string;
-  afterRaceOnly: boolean;
-}
+export type CommunityPostCategory =
+  components["schemas"]["CommunityPostCategoryResponse"];
 
-export interface CommunityPostSummary {
-  id: number;
-  communityPostCategoryId: number | null;
-  communityPostCategoryName: string | null;
-  title: string;
-  memberId: number;
-  memberName: string | null;
-  viewCount: number;
-  commentCount: number;
-  createdAt: string;
-}
+export type CommunityPostSummary =
+  components["schemas"]["CommunityPostSummaryResponse"];
 
-// imageUrls 는 후기 참여 인증 사진 (백엔드에 아직 없음)
-export interface CommunityPostDetail extends CommunityPostSummary {
-  communityId: number;
-  content: string;
-  imageUrls: string[];
-  updatedAt: string | null;
-}
+// imageUrls 는 후기 참여 인증 사진
+export type CommunityPostDetail =
+  components["schemas"]["CommunityPostDetailResponse"];
 
-export interface CommunityComment {
-  id: number;
-  memberId: number;
-  memberName: string | null;
-  content: string;
-  createdAt: string;
-}
+export type CommunityComment = components["schemas"]["CommunityCommentResponse"];
 
+// keyword 는 제목 · 말머리 이름 부분 일치
 export interface CommunityPostSearchParams extends Partial<ServerPagination> {
   communityPostCategoryId?: number;
   keyword?: string;
 }
 
 // multipart 로 보낸다. 후기 말머리면 대회 참여 인증 사진이 1~3장 필요하다
-export interface CommunityPostRequest {
-  communityPostCategoryId: number | null;
-  title: string;
-  content: string;
-  images: File[];
-}
+export type CommunityPostRequest =
+  components["schemas"]["CommunityPostRequest"] & { images: File[] };
 
-export interface CommunityCommentRequest {
-  content: string;
-}
+export type CommunityCommentRequest =
+  components["schemas"]["CommunityCommentRequest"];
 
-export interface CreateCommunityPostResponse {
-  communityPostId: number;
-}
+export type CreateCommunityPostResponse =
+  components["schemas"]["CreateCommunityPostResponse"];
 
-export interface CreateCommunityCommentResponse {
-  communityCommentId: number;
-}
+export type CreateCommunityCommentResponse =
+  components["schemas"]["CreateCommunityCommentResponse"];
 
 export const COMMUNITY_POST_TITLE_MAX_LENGTH = 40;
 export const REVIEW_POST_IMAGE_MIN_COUNT = 1;

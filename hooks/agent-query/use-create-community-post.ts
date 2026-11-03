@@ -31,7 +31,7 @@ export function useCreateCommunityPost({
   const t = useTranslations("Validation");
   const router = useRouter();
 
-  // 화면에서는 말머리 · 제목 · 본문 모두 필수다 (백엔드는 말머리 선택)
+  // 말머리 · 제목 · 본문 모두 필수다
   const postSchema = useMemo(
     () =>
       yup.object({
@@ -79,15 +79,15 @@ export function useCreateCommunityPost({
     },
     validationSchema: postSchema,
     validateOnMount: true,
-    onSubmit: async values => {
-      if (!communityId) return;
+    onSubmit: async ({ communityPostCategoryId, title, content, images }) => {
+      if (!communityId || communityPostCategoryId === null) return;
       try {
         const response = await CommunityAgent.createPost(communityId, {
-          ...values,
+          communityPostCategoryId,
+          title,
+          content,
           images:
-            values.communityPostCategoryId === reviewCategoryId
-              ? values.images
-              : [],
+            communityPostCategoryId === reviewCategoryId ? images : [],
         });
 
         if (response.data) {

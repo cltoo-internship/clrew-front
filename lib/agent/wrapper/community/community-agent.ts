@@ -3,43 +3,48 @@ import {
   CommunityPostRequest,
   CommunityPostSearchParams,
 } from "@/core/community/types";
-import { mockApi } from "@/lib/mock/mock-api";
-import { CommunityMock } from "@/lib/mock/mock-community";
+import { typeSafeGet, typeSafePost } from "@/lib/agent/type-safe-agent";
 
-/*
- * 커뮤니티(정보 나눠요) API. clrew-api CommunityPublic/ClientController 와 같은 path 다.
- * 백엔드를 띄워 bun gen 하면 mockApi 를 typeSafeGet/Post 로 바꾼다.
- */
 export const CommunityAgent = {
   getPostCategories: (communityId: number) =>
-    mockApi(
-      "get",
-      "/api/v1/public/communities/{communityId}/post-categories",
-      () => CommunityMock.getPostCategories(communityId),
-    ),
+    typeSafeGet("/api/v1/public/communities/{communityId}/post-categories", {
+      communityId,
+    }),
 
   getPosts: (communityId: number, params: CommunityPostSearchParams) =>
-    mockApi("get", "/api/v1/public/communities/{communityId}/posts", () =>
-      CommunityMock.getPosts(communityId, params),
-    ),
+    typeSafeGet("/api/v1/public/communities/{communityId}/posts", {
+      communityId,
+      ...params,
+    }),
 
   getPost: (communityId: number, postId: number) =>
-    mockApi(
-      "get",
+    typeSafeGet(
       "/api/v1/public/communities/{communityId}/posts/{communityPostId}",
-      () => CommunityMock.getPost(communityId, postId),
+      { communityId, communityPostId: postId },
     ),
 
-  createPost: (communityId: number, body: CommunityPostRequest) =>
-    mockApi("post", "/api/v1/client/communities/{communityId}/posts", () =>
-      CommunityMock.createPost(communityId, body),
-    ),
+  // 글은 JSON 파트(request), 후기 사진은 images 파트로 보낸다
+  createPost: (
+    communityId: number,
+    { images, ...request }: CommunityPostRequest,
+  ) => {
+    const formData = new FormData();
+    formData.append(
+      "request",
+      new Blob([JSON.stringify(request)], { type: "application/json" }),
+    );
+    images.forEach(image => formData.append("images", image));
+    return typeSafePost(
+      "/api/v1/client/communities/{communityId}/posts",
+      formData,
+      { communityId },
+    );
+  },
 
   getComments: (communityId: number, postId: number) =>
-    mockApi(
-      "get",
+    typeSafeGet(
       "/api/v1/public/communities/{communityId}/posts/{communityPostId}/comments",
-      () => CommunityMock.getComments(communityId, postId),
+      { communityId, communityPostId: postId },
     ),
 
   createComment: (
@@ -47,9 +52,9 @@ export const CommunityAgent = {
     postId: number,
     body: CommunityCommentRequest,
   ) =>
-    mockApi(
-      "post",
+    typeSafePost(
       "/api/v1/client/communities/{communityId}/posts/{communityPostId}/comments",
-      () => CommunityMock.createComment(communityId, postId, body),
+      body,
+      { communityId, communityPostId: postId },
     ),
 };
