@@ -36,7 +36,7 @@ export const CheerEmojiTypes = {
   HEART_EYES: { optionLabel: "😍", value: "HEART_EYES" },
   RAISED_HANDS: { optionLabel: "🙌", value: "RAISED_HANDS" },
   RUNNER: { optionLabel: "🏃", value: "RUNNER" },
-  STAR: { optionLabel: "⭐", value: "STAR" },
+  SPORTS_MEDAL: { optionLabel: "🏅", value: "SPORTS_MEDAL" },
 } as const satisfies EnumObject;
 
 export type CheerEmoji = keyof typeof CheerEmojiTypes;
