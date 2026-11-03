@@ -9,13 +9,13 @@ const chipVariants = cva(
   {
     variants: {
       variant: {
-        filled: "bg-gray-50 text-gray-800",
-        outline: "border border-gray-200 bg-white text-gray-800",
+        filled: "border border-gray-200 bg-white text-gray-700",
+        outline: "border border-gray-200 bg-white text-gray-700",
         dark: "border border-gray-700 text-white",
         cheer: "border border-gray-100 bg-white tabular-nums text-gray-700",
       },
       size: {
-        md: "h-9 px-3.5 text-label-medium-14",
+        md: "h-[33px] px-3.5 text-label-semibold-15",
         sm: "h-8 px-3 text-label-semibold-12",
         xs: "h-7 px-2.5 text-label-semibold-13",
       },

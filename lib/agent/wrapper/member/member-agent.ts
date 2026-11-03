@@ -4,7 +4,7 @@ import { typeSafeGet, typeSafePut } from "@/lib/agent/type-safe-agent";
 export const MemberAgent = {
   getMyProfile: () => typeSafeGet("/api/v1/client/members/me"),
 
-  checkNameAvailable: (name: string) =>
+  checkNameAvailability: (name: string) =>
     typeSafeGet("/api/v1/public/members/names/availability", { name }),
 
   saveOnboarding: (body: OnboardingRequest) =>

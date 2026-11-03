@@ -11,7 +11,7 @@ export function useRaceDetail(raceId: number) {
   const fetchRace = useCallback(async () => {
     try {
       setIsLoading(true);
-      const response = await RaceAgent.getRace(raceId);
+      const response = await RaceAgent.getRaceDetail(raceId);
 
       if (response.data) {
         setRace(response.data);

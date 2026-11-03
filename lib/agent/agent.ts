@@ -4,7 +4,8 @@ import { ACCESS_TOKEN_COOKIE_NAME } from "@/constants/auth";
 import { getCookieSafely } from "@/util/cookie-util";
 import { throwErrorIfResIsError } from "@/util/error-utils";
 
-const API_ROOT = process.env.NEXT_PUBLIC_API_URL ?? "";
+// 기본은 같은 origin 의 /api/v1. dev 는 next.config 의 rewrite, 운영은 로드밸런서가 백엔드로 보낸다.
+const API_ROOT = process.env.NEXT_PUBLIC_API_ROOT ?? "";
 
 const getHeaders = (): Record<string, string> => {
   const accessToken = getCookieSafely(ACCESS_TOKEN_COOKIE_NAME);

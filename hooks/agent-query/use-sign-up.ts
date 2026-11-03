@@ -110,7 +110,7 @@ export function useSignUp(redirect: string | null) {
     if (!name) return;
 
     try {
-      const response = await MemberAgent.checkNameAvailable(name);
+      const response = await MemberAgent.checkNameAvailability(name);
 
       if (response.data) {
         changeFormikField(formik, "nameChecked", response.data.available);

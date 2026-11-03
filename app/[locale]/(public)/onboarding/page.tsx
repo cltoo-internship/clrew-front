@@ -7,13 +7,13 @@ import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import { NavBar } from "@/components/layout/nav-bar";
-import { SignupProgress } from "@/components/member/signup-progress";
+import { OnboardingProgress } from "@/components/member/onboarding-progress";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
 import { Input } from "@/components/ui/input";
 import { RunningKeywordTypes, RunningPaceTypes } from "@/core/member/enums";
-import { useRaces } from "@/hooks/agent-query/use-races";
 import { useSaveOnboarding } from "@/hooks/agent-query/use-save-onboarding";
+import { useUpcomingRaces } from "@/hooks/agent-query/use-upcoming-races";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useRequireLoginPage } from "@/hooks/use-require-login-page";
 import { changeFormikField } from "@/util/formik-util";
@@ -27,11 +27,15 @@ const OnboardingPage = () => {
   const t = useTranslations("Onboarding");
   const tEnums = useTranslations("Enums");
   const { isReady } = useRequireLoginPage();
-  const formik = useSaveOnboarding(useSearchParams().get("redirect"));
-  const [step, setStep] = useState<2 | 3>(2);
+  const {
+    formik,
+    leaveOnboardingWithoutSaving,
+    saveOnboardingWithoutRunningPace,
+  } = useSaveOnboarding(useSearchParams().get("redirect"));
+  const [step, setStep] = useState<1 | 2>(1);
   const [raceKeyword, setRaceKeyword] = useState("");
   const debouncedRaceKeyword = useDebouncedValue(raceKeyword.trim());
-  const { races } = useRaces(
+  const { races } = useUpcomingRaces(
     { keyword: debouncedRaceKeyword, size: RACE_SEARCH_SIZE },
     isReady && !!debouncedRaceKeyword,
   );
@@ -47,20 +51,44 @@ const OnboardingPage = () => {
     );
 
   const searchResults = debouncedRaceKeyword
-    ? races.filter(race => !values.interestRaces.some(r => r.id === race.id))
+    ? races.filter(race => !values.bookmarkedRaces.some(r => r.id === race.id))
     : [];
 
   return (
     <>
-      <NavBar onBack={step === 3 ? () => setStep(2) : undefined} />
+      <NavBar
+        onBack={step === 2 ? () => setStep(1) : undefined}
+        right={
+          <Button
+            variant="ghost"
+            size="sm"
+            fontSize={null}
+            disabled={formik.isSubmitting}
+            onClick={
+              step === 1
+                ? leaveOnboardingWithoutSaving
+                : saveOnboardingWithoutRunningPace
+            }
+            className="text-label-semibold-13 text-gray-500"
+          >
+            {t("skip")}
+          </Button>
+        }
+      />
       <form
         onSubmit={formik.handleSubmit}
         className="flex flex-1 flex-col px-5 pb-8"
       >
-        <SignupProgress step={step} />
+        <OnboardingProgress step={step} />
 
-        {step === 2 ? (
+        {step === 1 ? (
           <>
+            <div className="mt-5 rounded-12 bg-brand-50 px-4 py-3">
+              <p className="text-title-semibold-14">{t("introTitle")}</p>
+              <p className="mt-0.5 text-body-regular-12 text-gray-600">
+                {t("introDescription")}
+              </p>
+            </div>
             <h2 className="mt-5 text-title-bold-22">{t("keywordTitle")}</h2>
             <p className="mt-1 text-body-regular-14 text-gray-500">
               {t("keywordDescription")}
@@ -89,7 +117,8 @@ const OnboardingPage = () => {
               variant="ink"
               size="lg"
               className="mt-8"
-              onClick={() => setStep(3)}
+              disabled={values.interestKeywords.length === 0}
+              onClick={() => setStep(2)}
             >
               {t("next")}
             </Button>
@@ -153,8 +182,8 @@ const OnboardingPage = () => {
                       size="row"
                       fontSize={null}
                       onClick={() => {
-                        changeFormikField(formik, "interestRaces", [
-                          ...values.interestRaces,
+                        changeFormikField(formik, "bookmarkedRaces", [
+                          ...values.bookmarkedRaces,
                           { id: race.id, name: race.name },
                         ]);
                         setRaceKeyword("");
@@ -168,7 +197,7 @@ const OnboardingPage = () => {
               </ul>
             )}
             <div className="mt-3 flex flex-wrap gap-2">
-              {values.interestRaces.map(race => (
+              {values.bookmarkedRaces.map(race => (
                 <span
                   key={race.id}
                   className="flex h-9 items-center gap-1 rounded-full border border-brand-500 bg-brand-50 pl-3.5 pr-2 text-label-semibold-13"
@@ -181,8 +210,8 @@ const OnboardingPage = () => {
                     onClick={() =>
                       changeFormikField(
                         formik,
-                        "interestRaces",
-                        values.interestRaces.filter(r => r.id !== race.id),
+                        "bookmarkedRaces",
+                        values.bookmarkedRaces.filter(r => r.id !== race.id),
                       )
                     }
                     className="size-6"
@@ -198,7 +227,7 @@ const OnboardingPage = () => {
               variant="neon"
               size="lg"
               className="mt-8"
-              disabled={formik.isSubmitting}
+              disabled={!values.runningPace || formik.isSubmitting}
             >
               {t("submit")}
             </Button>

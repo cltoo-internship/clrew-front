@@ -1,16 +1,32 @@
 import { RaceSearchParams } from "@/core/race/types";
-import { typeSafeGet, typeSafePost } from "@/lib/agent/type-safe-agent";
+import {
+  typeSafeDelete,
+  typeSafeGet,
+  typeSafePost,
+} from "@/lib/agent/type-safe-agent";
 
 export const RaceAgent = {
-  getRaces: (params: RaceSearchParams) =>
+  getUpcomingRaces: (params: RaceSearchParams) =>
     typeSafeGet("/api/v1/public/races", params),
 
-  getRace: (raceId: number) =>
+  getRaceDetail: (raceId: number) =>
     typeSafeGet("/api/v1/public/races/{raceId}", { raceId }),
 
-  getMyRaceInterests: () =>
-    typeSafeGet("/api/v1/client/members/me/race-interests"),
+  getMyBookmarkedRaces: () =>
+    typeSafeGet("/api/v1/client/members/me/race-bookmarks"),
+
+  bookmarkRace: (raceId: number) =>
+    typeSafePost(
+      "/api/v1/client/members/me/race-bookmarks/{raceId}",
+      undefined,
+      { raceId },
+    ),
+
+  unbookmarkRace: (raceId: number) =>
+    typeSafeDelete("/api/v1/client/members/me/race-bookmarks/{raceId}", {
+      raceId,
+    }),
 
   // 관리자: 외부 출처(cltoo)에서 대회 목록을 받아 저장한다
-  fetchRaces: () => typeSafePost("/api/v1/admin/races/fetch", undefined),
+  fetchAndSaveRaces: () => typeSafePost("/api/v1/admin/races/fetch", undefined),
 };

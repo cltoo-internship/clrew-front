@@ -15,7 +15,7 @@ export function useCommunityPostDetail(
     async (id: number) => {
       try {
         setIsLoading(true);
-        const response = await CommunityAgent.getPost(id, postId);
+        const response = await CommunityAgent.getPostDetail(id, postId);
 
         if (response.data) {
           setPost(response.data);

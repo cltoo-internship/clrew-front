@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { CategoryTag } from "@/components/community/category-tag";
 import { BottomActionBar } from "@/components/layout/bottom-action-bar";
 import { NavBar } from "@/components/layout/nav-bar";
+import { ShareCurrentPageButton } from "@/components/layout/share-current-page-button";
 import { Loading } from "@/components/loading";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,7 @@ import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
 import { useRaceDetail } from "@/hooks/agent-query/use-race-detail";
 import { useRelativeTimeFormatter } from "@/hooks/use-relative-time-formatter";
 import { useRequireLogin } from "@/hooks/use-require-login";
+import { formatDateTimeCompact } from "@/util/date-util";
 import { changeFormikField } from "@/util/formik-util";
 
 const CommunityPostPage = ({
@@ -55,21 +57,24 @@ const CommunityPostPage = ({
 
   return (
     <>
-      <NavBar title={t("title")} />
+      <NavBar
+        title={t("title")}
+        right={<ShareCurrentPageButton title={post.title} />}
+      />
       <main className="flex-1">
         <article className="px-5 pt-2">
           <CategoryTag name={post.communityPostCategoryName} />
-          <h2 className="mb-2.5 mt-2 text-title-bold-20">{post.title}</h2>
-          <div className="flex items-center gap-2">
+          <div className="mt-2.5 flex items-center gap-2">
             <Avatar name={post.memberName} />
             <span className="text-title-semibold-14">{post.memberName}</span>
             <span className="text-body-regular-12 tabular-nums text-gray-500">
               {t("meta", {
-                time: formatRelativeTime(post.createdAt),
+                time: formatDateTimeCompact(post.createdAt),
                 viewCount: post.viewCount,
               })}
             </span>
           </div>
+          <h2 className="mt-2.5 text-title-bold-20">{post.title}</h2>
           <p className="mt-4 whitespace-pre-line text-body-regular-16">
             {post.content}
           </p>

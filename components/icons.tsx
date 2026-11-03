@@ -14,32 +14,6 @@ const stadiumPath = (cx: number, cy: number, length: number, r: number) =>
 const TRACK_RING_RADII = [28, 24, 20, 16];
 
 export const Icons = {
-  logo: ({ size = 20, className, ...props }: IconProps) => (
-    <svg
-      width={size * 1.6}
-      height={size}
-      viewBox="0 0 32 20"
-      aria-hidden="true"
-      className={cn("shrink-0", className)}
-      {...props}
-    >
-      <path
-        d={stadiumPath(16, 10, 14, 7.5)}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3"
-      />
-      <path
-        d={stadiumPath(16, 10, 14, 7.5)}
-        pathLength={100}
-        fill="none"
-        className="stroke-brand-500"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeDasharray="0 62 30 100"
-      />
-    </svg>
-  ),
   // 인증카드 트랙. progress(0~1) 만큼 바깥 레인을 accent 색으로 칠한다
   track: ({
     progress,

@@ -11,7 +11,7 @@ export const inputVariants = cva(
     variants: {
       variant: {
         outline:
-          "rounded-12 border border-gray-300 px-4 py-3 text-body-regular-16 focus:ring-2 focus:ring-blue-400 disabled:bg-gray-100 aria-[invalid=true]:border-red-400",
+          "h-[50px] rounded-8 border border-[#cbd2d9] bg-white px-4 text-body-regular-15 text-gray-900 placeholder:text-gray-300 focus:border-gray-950 disabled:bg-gray-25 disabled:text-gray-400 aria-[invalid=true]:border-red-400",
         filled:
           "h-12 rounded-8 bg-gray-25 px-3.5 text-body-regular-15 placeholder:text-gray-400 focus:ring-2 focus:ring-gray-950 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-400",
       },
@@ -56,8 +56,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className={cn("w-full", containerClassName)}>
         {label && (
-          <label htmlFor={inputId} className="mb-1 block">
-            <Text size="14_medium_150%" className="text-gray-700">
+          <label htmlFor={inputId} className="mb-2 block">
+            <Text size="14_medium_150%" className="text-gray-900">
               {label}
               {requiredTag && <span className="ml-0.5 text-red-500">*</span>}
             </Text>

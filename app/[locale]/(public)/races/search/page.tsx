@@ -11,7 +11,7 @@ import { RaceRow } from "@/components/race/race-row";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
-import { useRaces } from "@/hooks/agent-query/use-races";
+import { useUpcomingRaces } from "@/hooks/agent-query/use-upcoming-races";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 
 const RaceSearchPage = () => {
@@ -19,7 +19,7 @@ const RaceSearchPage = () => {
   const tCommon = useTranslations("Common");
   const [keyword, setKeyword] = useState("");
   const debouncedKeyword = useDebouncedValue(keyword.trim());
-  const { races, isLoading } = useRaces({
+  const { races, totalRaceCount, isLoading } = useUpcomingRaces({
     keyword: debouncedKeyword || undefined,
   });
 
@@ -57,7 +57,7 @@ const RaceSearchPage = () => {
           <p className="mb-2.5 text-body-regular-12 tabular-nums text-gray-500">
             {t("resultCount", {
               keyword: debouncedKeyword,
-              count: races.length,
+              count: totalRaceCount,
             })}
           </p>
         )}

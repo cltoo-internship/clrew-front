@@ -8,13 +8,13 @@ import { RaceRow } from "@/components/race/race-row";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useRaces } from "@/hooks/agent-query/use-races";
+import { useUpcomingRaces } from "@/hooks/agent-query/use-upcoming-races";
 
 const HOME_RACE_COUNT = 3;
 
 export const RaceListSection = () => {
   const t = useTranslations("RaceList");
-  const { races, isLoading } = useRaces({ size: HOME_RACE_COUNT });
+  const { races, isLoading } = useUpcomingRaces({ size: HOME_RACE_COUNT });
 
   return (
     <section className="px-5 pt-7">

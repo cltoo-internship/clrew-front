@@ -31,7 +31,7 @@ export const UnderlineTabs = <T extends string>({
     <div
       role="tablist"
       onKeyDown={moveFocus}
-      className={cn("flex border-b border-gray-100 bg-white px-5", className)}
+      className={cn("flex bg-white px-5", className)}
     >
       {tabs.map(tab => {
         const selected = tab.value === value;
@@ -45,9 +45,8 @@ export const UnderlineTabs = <T extends string>({
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(tab.value)}
             className={cn(
-              "relative flex h-11 flex-1 items-center justify-center whitespace-nowrap text-label-semibold-15 text-gray-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-              selected &&
-                "text-gray-950 after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-gray-950",
+              "flex h-12 flex-1 items-center justify-center whitespace-nowrap border-b-2 border-[#e5e5e5] text-title-semibold-17 text-[#c2c2c2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+              selected && "border-[#111] text-[#111]",
             )}
           >
             {tab.label}

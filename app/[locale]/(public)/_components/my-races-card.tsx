@@ -22,13 +22,13 @@ const CertifyButton = () => {
 export const MyRacesCard = ({ memberName }: { memberName: string }) => {
   const t = useTranslations("MyRaces");
   const { formatDday } = useRaceFormatter();
-  const { challengeRaces, interestRaces, isLoading } = useMyRaces();
+  const { challengeRaces, bookmarkedRaces, isLoading } = useMyRaces();
 
   if (isLoading) {
     return <Skeleton className="h-64 rounded-16 bg-gray-100" />;
   }
 
-  if (challengeRaces.length === 0 && interestRaces.length === 0) {
+  if (challengeRaces.length === 0 && bookmarkedRaces.length === 0) {
     return (
       <section className="rounded-16 bg-gray-950 p-5 text-white">
         <h2 className="text-title-bold-16">
@@ -75,14 +75,14 @@ export const MyRacesCard = ({ memberName }: { memberName: string }) => {
         </>
       )}
 
-      {interestRaces.length > 0 && (
+      {bookmarkedRaces.length > 0 && (
         <>
           {challengeRaces.length > 0 && (
             <div className="my-4 h-px bg-[rgba(255,255,255,0.12)]" />
           )}
-          <h2 className="text-title-bold-16">{t("interestTitle")}</h2>
+          <h2 className="text-title-bold-16">{t("bookmarkedTitle")}</h2>
           <ul className="mt-2">
-            {interestRaces.map(race => (
+            {bookmarkedRaces.map(race => (
               <li key={race.raceId} className="flex items-center gap-3 py-2">
                 {isRaceEnded(race.startAt) ? (
                   <span className="w-9 shrink-0">

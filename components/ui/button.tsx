@@ -17,7 +17,7 @@ const buttonVariants = cva(
         primary: "bg-blue-600 text-white hover:bg-blue-700",
         "primary-outline":
           "border border-solid border-blue-600 text-blue-600 hover:bg-blue-50",
-        black: "bg-black text-white hover:bg-gray-600",
+        black: "bg-gray-950 text-white hover:bg-gray-800",
         outline:
           "border border-black text-black hover:border-gray-600 hover:text-gray-600",
         gray: "border border-gray-300 text-gray-400",
@@ -33,9 +33,9 @@ const buttonVariants = cva(
       },
       size: {
         default: "px-10 py-5",
-        lg: "h-14 w-full rounded-8 px-4",
-        md: "h-12 w-full rounded-8 px-4",
-        sm: "h-9 rounded-full px-3.5",
+        lg: "h-14 w-full rounded-6 px-4",
+        md: "h-12 w-full rounded-6 px-4",
+        sm: "h-8 rounded-6 px-3",
         row: "h-12 w-full justify-start rounded-none text-left",
         tile: "flex-col gap-1 rounded-8",
         icon: "size-11 rounded-full",

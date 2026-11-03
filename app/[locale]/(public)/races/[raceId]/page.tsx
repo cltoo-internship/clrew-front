@@ -6,9 +6,10 @@ import { useTranslations } from "next-intl";
 
 import { ChallengeRunTab } from "@/app/[locale]/(public)/races/[raceId]/_components/challenge-run-tab";
 import { CommunityInfoTab } from "@/app/[locale]/(public)/races/[raceId]/_components/community-info-tab";
-import { RaceMoreMenu } from "@/app/[locale]/(public)/races/[raceId]/_components/race-more-menu";
+import { RaceDetailActions } from "@/app/[locale]/(public)/races/[raceId]/_components/race-detail-actions";
 import { RaceOverview } from "@/app/[locale]/(public)/races/[raceId]/_components/race-overview";
 import { NavBar } from "@/components/layout/nav-bar";
+import { ShareCurrentPageButton } from "@/components/layout/share-current-page-button";
 import { TabBar } from "@/components/layout/tab-bar";
 import { Loading } from "@/components/loading";
 import { Button } from "@/components/ui/button";
@@ -62,10 +63,11 @@ const RaceDetailPage = ({ params }: { params: { raceId: string } }) => {
     <>
       <NavBar
         title={t("title")}
-        right={<RaceMoreMenu race={race} />}
+        right={<ShareCurrentPageButton title={race.name} />}
       />
       <main className="flex-1">
         <RaceOverview race={race} showDetails={tab === "info" && !ended} />
+        {tab === "info" && <RaceDetailActions race={race} />}
 
         <UnderlineTabs
           tabs={tabs}

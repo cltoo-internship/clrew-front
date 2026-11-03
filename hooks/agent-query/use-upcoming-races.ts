@@ -6,17 +6,18 @@ import { handleApiErrorToast } from "@/util/error-utils";
 
 const RACE_PAGE_SIZE = 50;
 
-export function useRaces(
+export function useUpcomingRaces(
   { keyword, size = RACE_PAGE_SIZE }: RaceSearchParams,
   enabled = true,
 ) {
   const [races, setRaces] = useState<RaceSummary[]>([]);
+  const [totalRaceCount, setTotalRaceCount] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
 
-  const fetchRaces = useCallback(async () => {
+  const loadUpcomingRaces = useCallback(async () => {
     try {
       setIsLoading(true);
-      const response = await RaceAgent.getRaces({
+      const response = await RaceAgent.getUpcomingRaces({
         keyword,
         page: 0,
         size,
@@ -24,6 +25,7 @@ export function useRaces(
 
       if (response.data) {
         setRaces(response.data.content);
+        setTotalRaceCount(response.data.totalElements ?? 0);
       }
 
       if (response.error) {
@@ -37,8 +39,8 @@ export function useRaces(
   }, [keyword, size]);
 
   useEffect(() => {
-    if (enabled) fetchRaces();
-  }, [enabled, fetchRaces]);
+    if (enabled) loadUpcomingRaces();
+  }, [enabled, loadUpcomingRaces]);
 
-  return { races, isLoading };
+  return { races, totalRaceCount, isLoading };
 }

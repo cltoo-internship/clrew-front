@@ -20,7 +20,7 @@ export function useCommunityPosts(
   const fetchPosts = useCallback(async () => {
     try {
       setIsLoading(true);
-      const response = await CommunityAgent.getPosts(communityId, {
+      const response = await CommunityAgent.searchPosts(communityId, {
         communityPostCategoryId,
         keyword,
         page: 0,

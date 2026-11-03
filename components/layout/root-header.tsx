@@ -16,7 +16,15 @@ export const RootHeader = () => {
 
   return (
     <header className="flex min-h-14 items-center justify-between py-1.5 pl-5 pr-3">
-      <Wordmark />
+      <Button
+        variant="ghost"
+        size="sm"
+        fontSize={null}
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        className="-ml-3.5"
+      >
+        <Wordmark />
+      </Button>
       {isLoaded && !myProfile && (
         <Button asChild variant="line" size="sm" fontSize="14_bold">
           <Link href="/signin">{tCommon("login")}</Link>

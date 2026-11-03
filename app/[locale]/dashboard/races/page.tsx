@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { RegistrationStatusTag } from "@/components/race/registration-status-tag";
 import { Text } from "@/components/ui/textual";
-import { useRaces } from "@/hooks/agent-query/use-races";
+import { useUpcomingRaces } from "@/hooks/agent-query/use-upcoming-races";
 import { useRaceFormatter } from "@/hooks/use-race-formatter";
 import { formatMonthDayWithWeekday } from "@/util/date-util";
 
@@ -14,7 +14,7 @@ const COLUMNS = ["race", "schedule", "location", "registration"] as const;
 const DashboardRacesPage = () => {
   const t = useTranslations("DashboardRaces");
   const { formatDday } = useRaceFormatter();
-  const { races, isLoading } = useRaces({});
+  const { races, isLoading } = useUpcomingRaces({});
 
   return (
     <div className="flex flex-col gap-4">
@@ -46,9 +46,7 @@ const DashboardRacesPage = () => {
                 {formatMonthDayWithWeekday(race.startAt)} ·{" "}
                 {formatDday(race.startAt)}
               </td>
-              <td className="px-3 py-2.5 text-gray-700">
-                {race.location}
-              </td>
+              <td className="px-3 py-2.5 text-gray-700">{race.location}</td>
               <td className="px-3 py-2.5">
                 <RegistrationStatusTag status={race.registrationStatus} />
               </td>

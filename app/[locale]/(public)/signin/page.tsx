@@ -20,7 +20,7 @@ const SignInPage = () => {
     <>
       <NavBar title={t("title")} />
       <main className="flex-1 px-5 pt-3">
-        <Wordmark />
+        <Wordmark height={40} />
         <h2 className="mb-2 mt-4 text-title-bold-22">
           {t.rich("headline", { br: () => <br /> })}
         </h2>
@@ -53,7 +53,11 @@ const SignInPage = () => {
             type="submit"
             variant="ink"
             size="lg"
-            disabled={formik.isSubmitting}
+            disabled={
+              !formik.values.email.trim() ||
+              !formik.values.password ||
+              formik.isSubmitting
+            }
           >
             {t("submit")}
           </Button>

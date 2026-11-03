@@ -11,13 +11,13 @@ export const CommunityAgent = {
       communityId,
     }),
 
-  getPosts: (communityId: number, params: CommunityPostSearchParams) =>
+  searchPosts: (communityId: number, params: CommunityPostSearchParams) =>
     typeSafeGet("/api/v1/public/communities/{communityId}/posts", {
       communityId,
       ...params,
     }),
 
-  getPost: (communityId: number, postId: number) =>
+  getPostDetail: (communityId: number, postId: number) =>
     typeSafeGet(
       "/api/v1/public/communities/{communityId}/posts/{communityPostId}",
       { communityId, communityPostId: postId },

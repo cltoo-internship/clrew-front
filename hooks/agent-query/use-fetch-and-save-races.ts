@@ -7,16 +7,16 @@ import { RaceAgent } from "@/lib/agent/wrapper/race/race-agent";
 import { handleApiErrorToast } from "@/util/error-utils";
 
 // 관리자 대회 가져오기. 진행 중에는 다시 요청하지 않는다 (백엔드도 겹치는 요청은 409 로 막는다)
-export function useFetchRaces() {
+export function useFetchAndSaveRaces() {
   const [isFetching, setIsFetching] = useState(false);
   const [result, setResult] = useState<RaceFetchResponse | null>(null);
 
-  const fetchRaces = async () => {
+  const fetchAndSaveRaces = async () => {
     if (isFetching) return;
 
     try {
       setIsFetching(true);
-      const response = await RaceAgent.fetchRaces();
+      const response = await RaceAgent.fetchAndSaveRaces();
 
       if (response.data) {
         setResult(response.data);
@@ -33,5 +33,5 @@ export function useFetchRaces() {
     }
   };
 
-  return { isFetching, result, fetchRaces };
+  return { isFetching, result, fetchAndSaveRaces };
 }

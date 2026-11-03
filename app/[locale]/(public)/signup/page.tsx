@@ -4,7 +4,6 @@ import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import { NavBar } from "@/components/layout/nav-bar";
-import { SignupProgress } from "@/components/member/signup-progress";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -27,8 +26,7 @@ const SignUpPage = () => {
         onSubmit={formik.handleSubmit}
         className="grid flex-1 content-start gap-4 px-5 pb-8"
       >
-        <SignupProgress step={1} />
-        <h2 className="text-title-bold-22">{t("headline")}</h2>
+        <h2 className="pt-2 text-title-bold-22">{t("headline")}</h2>
         <Input
           id="email"
           label={t("email")}
@@ -79,7 +77,7 @@ const SignUpPage = () => {
               fontSize="14_bold"
               disabled={!formik.values.name.trim() || formik.values.nameChecked}
               onClick={checkName}
-              className="h-12 rounded-12 px-4 py-0"
+              className="h-[50px] rounded-8 px-4 py-0"
             >
               {t(formik.values.nameChecked ? "nameChecked" : "checkName")}
             </Button>
@@ -106,7 +104,7 @@ const SignUpPage = () => {
           size="lg"
           disabled={!formik.isValid || !formik.dirty || formik.isSubmitting}
         >
-          {t("next")}
+          {t("submit")}
         </Button>
       </form>
     </>
