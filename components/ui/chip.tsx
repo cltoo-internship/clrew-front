@@ -13,6 +13,7 @@ const chipVariants = cva(
         outline: "border border-gray-200 bg-white text-gray-700",
         dark: "border border-gray-700 text-white",
         cheer: "border border-gray-100 bg-white tabular-nums text-gray-700",
+        soft: "rounded-16 bg-gray-25 text-gray-600",
       },
       size: {
         md: "h-[33px] px-3.5 text-label-semibold-15",
@@ -28,6 +29,15 @@ const chipVariants = cva(
         variant: "dark",
         selected: true,
         className: "border-white bg-white text-gray-950",
+      },
+      {
+        variant: "soft",
+        className: "text-label-medium-14",
+      },
+      {
+        variant: "soft",
+        selected: true,
+        className: "bg-gray-950 font-bold text-white",
       },
       {
         variant: "cheer",

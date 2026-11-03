@@ -14,5 +14,18 @@ export interface RaceSearchParams extends Partial<ServerPagination> {
 export type MyBookmarkedRace =
   components["schemas"]["MyBookmarkedRaceResponse"];
 
+export type RaceUpdateRequest = components["schemas"]["RaceUpdateRequest"];
+
+// 관리자 대회 수정 폼. input 값이라 모두 문자열이고 빈 문자열은 "없음"이다
+export interface RaceUpdateFormValues {
+  name: string;
+  location: string;
+  startAt: string;
+  imageUrl: string;
+  registrationStartDate: string;
+  registrationEndDate: string;
+  registrationUrl: string;
+}
+
 // 관리자 대회 가져오기(POST /api/v1/admin/races/fetch) 결과. failedCount 는 저장에 실패한 대회 수
 export type RaceFetchResponse = components["schemas"]["RaceFetchResponse"];

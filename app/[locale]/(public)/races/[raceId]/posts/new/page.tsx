@@ -37,7 +37,7 @@ const PhotoThumb = ({
   const t = useTranslations("PostNew");
   const url = useObjectUrl(file);
   return (
-    <div className="relative size-20 overflow-hidden rounded-8 bg-gray-100">
+    <div className="relative size-[84px] overflow-hidden rounded-12 bg-gray-100">
       {url && <img src={url} alt="" className="size-full object-cover" />}
       <Button
         variant="ink"
@@ -51,6 +51,9 @@ const PhotoThumb = ({
     </div>
   );
 };
+
+const LABEL_CLASS_NAME =
+  "mb-4 block text-[14px] font-bold leading-normal text-gray-700";
 
 const CommunityPostNewPage = ({ params }: { params: { raceId: string } }) => {
   const t = useTranslations("PostNew");
@@ -87,16 +90,15 @@ const CommunityPostNewPage = ({ params }: { params: { raceId: string } }) => {
       <form
         id="post-form"
         onSubmit={formik.handleSubmit}
-        className="grid flex-1 content-start gap-6 px-5 pb-5 pt-3"
+        className="grid flex-1 content-start gap-4 px-5 pb-6 pt-4"
       >
         <fieldset>
-          <legend className="mb-2 text-title-semibold-14">
-            {t("category")}
-          </legend>
-          <div className="flex flex-wrap gap-1.5">
+          <legend className={LABEL_CLASS_NAME}>{t("category")}</legend>
+          <div className="flex flex-wrap gap-2">
             {categories.map(category => (
               <Chip
                 key={category.id}
+                variant="soft"
                 disabled={category.afterRaceOnly && !reviewOpen}
                 selected={values.communityPostCategoryId === category.id}
                 onClick={() =>
@@ -111,12 +113,15 @@ const CommunityPostNewPage = ({ params }: { params: { raceId: string } }) => {
               </Chip>
             ))}
           </div>
+          {reviewCategory && !reviewOpen && (
+            <p className="mt-2 text-body-regular-12 text-gray-500">
+              {t("reviewLockedHint")}
+            </p>
+          )}
         </fieldset>
 
         <label>
-          <span className="mb-2 block text-title-semibold-14">
-            {t("titleLabel")}
-          </span>
+          <span className={LABEL_CLASS_NAME}>{t("titleLabel")}</span>
           <Input
             variant="filled"
             name="title"
@@ -134,21 +139,20 @@ const CommunityPostNewPage = ({ params }: { params: { raceId: string } }) => {
         </label>
 
         <label>
-          <span className="mb-2 block text-title-semibold-14">
-            {t("contentLabel")}
-          </span>
+          <span className={LABEL_CLASS_NAME}>{t("contentLabel")}</span>
           <Textarea
             name="content"
             value={values.content}
             onChange={e => changeFormikField(formik, "content", e.target.value)}
             maxLength={COMMUNITY_POST_CONTENT_MAX_LENGTH}
             placeholder={t("contentPlaceholder")}
+            className="min-h-[140px]"
           />
         </label>
 
         {isReview && (
           <section>
-            <h3 className="mb-2 text-title-semibold-14">
+            <h3 className={LABEL_CLASS_NAME}>
               {t("photosLabel", {
                 min: REVIEW_POST_IMAGE_MIN_COUNT,
                 max: REVIEW_POST_IMAGE_MAX_COUNT,
@@ -168,28 +172,35 @@ const CommunityPostNewPage = ({ params }: { params: { raceId: string } }) => {
                   }
                 />
               ))}
-              {values.images.length < REVIEW_POST_IMAGE_MAX_COUNT && (
-                <ImagePicker
-                  aria-label={t("addPhoto")}
-                  onSelect={file =>
-                    changeFormikField(formik, "images", [
-                      ...values.images,
-                      file,
-                    ])
-                  }
-                  className="grid size-20 place-items-center rounded-8 border border-dashed border-gray-300 text-gray-400"
-                >
-                  <Plus size={22} />
-                </ImagePicker>
+              {Array.from(
+                {
+                  length: REVIEW_POST_IMAGE_MAX_COUNT - values.images.length,
+                },
+                (_, slot) => (
+                  <ImagePicker
+                    key={slot}
+                    aria-label={t("addPhoto")}
+                    onSelect={file =>
+                      changeFormikField(formik, "images", [
+                        ...values.images,
+                        file,
+                      ])
+                    }
+                    className="grid size-[84px] place-items-center rounded-12 border border-dashed border-gray-300 bg-gray-25 text-gray-400"
+                  >
+                    <Plus size={22} strokeWidth={1.5} />
+                  </ImagePicker>
+                ),
               )}
             </div>
-            <p className="mt-2 text-body-regular-12 text-gray-500">
+            <p className="mt-4 text-body-regular-12 text-gray-500">
               {t("photosHint")}
             </p>
+            <Notice icon={Info} className="mt-4 p-3">
+              {t("privacyNotice")}
+            </Notice>
           </section>
         )}
-
-        <Notice icon={Info}>{t("privacyNotice")}</Notice>
       </form>
 
       <BottomActionBar>
@@ -198,6 +209,7 @@ const CommunityPostNewPage = ({ params }: { params: { raceId: string } }) => {
           form="post-form"
           variant="ink"
           size="lg"
+          className="h-[52px] rounded-12 disabled:bg-gray-100 disabled:text-white"
           disabled={!formik.isValid || formik.isSubmitting}
         >
           {t("submit")}

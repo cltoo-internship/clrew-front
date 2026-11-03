@@ -1,4 +1,8 @@
-import { RaceDetail } from "@/core/race/types";
+import {
+  RaceDetail,
+  RaceUpdateFormValues,
+  RaceUpdateRequest,
+} from "@/core/race/types";
 import { addDays, getSafeDayDifference } from "@/util/date-util";
 
 export const getDaysUntilRace = (startAt: string, today: Date = new Date()) =>
@@ -25,3 +29,30 @@ export const isRegistrationOpen = (
 ) =>
   race.registrationStatus === "OPEN" ||
   race.registrationStatus === "CLOSING_SOON";
+
+// "2026-11-15T08:00:00" → datetime-local 입력값 "2026-11-15T08:00"
+export const toRaceUpdateFormValues = (
+  race: RaceDetail,
+): RaceUpdateFormValues => ({
+  name: race.name,
+  location: race.location,
+  startAt: race.startAt.slice(0, 16),
+  imageUrl: race.imageUrl ?? "",
+  registrationStartDate: race.registrationStartDate ?? "",
+  registrationEndDate: race.registrationEndDate ?? "",
+  registrationUrl: race.registrationUrl ?? "",
+});
+
+const toNullableString = (value: string) => value.trim() || undefined;
+
+export const toRaceUpdateRequest = (
+  values: RaceUpdateFormValues,
+): RaceUpdateRequest => ({
+  name: values.name.trim(),
+  location: values.location.trim(),
+  startAt: values.startAt,
+  imageUrl: toNullableString(values.imageUrl),
+  registrationStartDate: toNullableString(values.registrationStartDate),
+  registrationEndDate: toNullableString(values.registrationEndDate),
+  registrationUrl: toNullableString(values.registrationUrl),
+});
