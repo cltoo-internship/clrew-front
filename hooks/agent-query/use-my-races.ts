@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
 
 import { MyChallengeRace } from "@/core/challenge/types";
-import { MyInterestRace } from "@/core/race/types";
+import { MyRaceInterest } from "@/core/race/types";
 import { ChallengeAgent } from "@/lib/agent/wrapper/challenge/challenge-agent";
 import { RaceAgent } from "@/lib/agent/wrapper/race/race-agent";
 import { handleApiErrorToast } from "@/util/error-utils";
 
 export function useMyRaces() {
   const [challengeRaces, setChallengeRaces] = useState<MyChallengeRace[]>([]);
-  const [interestRaces, setInterestRaces] = useState<MyInterestRace[]>([]);
+  const [interestRaces, setInterestRaces] = useState<MyRaceInterest[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   const fetchMyRaces = useCallback(async () => {
@@ -16,7 +16,7 @@ export function useMyRaces() {
       setIsLoading(true);
       const [challengeResponse, interestResponse] = await Promise.all([
         ChallengeAgent.getMyChallengeRaces(),
-        RaceAgent.getMyInterestRaces(),
+        RaceAgent.getMyRaceInterests(),
       ]);
 
       if (challengeResponse.data) {

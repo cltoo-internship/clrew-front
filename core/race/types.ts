@@ -10,12 +10,8 @@ export interface RaceSearchParams extends Partial<ServerPagination> {
   keyword?: string;
 }
 
-// 종료된 대회도 포함한다
-export interface MyInterestRace {
-  raceId: number;
-  name: string;
-  startAt: string;
-}
+// 종료된 대회도 포함하고 뒤에 둔다
+export type MyRaceInterest = components["schemas"]["MyRaceInterestResponse"];
 
 // 관리자 대회 가져오기(POST /api/v1/admin/races/fetch) 결과. failedCount 는 저장에 실패한 대회 수
 export type RaceFetchResponse = components["schemas"]["RaceFetchResponse"];
