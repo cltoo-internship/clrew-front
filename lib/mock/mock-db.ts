@@ -4,7 +4,7 @@ import {
   CheerEmojiTypes,
 } from "@/core/challenge/enums";
 import { CertificationCardDesign } from "@/core/challenge/types";
-import { RaceDetail } from "@/core/race/types";
+import { RaceRegion, RaceRegistrationStatus } from "@/core/race/enums";
 import { MOCK_ME_ID } from "@/lib/mock/mock-member";
 
 /*
@@ -19,7 +19,24 @@ const minutesAgo = (minutes: number) =>
 
 const mockImage = (name: string) => `/images/mock/${name}.jpg`;
 
-type MockRace = Omit<RaceDetail, "interestedByMe" | "joinedByMe"> & {
+// 챌린지·커뮤니티·관심 대회 mock 이 읽는 대회 행. 실제 대회 API 응답 타입은 core/race/types.ts 에 있다
+type MockRace = {
+  id: number;
+  communityId: number;
+  name: string;
+  shortName: string;
+  startAt: string;
+  location: string;
+  region: RaceRegion;
+  registrationStatus: RaceRegistrationStatus;
+  imageUrl: string;
+  interestCount: number;
+  certificationCount: number;
+  introduction: string;
+  distances: string[];
+  registrationEndAt: string | null;
+  registrationUrl: string | null;
+  missionDistanceKm: number;
   recommendRank: number;
 };
 

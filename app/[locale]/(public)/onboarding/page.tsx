@@ -155,7 +155,7 @@ const OnboardingPage = () => {
                       onClick={() => {
                         changeFormikField(formik, "interestRaces", [
                           ...values.interestRaces,
-                          { id: race.id, shortName: race.shortName },
+                          { id: race.id, name: race.name },
                         ]);
                         setRaceKeyword("");
                       }}
@@ -173,11 +173,11 @@ const OnboardingPage = () => {
                   key={race.id}
                   className="flex h-9 items-center gap-1 rounded-full border border-brand-500 bg-brand-50 pl-3.5 pr-2 text-label-semibold-13"
                 >
-                  {race.shortName}
+                  {race.name}
                   <Button
                     variant="ghost"
                     size="icon-xs"
-                    aria-label={t("removeRace", { name: race.shortName })}
+                    aria-label={t("removeRace", { name: race.name })}
                     onClick={() =>
                       changeFormikField(
                         formik,

@@ -82,7 +82,7 @@
     "dday": "{days, plural, =0 {D-DAY} other {D-#}}",
     "ended": "종료",
     "mission": "{distanceKm}km 달리기",
-    "registrationUntil": "~ {date} {time}"
+    "registrationUntil": "~ {date}"
   },
   "Validation": {
     "emailRequired": "이메일을 입력해주세요.",
@@ -451,7 +451,7 @@
     "title": "대회",
     "race": "대회",
     "schedule": "일정",
-    "location": "지역 · 장소",
+    "location": "장소",
     "registration": "접수",
     "interest": "관심",
     "certification": "인증",

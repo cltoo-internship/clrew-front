@@ -22,7 +22,7 @@ export function useSaveOnboarding(redirect: string | null) {
       try {
         const response = await MemberAgent.saveOnboarding({
           interestKeywords,
-          runningPace,
+          runningPace: runningPace ?? undefined,
           interestRaceIds: interestRaces.map(race => race.id),
         });
 

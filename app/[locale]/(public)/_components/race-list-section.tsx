@@ -1,30 +1,20 @@
 "use client";
 
-import { useState } from "react";
-
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { RaceFilterChips } from "@/components/race/race-filter-chips";
 import { RaceRow } from "@/components/race/race-row";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
-import { RaceRegion, RaceSort } from "@/core/race/enums";
 import { useRaces } from "@/hooks/agent-query/use-races";
 
 const HOME_RACE_COUNT = 3;
 
 export const RaceListSection = () => {
   const t = useTranslations("RaceList");
-  const [sortType, setSortType] = useState<RaceSort>("RECOMMENDED");
-  const [region, setRegion] = useState<RaceRegion | undefined>();
-  const { races, isLoading } = useRaces({
-    sortType,
-    region,
-    size: HOME_RACE_COUNT,
-  });
+  const { races, isLoading } = useRaces({ size: HOME_RACE_COUNT });
 
   return (
     <section className="px-5 pt-7">
@@ -34,13 +24,6 @@ export const RaceListSection = () => {
           {t("caption")}
         </span>
       </div>
-      <RaceFilterChips
-        sortType={sortType}
-        region={region}
-        onSortChange={setSortType}
-        onRegionChange={setRegion}
-      />
-
       <div className="mt-2">
         {isLoading && races.length === 0
           ? Array.from({ length: HOME_RACE_COUNT }, (_, i) => (

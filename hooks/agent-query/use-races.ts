@@ -7,7 +7,7 @@ import { handleApiErrorToast } from "@/util/error-utils";
 const RACE_PAGE_SIZE = 50;
 
 export function useRaces(
-  { keyword, region, sortType, size = RACE_PAGE_SIZE }: RaceSearchParams,
+  { keyword, size = RACE_PAGE_SIZE }: RaceSearchParams,
   enabled = true,
 ) {
   const [races, setRaces] = useState<RaceSummary[]>([]);
@@ -18,8 +18,6 @@ export function useRaces(
       setIsLoading(true);
       const response = await RaceAgent.getRaces({
         keyword,
-        region,
-        sortType,
         page: 0,
         size,
       });
@@ -36,7 +34,7 @@ export function useRaces(
     } finally {
       setIsLoading(false);
     }
-  }, [keyword, region, sortType, size]);
+  }, [keyword, size]);
 
   useEffect(() => {
     if (enabled) fetchRaces();

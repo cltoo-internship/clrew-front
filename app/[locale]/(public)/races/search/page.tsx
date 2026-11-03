@@ -7,12 +7,10 @@ import { useTranslations } from "next-intl";
 
 import { BackButton } from "@/components/layout/nav-bar";
 import { TabBar } from "@/components/layout/tab-bar";
-import { RaceFilterChips } from "@/components/race/race-filter-chips";
 import { RaceRow } from "@/components/race/race-row";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
-import { RaceRegion, RaceSort } from "@/core/race/enums";
 import { useRaces } from "@/hooks/agent-query/use-races";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 
@@ -20,13 +18,9 @@ const RaceSearchPage = () => {
   const t = useTranslations("RaceSearch");
   const tCommon = useTranslations("Common");
   const [keyword, setKeyword] = useState("");
-  const [sortType, setSortType] = useState<RaceSort>("RECOMMENDED");
-  const [region, setRegion] = useState<RaceRegion | undefined>();
   const debouncedKeyword = useDebouncedValue(keyword.trim());
   const { races, isLoading } = useRaces({
     keyword: debouncedKeyword || undefined,
-    sortType,
-    region,
   });
 
   return (
@@ -67,12 +61,6 @@ const RaceSearchPage = () => {
             })}
           </p>
         )}
-        <RaceFilterChips
-          sortType={sortType}
-          region={region}
-          onSortChange={setSortType}
-          onRegionChange={setRegion}
-        />
         <div className="mt-2">
           {races.map(race => (
             <RaceRow key={race.id} race={race} />

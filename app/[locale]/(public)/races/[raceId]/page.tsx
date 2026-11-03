@@ -17,7 +17,6 @@ import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { isRaceEnded } from "@/core/race/utils";
 import { useRaceDetail } from "@/hooks/agent-query/use-race-detail";
 import { useRequireLogin } from "@/hooks/use-require-login";
-import { formatNumberWithCommasSafely } from "@/util/value-util";
 
 type RaceTab = "info" | "run";
 
@@ -28,7 +27,7 @@ const RaceDetailPage = ({ params }: { params: { raceId: string } }) => {
   const router = useRouter();
   const pathname = usePathname();
   const tab: RaceTab = useSearchParams().get("tab") === "run" ? "run" : "info";
-  const { race, isLoading, toggleInterest, leaveRace } = useRaceDetail(raceId);
+  const { race, isLoading } = useRaceDetail(raceId);
   const requireLogin = useRequireLogin(tLogin("reason"));
 
   const tabs: { value: RaceTab; label: string }[] = [
@@ -63,23 +62,10 @@ const RaceDetailPage = ({ params }: { params: { raceId: string } }) => {
     <>
       <NavBar
         title={t("title")}
-        right={<RaceMoreMenu race={race} onLeave={leaveRace} />}
+        right={<RaceMoreMenu race={race} />}
       />
       <main className="flex-1">
-        <RaceOverview
-          race={race}
-          showDetails={tab === "info" && !ended}
-          onToggleInterest={() => requireLogin(toggleInterest)}
-        />
-        <p className="mx-5 mt-4 flex items-center gap-2 rounded-8 bg-gray-25 px-3 py-2 text-body-regular-12 tabular-nums text-gray-700">
-          <span className="size-1.5 rounded-full bg-brand-500" />
-          {t(ended ? "finalStatus" : "status", {
-            interest: formatNumberWithCommasSafely(race.interestCount),
-            certification: formatNumberWithCommasSafely(
-              race.certificationCount,
-            ),
-          })}
-        </p>
+        <RaceOverview race={race} showDetails={tab === "info" && !ended} />
 
         <UnderlineTabs
           tabs={tabs}

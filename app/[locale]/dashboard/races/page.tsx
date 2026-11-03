@@ -8,22 +8,13 @@ import { Text } from "@/components/ui/textual";
 import { useRaces } from "@/hooks/agent-query/use-races";
 import { useRaceFormatter } from "@/hooks/use-race-formatter";
 import { formatMonthDayWithWeekday } from "@/util/date-util";
-import { formatNumberWithCommasSafely } from "@/util/value-util";
 
-const COLUMNS = [
-  "race",
-  "schedule",
-  "location",
-  "registration",
-  "interest",
-  "certification",
-] as const;
+const COLUMNS = ["race", "schedule", "location", "registration"] as const;
 
 const DashboardRacesPage = () => {
   const t = useTranslations("DashboardRaces");
-  const tRegion = useTranslations("Enums.RaceRegion");
   const { formatDday } = useRaceFormatter();
-  const { races, isLoading } = useRaces({ sortType: "START_AT" });
+  const { races, isLoading } = useRaces({});
 
   return (
     <div className="flex flex-col gap-4">
@@ -56,16 +47,10 @@ const DashboardRacesPage = () => {
                 {formatDday(race.startAt)}
               </td>
               <td className="px-3 py-2.5 text-gray-700">
-                {tRegion(race.region)} · {race.location}
+                {race.location}
               </td>
               <td className="px-3 py-2.5">
                 <RegistrationStatusTag status={race.registrationStatus} />
-              </td>
-              <td className="px-3 py-2.5 tabular-nums">
-                {formatNumberWithCommasSafely(race.interestCount)}
-              </td>
-              <td className="px-3 py-2.5 tabular-nums">
-                {formatNumberWithCommasSafely(race.certificationCount)}
               </td>
             </tr>
           ))}

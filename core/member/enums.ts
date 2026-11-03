@@ -1,5 +1,12 @@
 import { EnumObject } from "@/util/enum-utils";
 
+export const MemberRoleTypes = {
+  USER: { value: "USER" },
+  ADMIN: { value: "ADMIN" },
+} as const satisfies EnumObject;
+
+export type MemberRole = keyof typeof MemberRoleTypes;
+
 export const RunningKeywordTypes = {
   FULL_MARATHON: { value: "FULL_MARATHON" },
   HALF_10K: { value: "HALF_10K" },

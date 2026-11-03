@@ -1,46 +1,28 @@
 import { useTranslations } from "next-intl";
 
-import { RaceActions } from "@/app/[locale]/(public)/races/[raceId]/_components/race-actions";
 import { DdayBadge } from "@/components/race/dday-badge";
-import { Text } from "@/components/ui/textual";
 import { RaceDetail } from "@/core/race/types";
 import { isRaceEnded } from "@/core/race/utils";
 import { useRaceFormatter } from "@/hooks/use-race-formatter";
-import {
-  formatHourMinute,
-  formatMonthDay,
-  formatMonthDayWithWeekday,
-} from "@/util/date-util";
+import { formatMonthDay, formatMonthDayWithWeekday } from "@/util/date-util";
 
 interface RaceOverviewProps {
   race: RaceDetail;
   showDetails: boolean;
-  onToggleInterest: () => void;
 }
 
-export const RaceOverview = ({
-  race,
-  showDetails,
-  onToggleInterest,
-}: RaceOverviewProps) => {
+export const RaceOverview = ({ race, showDetails }: RaceOverviewProps) => {
   const t = useTranslations("RaceOverview");
   const { formatRegistrationPeriod } = useRaceFormatter();
   const rows = [
-    {
-      label: t("schedule"),
-      value: t("startTime", {
-        date: formatMonthDayWithWeekday(race.startAt),
-        time: formatHourMinute(race.startAt),
-      }),
-    },
+    { label: t("schedule"), value: formatMonthDayWithWeekday(race.startAt) },
     { label: t("location"), value: race.location },
-    { label: t("course"), value: race.distances.join(" · ") },
     { label: t("registration"), value: formatRegistrationPeriod(race) },
   ];
 
   return (
     <>
-      {showDetails && (
+      {showDetails && race.imageUrl && (
         <img
           src={race.imageUrl}
           alt=""
@@ -62,25 +44,16 @@ export const RaceOverview = ({
       </div>
 
       {showDetails && (
-        <>
-          <Text
-            size="14_normal_150%"
-            className="select-text px-5 pt-2 text-gray-700"
-          >
-            {race.introduction}
-          </Text>
-          <dl className="mx-5 mt-4 rounded-12 bg-gray-25 px-4 py-1.5">
-            {rows.map(({ label, value }) => (
-              <div key={label} className="flex gap-4 py-1.5">
-                <dt className="w-14 shrink-0 text-body-regular-12 text-gray-500">
-                  {label}
-                </dt>
-                <dd className="text-body-regular-14 tabular-nums">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <RaceActions race={race} onToggleInterest={onToggleInterest} />
-        </>
+        <dl className="mx-5 mt-4 rounded-12 bg-gray-25 px-4 py-1.5">
+          {rows.map(({ label, value }) => (
+            <div key={label} className="flex gap-4 py-1.5">
+              <dt className="w-14 shrink-0 text-body-regular-12 text-gray-500">
+                {label}
+              </dt>
+              <dd className="text-body-regular-14 tabular-nums">{value}</dd>
+            </div>
+          ))}
+        </dl>
       )}
     </>
   );

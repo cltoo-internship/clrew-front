@@ -1,43 +1,13 @@
-import {
-  RaceRegion,
-  RaceRegistrationStatus,
-  RaceSort,
-} from "@/core/race/enums";
 import { ServerPagination } from "@/core/types";
+import { components } from "@/public/generated/types/api";
 
-/*
- * 대회 API 는 아직 백엔드에 없어(clrew-api 는 RaceService 만 있음) 예상 응답으로 정의했다.
- * 백엔드가 생기면 api.d.ts 의 components["schemas"][...] 별칭으로 바꾼다.
- */
-export interface RaceSummary {
-  id: number;
-  name: string;
-  shortName: string;
-  startAt: string;
-  location: string;
-  region: RaceRegion;
-  registrationStatus: RaceRegistrationStatus;
-  imageUrl: string;
-  interestCount: number;
-  certificationCount: number;
-}
+export type RaceSummary = components["schemas"]["RaceSummaryResponse"];
 
-export interface RaceDetail extends RaceSummary {
-  communityId: number;
-  introduction: string;
-  distances: string[];
-  registrationEndAt: string | null;
-  registrationUrl: string | null;
-  missionDistanceKm: number;
-  interestedByMe: boolean;
-  // 홈의 참여 챌린지 · 관심 이벤트 목록에 들어 있는지 ('대회에서 나가기' 대상)
-  joinedByMe: boolean;
-}
+export type RaceDetail = components["schemas"]["RaceDetailResponse"];
 
+// keyword 는 대회명·장소 부분 일치. 오늘 이후 열리는 대회만 가까운 순으로 온다
 export interface RaceSearchParams extends Partial<ServerPagination> {
   keyword?: string;
-  region?: RaceRegion;
-  sortType?: RaceSort;
 }
 
 // 종료된 대회도 포함한다
@@ -46,3 +16,6 @@ export interface MyInterestRace {
   name: string;
   startAt: string;
 }
+
+// 관리자 대회 가져오기(POST /api/v1/admin/races/fetch) 결과. failedCount 는 저장에 실패한 대회 수
+export type RaceFetchResponse = components["schemas"]["RaceFetchResponse"];

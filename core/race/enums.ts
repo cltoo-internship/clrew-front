@@ -22,10 +22,3 @@ export const RaceRegionTypes = {
 } as const satisfies EnumObject;
 
 export type RaceRegion = keyof typeof RaceRegionTypes;
-
-export const RaceSortTypes = {
-  RECOMMENDED: { value: "RECOMMENDED" },
-  START_AT: { value: "START_AT" },
-} as const satisfies EnumObject;
-
-export type RaceSort = keyof typeof RaceSortTypes;
