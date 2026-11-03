@@ -208,6 +208,7 @@
     "bookmarked": "관심 이벤트 등록됨",
     "bookmark": "관심 이벤트 등록",
     "ended": "이벤트 종료",
+    "register": "참가 신청하기",
     "bookmarkedMemberCount": "관심 러너 {count}명"
   },
   "ShareCurrentPageButton": {
