@@ -12,7 +12,10 @@ import {
   CertificationFormValues,
   CertificationRequest,
   CertificationResultView,
+  CertifyButtonState,
   CHALLENGE_WEEK_COUNT,
+  ChallengePhase,
+  ChallengeSummary,
 } from "@/core/challenge/types";
 import { getDaysUntilRace } from "@/core/race/utils";
 import { dateToYmdStr, pad2 } from "@/util/date-util";
@@ -143,6 +146,31 @@ export const isCertificationClosed = (
   certificationClosedAt: string,
   now: Date = new Date(),
 ) => now.getTime() > new Date(certificationClosedAt).getTime();
+
+// startDate 는 시간이 없는 값이라 Date 로 바꾸면 UTC 자정이 된다. 오늘 날짜 문자열과 비교한다
+export const getChallengePhase = (
+  {
+    startDate,
+    certificationClosedAt,
+  }: Pick<ChallengeSummary, "startDate" | "certificationClosedAt">,
+  now: Date = new Date(),
+): ChallengePhase => {
+  if (isCertificationClosed(certificationClosedAt, now)) return "CLOSED";
+  return dateToYmdStr(now) < startDate ? "BEFORE_START" : "IN_PROGRESS";
+};
+
+export const getCertifyButtonState = (
+  challenge: ChallengeSummary,
+  now: Date = new Date(),
+): CertifyButtonState => {
+  const phase = getChallengePhase(challenge, now);
+  if (phase !== "IN_PROGRESS") return phase;
+
+  const { currentWeek } = challenge;
+  if (currentWeek?.weekAchievedByMe) return "WEEK_ACHIEVED";
+  if (currentWeek?.certifiedTodayByMe) return "CERTIFIED_TODAY";
+  return currentWeek?.certifiableToday ? "CERTIFIABLE" : "RACE_DAY_ONLY";
+};
 
 const DAYS_PER_WEEK = 7;
 

@@ -1,17 +1,58 @@
-import { Camera, Check } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
-import { ChallengeGoalCard } from "@/app/[locale]/(public)/races/[raceId]/_components/challenge-goal-card";
+import { ChallengeWeekCard } from "@/app/[locale]/(public)/races/[raceId]/_components/challenge-week-card";
 import { CertificationFeedItem } from "@/components/challenge/certification-feed-item";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { CheerEmoji } from "@/core/challenge/enums";
-import { isCertificationClosed } from "@/core/challenge/utils";
+import { ChallengeSummary } from "@/core/challenge/types";
+import { getCertifyButtonState } from "@/core/challenge/utils";
 import { RaceDetail } from "@/core/race/types";
 import { useCertifications } from "@/hooks/agent-query/use-certifications";
 import { useChallenge } from "@/hooks/agent-query/use-challenge";
+import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
 import { formatHourMinute, formatMonthDayWithWeekday } from "@/util/date-util";
+import { cn } from "@/util/other-utils";
+
+interface ChallengeCertifyButtonProps {
+  challenge: ChallengeSummary;
+  onCertify: () => void;
+}
+
+const ChallengeCertifyButton = ({
+  challenge,
+  onCertify,
+}: ChallengeCertifyButtonProps) => {
+  const t = useTranslations("ChallengeRun");
+  const state = getCertifyButtonState(challenge);
+  const { certificationClosedAt } = challenge;
+
+  return (
+    <Button
+      variant="neon"
+      size="lg"
+      fontSize="16_bold"
+      disabled={state !== "CERTIFIABLE"}
+      iconLeft={
+        state === "CERTIFIABLE" ? <span aria-hidden="true">📷</span> : undefined
+      }
+      className={cn(
+        "rounded-12 disabled:bg-gray-100",
+        (state === "CERTIFIED_TODAY" || state === "WEEK_ACHIEVED") &&
+          "disabled:text-white",
+      )}
+      onClick={onCertify}
+    >
+      {state === "CLOSED"
+        ? t("closed", {
+            date: formatMonthDayWithWeekday(certificationClosedAt),
+            time: formatHourMinute(certificationClosedAt),
+          })
+        : t(`certifyButton.${state}`)}
+    </Button>
+  );
+};
 
 interface ChallengeRunTabProps {
   race: RaceDetail;
@@ -24,11 +65,10 @@ export const ChallengeRunTab = ({
 }: ChallengeRunTabProps) => {
   const t = useTranslations("ChallengeRun");
   const router = useRouter();
+  const { isLoggedIn } = useMyProfile();
   const { challenge } = useChallenge(race.id);
   const { certifications, totalCount, isLoading, toggleReaction } =
     useCertifications(race.id);
-  const closed =
-    !!challenge && isCertificationClosed(challenge.certificationClosedAt);
 
   const handleToggleReaction = (certificationId: number, emoji: CheerEmoji) =>
     requireLogin(() => toggleReaction(certificationId, emoji));
@@ -37,34 +77,15 @@ export const ChallengeRunTab = ({
     <div className="px-5 pb-6 pt-4">
       {challenge && (
         <>
-          <ChallengeGoalCard challenge={challenge} closed={closed} />
+          <ChallengeWeekCard challenge={challenge} isLoggedIn={isLoggedIn} />
 
-          <div className="mt-3">
-            {closed ? (
-              <Button variant="secondary" size="md" fontSize="16_bold" disabled>
-                {t("closed", {
-                  date: formatMonthDayWithWeekday(
-                    challenge.certificationClosedAt,
-                  ),
-                  time: formatHourMinute(challenge.certificationClosedAt),
-                })}
-              </Button>
-            ) : challenge.certifiedByMe ? (
-              <Button variant="ink" size="md" fontSize="16_bold" disabled>
-                <Check size={18} strokeWidth={2.6} /> {t("certified")}
-              </Button>
-            ) : (
-              <Button
-                variant="ink"
-                size="md"
-                fontSize="16_bold"
-                onClick={() =>
-                  requireLogin(() => router.push(`/certify?raceId=${race.id}`))
-                }
-              >
-                <Camera size={18} strokeWidth={2.2} /> {t("certify")}
-              </Button>
-            )}
+          <div className="mt-4">
+            <ChallengeCertifyButton
+              challenge={challenge}
+              onCertify={() =>
+                requireLogin(() => router.push(`/certify?raceId=${race.id}`))
+              }
+            />
           </div>
         </>
       )}

@@ -13,6 +13,17 @@ export type ChallengeWeek = components["schemas"]["ChallengeWeekResponse"];
 export type ChallengePreviousWeek =
   components["schemas"]["ChallengePreviousWeekResponse"];
 
+export type ChallengePhase = "BEFORE_START" | "IN_PROGRESS" | "CLOSED";
+
+// 함께 달려요 탭의 인증 버튼 상태
+export type CertifyButtonState =
+  | "CLOSED"
+  | "BEFORE_START"
+  | "WEEK_ACHIEVED"
+  | "CERTIFIED_TODAY"
+  | "CERTIFIABLE"
+  | "RACE_DAY_ONLY";
+
 export type Certification = components["schemas"]["CertificationFeedResponse"];
 
 export type CertificationCardDesign =

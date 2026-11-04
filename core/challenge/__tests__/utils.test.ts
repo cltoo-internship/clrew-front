@@ -4,6 +4,8 @@ import {
   CertifiableRace,
   CertifiableWeek,
   CertificationCardDraft,
+  ChallengeSummary,
+  ChallengeWeek,
   DEFAULT_CARD_RECORD,
 } from "@/core/challenge/types";
 import {
@@ -13,6 +15,8 @@ import {
   formatDurationInput,
   getCardColorIndex,
   getCardFigures,
+  getCertifyButtonState,
+  getChallengePhase,
   getDistanceSizeStep,
   getSelectableRaceIds,
   isCertificationClosed,
@@ -58,6 +62,40 @@ const createFile = (type: string, size = 1) => {
   Object.defineProperty(file, "size", { value: size });
   return file;
 };
+
+const createChallengeWeek = (
+  overrides: Partial<ChallengeWeek> = {},
+): ChallengeWeek => ({
+  weekNumber: 6,
+  missionTitle: "대회 당일 장비로 달려보기",
+  missionDescription: "대회 날 신을 신발과 옷으로 달려봐요",
+  startDate: "2026-10-26",
+  endDate: "2026-11-01",
+  requiredCount: 3,
+  todayCertifiedCount: 47,
+  weekAchievedCount: 50,
+  goalCount: 55,
+  myCertificationCount: 0,
+  certifiedTodayByMe: false,
+  weekAchievedByMe: false,
+  certifiableToday: true,
+  ...overrides,
+});
+
+const createChallenge = (
+  overrides: Partial<ChallengeSummary> = {},
+): ChallengeSummary => ({
+  raceId: 7,
+  startDate: "2026-09-21",
+  endDate: "2026-11-15",
+  certificationClosedAt: "2026-11-15T23:59:00",
+  finalCertifiedCount: 110,
+  currentWeek: createChallengeWeek(),
+  ...overrides,
+});
+
+// 2026.10.27 정오 (기기 시간대 기준)
+const NOW = new Date(2026, 9, 27, 12);
 
 describe("challenge utils", () => {
   it("formatDurationInput 은 숫자만 받아 시:분:초 자리에 콜론을 넣는다", () => {
@@ -265,5 +303,90 @@ describe("challenge utils", () => {
     expect(getCardColorIndex("LIGHTNING", 3)).toBe(0);
     expect(getCardColorIndex("BASIC", 2)).toBe(0);
     expect(getCardColorIndex("BASIC", undefined)).toBe(0);
+  });
+});
+
+describe("getChallengePhase", () => {
+  it("startDate 가 내일이면 currentWeek 가 없어도 시작 전이고 마감이 아니다", () => {
+    const challenge = createChallenge({
+      startDate: "2026-10-28",
+      currentWeek: undefined,
+    });
+
+    expect(getChallengePhase(challenge, NOW)).toBe("BEFORE_START");
+    expect(getCertifyButtonState(challenge, NOW)).toBe("BEFORE_START");
+  });
+
+  it("시작일 자정이 지나면 바로 진행 중이다", () => {
+    const justAfterMidnight = new Date(2026, 9, 28, 0, 30);
+
+    expect(
+      getChallengePhase(
+        createChallenge({ startDate: "2026-10-28" }),
+        justAfterMidnight,
+      ),
+    ).toBe("IN_PROGRESS");
+  });
+
+  it("마감 시각이 지나면 currentWeek 가 있어도 마감이다", () => {
+    const challenge = createChallenge({
+      certificationClosedAt: "2026-10-27T11:59:00",
+    });
+
+    expect(getChallengePhase(challenge, NOW)).toBe("CLOSED");
+  });
+
+  it("마감 시각까지는 진행 중이다", () => {
+    const challenge = createChallenge({
+      certificationClosedAt: "2026-10-27T12:00:00",
+    });
+
+    expect(getChallengePhase(challenge, NOW)).toBe("IN_PROGRESS");
+  });
+});
+
+describe("getCertifyButtonState", () => {
+  it("마감이 달성보다 우선한다", () => {
+    const challenge = createChallenge({
+      certificationClosedAt: "2026-10-27T11:59:00",
+      currentWeek: createChallengeWeek({ weekAchievedByMe: true }),
+    });
+
+    expect(getCertifyButtonState(challenge, NOW)).toBe("CLOSED");
+  });
+
+  it("달성하고 오늘도 인증했으면 달성이다", () => {
+    const challenge = createChallenge({
+      currentWeek: createChallengeWeek({
+        weekAchievedByMe: true,
+        certifiedTodayByMe: true,
+        certifiableToday: false,
+      }),
+    });
+
+    expect(getCertifyButtonState(challenge, NOW)).toBe("WEEK_ACHIEVED");
+  });
+
+  it("오늘 인증만 했으면 오늘 인증 완료다", () => {
+    const challenge = createChallenge({
+      currentWeek: createChallengeWeek({
+        certifiedTodayByMe: true,
+        certifiableToday: false,
+      }),
+    });
+
+    expect(getCertifyButtonState(challenge, NOW)).toBe("CERTIFIED_TODAY");
+  });
+
+  it("인증할 수 있으면 활성이다", () => {
+    expect(getCertifyButtonState(createChallenge(), NOW)).toBe("CERTIFIABLE");
+  });
+
+  it("모두 false 이고 certifiableToday 도 false 면 대회 당일만 가능하다", () => {
+    const challenge = createChallenge({
+      currentWeek: createChallengeWeek({ certifiableToday: false }),
+    });
+
+    expect(getCertifyButtonState(challenge, NOW)).toBe("RACE_DAY_ONLY");
   });
 });
