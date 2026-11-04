@@ -10,8 +10,15 @@ import { extendTailwindMerge } from "tailwind-merge";
 const SEMANTIC_FONT_SIZE_PATTERN =
   /^(display|headline|title|body|label|caption)-/;
 
+//
+// tailwind.config.ts의 숫자 radius(예: rounded-12)도 기본 설정이 모르는 값이라 앞의 radius를 지우지 못한다.
+// 그러면 Button의 rounded-md가 함께 남고 CSS 순서상 rounded-md가 이겨서 넘긴 값이 무시된다.
+// 숫자 radius를 추가하면 여기에도 추가한다.
 const twMerge = extendTailwindMerge({
   extend: {
+    theme: {
+      borderRadius: ["4", "6", "8", "12", "16", "20", "24", "32"],
+    },
     classGroups: {
       "font-size": [
         { text: [(value: string) => SEMANTIC_FONT_SIZE_PATTERN.test(value)] },

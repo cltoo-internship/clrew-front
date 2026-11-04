@@ -5,7 +5,6 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Button } from "@/components/ui/button";
 import { DialogOverlay } from "@/components/ui/dialog-overlay";
 
-// 버튼의 rounded-12 는 cn 이 Button 의 rounded-md 를 지우지 못해 적용되지 않으므로 값으로 쓴다
 interface ConfirmDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
