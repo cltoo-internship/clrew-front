@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { CertifiableRace, CertifiableWeek } from "@/core/challenge/types";
+import {
+  CertifiableRace,
+  CertifiableWeek,
+  CertificationCardDraft,
+  DEFAULT_CARD_RECORD,
+} from "@/core/challenge/types";
 import {
   findInitialWeek,
   formatDistanceInput,
@@ -12,6 +17,8 @@ import {
   getSelectableRaceIds,
   isCertificationClosed,
   parseDuration,
+  toCertificationPayload,
+  validateCardImage,
 } from "@/core/challenge/utils";
 
 const createRace = (
@@ -32,6 +39,22 @@ const createWeek = (
   weekNumber: number,
   races: CertifiableRace[],
 ): CertifiableWeek => ({ weekNumber, missionTitle: "미션", races });
+
+const createDraft = (
+  overrides: Partial<CertificationCardDraft> = {},
+): CertificationCardDraft => ({
+  template: "PHOTO",
+  colorIndex: 0,
+  record: DEFAULT_CARD_RECORD,
+  stickers: [{ stickerKey: "PROUD_1", x: 50, y: 50, scale: 1, rotation: 0 }],
+  ...overrides,
+});
+
+const createFile = (type: string, size = 1) => {
+  const file = new File(["x"], "file", { type });
+  Object.defineProperty(file, "size", { value: size });
+  return file;
+};
 
 describe("challenge utils", () => {
   it("formatDurationInput 은 숫자만 받아 시:분:초 자리에 콜론을 넣는다", () => {
@@ -120,6 +143,48 @@ describe("challenge utils", () => {
     ]);
 
     expect(getSelectableRaceIds(week)).toEqual([1, 4]);
+  });
+
+  it("toCertificationPayload 사진 카드는 기록, 스티커, 사진을 보내고 색은 null 이다", () => {
+    const draft = createDraft();
+    const image = createFile("image/png");
+
+    expect(toCertificationPayload(draft, image)).toEqual({
+      card: {
+        template: "PHOTO",
+        colorIndex: null,
+        record: draft.record,
+        stickers: draft.stickers,
+      },
+      image,
+    });
+  });
+
+  it("toCertificationPayload 템플릿은 색만 보내고 사진을 골랐어도 보내지 않는다", () => {
+    const draft = createDraft({ template: "LIGHTNING", colorIndex: 2 });
+
+    expect(toCertificationPayload(draft, createFile("image/png"))).toEqual({
+      card: {
+        template: "LIGHTNING",
+        colorIndex: 2,
+        record: null,
+        stickers: [],
+      },
+      image: null,
+    });
+  });
+
+  it("validateCardImage 는 이미지 형식과 10MB 를 검사한다", () => {
+    const tenMegabytes = 10 * 1024 * 1024;
+
+    expect(validateCardImage(createFile("image/jpeg", tenMegabytes))).toBe(
+      "OK",
+    );
+    expect(validateCardImage(createFile("image/jpeg", tenMegabytes + 1))).toBe(
+      "TOO_LARGE",
+    );
+    expect(validateCardImage(createFile("application/pdf"))).toBe("NOT_IMAGE");
+    expect(validateCardImage(createFile(""))).toBe("NOT_IMAGE");
   });
 
   it("getCardColorIndex 는 범위 밖의 값을 0번 색으로 바꾼다", () => {

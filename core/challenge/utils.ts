@@ -6,6 +6,8 @@ import {
   CardFigures,
   CertifiableWeek,
   CertificationCardData,
+  CertificationCardDesign,
+  CertificationCardDraft,
   CHALLENGE_WEEK_COUNT,
 } from "@/core/challenge/types";
 import { getDaysUntilRace } from "@/core/race/utils";
@@ -110,6 +112,27 @@ export const getSelectableRaceIds = ({ races }: CertifiableWeek) =>
   races
     .filter(r => !r.certifiedTodayByMe && !r.weekAchievedByMe)
     .map(r => r.raceId);
+
+// 사진 카드는 기록과 스티커를, 템플릿은 색만 보낸다. 사진을 골랐다가 템플릿으로 바꿔도 사진은 보내지 않는다
+export const toCertificationPayload = (
+  { template, colorIndex, record, stickers }: CertificationCardDraft,
+  image: File | null,
+): { card: CertificationCardDesign; image: File | null } =>
+  template === "PHOTO"
+    ? { card: { template, colorIndex: null, record, stickers }, image }
+    : {
+        card: { template, colorIndex, record: null, stickers: [] },
+        image: null,
+      };
+
+const MAX_CARD_IMAGE_BYTES = 10 * 1024 * 1024;
+
+export const validateCardImage = (
+  file: File,
+): "OK" | "NOT_IMAGE" | "TOO_LARGE" => {
+  if (!file.type.startsWith("image/")) return "NOT_IMAGE";
+  return file.size > MAX_CARD_IMAGE_BYTES ? "TOO_LARGE" : "OK";
+};
 
 // 마감 일시는 서버 응답(certificationClosedAt)을 기준으로 판단한다
 export const isCertificationClosed = (

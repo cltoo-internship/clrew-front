@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
+import { CardDesignStep } from "@/app/[locale]/(public)/certify/_components/card-design-step";
 import { CertifyProgress } from "@/app/[locale]/(public)/certify/_components/certify-progress";
 import { RunRecordStep } from "@/app/[locale]/(public)/certify/_components/run-record-step";
 import { WeekSelectStep } from "@/app/[locale]/(public)/certify/_components/week-select-step";
@@ -12,6 +13,7 @@ import { findInitialWeek } from "@/core/challenge/utils";
 import { useCertifiableRaces } from "@/hooks/agent-query/use-certifiable-races";
 import { useCreateCertification } from "@/hooks/agent-query/use-create-certification";
 import { useCertifyFlow } from "@/hooks/use-certify-flow";
+import { useObjectUrl } from "@/hooks/use-object-url";
 import { usePresetWeekSelection } from "@/hooks/use-preset-week-selection";
 import { useRequireLoginPage } from "@/hooks/use-require-login-page";
 import { changeFormikField } from "@/util/formik-util";
@@ -23,6 +25,7 @@ const CertifyPage = () => {
   const { weeks, isLoading } = useCertifiableRaces(presetRaceId, isReady);
   const { formik } = useCreateCertification();
   const { step, goTo } = useCertifyFlow();
+  const imageUrl = useObjectUrl(formik.values.image);
 
   const changeRaceIds = (raceIds: number[]) =>
     changeFormikField(formik, "raceIds", raceIds);
@@ -61,9 +64,20 @@ const CertifyPage = () => {
     );
   }
 
+  if (step === "card") {
+    return (
+      <CardDesignStep
+        formik={formik}
+        imageUrl={imageUrl}
+        onDecorate={() => goTo("decorate")}
+        onSubmit={formik.submitForm}
+      />
+    );
+  }
+
   return (
     <>
-      <CertifyProgress title="인증카드 만들기" current={3} />
+      <CertifyProgress title="인증카드 꾸미기" current={3} />
       <main className="flex-1 p-5 text-body-regular-14 text-gray-500">
         다음 단계에서 구현
       </main>
