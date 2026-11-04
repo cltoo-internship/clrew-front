@@ -15,6 +15,9 @@ const getHeaders = (): Record<string, string> => {
   };
 };
 
+// 서버 deleteSuccess 는 204 라 본문이 없어 res.json() 이 실패한다. 서버가 보내려던 성공 봉투로 채운다
+const NO_CONTENT_SUCCESS = '{"status":"success","statusFlag":true}';
+
 // 기본 요청 객체. 직접 쓰지 말고 type-safe-agent.ts 의 typeSafeGet/Post/... 를 통해 호출한다.
 const requests = {
   del: <T>(
@@ -29,7 +32,8 @@ const requests = {
       credentials: "include",
     })
       .then(throwErrorIfResIsError)
-      .then(res => res.json()),
+      .then(res => res.text())
+      .then(text => JSON.parse(text || NO_CONTENT_SUCCESS)),
 
   get: async <T>(
     url: string,

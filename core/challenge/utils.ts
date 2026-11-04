@@ -1,6 +1,27 @@
-import { CHALLENGE_WEEK_COUNT } from "@/core/challenge/types";
-import { getDaysUntilRace } from "@/core/race/utils";
-import { pad2 } from "@/util/date-util";
+import {
+  CertificationTemplate,
+  CertificationTemplateTypes,
+  CheerEmoji,
+} from "@/core/challenge/enums";
+import {
+  CardFigures,
+  CertifiableRace,
+  CertifiableWeek,
+  Certification,
+  CertificationCardData,
+  CertificationCardDesign,
+  CertificationCardDraft,
+  CertificationFormValues,
+  CertificationReaction,
+  CertificationRequest,
+  CertificationResultView,
+  CertifyButtonState,
+  ChallengePhase,
+  ChallengeSummary,
+  HomeCertifyButtonState,
+  MyChallengeRace,
+} from "@/core/challenge/types";
+import { dateToYmdStr, pad2 } from "@/util/date-util";
 
 // "00:28:51" | "01:08:40" → 초. 시:분:초가 다 채워지지 않았거나 분·초가 59를 넘으면 null
 export const parseDuration = (value: string): number | null => {
@@ -45,18 +66,225 @@ export const formatPace = (distanceKm: number, durationSeconds: number) => {
 
 export const formatDistance = (distanceKm: number) => distanceKm.toFixed(2);
 
-// 미션까지 남은 거리. 4.6km / 5km 미션 → "0.4"
-export const formatRemainingDistance = (
-  distanceKm: number,
-  missionDistanceKm: number,
+// 인증카드 표기. 1788 → "00:29:48", 4120 → "01:08:40"
+export const formatDurationClock = (totalSeconds: number) => {
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  return `${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}`;
+};
+
+export const getCardFigures = ({
+  distanceKm,
+  durationSeconds,
+  runDate,
+}: Pick<
+  CertificationCardData,
+  "distanceKm" | "durationSeconds" | "runDate"
+>): CardFigures => ({
+  distance: formatDistance(distanceKm),
+  clock: formatDurationClock(durationSeconds),
+  pace: formatPace(distanceKm, durationSeconds),
+  date: runDate.replace(/-/g, "."),
+  monthDay: runDate.slice(5).replace("-", "."),
+});
+
+// 거리 자릿수가 늘면 카드 안에 들어오도록 글자를 줄이는 단계. "5.20" 0, "42.20" 1, "100.00" 2, "1000.00" 3
+export const getDistanceSizeStep = (distance: string) =>
+  Math.min(Math.max(distance.length - 4, 0), 3);
+
+// colorIndex 가 없거나 템플릿의 색 범위를 벗어나면 0번 색으로 그린다
+export const getCardColorIndex = (
+  template: CertificationTemplate,
+  colorIndex?: number,
 ) =>
-  String(Math.max(0, Math.round((missionDistanceKm - distanceKm) * 10) / 10));
+  Number.isInteger(colorIndex) &&
+  colorIndex >= 0 &&
+  colorIndex < CertificationTemplateTypes[template].colorCount
+    ? colorIndex
+    : 0;
 
-const DAYS_PER_WEEK = 7;
+export const findInitialWeek = (
+  weeks: CertifiableWeek[],
+  presetRaceId: number | null,
+) =>
+  weeks.find(week => week.races.some(r => r.raceId === presetRaceId)) ?? null;
 
-// 1주차 D-55 ~ D-49 … 8주차 D-6 ~ 대회 당일. 기간 밖이면 null
-export const getChallengeWeek = (startAt: string, date: Date = new Date()) => {
-  const daysUntilRace = getDaysUntilRace(startAt, date);
-  const week = CHALLENGE_WEEK_COUNT - Math.floor(daysUntilRace / DAYS_PER_WEEK);
-  return daysUntilRace >= 0 && week >= 1 ? week : null;
+// 오늘 이미 인증했거나 이번 주 목표를 채운 대회는 고를 수 없다
+export const getSelectableRaceIds = ({ races }: CertifiableWeek) =>
+  races
+    .filter(r => !r.certifiedTodayByMe && !r.weekAchievedByMe)
+    .map(r => r.raceId);
+
+// 사진 카드는 기록과 스티커를, 템플릿은 색만 보낸다. 사진을 골랐다가 템플릿으로 바꿔도 사진은 보내지 않는다
+export const toCertificationPayload = (
+  { template, colorIndex, record, stickers }: CertificationCardDraft,
+  image: File | null,
+): { card: CertificationCardDesign; image: File | null } =>
+  template === "PHOTO"
+    ? { card: { template, colorIndex: null, record, stickers }, image }
+    : {
+        card: { template, colorIndex, record: null, stickers: [] },
+        image: null,
+      };
+
+const MAX_CARD_IMAGE_BYTES = 10 * 1024 * 1024;
+
+export const validateCardImage = (
+  file: File,
+): "OK" | "NOT_IMAGE" | "TOO_LARGE" => {
+  if (!file.type.startsWith("image/")) return "NOT_IMAGE";
+  return file.size > MAX_CARD_IMAGE_BYTES ? "TOO_LARGE" : "OK";
+};
+
+// 마감 일시는 서버 응답(certificationClosedAt)을 기준으로 판단한다
+export const isCertificationClosed = (
+  certificationClosedAt: string,
+  now: Date = new Date(),
+) => now.getTime() > new Date(certificationClosedAt).getTime();
+
+// startDate 는 시간이 없는 값이라 Date 로 바꾸면 UTC 자정이 된다. 오늘 날짜 문자열과 비교한다
+export const getChallengePhase = (
+  {
+    startDate,
+    certificationClosedAt,
+  }: Pick<ChallengeSummary, "startDate" | "certificationClosedAt">,
+  now: Date = new Date(),
+): ChallengePhase => {
+  if (isCertificationClosed(certificationClosedAt, now)) return "CLOSED";
+  return dateToYmdStr(now) < startDate ? "BEFORE_START" : "IN_PROGRESS";
+};
+
+export const getCertifyButtonState = (
+  challenge: ChallengeSummary,
+  now: Date = new Date(),
+): CertifyButtonState => {
+  const phase = getChallengePhase(challenge, now);
+  if (phase !== "IN_PROGRESS") return phase;
+
+  const { currentWeek } = challenge;
+  if (currentWeek?.weekAchievedByMe) return "WEEK_ACHIEVED";
+  if (currentWeek?.certifiedTodayByMe) return "CERTIFIED_TODAY";
+  return currentWeek?.certifiableToday ? "CERTIFIABLE" : "RACE_DAY_ONLY";
+};
+
+// 입력한 기록과 오늘 날짜로 카드를 미리 보여 준다
+export const toCardPreviewData = (
+  {
+    distanceKm,
+    duration,
+  }: Pick<CertificationFormValues, "distanceKm" | "duration">,
+  imageUrl: string | null,
+  now = new Date(),
+): Omit<CertificationCardData, "card"> => ({
+  imageUrl,
+  runDate: dateToYmdStr(now),
+  distanceKm: Number(distanceKm) || 0,
+  durationSeconds: parseDuration(duration) ?? 0,
+});
+
+export const toCertificationRequest = ({
+  raceIds,
+  distanceKm,
+  duration,
+  image,
+  draft,
+}: CertificationFormValues): CertificationRequest => ({
+  raceIds,
+  distanceKm: Number(distanceKm),
+  durationSeconds: parseDuration(duration) ?? 0,
+  ...toCertificationPayload(draft, image),
+});
+
+// 고른 대회가 모두 오늘 인증된 주차를 찾아 완료 화면 값으로 만든다
+export const findCertifiedTodayResult = (
+  weeks: CertifiableWeek[],
+  raceIds: number[],
+): CertificationResultView | null => {
+  const week = weeks.find(({ races }) =>
+    raceIds.every(raceId =>
+      races.some(race => race.raceId === raceId && race.certifiedTodayByMe),
+    ),
+  );
+
+  return week
+    ? {
+        weekNumber: week.weekNumber,
+        races: week.races.filter(race => raceIds.includes(race.raceId)),
+      }
+    : null;
+};
+
+export const getWeekProgressKey = ({
+  myCertificationCount,
+  requiredCount,
+  weekAchievedByMe,
+}: Pick<
+  CertifiableRace,
+  "myCertificationCount" | "requiredCount" | "weekAchievedByMe"
+>): "achieved" | "oneMore" | "progress" => {
+  if (weekAchievedByMe) return "achieved";
+  return requiredCount - myCertificationCount === 1 ? "oneMore" : "progress";
+};
+
+// 서버 성공 후 내 응원을 화면에 반영한다. 응원 인원은 회원 수라 내 첫 응원과 마지막 취소에서만 변한다
+export const applyReactionToggle = (
+  certification: Certification,
+  emoji: CheerEmoji,
+  myName: string,
+): Certification => {
+  const { reactions, reactorCount, firstReactorName } = certification;
+  const target = reactions.find(reaction => reaction.emoji === emoji);
+  const delta = target?.reactedByMe ? -1 : 1;
+  const nextReactions = target
+    ? reactions
+        .map(reaction =>
+          reaction.emoji === emoji
+            ? {
+                ...reaction,
+                count: reaction.count + delta,
+                reactedByMe: !reaction.reactedByMe,
+              }
+            : reaction,
+        )
+        .filter(reaction => reaction.count > 0)
+    : [...reactions, { emoji, count: 1, reactedByMe: true }];
+
+  const wasReactor = reactions.some(reaction => reaction.reactedByMe);
+  const isReactor = nextReactions.some(reaction => reaction.reactedByMe);
+  const nextReactorCount =
+    reactorCount + Number(isReactor) - Number(wasReactor);
+  // 최초 응원자가 취소하면 서버는 다음 응원자를 최초로 내려 주지만 지금은 알 수 없어 비운다
+  const leftAsFirstReactor =
+    wasReactor && !isReactor && firstReactorName === myName;
+
+  return {
+    ...certification,
+    reactions: nextReactions,
+    reactorCount: nextReactorCount,
+    firstReactorName:
+      nextReactorCount === 0 || leftAsFirstReactor
+        ? undefined
+        : reactorCount === 0
+        ? myName
+        : firstReactorName,
+  };
+};
+
+// 응원을 많이 받은 순. 같은 수면 응답 순서를 유지한다
+export const getTopReactions = (
+  reactions: CertificationReaction[],
+  limit: number,
+) => [...reactions].sort((a, b) => b.count - a.count).slice(0, limit);
+
+export const getTotalReactionCount = (reactions: CertificationReaction[]) =>
+  reactions.reduce((total, { count }) => total + count, 0);
+
+export const getHomeCertifyButtonState = (
+  races: Pick<MyChallengeRace, "certifiableToday" | "certifiedTodayByMe">[],
+): HomeCertifyButtonState => {
+  if (races.some(race => race.certifiableToday)) return "CERTIFIABLE";
+  return races.some(race => race.certifiedTodayByMe)
+    ? "CERTIFIED_TODAY"
+    : "NOT_CERTIFIABLE";
 };

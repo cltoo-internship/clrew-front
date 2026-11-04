@@ -12,8 +12,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
 import { sortRacesUpcomingFirst } from "@/core/race/utils";
 import { useMyBookmarkedRaces } from "@/hooks/agent-query/use-my-bookmarked-races";
-import { useMyCertifications } from "@/hooks/agent-query/use-my-certifications";
-import { useMyChallengeHistory } from "@/hooks/agent-query/use-my-challenge-history";
+import { useMyCertifiedRaces } from "@/hooks/agent-query/use-my-certified-races";
 import { useMyCommunityActivity } from "@/hooks/agent-query/use-my-community-activity";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
 import { useRequireLoginPage } from "@/hooks/use-require-login-page";
@@ -24,9 +23,9 @@ const MyPage = () => {
   const tEnums = useTranslations("Enums");
   const { isReady } = useRequireLoginPage();
   const { myProfile } = useMyProfile();
-  const { certifications } = useMyCertifications(isReady);
   const { races: bookmarkedRaces } = useMyBookmarkedRaces(isReady);
-  const { races: challengeRaces } = useMyChallengeHistory(isReady);
+  const { races: challengeRaces, totalCertificationCount } =
+    useMyCertifiedRaces(isReady);
   const { activity } = useMyCommunityActivity(isReady);
 
   if (!isReady || !myProfile) {
@@ -59,7 +58,7 @@ const MyPage = () => {
     },
     {
       label: t("certificationCount"),
-      value: t("times", { count: certifications.length }),
+      value: t("times", { count: totalCertificationCount }),
     },
     {
       label: t("challengeRaceCount"),
@@ -149,7 +148,7 @@ const MyPage = () => {
 
           <CollapsibleSection
             title={t("challengeTitle")}
-            count={certifications.length}
+            count={sortedChallengeRaces.length}
           >
             <ul className="mt-2 divide-y divide-gray-50">
               {sortedChallengeRaces.map(race => (
@@ -158,9 +157,6 @@ const MyPage = () => {
                     href={`/my/challenges/${race.raceId}`}
                     name={race.name}
                     startAt={race.startAt}
-                    meta={t("myCertificationCount", {
-                      count: race.myCertificationCount,
-                    })}
                   />
                 </li>
               ))}

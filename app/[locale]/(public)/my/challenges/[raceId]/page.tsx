@@ -12,16 +12,15 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Tag } from "@/components/ui/tag";
 import { CHALLENGE_WEEK_COUNT } from "@/core/challenge/types";
 import { formatDistance } from "@/core/challenge/utils";
-import { useMyChallengeRecord } from "@/hooks/agent-query/use-my-challenge-record";
-import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
+import { useMyRaceCertifications } from "@/hooks/agent-query/use-my-race-certifications";
 import { useRequireLoginPage } from "@/hooks/use-require-login-page";
 import { formatMonthDayWithWeekday } from "@/util/date-util";
+import { cn } from "@/util/other-utils";
 
 const MyChallengeRecordPage = ({ params }: { params: { raceId: string } }) => {
   const t = useTranslations("MyChallenge");
   const { isReady } = useRequireLoginPage();
-  const { myProfile } = useMyProfile();
-  const { record, isLoading } = useMyChallengeRecord(
+  const { record, isLoading } = useMyRaceCertifications(
     Number(params.raceId),
     isReady,
   );
@@ -39,12 +38,8 @@ const MyChallengeRecordPage = ({ params }: { params: { raceId: string } }) => {
     );
   }
 
-  const ended = record.currentWeek === null;
-  const cardData = {
-    raceShortName: record.shortName,
-    missionDistanceKm: record.missionDistanceKm,
-    memberName: myProfile?.name ?? null,
-  };
+  // 인증한 대회에 현재 주차가 없으면 대회가 끝난 것이다
+  const ended = record.currentWeekNumber == null;
   const stats = [
     {
       label: t("certificationCount"),
@@ -56,7 +51,7 @@ const MyChallengeRecordPage = ({ params }: { params: { raceId: string } }) => {
     },
     {
       label: t("achievedWeeks"),
-      value: t("weeks", { count: record.achievedWeeks.length }),
+      value: t("weeks", { count: record.achievedWeekNumbers.length }),
     },
   ];
 
@@ -79,18 +74,18 @@ const MyChallengeRecordPage = ({ params }: { params: { raceId: string } }) => {
             <p className="mt-2 text-title-semibold-14">
               {ended
                 ? t("endedSummary", {
-                    achieved: record.achievedWeeks.length,
+                    achieved: record.achievedWeekNumbers.length,
                     total: CHALLENGE_WEEK_COUNT,
                   })
                 : t("ongoingSummary", {
-                    joinedWeek: record.joinedWeek,
-                    currentWeek: record.currentWeek,
+                    joinedWeek: record.firstWeekNumber,
+                    currentWeek: record.currentWeekNumber ?? 0,
                   })}
             </p>
             <div className="mt-3">
               <ChallengeWeekProgress
-                achievedWeeks={record.achievedWeeks}
-                currentWeek={record.currentWeek}
+                achievedWeekNumbers={record.achievedWeekNumbers}
+                currentWeekNumber={record.currentWeekNumber}
               />
             </div>
             <dl className="mt-4 grid grid-cols-3 text-center">
@@ -112,37 +107,37 @@ const MyChallengeRecordPage = ({ params }: { params: { raceId: string } }) => {
             {t("latestWeekFirst")}
           </span>
         </div>
-        {record.weeks.map(week => {
-          const achieved = week.certifications.length >= week.goalCount;
-          return (
-            <section key={week.week} className="mt-5">
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="truncate text-title-bold-16">
-                  {t("weekTitle", {
-                    week: week.week,
-                    mission: week.missionTitle,
-                  })}
-                </h3>
-                <Tag tone={achieved ? "neon" : "gray"} className="tabular-nums">
-                  {t(achieved ? "weekAchieved" : "weekProgress", {
-                    count: Math.min(week.certifications.length, week.goalCount),
-                    goal: week.goalCount,
-                  })}
-                </Tag>
-              </div>
-              <ul className="mt-2.5 grid grid-cols-3 gap-2">
-                {week.certifications.map(certification => (
-                  <li key={certification.id}>
-                    <WeekCertificationThumb
-                      certification={certification}
-                      cardData={cardData}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })}
+        {record.weeks.map(week => (
+          <section key={week.weekNumber} className="mt-4">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="min-w-0 truncate text-title-semibold-14 font-bold">
+                {t("weekTitle", {
+                  week: week.weekNumber,
+                  mission: week.missionTitle,
+                })}
+              </h3>
+              <Tag
+                tone={week.weekAchievedByMe ? "neon" : "gray"}
+                className={cn(
+                  "h-[19px] shrink-0 rounded-full text-caption-semibold-11 tabular-nums",
+                  !week.weekAchievedByMe && "bg-gray-100",
+                )}
+              >
+                {t(week.weekAchievedByMe ? "weekAchieved" : "weekProgress", {
+                  count: week.myCertificationCount,
+                  goal: week.requiredCount,
+                })}
+              </Tag>
+            </div>
+            <ul className="mt-2.5 grid grid-cols-3 gap-1">
+              {week.certifications.map(certification => (
+                <li key={certification.id}>
+                  <WeekCertificationThumb certification={certification} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </main>
     </>
   );

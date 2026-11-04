@@ -30,4 +30,21 @@ describe("useSnapCarouselIndex", () => {
     act(() => result.current.handleScroll());
     expect(result.current.index).toBe(2);
   });
+
+  it("옆 장이 보이는 캐러셀은 장 사이 간격으로 계산한다", () => {
+    const { result } = renderHook(() => useSnapCarouselIndex(3));
+    const container = document.createElement("div");
+    Object.defineProperty(container, "clientWidth", { value: 390 });
+    [100, 314, 528].forEach(offsetLeft => {
+      const slide = document.createElement("div");
+      Object.defineProperty(slide, "offsetLeft", { value: offsetLeft });
+      container.append(slide);
+    });
+    container.scrollLeft = 428;
+    (result.current.containerRef as { current: HTMLDivElement }).current =
+      container;
+
+    act(() => result.current.handleScroll());
+    expect(result.current.index).toBe(2);
+  });
 });

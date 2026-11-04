@@ -1,0 +1,110 @@
+import { renderHook, waitFor } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { MyChallengeRace } from "@/core/challenge/types";
+import { useMyRaces } from "@/hooks/agent-query/use-my-races";
+
+const { getMyBookmarkedRaces, getMyChallengeRaces, handleApiErrorToast } =
+  vi.hoisted(() => ({
+    getMyBookmarkedRaces: vi.fn(),
+    getMyChallengeRaces: vi.fn(),
+    handleApiErrorToast: vi.fn(),
+  }));
+
+vi.mock("@/lib/agent/wrapper/challenge/challenge-agent", () => ({
+  ChallengeAgent: { getMyChallengeRaces },
+}));
+vi.mock("@/lib/agent/wrapper/race/race-agent", () => ({
+  RaceAgent: { getMyBookmarkedRaces },
+}));
+vi.mock("@/util/error-utils", () => ({ handleApiErrorToast }));
+
+const race = (
+  raceId: number,
+  overrides: Partial<MyChallengeRace> = {},
+): MyChallengeRace => ({
+  raceId,
+  name: `대회 ${raceId}`,
+  startAt: "2026-11-15T09:00:00",
+  currentWeekNumber: 6,
+  missionTitle: "대회 당일 장비로 달려보기",
+  certifiedTodayByMe: false,
+  weekAchievedByMe: false,
+  certifiableToday: false,
+  ...overrides,
+});
+
+const renderLoaded = async (challengeRaces: MyChallengeRace[]) => {
+  getMyChallengeRaces.mockResolvedValue({ data: challengeRaces });
+  const hook = renderHook(() => useMyRaces());
+  await waitFor(() => expect(hook.result.current.isLoading).toBe(false));
+  return hook;
+};
+
+describe("useMyRaces", () => {
+  beforeEach(() => {
+    vi.resetAllMocks();
+    getMyBookmarkedRaces.mockResolvedValue({ data: [] });
+  });
+
+  it("인증할 수 있는 대회가 하나라도 있으면 CERTIFIABLE 이다", async () => {
+    const { result } = await renderLoaded([
+      race(1, { certifiedTodayByMe: true }),
+      race(2, { certifiableToday: true }),
+    ]);
+
+    expect(result.current.certifyButtonState).toBe("CERTIFIABLE");
+  });
+
+  it("인증할 대회 없이 오늘 인증한 대회가 있으면 CERTIFIED_TODAY 다", async () => {
+    const { result } = await renderLoaded([
+      race(1, { certifiedTodayByMe: true }),
+      race(2, { certifiedTodayByMe: true }),
+    ]);
+
+    expect(result.current.certifyButtonState).toBe("CERTIFIED_TODAY");
+  });
+
+  it("주간 달성이거나 대회 당일 전이면 NOT_CERTIFIABLE 이다", async () => {
+    const { result } = await renderLoaded([
+      race(1, { weekAchievedByMe: true }),
+      race(2),
+    ]);
+
+    expect(result.current.certifyButtonState).toBe("NOT_CERTIFIABLE");
+  });
+
+  it("참여 대회가 없으면 NOT_CERTIFIABLE 이다", async () => {
+    const { result } = await renderLoaded([]);
+
+    expect(result.current.certifyButtonState).toBe("NOT_CERTIFIABLE");
+  });
+
+  it("참여 중인 대회는 관심 이벤트에서 뺀다", async () => {
+    getMyBookmarkedRaces.mockResolvedValue({
+      data: [
+        { raceId: 1, name: "대회 1", startAt: "2026-11-15T09:00:00" },
+        { raceId: 3, name: "대회 3", startAt: "2026-12-15T09:00:00" },
+      ],
+    });
+
+    const { result } = await renderLoaded([race(1)]);
+
+    expect(result.current.challengeRaces.map(({ raceId }) => raceId)).toEqual([
+      1,
+    ]);
+    expect(result.current.bookmarkedRaces.map(({ raceId }) => raceId)).toEqual([
+      3,
+    ]);
+  });
+
+  it("요청이 실패하면 토스트로 알린다", async () => {
+    const error = new Error("network");
+    getMyChallengeRaces.mockRejectedValue(error);
+
+    const { result } = renderHook(() => useMyRaces());
+
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(handleApiErrorToast).toHaveBeenCalledWith(error);
+  });
+});

@@ -21,18 +21,21 @@ export type ApiResponse<
   ? R
   : never;
 
+// 생성 타입은 본문이 있어도 requestBody? 로 나올 수 있고, 본문이 없는 API 는 requestBody?: never 다
 type RequestBody<
   T extends keyof paths,
   M extends ApiMethod,
-> = paths[T][M] extends {
-  requestBody: { content: { "application/json": infer B } };
-}
+> = paths[T][M] extends { requestBody?: never }
+  ? never
+  : paths[T][M] extends {
+      requestBody?: { content: { "application/json": infer B } };
+    }
   ? B
   : paths[T][M] extends {
-        requestBody: { content: { "multipart/form-data": unknown } };
-      }
-    ? FormData
-    : never;
+      requestBody?: { content: { "multipart/form-data": unknown } };
+    }
+  ? FormData
+  : never;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type RequestParams = Record<string, any>;

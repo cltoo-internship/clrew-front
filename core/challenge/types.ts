@@ -1,104 +1,107 @@
 import {
-  CardDecorationKind,
   CertificationCardRatio,
   CertificationTemplate,
-  CheerEmoji,
 } from "@/core/challenge/enums";
 import { ServerPagination } from "@/core/types";
+import { components } from "@/public/generated/types/api";
 
-/*
- * 챌린지(함께 달려요) · 러닝 인증 API 는 아직 백엔드에 없어 예상 응답으로 정의했다.
- * 백엔드가 생기면 api.d.ts 의 components["schemas"][...] 별칭으로 바꾼다.
- */
+export type ChallengeSummary =
+  components["schemas"]["ChallengeSummaryResponse"];
 
-// 목표 인원은 5명 단위로, 채우면 다음 5명으로 올라간다. 미션 거리를 채운 인증만 센다.
-export const CHALLENGE_GOAL_STEP = 5;
+export type ChallengeWeek = components["schemas"]["ChallengeWeekResponse"];
 
-export interface ChallengeSummary {
-  raceId: number;
-  missionDistanceKm: number;
-  certificationCount: number;
-  goalCount: number;
-  // 마지막 인증으로 목표를 막 채웠으면 그 목표와 마지막으로 기여한 러너
-  achievedGoal: { goalCount: number; contributorName: string | null } | null;
-  certifiedByMe: boolean;
-}
+export type ChallengePreviousWeek =
+  components["schemas"]["ChallengePreviousWeekResponse"];
 
-export interface CertificationReaction {
-  emoji: CheerEmoji;
-  count: number;
-  reactedByMe: boolean;
-}
+export type CertificationFeedView = "LATEST" | "ALL";
 
-// x, y 는 카드 안 위치(%)
-export interface CardDecoration {
-  kind: CardDecorationKind;
-  text: string;
-  x: number;
-  y: number;
-}
+export type ChallengePhase = "BEFORE_START" | "IN_PROGRESS" | "CLOSED";
 
-export interface CertificationCardDesign {
-  template: CertificationTemplate;
-  ratio: CertificationCardRatio;
-  showRecord: boolean;
-  showRaceName: boolean;
-  decorations: CardDecoration[];
-}
+// 함께 달려요 탭의 인증 버튼 상태
+export type CertifyButtonState =
+  | "CLOSED"
+  | "BEFORE_START"
+  | "WEEK_ACHIEVED"
+  | "CERTIFIED_TODAY"
+  | "CERTIFIABLE"
+  | "RACE_DAY_ONLY";
 
-// raceId · raceShortName · missionDistanceKm 은 조회한 대회 기준 (홈 피드는 첫 번째 대회)
-export interface Certification {
-  id: number;
-  raceId: number;
-  raceShortName: string;
-  missionDistanceKm: number;
-  memberId: number;
-  memberName: string | null;
-  imageUrl: string | null;
-  card: CertificationCardDesign;
-  runDate: string;
-  distanceKm: number;
-  durationSeconds: number;
-  reactions: CertificationReaction[];
-  mine: boolean;
-  createdAt: string;
-}
+export type Certification = components["schemas"]["CertificationFeedResponse"];
 
-// 홈 캐러셀: 챌린지 참여자면 참여 이벤트의 최신 인증, 아니면 추천 이벤트의 최신 인증
-export interface HomeCertificationFeed {
-  personalized: boolean;
-  recommendedRaceShortName: string | null;
-  certifications: Certification[];
-}
+export type CertificationCardDesign =
+  components["schemas"]["CertificationCardDesign"];
 
-export interface MyChallengeRace {
-  raceId: number;
-  name: string;
-  startAt: string;
-  missionDistanceKm: number;
-}
+export type CardRecord = components["schemas"]["CardRecord"];
 
-// 러닝 인증 화면에 보이는 참여 중인 챌린지
-export interface CertifiableRace {
-  raceId: number;
-  name: string;
-  startAt: string;
-  missionDistanceKm: number;
-  myCertification: {
-    runDate: string;
-    distanceKm: number;
-    succeeded: boolean;
-  } | null;
-}
+export type CardSticker = components["schemas"]["CardSticker"];
+
+export type CertificationReaction =
+  components["schemas"]["CertificationReactionResponse"];
+
+export type HomeCertificationFeed =
+  components["schemas"]["HomeCertificationFeedResponse"];
+
+export type MyChallengeRace = components["schemas"]["MyChallengeRaceResponse"];
+
+// 홈의 인증 버튼 상태
+export type HomeCertifyButtonState =
+  | "CERTIFIABLE"
+  | "CERTIFIED_TODAY"
+  | "NOT_CERTIFIABLE";
+
+export type CertifiableWeek = components["schemas"]["CertifiableWeekResponse"];
+
+export type CertifiableRace = components["schemas"]["CertifiableRaceResponse"];
+
+export type CreateCertificationResponse =
+  components["schemas"]["CreateCertificationResponse"];
+
+// 인증 완료 화면에 필요한 값. 등록 응답이나, 재시도 복구로 다시 불러온 대회로 만든다
+export type CertificationResultView = Pick<
+  CreateCertificationResponse,
+  "weekNumber" | "races"
+>;
+
+export type MyCertifiedRaces =
+  components["schemas"]["MyCertifiedRacesResponse"];
+
+export type MyRaceCertifications =
+  components["schemas"]["MyRaceCertificationsResponse"];
+
+export type MyCertificationWeek =
+  components["schemas"]["MyCertificationWeekResponse"];
+
+export type MyCertification = components["schemas"]["MyCertificationResponse"];
+
+export type CertificationSearchParams = Partial<
+  Pick<ServerPagination, "page" | "size">
+>;
 
 export interface CertifiableRaceSearchParams {
-  // 이벤트 상세에서 들어오면 참여 전이어도 그 대회를 목록에 넣는다
   includeRaceId?: number;
 }
 
-export type CertificationSearchParams = Partial<ServerPagination>;
+// 카드를 그리는 데 필요한 값만 받는다. 작성 중인 카드와 저장된 인증 모두 이 모양으로 넘긴다
+export type CertificationCardData = Pick<
+  Certification,
+  "imageUrl" | "card" | "runDate" | "distanceKm" | "durationSeconds"
+>;
 
-// multipart 로 보낸다 (image 는 선택). 같은 미션의 챌린지 여러 개를 한 번에 인증한다
+export interface CardFigures {
+  distance: string;
+  clock: string;
+  pace: string;
+  date: string;
+  monthDay: string;
+}
+
+export interface CardTemplateProps {
+  figures: CardFigures;
+  ratio: CertificationCardRatio;
+  colorIndex: number;
+}
+
+// 기록은 query, card 와 image 는 multipart 파트로 보낸다. image 는 사진 카드에만 있다
 export interface CertificationRequest {
   raceIds: number[];
   distanceKm: number;
@@ -107,86 +110,32 @@ export interface CertificationRequest {
   image: File | null;
 }
 
-export interface CreateCertificationResponse {
-  certificationId: number;
-  // 미션 거리를 채웠는지. 못 채워도 인증은 저장되고 챌린지에는 '−' 로 표시된다
-  succeeded: boolean;
-  races: { raceId: number; name: string }[];
+// 만드는 중인 카드. 템플릿을 고르기 전에는 template 이 null 이다
+export interface CertificationCardDraft {
+  template: CertificationTemplate | null;
+  colorIndex: number;
+  record: CardRecord;
+  stickers: CardSticker[];
 }
 
-export interface ChallengeResult {
-  raceId: number;
-  raceName: string;
-  raceShortName: string;
-  missionDistanceKm: number;
-  succeeded: boolean;
-}
-
-// 본인만 볼 수 있고 수정 · 삭제할 수 없다
-export interface MyCertification {
-  id: number;
-  imageUrl: string | null;
-  card: CertificationCardDesign;
-  runDate: string;
-  distanceKm: number;
-  durationSeconds: number;
-  results: ChallengeResult[];
-}
-
-// 8주 커리큘럼: 대회일 기준 56일(7일 × 8주). 1~7주차는 주 3회, 8주차는 대회 당일 1회 인증하면 주간 목표 달성
-export const CHALLENGE_WEEK_COUNT = 8;
-
-// 마이 · 챌린지 인증 내역: 한 번이라도 인증한 대회
-export interface MyChallengeHistoryRace {
-  raceId: number;
-  name: string;
-  startAt: string;
-  myCertificationCount: number;
-}
-
-export type MyChallengeWeekCertification = Pick<
-  MyCertification,
-  "id" | "imageUrl" | "card" | "runDate" | "distanceKm" | "durationSeconds"
-> & { reactions: CertificationReaction[] };
-
-export interface MyChallengeWeek {
-  week: number;
-  missionTitle: string;
-  goalCount: number;
-  certifications: MyChallengeWeekCertification[];
-}
-
-// 대회별 인증 기록. weeks 는 인증이 있는 주차만 최신 주차부터 담는다. 대회가 끝났으면 currentWeek 는 null
-export interface MyChallengeRecord {
-  raceId: number;
-  name: string;
-  shortName: string;
-  startAt: string;
-  missionDistanceKm: number;
-  joinedWeek: number;
-  currentWeek: number | null;
-  certificationCount: number;
-  totalDistanceKm: number;
-  achievedWeeks: number[];
-  weeks: MyChallengeWeek[];
-}
-
+// input 값이라 거리와 시간은 문자열이다
 export interface CertificationFormValues {
   raceIds: number[];
   distanceKm: string;
   duration: string;
   image: File | null;
-  card: CertificationCardDesign;
+  draft: CertificationCardDraft;
 }
 
-export type CertificationCardData = Pick<
-  Certification,
-  | "raceShortName"
-  | "missionDistanceKm"
-  | "memberName"
-  | "imageUrl"
-  | "card"
-  | "runDate"
-  | "distanceKm"
-  | "durationSeconds"
->;
+// 4:5 피드에서도 잘리지 않는 위치다
+export const DEFAULT_CARD_RECORD: CardRecord = {
+  style: 4,
+  color: "WHITE",
+  x: 50,
+  y: 74,
+  scale: 1,
+  rotation: 0,
+};
+
+// 8주 커리큘럼: 대회일 기준 56일(7일 × 8주). 주차와 달성 횟수는 응답 값을 쓴다
+export const CHALLENGE_WEEK_COUNT = 8;

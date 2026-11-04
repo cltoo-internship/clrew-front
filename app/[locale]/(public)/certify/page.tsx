@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
@@ -9,31 +7,35 @@ import { CardDecorationStep } from "@/app/[locale]/(public)/certify/_components/
 import { CardDesignStep } from "@/app/[locale]/(public)/certify/_components/card-design-step";
 import { CertificationCompletion } from "@/app/[locale]/(public)/certify/_components/certification-completion";
 import { RunRecordStep } from "@/app/[locale]/(public)/certify/_components/run-record-step";
+import { WeekSelectStep } from "@/app/[locale]/(public)/certify/_components/week-select-step";
 import { NavBar } from "@/components/layout/nav-bar";
 import { Loading } from "@/components/loading";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { CertificationCardData } from "@/core/challenge/types";
-import { parseDuration } from "@/core/challenge/utils";
+import {
+  findInitialWeek,
+  toCardPreviewData,
+  toCertificationPayload,
+} from "@/core/challenge/utils";
 import { useCertifiableRaces } from "@/hooks/agent-query/use-certifiable-races";
 import { useCreateCertification } from "@/hooks/agent-query/use-create-certification";
-import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
+import { useCertifyFlow } from "@/hooks/use-certify-flow";
 import { useObjectUrl } from "@/hooks/use-object-url";
+import { usePresetWeekSelection } from "@/hooks/use-preset-week-selection";
 import { useRequireLoginPage } from "@/hooks/use-require-login-page";
-import { dateToYmdStr } from "@/util/date-util";
 import { changeFormikField } from "@/util/formik-util";
-
-type CertifyStep = "record" | "card" | "decorate";
 
 const CertifyPage = () => {
   const t = useTranslations("Certify");
   const presetRaceId = Number(useSearchParams().get("raceId")) || null;
   const { isReady } = useRequireLoginPage();
-  const { myProfile } = useMyProfile();
-  const { races, isLoading } = useCertifiableRaces(presetRaceId, isReady);
-  const { formik, result } = useCreateCertification(presetRaceId);
+  const { weeks, isLoading } = useCertifiableRaces(presetRaceId, isReady);
+  const { formik, result, hasFailed } = useCreateCertification(presetRaceId);
+  const { step, goTo, setBackGuard } = useCertifyFlow();
   const imageUrl = useObjectUrl(formik.values.image);
-  const [step, setStep] = useState<CertifyStep>("record");
-  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+
+  const changeRaceIds = (raceIds: number[]) =>
+    changeFormikField(formik, "raceIds", raceIds);
+
+  usePresetWeekSelection(weeks, presetRaceId, changeRaceIds);
 
   if (!isReady || isLoading) {
     return (
@@ -45,78 +47,62 @@ const CertifyPage = () => {
   }
 
   const { values } = formik;
-  const selectedRaces = races.filter(r => values.raceIds.includes(r.raceId));
-  const cardData: CertificationCardData = {
-    raceShortName: t("raceLabel", {
-      name: selectedRaces[0]?.name ?? "",
-      others: selectedRaces.length - 1,
-    }),
-    missionDistanceKm: selectedRaces[0]?.missionDistanceKm ?? 0,
-    memberName: myProfile?.name ?? null,
-    imageUrl,
-    card: values.card,
-    runDate: dateToYmdStr(new Date()),
-    distanceKm: Number(values.distanceKm) || 0,
-    durationSeconds: parseDuration(values.duration) ?? 0,
-  };
+  const { raceIds } = values;
 
   if (result) {
-    return <CertificationCompletion result={result} cardData={cardData} />;
+    return (
+      <CertificationCompletion
+        result={result}
+        certification={{
+          ...toCardPreviewData(values, imageUrl),
+          card: toCertificationPayload(values.draft, values.image).card,
+        }}
+        exitPath={presetRaceId ? `/races/${presetRaceId}?tab=run` : "/"}
+      />
+    );
   }
 
-  const submit = async () => {
-    setIsConfirmOpen(false);
-    await formik.submitForm();
-  };
+  if (step === "select") {
+    return (
+      <WeekSelectStep
+        weeks={weeks}
+        raceIds={raceIds}
+        onRaceIdsChange={changeRaceIds}
+        onNext={() => goTo("record")}
+      />
+    );
+  }
+
+  if (step === "record") {
+    return (
+      <RunRecordStep
+        selectedWeek={findInitialWeek(weeks, raceIds[0] ?? null)}
+        formik={formik}
+        onNext={() => goTo("card")}
+      />
+    );
+  }
+
+  if (step === "card") {
+    return (
+      <CardDesignStep
+        formik={formik}
+        imageUrl={imageUrl}
+        hasFailed={hasFailed}
+        onDecorate={() => goTo("decorate")}
+        onSubmit={formik.submitForm}
+      />
+    );
+  }
 
   return (
-    <>
-      {step === "record" && (
-        <RunRecordStep
-          races={races}
-          formik={formik}
-          onNext={() => setStep("card")}
-        />
-      )}
-      {step === "card" && (
-        <CardDesignStep
-          cardData={cardData}
-          hasImage={!!values.image}
-          onImageChange={image => {
-            changeFormikField(formik, "image", image);
-            changeFormikField(formik, "card", {
-              ...values.card,
-              template: image ? "PHOTO" : values.card.template,
-            });
-          }}
-          onCardChange={card => changeFormikField(formik, "card", card)}
-          onBack={() => setStep("record")}
-          onDecorate={() => setStep("decorate")}
-          onSubmit={() => setIsConfirmOpen(true)}
-        />
-      )}
-      {step === "decorate" && (
-        <CardDecorationStep
-          cardData={cardData}
-          onDecorationsChange={decorations =>
-            changeFormikField(formik, "card", { ...values.card, decorations })
-          }
-          onDone={() => setStep("card")}
-        />
-      )}
-
-      <ConfirmDialog
-        open={isConfirmOpen}
-        onOpenChange={setIsConfirmOpen}
-        title={t("confirmTitle")}
-        cancelLabel={t("confirmCancel")}
-        confirmLabel={t("confirmSubmit")}
-        onConfirm={submit}
-        disabled={formik.isSubmitting}
-      >
-        <p className="text-center">{t("confirmDescription")}</p>
-      </ConfirmDialog>
-    </>
+    <CardDecorationStep
+      formik={formik}
+      imageUrl={imageUrl}
+      setBackGuard={setBackGuard}
+      hasFailed={hasFailed}
+      onSubmit={formik.submitForm}
+    />
   );
 };
 

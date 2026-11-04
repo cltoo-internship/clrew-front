@@ -7,16 +7,14 @@ import { Tag } from "@/components/ui/tag";
 import { isRaceEnded } from "@/core/race/utils";
 import { formatMonthDayWithWeekday } from "@/util/date-util";
 import { cn } from "@/util/other-utils";
-import { joinWithMiddleDot } from "@/util/value-util";
 
 interface MyRaceRowProps {
   href: string;
   name: string;
   startAt: string;
-  meta?: string;
 }
 
-export const MyRaceRow = ({ href, name, startAt, meta }: MyRaceRowProps) => {
+export const MyRaceRow = ({ href, name, startAt }: MyRaceRowProps) => {
   const t = useTranslations("My");
   const ended = isRaceEnded(startAt);
   return (
@@ -38,7 +36,7 @@ export const MyRaceRow = ({ href, name, startAt, meta }: MyRaceRowProps) => {
           {name}
         </span>
         <span className="text-body-regular-12 tabular-nums text-gray-500">
-          {joinWithMiddleDot(formatMonthDayWithWeekday(startAt), meta)}
+          {formatMonthDayWithWeekday(startAt)}
         </span>
       </span>
       <ChevronRight size={16} className="shrink-0 text-gray-400" />

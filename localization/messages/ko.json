@@ -41,15 +41,11 @@
     },
     "CertificationTemplate": {
       "PHOTO": "포토",
-      "RECEIPT": "영수증",
-      "RUN_PASS": "런 패스",
-      "POLAROID": "폴라로이드",
-      "MINIMAL": "미니멀",
-      "NEON": "네온"
-    },
-    "CertificationCardRatio": {
-      "STORY": "스토리",
-      "FEED": "피드"
+      "BASIC": "기본",
+      "LIGHTNING": "번개",
+      "BIB": "배번",
+      "CHARACTER_1": "캐릭터1",
+      "CHARACTER_2": "캐릭터2"
     },
     "RunningKeyword": {
       "DISTANCE_5K": "5km",
@@ -83,7 +79,6 @@
   "RaceFormat": {
     "dday": "{days, plural, =0 {D-DAY} other {D-#}}",
     "ended": "종료",
-    "mission": "{distanceKm}km 달리기",
     "registrationUntil": "~ {date}"
   },
   "Validation": {
@@ -138,26 +133,21 @@
   "RaceRow": {
     "bookmarkedMemberCount": "관심 {count}"
   },
-  "CertificationCard": {
-    "race": "대회",
-    "distance": "거리",
-    "duration": "시간",
-    "pace": "페이스",
-    "challenge": "챌린지",
-    "mission": "{distanceKm}km 달리기"
-  },
   "CertificationFeedItem": {
-    "me": "나",
     "runDate": "{date} 러닝"
+  },
+  "CertificationGrid": {
+    "openDetail": "{name} 님의 인증카드 보기"
+  },
+  "CertificationDetailDialog": {
+    "runDate": "{date} 러닝",
+    "share": "공유하기"
   },
   "CheerReactions": {
     "cheer": "＋ 응원",
-    "pickerHint": "이모지 10종 · 여러 개를 함께 누를 수 있어요 · 다시 누르면 취소"
-  },
-  "RunRecord": {
-    "distance": "거리",
-    "duration": "시간",
-    "pace": "평균 페이스"
+    "pickerLabel": "응원 이모지 고르기",
+    "reactedOne": "{name} 님이 응원했어요",
+    "reactedMany": "{name} 님 외 {count}명이 응원했어요"
   },
   "HomeCarousel": {
     "personalizedTitle": "내가 달린 대회의 인증카드",
@@ -166,13 +156,16 @@
     "recommendedCaption": "추천 이벤트"
   },
   "MyRaces": {
-    "certify": "챌린지 인증하러 가기",
+    "certifyButton": {
+      "CERTIFIABLE": "챌린지 인증하러 가기",
+      "CERTIFIED_TODAY": "오늘 인증 완료! 내일 또 달려요",
+      "NOT_CERTIFIABLE": "다음 챌린지도 함께 달려요!"
+    },
     "emptyTitle": "{name}님, 첫 챌린지를 시작해 볼까요?",
     "emptyDescription": "관심 이벤트를 등록하거나 러닝을 인증하면 여기 모여요.",
     "browse": "이벤트 둘러보기",
     "challengeTitle": "{name}님이 참여 중인 대회의 챌린지",
     "bookmarkedTitle": "관심 이벤트",
-    "mission": "{distanceKm}km",
     "ended": "종료",
     "community": "커뮤니티"
   },
@@ -235,30 +228,44 @@
     "meta": "{name} · {time} · 조회 {viewCount} · 댓글 {commentCount}"
   },
   "ChallengeRun": {
-    "closed": "인증 마감 · {date} 23:59",
-    "certified": "이 챌린지는 인증했어요",
-    "certify": "러닝 인증하기",
+    "closed": "인증 마감 · {date} {time}",
+    "certifyButton": {
+      "CERTIFIABLE": "챌린지 인증하기",
+      "CERTIFIED_TODAY": "오늘 인증 완료! 내일 또 달려요",
+      "WEEK_ACHIEVED": "다음 챌린지도 함께 달려요!",
+      "RACE_DAY_ONLY": "대회 당일에 인증할 수 있어요",
+      "BEFORE_START": "챌린지 시작 전이에요"
+    },
     "feedTitle": "챌린지 인증 피드",
-    "total": "전체 {count}",
+    "feedView": {
+      "LATEST": "최신순",
+      "ALL": "전체보기"
+    },
     "emptyTitle": "아직 인증이 없어요",
     "emptyDescription": "첫 번째로 러닝을 인증해 보세요."
   },
-  "ChallengeGoal": {
-    "mission": "챌린지 미션",
-    "missionWithName": "챌린지 미션 · {mission}",
-    "people": "{count}명",
-    "currentCount": "현재 인증",
-    "goalCount": "목표 인증 ({step}명 단위)",
-    "remainingCheer": "{remaining}명만 더 인증하면 목표 달성! 오늘 같이 달려요 🏃",
-    "achievedTitle": "🎉 목표 {goalCount}명 달성!",
-    "achievedDescription": "마지막으로 기여한 러너 '{name}'님, 축하해요! 덕분에 목표를 이뤘어요.",
-    "nextGoal": "다음 목표",
-    "nextGoalCount": "{goalCount}명 (+{step}명)",
-    "nextGoalCheer": "새 목표까지 {remaining}명 남았어요. 이어서 함께 달려요!",
-    "closedTitle": "챌린지가 끝났어요",
-    "finalCount": "최종 인증",
-    "achievedGoal": "달성한 목표",
-    "closedDescription": "대회 전날인 {date} 23:59에 인증과 집계가 마감됐어요. 함께 달려 주셔서 고마워요!"
+  "ChallengeWeekCard": {
+    "weekLabel": "{week}주차 챌린지",
+    "weekProgress": "이번 주 {count}/{required}",
+    "cheerOneMore": "한 번만 더 하면 목표 달성!",
+    "cheerRemaining": "{remaining}번 더 인증하면 목표 달성!",
+    "weekStats": "오늘 <b>{todayCount}명</b> 인증 · 이번 주 <b>{achievedCount}명</b> 챌린지 성공!",
+    "achievedLabel": "{week}주차 챌린지 성공",
+    "achievedTitle": "이번 주 챌린지에 성공했어요!",
+    "achievedDescription": "지금의 꾸준함이 목표를 이루는 자신감이 될 거예요.",
+    "achievedProgress": "{count}/{required}",
+    "achievedStats": "{mission} · 이번 주 <b>{achievedCount}명</b> 챌린지 성공!",
+    "previousLabel": "지난 주차 챌린지 · {week}주차",
+    "previousCount": "최종 인증 인원",
+    "previousNotice": "{date} {time}에 {week}주차 인증이 마감됐어요.<br></br>{currentWeek}주차 챌린지도 함께해요!",
+    "peopleCount": "{count}명",
+    "period": "챌린지 기간",
+    "missionLabel": "챌린지 미션",
+    "closedTitle": "모든 챌린지가 끝났어요!",
+    "closedCount": "최종 인증",
+    "closedNotice": "대회 당일인 {date} {time}에 인증과 집계가 마감됐어요.<br></br>함께 달려 뜻 깊은 순간이었어요!",
+    "beforeStartTitle": "{date}에 챌린지가 시작돼요!",
+    "beforeStartNotice": "시작일부터 주차별 미션을 인증할 수 있어요."
   },
   "PostNew": {
     "title": "게시글 작성",
@@ -288,75 +295,76 @@
     "loginToComment": "로그인하면 댓글을 쓸 수 있어요"
   },
   "Certify": {
-    "title": "러닝 인증하기",
-    "challengeStep": "인증할 챌린지",
-    "challengeStepDescription": "참여 중인 챌린지예요. 목표가 같은 챌린지끼리 한 번에 인증할 수 있어요",
-    "goal": "목표",
-    "certifiedCaption": "{date} 인증 · {distanceKm}km",
-    "shortfallCaption": "{date} 인증 · {distanceKm}km로 목표 거리 미달",
-    "mismatchCaption": "선택한 챌린지와 목표가 달라 함께 인증할 수 없어요",
-    "certifiedTag": "✓ 인증 완료",
+    "title": "챌린지 인증하기",
+    "submitFailedTitle": "인증하지 못했어요",
+    "submitFailedNetwork": "네트워크를 확인하고 다시 시도해 주세요",
+    "weekStepTitle": "어느 주차로 인증할까요?",
+    "weekStepDescription": "같은 주차 챌린지끼리 함께 인증할 수 있어요",
+    "weekGroup": "{weekNumber}주차 · {missionTitle}",
+    "raceProgress": "{count}/{required} · {dday}",
+    "certifiedToday": "오늘 인증 완료",
+    "weekAchieved": "이번 주 달성",
+    "weekStepNotice": "같은 대회는 하루 1번 인증할 수 있어요.\n다른 주차의 챌린지는 따로 인증해 주세요.",
+    "nextStep": "다음",
+    "selectedChip": "{weekNumber}주차 · {count}개 대회",
+    "recordTitle": "오늘 달린 기록을\n남겨 볼까요?",
+    "recordDescription": "{date} 오늘 달린 기록만 인증할 수 있어요",
+    "recordConfirmTitle": "기록을 다시 한 번 확인해주세요",
+    "recordConfirmDescription": "인증카드 발급을 완료하면\n기록을 수정하거나 삭제할 수 없어요",
+    "recordConfirmCancel": "다시 확인하기",
     "emptyTitle": "참여 중인 챌린지가 없어요",
     "emptyDescription": "관심 이벤트를 등록하면 그 대회의 챌린지를 인증할 수 있어요.",
-    "browseRaces": "이벤트 둘러보기",
-    "runStep": "러닝 정보",
-    "runStepDescription": "오늘 달린 기록만 인증할 수 있어요",
-    "runDate": "러닝 날짜",
-    "todayOnly": "오늘만",
+    "browseRaces": "대회 둘러보기",
     "distance": "거리 (km)",
     "duration": "시간",
     "pace": "평균 페이스",
-    "autoCalculated": "자동 계산",
-    "next": "다음 · 인증카드 만들기",
-    "notice": "목표 거리에 못 미치면 인증은 되지만 해당 챌린지는 −로 표시돼요. 인증 후에는 기록을 수정하거나 삭제할 수 없어요.",
-    "raceLabel": "{others, plural, =0 {{name}} other {{name} 외 #개}}",
-    "confirmTitle": "인증 후에는 수정 · 삭제할 수 없어요",
-    "confirmDescription": "인증하면 기록과 인증카드를 바꾸거나 지울 수 없어요. 거리 · 시간과 고른 챌린지가 맞는지 한 번 더 확인해 주세요.",
-    "confirmCancel": "다시 확인",
-    "confirmSubmit": "인증하기"
+    "autoCalculated": "자동 계산"
   },
   "CardDesign": {
+    "retry": "다시 시도하기",
     "title": "인증카드 만들기",
-    "addPhoto": "＋ 사진 올리기",
-    "changePhoto": "＋ 사진 바꾸기",
-    "withoutPhoto": "사진 없이",
-    "showRecord": "기록",
-    "showRaceName": "대회명",
-    "templateLabel": "템플릿",
-    "decorate": "꾸미기",
+    "photoTile": "내 사진",
+    "changePhotoTile": "사진 바꾸기",
+    "photoPlaceholderTitle": "사진을 추가해 주세요!",
+    "photoPlaceholderDescription": "사진 1장 · 9:16 비율로 맞춰져요",
+    "background": "카드 배경",
+    "photoHint": "사진을 고르면 꾸미기로 넘어가요",
+    "templateHint": "템플릿 5종 · 옆으로 넘겨 보기",
+    "swipeHint": "좌우로 넘겨 색상 바꾸기",
+    "nextToDecorate": "다음 · 꾸미기",
+    "imageNotImage": "이미지 파일만 올릴 수 있어요.",
+    "imageTooLarge": "사진은 10MB 이하만 올릴 수 있어요.",
     "submit": "이 카드로 인증하기"
   },
   "CardDecoration": {
     "title": "인증카드 꾸미기",
-    "remove": "빼기",
-    "dragHint": "끌어서 위치를 옮길 수 있어요",
-    "bubbleTab": "말풍선",
-    "stickerTab": "스티커",
-    "bubblePresets": [
-      "간 김에 한강 야간러닝 야~호",
-      "오늘도 완주!",
-      "PB 경신 🔥",
-      "힘들다..",
-      "또 뛰자",
-      "다리 후들후들"
-    ],
-    "customPlaceholder": "직접 쓰기",
-    "add": "추가",
-    "done": "완료"
+    "retry": "다시 시도하기",
+    "categories": {
+      "RECORD": "기록",
+      "PROUD": "뿌듯",
+      "TIRED": "힘듦",
+      "WILL": "의지 활활",
+      "ROUTINE": "러닝 루틴"
+    },
+    "recordStyle": "기록 스타일 {number}",
+    "addSticker": "스티커 붙이기",
+    "removeSticker": "스티커 빼기",
+    "stickerLimit": "스티커는 {max}개까지 붙일 수 있어요.",
+    "submit": "이 카드로 인증하기",
+    "exitTitle": "꾸미기를 그만할까요?",
+    "exitDescription": "지금 나가면 붙인 스티커와 기록 위치가\n처음 상태로 돌아가요.",
+    "exitLeave": "나가기",
+    "exitContinue": "계속 꾸미기"
   },
   "CertificationCompletion": {
-    "succeededTitle": "인증 완료!",
-    "succeededDescription": "챌린지 목표 달성에 기여했어요",
-    "savedTitle": "인증했어요",
-    "savedDescription": "기록이 저장됐어요",
-    "successListTitle": "챌린지 인증에 성공했어요!",
-    "view": "확인하러 가기",
-    "shortfallTitle": "오늘도 달린 것만으로 충분히 멋져요! 👏",
-    "shortfall": "목표까지 {distanceKm}km",
-    "shortfallDescription": "목표까지 {distanceKm}km 남았지만, 오늘의 도전도 소중한 기록이에요. 인증카드는 마이에서 확인할 수 있어요!",
-    "viewHistory": "챌린지 인증 내역 보러가기",
-    "shareCard": "인증카드 공유하기",
-    "viewMy": "마이에서 인증 내역 보기",
+    "title": "인증 완료!",
+    "progress": "{weekNumber}주차 {count}/{required} 인증 완료",
+    "oneMore": "{weekNumber}주차 {count}/{required} 인증 완료 · 한 번만 더!",
+    "achieved": "이번 주 목표 달성!",
+    "save": "저장하기",
+    "share": "공유하기",
+    "moreRaces": "+{count}",
+    "racesSheetTitle": "함께 인증한 챌린지",
     "confirm": "확인"
   },
   "SignIn": {
@@ -422,7 +430,6 @@
     "myCommentedPosts": "내가 댓글 단 게시물",
     "bookmarkedTitle": "관심 이벤트",
     "challengeTitle": "챌린지 인증 내역",
-    "myCertificationCount": "내 인증 {count}회",
     "ended": "종료",
     "expand": "{title} 펼치기",
     "collapse": "{title} 접기"
@@ -458,10 +465,6 @@
     "weekProgress": "{count}/{goal}",
     "weekAchieved": "{count}/{goal} 달성"
   },
-  "ChallengeResultRow": {
-    "succeeded": "{name} · {mission}",
-    "shortfall": "{name} · {missionDistanceKm}km 미달 ({shortfall}km 부족)"
-  },
   "MyCertification": {
     "title": "인증 기록",
     "notFoundTitle": "인증 기록을 찾을 수 없어요",
@@ -469,10 +472,7 @@
     "distance": "거리",
     "duration": "시간",
     "pace": "평균 페이스",
-    "raceLabel": "{others, plural, =0 {{name}} other {{name} 외 #개}}",
-    "challengesTitle": "인증한 챌린지",
-    "succeeded": "챌린지 성공",
-    "shortfall": "거리 미달",
+    "reactionsTitle": "받은 응원",
     "immutableNotice": "인증 기록과 인증카드는 수정하거나 삭제할 수 없어요.",
     "shareCard": "인증카드 공유하기"
   },

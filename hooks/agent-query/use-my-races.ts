@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 
 import { MyChallengeRace } from "@/core/challenge/types";
+import { getHomeCertifyButtonState } from "@/core/challenge/utils";
 import { MyBookmarkedRace } from "@/core/race/types";
 import { ChallengeAgent } from "@/lib/agent/wrapper/challenge/challenge-agent";
 import { RaceAgent } from "@/lib/agent/wrapper/race/race-agent";
@@ -52,5 +53,6 @@ export function useMyRaces() {
       ({ raceId }) => !challengeRaceIds.has(raceId),
     ),
     isLoading,
+    certifyButtonState: getHomeCertifyButtonState(challengeRaces),
   };
 }

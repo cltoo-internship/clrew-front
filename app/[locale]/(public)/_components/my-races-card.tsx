@@ -1,29 +1,59 @@
-import { Camera, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { HomeCertifyButtonState } from "@/core/challenge/types";
 import { isRaceEnded } from "@/core/race/utils";
 import { useMyRaces } from "@/hooks/agent-query/use-my-races";
 import { useRaceFormatter } from "@/hooks/use-race-formatter";
 
-const CertifyButton = () => {
+const CERTIFY_BUTTON_CLASS_NAME =
+  "rounded-12 disabled:bg-gray-100 disabled:text-white";
+
+const CertifyButton = ({ state }: { state: HomeCertifyButtonState }) => {
   const t = useTranslations("MyRaces");
+
+  if (state === "CERTIFIABLE") {
+    return (
+      <Button
+        asChild
+        variant="neon"
+        size="md"
+        fontSize="16_bold"
+        className={CERTIFY_BUTTON_CLASS_NAME}
+      >
+        <Link href="/certify">{t(`certifyButton.${state}`)}</Link>
+      </Button>
+    );
+  }
+
   return (
-    <Button asChild variant="neon" size="md" fontSize="16_bold">
-      <Link href="/certify">
-        <Camera size={18} strokeWidth={2.2} /> {t("certify")}
-      </Link>
+    <Button
+      variant="neon"
+      size="md"
+      fontSize="16_bold"
+      disabled
+      className={CERTIFY_BUTTON_CLASS_NAME}
+    >
+      {t(`certifyButton.${state}`)}
     </Button>
   );
 };
 
+const DdayBadge = ({ children }: { children: string }) => (
+  <span className="shrink-0 rounded-4 bg-black px-1.5 py-0.5 text-caption-semibold-11 font-bold tabular-nums text-brand-500">
+    {children}
+  </span>
+);
+
 export const MyRacesCard = ({ memberName }: { memberName: string }) => {
   const t = useTranslations("MyRaces");
   const { formatDday } = useRaceFormatter();
-  const { challengeRaces, bookmarkedRaces, isLoading } = useMyRaces();
+  const { challengeRaces, bookmarkedRaces, isLoading, certifyButtonState } =
+    useMyRaces();
 
   if (isLoading) {
     return <Skeleton className="h-64 rounded-16 bg-gray-100" />;
@@ -60,22 +90,22 @@ export const MyRacesCard = ({ memberName }: { memberName: string }) => {
                 <li key={race.raceId}>
                   <Link
                     href={`/races/${race.raceId}?tab=run`}
-                    className="flex items-center gap-3 py-2"
+                    className="flex items-center gap-2 py-1.5"
                   >
-                    <span className="w-9 shrink-0 text-label-semibold-12 tabular-nums text-brand-500">
-                      {formatDday(race.startAt)}
-                    </span>
-                    <span className="flex-1 truncate text-label-medium-14">
+                    <DdayBadge>{formatDday(race.startAt)}</DdayBadge>
+                    <span className="line-clamp-2 min-w-0 flex-1 text-label-medium-14">
                       {race.name}
                     </span>
-                    <span className="text-body-regular-12 tabular-nums text-gray-400">
-                      {t("mission", { distanceKm: race.missionDistanceKm })}
-                    </span>
+                    {race.missionTitle && (
+                      <span className="max-w-[45%] shrink-0 truncate text-body-regular-12 text-gray-300">
+                        {race.missionTitle}
+                      </span>
+                    )}
                   </Link>
                 </li>
               ))}
             </ul>
-            <CertifyButton />
+            <CertifyButton state={certifyButtonState} />
           </>
         )}
 
@@ -87,17 +117,13 @@ export const MyRacesCard = ({ memberName }: { memberName: string }) => {
             <h2 className="text-title-bold-16">{t("bookmarkedTitle")}</h2>
             <ul className="mt-2">
               {bookmarkedRaces.map(race => (
-                <li key={race.raceId} className="flex items-center gap-3 py-2">
+                <li key={race.raceId} className="flex items-center gap-2 py-2">
                   {isRaceEnded(race.startAt) ? (
-                    <span className="w-9 shrink-0">
-                      <span className="rounded-4 bg-gray-600 px-1.5 py-0.5 text-caption-semibold-11 text-gray-200">
-                        {t("ended")}
-                      </span>
+                    <span className="shrink-0 rounded-4 bg-gray-600 px-1.5 py-0.5 text-caption-semibold-11 text-gray-200">
+                      {t("ended")}
                     </span>
                   ) : (
-                    <span className="w-9 shrink-0 text-label-semibold-12 tabular-nums text-brand-500">
-                      {formatDday(race.startAt)}
-                    </span>
+                    <DdayBadge>{formatDday(race.startAt)}</DdayBadge>
                   )}
                   <span className="flex-1 text-label-medium-14">
                     {race.name}

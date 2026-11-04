@@ -1,0 +1,129 @@
+import { useEffect, useRef, useState } from "react";
+
+import { CardRecordColor } from "@/core/challenge/enums";
+import {
+  addCardSticker,
+  applyStickerGesture,
+  removeCardSticker,
+  resetCardDecoration,
+  shouldConfirmDecorationExit,
+  StickerGesture,
+} from "@/core/challenge/sticker-transform";
+import { CertificationCardDraft } from "@/core/challenge/types";
+
+export type CardDecorationSelection =
+  | { kind: "record" }
+  | { kind: "sticker"; index: number }
+  | null;
+
+interface UseCardDecorationParams {
+  draft: CertificationCardDraft;
+  onDraftChange: (draft: CertificationCardDraft) => void;
+  setBackGuard: (guard: (() => boolean) | null) => void;
+}
+
+export function useCardDecoration({
+  draft,
+  onDraftChange,
+  setBackGuard,
+}: UseCardDecorationParams) {
+  const [selection, setSelection] = useState<CardDecorationSelection>({
+    kind: "record",
+  });
+  const [isExitConfirmOpen, setIsExitConfirmOpen] = useState(false);
+  const isExitingRef = useRef(false);
+
+  // 화면이 다시 그려지기 전에 pointermove 가 여러 번 와도 앞선 변경 위에 쌓는다
+  const draftRef = useRef(draft);
+  draftRef.current = draft;
+
+  const commit = (next: CertificationCardDraft) => {
+    draftRef.current = next;
+    onDraftChange(next);
+  };
+
+  useEffect(() => {
+    setBackGuard(() => {
+      if (
+        isExitingRef.current ||
+        !shouldConfirmDecorationExit(draftRef.current)
+      ) {
+        return true;
+      }
+      setIsExitConfirmOpen(true);
+      return false;
+    });
+    return () => setBackGuard(null);
+  }, [setBackGuard]);
+
+  const addSticker = (stickerKey: string) => {
+    const current = draftRef.current;
+    const stickers = addCardSticker(current.stickers, stickerKey);
+    if (stickers === current.stickers) return false;
+
+    commit({ ...current, stickers });
+    setSelection({ kind: "sticker", index: stickers.length - 1 });
+    return true;
+  };
+
+  const removeSticker = (index: number) => {
+    const current = draftRef.current;
+
+    commit({
+      ...current,
+      stickers: removeCardSticker(current.stickers, index),
+    });
+    setSelection(null);
+  };
+
+  const changeRecordStyle = (style: number, color: CardRecordColor) => {
+    const current = draftRef.current;
+
+    commit({ ...current, record: { ...current.record, style, color } });
+    setSelection({ kind: "record" });
+  };
+
+  const applyGesture = (gesture: StickerGesture) => {
+    if (!selection) return;
+
+    const current = draftRef.current;
+
+    if (selection.kind === "record") {
+      commit({
+        ...current,
+        record: applyStickerGesture(current.record, gesture),
+      });
+      return;
+    }
+
+    commit({
+      ...current,
+      stickers: current.stickers.map((sticker, index) =>
+        index === selection.index
+          ? applyStickerGesture(sticker, gesture)
+          : sticker,
+      ),
+    });
+  };
+
+  // 초기화한 뒤 history 를 한 칸 되돌리면 guard 를 통과해 카드 단계로 간다
+  const confirmExit = () => {
+    isExitingRef.current = true;
+    commit(resetCardDecoration(draftRef.current));
+    setSelection(null);
+    setIsExitConfirmOpen(false);
+    window.history.back();
+  };
+
+  return {
+    selection,
+    select: setSelection,
+    addSticker,
+    removeSticker,
+    changeRecordStyle,
+    applyGesture,
+    isExitConfirmOpen,
+    setIsExitConfirmOpen,
+    confirmExit,
+  };
+}

@@ -3,17 +3,24 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useElementImageShare } from "@/hooks/use-element-image-share";
 
-const { createElementImageBlob, toast, downloadBlob, shareImageFile } =
-  vi.hoisted(() => ({
-    createElementImageBlob: vi.fn(),
-    toast: vi.fn(),
-    downloadBlob: vi.fn(),
-    shareImageFile: vi.fn(),
-  }));
+const {
+  createElementImageBlob,
+  toast,
+  showActionToast,
+  downloadBlob,
+  shareImageFile,
+} = vi.hoisted(() => ({
+  createElementImageBlob: vi.fn(),
+  toast: vi.fn(),
+  showActionToast: vi.fn(),
+  downloadBlob: vi.fn(),
+  shareImageFile: vi.fn(),
+}));
 
 vi.mock("@/util/element-image-util", () => ({ createElementImageBlob }));
 vi.mock("@/util/share-util", () => ({ downloadBlob, shareImageFile }));
 vi.mock("sonner", () => ({ toast }));
+vi.mock("@/components/ui/action-toast", () => ({ showActionToast }));
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 
 const FILE_NAME = "card.png";
@@ -32,9 +39,13 @@ describe("useElementImageShare", () => {
   const blob = new Blob(["png"], { type: "image/png" });
 
   beforeEach(() => {
-    [createElementImageBlob, toast, downloadBlob, shareImageFile].forEach(fn =>
-      fn.mockReset(),
-    );
+    [
+      createElementImageBlob,
+      toast,
+      showActionToast,
+      downloadBlob,
+      shareImageFile,
+    ].forEach(fn => fn.mockReset());
     createElementImageBlob.mockResolvedValue(blob);
   });
 
@@ -45,7 +56,10 @@ describe("useElementImageShare", () => {
 
     expect(createElementImageBlob).toHaveBeenCalledWith(node, undefined);
     expect(downloadBlob).toHaveBeenCalledWith(blob, FILE_NAME);
-    expect(toast).toHaveBeenCalledWith("saved");
+    expect(showActionToast).toHaveBeenCalledWith({
+      tone: "success",
+      title: "saved",
+    });
     expect(result.current.pendingTarget).toBeNull();
   });
 

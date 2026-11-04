@@ -1,7 +1,7 @@
 # clrew-front
 
-clrew 프론트 (Next.js). 아직 도메인·인증 없이
-API 에이전트(type-safe-agent)·에러 토스트·전역 에러 수집·i18n·디자인 토큰(Tailwind)·UI 프리미티브만 있다.
+clrew 프론트 (Next.js). 인증·대회·커뮤니티·챌린지가 clrew-api 와 연결돼 있다.
+공통 기반은 API 에이전트(type-safe-agent)·에러 토스트·전역 에러 수집·i18n·디자인 토큰(Tailwind)·UI 프리미티브다.
 
 Cursor 규칙(`.cursor/rules/*.mdc`)을 Claude Code가 읽도록 `.claude/rules/*.md` 로 복사해 둔다.
 

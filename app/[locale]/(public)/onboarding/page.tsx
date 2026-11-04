@@ -25,6 +25,11 @@ import { cn } from "@/util/other-utils";
 const KEYWORD_GROUPS = Object.keys(
   RunningKeywordGroups,
 ) as RunningKeywordGroup[];
+// 그룹별 튜플을 그대로 map 하면 keyword 가 any 가 되므로 타입을 넓혀 둔다
+const KEYWORDS_BY_GROUP: Record<
+  RunningKeywordGroup,
+  readonly RunningKeyword[]
+> = RunningKeywordGroups;
 const PACES = Object.values(RunningPaceTypes).map(p => p.value);
 
 const OnboardingPage = () => {
@@ -94,7 +99,7 @@ const OnboardingPage = () => {
                   {t(`keywordGroup.${group}`)}
                 </h3>
                 <div className="mt-2 flex flex-wrap gap-2">
-                  {RunningKeywordGroups[group].map(keyword => (
+                  {KEYWORDS_BY_GROUP[group].map(keyword => (
                     <Chip
                       key={keyword}
                       variant="outline"
