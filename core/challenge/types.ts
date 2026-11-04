@@ -1,4 +1,7 @@
-import { CertificationCardRatio } from "@/core/challenge/enums";
+import {
+  CertificationCardRatio,
+  CertificationTemplate,
+} from "@/core/challenge/enums";
 import { ServerPagination } from "@/core/types";
 import { components } from "@/public/generated/types/api";
 
@@ -81,6 +84,33 @@ export interface CertificationRequest {
   card: CertificationCardDesign;
   image: File | null;
 }
+
+// 만드는 중인 카드. 템플릿을 고르기 전에는 template 이 null 이다
+export interface CertificationCardDraft {
+  template: CertificationTemplate | null;
+  colorIndex: number;
+  record: CardRecord;
+  stickers: CardSticker[];
+}
+
+// input 값이라 거리와 시간은 문자열이다
+export interface CertificationFormValues {
+  raceIds: number[];
+  distanceKm: string;
+  duration: string;
+  image: File | null;
+  draft: CertificationCardDraft;
+}
+
+// 4:5 피드에서도 잘리지 않는 위치다
+export const DEFAULT_CARD_RECORD: CardRecord = {
+  style: 4,
+  color: "WHITE",
+  x: 50,
+  y: 74,
+  scale: 1,
+  rotation: 0,
+};
 
 // 8주 커리큘럼: 대회일 기준 56일(7일 × 8주). 주차와 달성 횟수는 응답 값을 쓴다
 export const CHALLENGE_WEEK_COUNT = 8;

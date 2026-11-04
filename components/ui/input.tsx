@@ -12,6 +12,8 @@ export const inputVariants = cva(
       variant: {
         outline:
           "h-[50px] rounded-8 border border-[#cbd2d9] bg-white px-4 text-body-regular-15 text-gray-900 placeholder:text-gray-300 focus:border-gray-950 disabled:bg-gray-25 disabled:text-gray-400 aria-[invalid=true]:border-red-400",
+        plain:
+          "h-7 bg-transparent text-title-bold-20 tabular-nums text-gray-950 placeholder:text-gray-300",
         filled:
           "h-12 rounded-8 bg-gray-25 px-3.5 text-body-regular-15 placeholder:text-gray-400 focus:ring-2 focus:ring-gray-950 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-400",
       },

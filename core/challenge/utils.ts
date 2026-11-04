@@ -4,6 +4,7 @@ import {
 } from "@/core/challenge/enums";
 import {
   CardFigures,
+  CertifiableWeek,
   CertificationCardData,
   CHALLENGE_WEEK_COUNT,
 } from "@/core/challenge/types";
@@ -97,6 +98,18 @@ export const formatRemainingDistance = (
   missionDistanceKm: number,
 ) =>
   String(Math.max(0, Math.round((missionDistanceKm - distanceKm) * 10) / 10));
+
+export const findInitialWeek = (
+  weeks: CertifiableWeek[],
+  presetRaceId: number | null,
+) =>
+  weeks.find(week => week.races.some(r => r.raceId === presetRaceId)) ?? null;
+
+// 오늘 이미 인증했거나 이번 주 목표를 채운 대회는 고를 수 없다
+export const getSelectableRaceIds = ({ races }: CertifiableWeek) =>
+  races
+    .filter(r => !r.certifiedTodayByMe && !r.weekAchievedByMe)
+    .map(r => r.raceId);
 
 // 마감 일시는 서버 응답(certificationClosedAt)을 기준으로 판단한다
 export const isCertificationClosed = (

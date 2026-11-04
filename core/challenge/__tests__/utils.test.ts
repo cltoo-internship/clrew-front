@@ -1,15 +1,37 @@
 import { describe, expect, it } from "vitest";
 
+import { CertifiableRace, CertifiableWeek } from "@/core/challenge/types";
 import {
+  findInitialWeek,
   formatDistanceInput,
   formatDurationClock,
   formatDurationInput,
   getCardColorIndex,
   getCardFigures,
   getDistanceSizeStep,
+  getSelectableRaceIds,
   isCertificationClosed,
   parseDuration,
 } from "@/core/challenge/utils";
+
+const createRace = (
+  raceId: number,
+  overrides: Partial<CertifiableRace> = {},
+): CertifiableRace => ({
+  raceId,
+  name: `대회 ${raceId}`,
+  startAt: "2026-11-15T08:00:00",
+  myCertificationCount: 0,
+  requiredCount: 3,
+  certifiedTodayByMe: false,
+  weekAchievedByMe: false,
+  ...overrides,
+});
+
+const createWeek = (
+  weekNumber: number,
+  races: CertifiableRace[],
+): CertifiableWeek => ({ weekNumber, missionTitle: "미션", races });
 
 describe("challenge utils", () => {
   it("formatDurationInput 은 숫자만 받아 시:분:초 자리에 콜론을 넣는다", () => {
@@ -77,6 +99,27 @@ describe("challenge utils", () => {
     expect(getDistanceSizeStep("100.00")).toBe(2);
     expect(getDistanceSizeStep("1000.00")).toBe(3);
     expect(getDistanceSizeStep("10000.00")).toBe(3);
+  });
+
+  it("findInitialWeek 는 preset 대회가 든 주차를 돌려준다", () => {
+    const sixthWeek = createWeek(6, [createRace(1), createRace(2)]);
+    const fourthWeek = createWeek(4, [createRace(3)]);
+    const weeks = [sixthWeek, fourthWeek];
+
+    expect(findInitialWeek(weeks, 3)).toBe(fourthWeek);
+    expect(findInitialWeek(weeks, null)).toBeNull();
+    expect(findInitialWeek(weeks, 99)).toBeNull();
+  });
+
+  it("getSelectableRaceIds 는 오늘 인증했거나 이번 주를 달성한 대회를 뺀다", () => {
+    const week = createWeek(6, [
+      createRace(1),
+      createRace(2, { certifiedTodayByMe: true }),
+      createRace(3, { weekAchievedByMe: true }),
+      createRace(4),
+    ]);
+
+    expect(getSelectableRaceIds(week)).toEqual([1, 4]);
   });
 
   it("getCardColorIndex 는 범위 밖의 값을 0번 색으로 바꾼다", () => {
