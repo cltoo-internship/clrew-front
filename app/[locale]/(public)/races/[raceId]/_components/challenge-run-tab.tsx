@@ -1,5 +1,6 @@
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { useInView } from "react-intersection-observer";
 
 import { ChallengeWeekCard } from "@/app/[locale]/(public)/races/[raceId]/_components/challenge-week-card";
 import { CertificationFeedItem } from "@/components/challenge/certification-feed-item";
@@ -54,6 +55,17 @@ const ChallengeCertifyButton = ({
   );
 };
 
+const FeedLoadMoreTrigger = ({ onVisible }: { onVisible: () => void }) => {
+  const { ref } = useInView({
+    rootMargin: "200px",
+    onChange: inView => {
+      if (inView) onVisible();
+    },
+  });
+
+  return <div ref={ref} aria-hidden="true" className="h-px" />;
+};
+
 interface ChallengeRunTabProps {
   race: RaceDetail;
   requireLogin: (action?: () => void) => void;
@@ -67,8 +79,14 @@ export const ChallengeRunTab = ({
   const router = useRouter();
   const { isLoggedIn } = useMyProfile();
   const { challenge } = useChallenge(race.id);
-  const { certifications, totalCount, isLoading, toggleReaction } =
-    useCertifications(race.id);
+  const {
+    certifications,
+    totalCount,
+    isLoading,
+    hasMore,
+    loadMore,
+    toggleReaction,
+  } = useCertifications(race.id);
 
   const handleToggleReaction = (certificationId: number, emoji: CheerEmoji) =>
     requireLogin(() => toggleReaction(certificationId, emoji));
@@ -90,7 +108,9 @@ export const ChallengeRunTab = ({
         </>
       )}
 
-      <div className="mt-6 flex items-baseline justify-between">
+      <div className="mt-4 h-px bg-gray-100" />
+
+      <div className="mt-4 flex items-baseline justify-between">
         <h3 className="text-title-bold-18">{t("feedTitle")}</h3>
         <span className="text-body-regular-12 tabular-nums text-gray-500">
           {t("total", { count: totalCount })}
@@ -101,8 +121,13 @@ export const ChallengeRunTab = ({
           key={certification.id}
           certification={certification}
           onToggleReaction={handleToggleReaction}
+          requireLogin={requireLogin}
         />
       ))}
+      {/* key 가 바뀌면 다시 관찰한다. 페이지가 붙어도 끝이 화면에 남아 있으면 다음 페이지를 부르기 위해서다 */}
+      {hasMore && (
+        <FeedLoadMoreTrigger key={certifications.length} onVisible={loadMore} />
+      )}
       {!isLoading && certifications.length === 0 && (
         <EmptyState
           title={t("emptyTitle")}

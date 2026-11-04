@@ -1,50 +1,51 @@
 import { useTranslations } from "next-intl";
 
-import { CertificationCard } from "@/components/challenge/certification-card";
+import { CertificationCard } from "@/components/challenge/card/certification-card";
 import { CheerReactions } from "@/components/challenge/cheer-reactions";
-import { RunRecordStats } from "@/components/challenge/run-record-stats";
 import { Avatar } from "@/components/ui/avatar";
-import { Tag } from "@/components/ui/tag";
 import { CheerEmoji } from "@/core/challenge/enums";
-import { Certification } from "@/core/challenge/legacy-types";
+import { Certification } from "@/core/challenge/types";
 import { formatMonthDayWithWeekday } from "@/util/date-util";
 
 interface CertificationFeedItemProps {
   certification: Certification;
   onToggleReaction: (certificationId: number, emoji: CheerEmoji) => void;
+  requireLogin: (action?: () => void) => void;
 }
 
 export const CertificationFeedItem = ({
   certification,
   onToggleReaction,
+  requireLogin,
 }: CertificationFeedItemProps) => {
   const t = useTranslations("CertificationFeedItem");
+  const { memberName, reactions, firstReactorName, reactorCount } =
+    certification;
+
   return (
     <article className="py-4">
-      <div className="mb-2.5 flex items-center gap-2">
-        <Avatar name={certification.memberName} />
-        <span className="text-title-semibold-14">
-          {certification.memberName}
+      <div className="mb-3 flex items-center gap-2">
+        <Avatar
+          name={memberName ?? null}
+          className="size-8 text-title-semibold-14 font-bold text-gray-950"
+        />
+        <span className="min-w-0 flex-1 truncate text-title-semibold-14 font-bold">
+          {memberName}
         </span>
-        {certification.mine && <Tag>{t("me")}</Tag>}
-        <span className="ml-auto text-body-regular-12 tabular-nums text-gray-500">
+        <span className="shrink-0 text-body-regular-12 tabular-nums text-gray-500">
           {t("runDate", {
             date: formatMonthDayWithWeekday(certification.runDate),
           })}
         </span>
       </div>
-      <CertificationCard certification={certification} />
-      {certification.card.template === "PHOTO" && (
-        <RunRecordStats
-          distanceKm={certification.distanceKm}
-          durationSeconds={certification.durationSeconds}
-          className="mt-3"
-        />
-      )}
+      <CertificationCard certification={certification} ratio="FEED" />
       <div className="mt-3">
         <CheerReactions
-          reactions={certification.reactions}
+          reactions={reactions}
+          firstReactorName={firstReactorName}
+          reactorCount={reactorCount}
           onToggle={emoji => onToggleReaction(certification.id, emoji)}
+          requireLogin={requireLogin}
         />
       </div>
     </article>

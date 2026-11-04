@@ -12,13 +12,15 @@ const chipVariants = cva(
         filled: "border border-gray-200 bg-white text-gray-700",
         outline: "border border-gray-200 bg-white text-gray-700",
         dark: "border border-gray-700 text-white",
-        cheer: "border border-gray-100 bg-white tabular-nums text-gray-700",
+        cheer:
+          "border border-transparent bg-gray-25 tabular-nums text-gray-700",
         soft: "rounded-16 bg-gray-25 text-gray-600",
       },
       size: {
         md: "h-[33px] px-3.5 text-label-semibold-15",
         sm: "h-8 px-3 text-label-semibold-12",
         xs: "h-7 px-2.5 text-label-semibold-13",
+        reaction: "h-[33px] px-2.5 text-body-medium-12",
       },
       selected: {
         true: "border-transparent bg-gray-800 font-semibold text-white",
@@ -42,7 +44,7 @@ const chipVariants = cva(
       {
         variant: "cheer",
         selected: true,
-        className: "border-brand-500 bg-brand-100 text-gray-950",
+        className: "border-brand-500 bg-brand-50 font-medium text-gray-700",
       },
     ],
     defaultVariants: { variant: "filled", size: "md" },

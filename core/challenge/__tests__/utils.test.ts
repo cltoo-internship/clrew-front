@@ -1,14 +1,17 @@
 import { describe, expect, it } from "vitest";
 
+import { CheerEmojiTypes } from "@/core/challenge/enums";
 import {
   CertifiableRace,
   CertifiableWeek,
+  Certification,
   CertificationCardDraft,
   ChallengeSummary,
   ChallengeWeek,
   DEFAULT_CARD_RECORD,
 } from "@/core/challenge/types";
 import {
+  applyReactionToggle,
   findInitialWeek,
   formatDistanceInput,
   formatDurationClock,
@@ -388,5 +391,159 @@ describe("getCertifyButtonState", () => {
     });
 
     expect(getCertifyButtonState(challenge, NOW)).toBe("RACE_DAY_ONLY");
+  });
+});
+
+describe("CheerEmojiTypes", () => {
+  it("시안 툴팁 순서를 따른다", () => {
+    expect(Object.keys(CheerEmojiTypes)).toEqual([
+      "THUMBS_UP",
+      "HEART",
+      "FIRE",
+      "CLAP",
+      "MUSCLE",
+      "PARTY",
+      "HEART_EYES",
+      "RAISED_HANDS",
+      "RUNNER",
+      "SPORTS_MEDAL",
+    ]);
+  });
+});
+
+describe("applyReactionToggle", () => {
+  const createCertification = (
+    overrides: Partial<Certification> = {},
+  ): Certification => ({
+    id: 1,
+    raceId: 7,
+    raceName: "서울마라톤",
+    memberId: 2,
+    memberName: "도윤",
+    card: { template: "BASIC", colorIndex: 0, stickers: [] },
+    runDate: "2026-10-27",
+    distanceKm: 5.2,
+    durationSeconds: 1788,
+    reactions: [],
+    reactorCount: 0,
+    mine: false,
+    createdAt: "2026-10-27T09:00:00",
+    ...overrides,
+  });
+
+  it("첫 응원이면 인원은 1이고 최초 응원자는 나다", () => {
+    const result = applyReactionToggle(createCertification(), "FIRE", "수진");
+
+    expect(result.reactions).toEqual([
+      { emoji: "FIRE", count: 1, reactedByMe: true },
+    ]);
+    expect(result.reactorCount).toBe(1);
+    expect(result.firstReactorName).toBe("수진");
+  });
+
+  it("남이 이미 응원했으면 인원만 늘고 최초 응원자는 그대로다", () => {
+    const result = applyReactionToggle(
+      createCertification({
+        reactions: [{ emoji: "FIRE", count: 2, reactedByMe: false }],
+        reactorCount: 2,
+        firstReactorName: "하늘",
+      }),
+      "FIRE",
+      "수진",
+    );
+
+    expect(result.reactions).toEqual([
+      { emoji: "FIRE", count: 3, reactedByMe: true },
+    ]);
+    expect(result.reactorCount).toBe(3);
+    expect(result.firstReactorName).toBe("하늘");
+  });
+
+  it("이미 응원한 회원의 다른 이모지는 인원이 그대로다", () => {
+    const result = applyReactionToggle(
+      createCertification({
+        reactions: [{ emoji: "FIRE", count: 1, reactedByMe: true }],
+        reactorCount: 1,
+        firstReactorName: "수진",
+      }),
+      "CLAP",
+      "수진",
+    );
+
+    expect(result.reactions).toEqual([
+      { emoji: "FIRE", count: 1, reactedByMe: true },
+      { emoji: "CLAP", count: 1, reactedByMe: true },
+    ]);
+    expect(result.reactorCount).toBe(1);
+  });
+
+  it("이모지 2개 중 하나를 취소하면 인원은 그대로고 count 0 인 이모지는 뺀다", () => {
+    const result = applyReactionToggle(
+      createCertification({
+        reactions: [
+          { emoji: "FIRE", count: 1, reactedByMe: true },
+          { emoji: "CLAP", count: 1, reactedByMe: true },
+        ],
+        reactorCount: 1,
+        firstReactorName: "수진",
+      }),
+      "FIRE",
+      "수진",
+    );
+
+    expect(result.reactions).toEqual([
+      { emoji: "CLAP", count: 1, reactedByMe: true },
+    ]);
+    expect(result.reactorCount).toBe(1);
+    expect(result.firstReactorName).toBe("수진");
+  });
+
+  it("마지막 응원을 취소해 0명이 되면 이름도 지운다", () => {
+    const result = applyReactionToggle(
+      createCertification({
+        reactions: [{ emoji: "FIRE", count: 1, reactedByMe: true }],
+        reactorCount: 1,
+        firstReactorName: "수진",
+      }),
+      "FIRE",
+      "수진",
+    );
+
+    expect(result.reactions).toEqual([]);
+    expect(result.reactorCount).toBe(0);
+    expect(result.firstReactorName).toBeUndefined();
+  });
+
+  it("최초 응원자인 내가 빠지고 다른 응원자가 남으면 알 수 없는 이름을 비운다", () => {
+    const result = applyReactionToggle(
+      createCertification({
+        reactions: [{ emoji: "FIRE", count: 2, reactedByMe: true }],
+        reactorCount: 2,
+        firstReactorName: "수진",
+      }),
+      "FIRE",
+      "수진",
+    );
+
+    expect(result.reactions).toEqual([
+      { emoji: "FIRE", count: 1, reactedByMe: false },
+    ]);
+    expect(result.reactorCount).toBe(1);
+    expect(result.firstReactorName).toBeUndefined();
+  });
+
+  it("다른 사람이 최초 응원자면 내가 취소해도 이름이 남는다", () => {
+    const result = applyReactionToggle(
+      createCertification({
+        reactions: [{ emoji: "FIRE", count: 2, reactedByMe: true }],
+        reactorCount: 2,
+        firstReactorName: "하늘",
+      }),
+      "FIRE",
+      "수진",
+    );
+
+    expect(result.reactorCount).toBe(1);
+    expect(result.firstReactorName).toBe("하늘");
   });
 });

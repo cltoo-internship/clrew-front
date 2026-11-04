@@ -1,11 +1,13 @@
 import {
   CertificationTemplate,
   CertificationTemplateTypes,
+  CheerEmoji,
 } from "@/core/challenge/enums";
 import {
   CardFigures,
   CertifiableRace,
   CertifiableWeek,
+  Certification,
   CertificationCardData,
   CertificationCardDesign,
   CertificationCardDraft,
@@ -238,4 +240,48 @@ export const getWeekProgressKey = ({
 >): "achieved" | "oneMore" | "progress" => {
   if (weekAchievedByMe) return "achieved";
   return requiredCount - myCertificationCount === 1 ? "oneMore" : "progress";
+};
+
+// 서버 성공 후 내 응원을 화면에 반영한다. 응원 인원은 회원 수라 내 첫 응원과 마지막 취소에서만 변한다
+export const applyReactionToggle = (
+  certification: Certification,
+  emoji: CheerEmoji,
+  myName: string,
+): Certification => {
+  const { reactions, reactorCount, firstReactorName } = certification;
+  const target = reactions.find(reaction => reaction.emoji === emoji);
+  const delta = target?.reactedByMe ? -1 : 1;
+  const nextReactions = target
+    ? reactions
+        .map(reaction =>
+          reaction.emoji === emoji
+            ? {
+                ...reaction,
+                count: reaction.count + delta,
+                reactedByMe: !reaction.reactedByMe,
+              }
+            : reaction,
+        )
+        .filter(reaction => reaction.count > 0)
+    : [...reactions, { emoji, count: 1, reactedByMe: true }];
+
+  const wasReactor = reactions.some(reaction => reaction.reactedByMe);
+  const isReactor = nextReactions.some(reaction => reaction.reactedByMe);
+  const nextReactorCount =
+    reactorCount + Number(isReactor) - Number(wasReactor);
+  // 최초 응원자가 취소하면 서버는 다음 응원자를 최초로 내려 주지만 지금은 알 수 없어 비운다
+  const leftAsFirstReactor =
+    wasReactor && !isReactor && firstReactorName === myName;
+
+  return {
+    ...certification,
+    reactions: nextReactions,
+    reactorCount: nextReactorCount,
+    firstReactorName:
+      nextReactorCount === 0 || leftAsFirstReactor
+        ? undefined
+        : reactorCount === 0
+        ? myName
+        : firstReactorName,
+  };
 };

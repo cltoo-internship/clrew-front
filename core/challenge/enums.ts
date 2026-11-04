@@ -27,13 +27,13 @@ export const CardRecordColorTypes = {
 
 export type CardRecordColor = keyof typeof CardRecordColorTypes;
 
-// optionLabel 이 화면에 보이는 이모지다
+// optionLabel 이 화면에 보이는 이모지다. 순서는 응원 툴팁(E4-2)에 보이는 순서다
 export const CheerEmojiTypes = {
+  THUMBS_UP: { optionLabel: "👍", value: "THUMBS_UP" },
+  HEART: { optionLabel: "❤️", value: "HEART" },
   FIRE: { optionLabel: "🔥", value: "FIRE" },
   CLAP: { optionLabel: "👏", value: "CLAP" },
   MUSCLE: { optionLabel: "💪", value: "MUSCLE" },
-  HEART: { optionLabel: "❤️", value: "HEART" },
-  THUMBS_UP: { optionLabel: "👍", value: "THUMBS_UP" },
   PARTY: { optionLabel: "🎉", value: "PARTY" },
   HEART_EYES: { optionLabel: "😍", value: "HEART_EYES" },
   RAISED_HANDS: { optionLabel: "🙌", value: "RAISED_HANDS" },
