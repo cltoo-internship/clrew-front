@@ -19,6 +19,8 @@ import {
   CHALLENGE_WEEK_COUNT,
   ChallengePhase,
   ChallengeSummary,
+  HomeCertifyButtonState,
+  MyChallengeRace,
 } from "@/core/challenge/types";
 import { getDaysUntilRace } from "@/core/race/utils";
 import { dateToYmdStr, pad2 } from "@/util/date-util";
@@ -295,3 +297,12 @@ export const getTopReactions = (
 
 export const getTotalReactionCount = (reactions: CertificationReaction[]) =>
   reactions.reduce((total, { count }) => total + count, 0);
+
+export const getHomeCertifyButtonState = (
+  races: Pick<MyChallengeRace, "certifiableToday" | "certifiedTodayByMe">[],
+): HomeCertifyButtonState => {
+  if (races.some(race => race.certifiableToday)) return "CERTIFIABLE";
+  return races.some(race => race.certifiedTodayByMe)
+    ? "CERTIFIED_TODAY"
+    : "NOT_CERTIFIABLE";
+};

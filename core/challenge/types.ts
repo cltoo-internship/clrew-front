@@ -43,6 +43,12 @@ export type HomeCertificationFeed =
 
 export type MyChallengeRace = components["schemas"]["MyChallengeRaceResponse"];
 
+// 홈의 인증 버튼 상태
+export type HomeCertifyButtonState =
+  | "CERTIFIABLE"
+  | "CERTIFIED_TODAY"
+  | "NOT_CERTIFIABLE";
+
 export type CertifiableWeek = components["schemas"]["CertifiableWeekResponse"];
 
 export type CertifiableRace = components["schemas"]["CertifiableRaceResponse"];

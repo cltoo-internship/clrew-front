@@ -174,13 +174,16 @@
     "recommendedCaption": "추천 이벤트"
   },
   "MyRaces": {
-    "certify": "챌린지 인증하러 가기",
+    "certifyButton": {
+      "CERTIFIABLE": "챌린지 인증하러 가기",
+      "CERTIFIED_TODAY": "오늘 인증 완료! 내일 또 달려요",
+      "NOT_CERTIFIABLE": "다음 챌린지도 함께 달려요!"
+    },
     "emptyTitle": "{name}님, 첫 챌린지를 시작해 볼까요?",
     "emptyDescription": "관심 이벤트를 등록하거나 러닝을 인증하면 여기 모여요.",
     "browse": "이벤트 둘러보기",
     "challengeTitle": "{name}님이 참여 중인 대회의 챌린지",
     "bookmarkedTitle": "관심 이벤트",
-    "mission": "{distanceKm}km",
     "ended": "종료",
     "community": "커뮤니티"
   },
