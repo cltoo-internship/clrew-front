@@ -154,6 +154,13 @@
   "CertificationFeedItem": {
     "runDate": "{date} 러닝"
   },
+  "CertificationGrid": {
+    "openDetail": "{name} 님의 인증카드 보기"
+  },
+  "CertificationDetailDialog": {
+    "runDate": "{date} 러닝",
+    "share": "공유하기"
+  },
   "CheerReactions": {
     "cheer": "＋ 응원",
     "pickerLabel": "응원 이모지 고르기",
@@ -245,7 +252,10 @@
       "BEFORE_START": "챌린지 시작 전이에요"
     },
     "feedTitle": "챌린지 인증 피드",
-    "total": "전체 {count}",
+    "feedView": {
+      "LATEST": "최신순",
+      "ALL": "전체보기"
+    },
     "emptyTitle": "아직 인증이 없어요",
     "emptyDescription": "첫 번째로 러닝을 인증해 보세요."
   },

@@ -12,6 +12,7 @@ import {
   CertificationCardDesign,
   CertificationCardDraft,
   CertificationFormValues,
+  CertificationReaction,
   CertificationRequest,
   CertificationResultView,
   CertifyButtonState,
@@ -285,3 +286,12 @@ export const applyReactionToggle = (
         : firstReactorName,
   };
 };
+
+// 응원을 많이 받은 순. 같은 수면 응답 순서를 유지한다
+export const getTopReactions = (
+  reactions: CertificationReaction[],
+  limit: number,
+) => [...reactions].sort((a, b) => b.count - a.count).slice(0, limit);
+
+export const getTotalReactionCount = (reactions: CertificationReaction[]) =>
+  reactions.reduce((total, { count }) => total + count, 0);

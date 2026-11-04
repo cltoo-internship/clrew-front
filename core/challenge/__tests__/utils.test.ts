@@ -6,6 +6,7 @@ import {
   CertifiableWeek,
   Certification,
   CertificationCardDraft,
+  CertificationReaction,
   ChallengeSummary,
   ChallengeWeek,
   DEFAULT_CARD_RECORD,
@@ -22,6 +23,8 @@ import {
   getChallengePhase,
   getDistanceSizeStep,
   getSelectableRaceIds,
+  getTopReactions,
+  getTotalReactionCount,
   isCertificationClosed,
   getWeekProgressKey,
   parseDuration,
@@ -545,5 +548,52 @@ describe("applyReactionToggle", () => {
 
     expect(result.reactorCount).toBe(1);
     expect(result.firstReactorName).toBe("하늘");
+  });
+});
+
+describe("getTopReactions", () => {
+  const reactions: CertificationReaction[] = [
+    { emoji: "CLAP", count: 4, reactedByMe: false },
+    { emoji: "FIRE", count: 12, reactedByMe: true },
+    { emoji: "MUSCLE", count: 7, reactedByMe: false },
+  ];
+
+  it("많은 순으로 limit 개를 고르고 원본을 바꾸지 않는다", () => {
+    expect(getTopReactions(reactions, 2).map(({ emoji }) => emoji)).toEqual([
+      "FIRE",
+      "MUSCLE",
+    ]);
+    expect(reactions[0].emoji).toBe("CLAP");
+  });
+
+  it("같은 수면 응답 순서를 유지한다", () => {
+    expect(
+      getTopReactions(
+        [
+          { emoji: "HEART", count: 1, reactedByMe: false },
+          { emoji: "PARTY", count: 1, reactedByMe: false },
+        ],
+        1,
+      ).map(({ emoji }) => emoji),
+    ).toEqual(["HEART"]);
+  });
+
+  it("응원이 없으면 빈 배열이다", () => {
+    expect(getTopReactions([], 2)).toEqual([]);
+  });
+});
+
+describe("getTotalReactionCount", () => {
+  it("이모지별 수를 모두 더한다", () => {
+    expect(
+      getTotalReactionCount([
+        { emoji: "FIRE", count: 12, reactedByMe: true },
+        { emoji: "CLAP", count: 9, reactedByMe: false },
+      ]),
+    ).toBe(21);
+  });
+
+  it("응원이 없으면 0 이다", () => {
+    expect(getTotalReactionCount([])).toBe(0);
   });
 });

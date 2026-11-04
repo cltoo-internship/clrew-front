@@ -13,6 +13,8 @@ export type ChallengeWeek = components["schemas"]["ChallengeWeekResponse"];
 export type ChallengePreviousWeek =
   components["schemas"]["ChallengePreviousWeekResponse"];
 
+export type CertificationFeedView = "LATEST" | "ALL";
+
 export type ChallengePhase = "BEFORE_START" | "IN_PROGRESS" | "CLOSED";
 
 // 함께 달려요 탭의 인증 버튼 상태
