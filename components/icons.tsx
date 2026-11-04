@@ -14,6 +14,67 @@ const stadiumPath = (cx: number, cy: number, length: number, r: number) =>
 const TRACK_RING_RADII = [28, 24, 20, 16];
 
 export const Icons = {
+  // 인증카드 장식. 크기는 className 의 너비, 색은 currentColor 를 따른다
+  cardBolt: (props: React.SVGProps<SVGSVGElement>) => (
+    <svg
+      viewBox="0 0 100.066 103.578"
+      fill="currentColor"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M35.6686 0H83.2698L67.0568 32.368H100.066L64.398 103.578H16.7966L33.0096 71.2096H0L35.6686 0Z" />
+    </svg>
+  ),
+  cardLightning: (props: React.SVGProps<SVGSVGElement>) => (
+    <svg
+      viewBox="0 0 186.244 193.5"
+      fill="currentColor"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M66.5156 0H154.8L125.17 60.4688H186.244L119.123 193.5H31.4437L61.6781 132.427H0L66.5156 0Z" />
+    </svg>
+  ),
+  cardPaperA: (props: React.SVGProps<SVGSVGElement>) => (
+    <svg
+      viewBox="0 0 16.425 13.95"
+      fill="currentColor"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M0 3.6L16.425 0L15.75 13.95L1.575 12.825L0 3.6Z" />
+    </svg>
+  ),
+  cardPaperB: (props: React.SVGProps<SVGSVGElement>) => (
+    <svg
+      viewBox="0 0 17.325 12.375"
+      fill="currentColor"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M0 3.375L17.325 0L15.75 12.15L3.15 12.375L0 3.375Z" />
+    </svg>
+  ),
+  cardPaperC: (props: React.SVGProps<SVGSVGElement>) => (
+    <svg
+      viewBox="0 0 12.6 11.925"
+      fill="currentColor"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M0 3.6L11.25 0L12.6 11.925L0.675 10.125L0 3.6Z" />
+    </svg>
+  ),
+  cardWave: (props: React.SVGProps<SVGSVGElement>) => (
+    <svg
+      viewBox="0 0 243 164.025"
+      fill="currentColor"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M0 164.025V0.9L11.7 1.575L23.85 2.475L31.275 0L45.45 1.125L54.225 4.05L65.25 3.375L76.275 2.7L84.375 2.475L99 2.025L112.5 2.7L119.7 3.15L131.85 1.125L138.825 3.6L149.85 2.925H164.475L179.55 1.575L193.5 1.8L208.575 3.6L216.225 0.45L225 3.825L235.8 2.475L243 2.025V164.025H0Z" />
+    </svg>
+  ),
   // 인증카드 트랙. progress(0~1) 만큼 바깥 레인을 accent 색으로 칠한다
   track: ({
     progress,

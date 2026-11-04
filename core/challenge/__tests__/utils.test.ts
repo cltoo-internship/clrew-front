@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import {
   formatDistanceInput,
+  formatDurationClock,
   formatDurationInput,
+  getCardColorIndex,
+  getCardFigures,
+  getDistanceSizeStep,
   isCertificationClosed,
   parseDuration,
 } from "@/core/challenge/utils";
@@ -44,5 +48,40 @@ describe("challenge utils", () => {
     expect(isClosedAt("2026-11-15T08:00:00")).toBe(false);
     expect(isClosedAt("2026-11-15T23:59:00")).toBe(false);
     expect(isClosedAt("2026-11-16T00:00:00")).toBe(true);
+  });
+
+  it("formatDurationClock 은 시:분:초를 항상 두 자리로 쓴다", () => {
+    expect(formatDurationClock(1788)).toBe("00:29:48");
+    expect(formatDurationClock(4120)).toBe("01:08:40");
+  });
+
+  it("getCardFigures 는 카드에 표시할 값을 만든다", () => {
+    expect(
+      getCardFigures({
+        distanceKm: 5.2,
+        durationSeconds: 1788,
+        runDate: "2026-10-27",
+      }),
+    ).toEqual({
+      distance: "5.20",
+      clock: "00:29:48",
+      pace: `5'44"`,
+      date: "2026.10.27",
+    });
+  });
+
+  it("getDistanceSizeStep 은 자릿수가 늘수록 커지고 3 에서 멈춘다", () => {
+    expect(getDistanceSizeStep("5.20")).toBe(0);
+    expect(getDistanceSizeStep("42.20")).toBe(1);
+    expect(getDistanceSizeStep("100.00")).toBe(2);
+    expect(getDistanceSizeStep("1000.00")).toBe(3);
+    expect(getDistanceSizeStep("10000.00")).toBe(3);
+  });
+
+  it("getCardColorIndex 는 범위 밖의 값을 0번 색으로 바꾼다", () => {
+    expect(getCardColorIndex("LIGHTNING", 2)).toBe(2);
+    expect(getCardColorIndex("LIGHTNING", 3)).toBe(0);
+    expect(getCardColorIndex("BASIC", 2)).toBe(0);
+    expect(getCardColorIndex("BASIC", undefined)).toBe(0);
   });
 });

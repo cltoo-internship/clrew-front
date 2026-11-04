@@ -170,6 +170,11 @@ const config = {
       },
       fontFamily: {
         sans: ["Pretendard", "-apple-system", ...defaultTheme.fontFamily.sans],
+        // 인증카드 전용. 변수는 app/[locale]/layout.tsx 의 next/font 가 넣는다
+        "card-mono": ["var(--font-card-mono)", "monospace"],
+        "card-noto": ["var(--font-card-noto)", "sans-serif"],
+        "card-inter": ["var(--font-card-inter)", "sans-serif"],
+        "card-anton": ["var(--font-card-anton)", "sans-serif"],
       },
       // Design System Typography: text-{역할}-{굵기}-{px}
       fontSize: {

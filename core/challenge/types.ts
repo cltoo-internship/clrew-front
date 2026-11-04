@@ -1,3 +1,4 @@
+import { CertificationCardRatio } from "@/core/challenge/enums";
 import { ServerPagination } from "@/core/types";
 import { components } from "@/public/generated/types/api";
 
@@ -57,6 +58,19 @@ export type CertificationCardData = Pick<
   Certification,
   "imageUrl" | "card" | "runDate" | "distanceKm" | "durationSeconds"
 >;
+
+export interface CardFigures {
+  distance: string;
+  clock: string;
+  pace: string;
+  date: string;
+}
+
+export interface CardTemplateProps {
+  figures: CardFigures;
+  ratio: CertificationCardRatio;
+  colorIndex: number;
+}
 
 // 기록은 query, card 와 image 는 multipart 파트로 보낸다. image 는 사진 카드에만 있다
 export interface CertificationRequest {

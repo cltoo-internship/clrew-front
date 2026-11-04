@@ -1,4 +1,12 @@
-import { CHALLENGE_WEEK_COUNT } from "@/core/challenge/types";
+import {
+  CertificationTemplate,
+  CertificationTemplateTypes,
+} from "@/core/challenge/enums";
+import {
+  CardFigures,
+  CertificationCardData,
+  CHALLENGE_WEEK_COUNT,
+} from "@/core/challenge/types";
 import { getDaysUntilRace } from "@/core/race/utils";
 import { pad2 } from "@/util/date-util";
 
@@ -44,6 +52,43 @@ export const formatPace = (distanceKm: number, durationSeconds: number) => {
 };
 
 export const formatDistance = (distanceKm: number) => distanceKm.toFixed(2);
+
+// 인증카드 표기. 1788 → "00:29:48", 4120 → "01:08:40"
+export const formatDurationClock = (totalSeconds: number) => {
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  return `${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}`;
+};
+
+export const getCardFigures = ({
+  distanceKm,
+  durationSeconds,
+  runDate,
+}: Pick<
+  CertificationCardData,
+  "distanceKm" | "durationSeconds" | "runDate"
+>): CardFigures => ({
+  distance: formatDistance(distanceKm),
+  clock: formatDurationClock(durationSeconds),
+  pace: formatPace(distanceKm, durationSeconds),
+  date: runDate.replace(/-/g, "."),
+});
+
+// 거리 자릿수가 늘면 카드 안에 들어오도록 글자를 줄이는 단계. "5.20" 0, "42.20" 1, "100.00" 2, "1000.00" 3
+export const getDistanceSizeStep = (distance: string) =>
+  Math.min(Math.max(distance.length - 4, 0), 3);
+
+// colorIndex 가 없거나 템플릿의 색 범위를 벗어나면 0번 색으로 그린다
+export const getCardColorIndex = (
+  template: CertificationTemplate,
+  colorIndex?: number,
+) =>
+  Number.isInteger(colorIndex) &&
+  colorIndex >= 0 &&
+  colorIndex < CertificationTemplateTypes[template].colorCount
+    ? colorIndex
+    : 0;
 
 // 미션까지 남은 거리. 4.6km / 5km 미션 → "0.4"
 export const formatRemainingDistance = (

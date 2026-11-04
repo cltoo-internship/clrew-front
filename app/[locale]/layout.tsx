@@ -3,6 +3,7 @@ import "./globals.css";
 import { Suspense } from "react";
 
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { Anton, Inter, Noto_Sans_KR, Space_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { Toaster as SonnerToaster } from "sonner";
@@ -14,6 +15,38 @@ import QueryProvider from "@/providers/query-provider";
 import RecoilProvider from "@/providers/recoil-provider";
 
 import type { Metadata, Viewport } from "next";
+
+// 인증카드 전용 폰트. 이미지로 저장할 때 포함되도록 같은 출처에서 제공하고, 다른 화면에서는 미리 받지 않는다
+const cardMonoFont = Space_Mono({
+  weight: "700",
+  subsets: ["latin"],
+  preload: false,
+  variable: "--font-card-mono",
+});
+const cardNotoFont = Noto_Sans_KR({
+  weight: ["700", "900"],
+  subsets: ["latin"],
+  preload: false,
+  variable: "--font-card-noto",
+});
+const cardInterFont = Inter({
+  weight: ["700", "900"],
+  subsets: ["latin"],
+  preload: false,
+  variable: "--font-card-inter",
+});
+const cardAntonFont = Anton({
+  weight: "400",
+  subsets: ["latin"],
+  preload: false,
+  variable: "--font-card-anton",
+});
+const CARD_FONT_VARIABLES = [
+  cardMonoFont.variable,
+  cardNotoFont.variable,
+  cardInterFont.variable,
+  cardAntonFont.variable,
+].join(" ");
 
 const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
@@ -51,7 +84,7 @@ const RootLayout = async ({
   const messages = await getMessages();
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={CARD_FONT_VARIABLES}>
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <QueryProvider>
