@@ -67,6 +67,7 @@ describe("challenge utils", () => {
       clock: "00:29:48",
       pace: `5'44"`,
       date: "2026.10.27",
+      monthDay: "10.27",
     });
   });
 

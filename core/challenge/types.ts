@@ -64,6 +64,7 @@ export interface CardFigures {
   clock: string;
   pace: string;
   date: string;
+  monthDay: string;
 }
 
 export interface CardTemplateProps {

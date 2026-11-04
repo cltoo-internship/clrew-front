@@ -73,6 +73,7 @@ export const getCardFigures = ({
   clock: formatDurationClock(durationSeconds),
   pace: formatPace(distanceKm, durationSeconds),
   date: runDate.replace(/-/g, "."),
+  monthDay: runDate.slice(5).replace("-", "."),
 });
 
 // 거리 자릿수가 늘면 카드 안에 들어오도록 글자를 줄이는 단계. "5.20" 0, "42.20" 1, "100.00" 2, "1000.00" 3

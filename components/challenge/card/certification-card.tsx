@@ -2,6 +2,7 @@ import { BasicTemplate } from "@/components/challenge/card/templates/basic-templ
 import { BibTemplate } from "@/components/challenge/card/templates/bib-template";
 import { CharacterTemplate } from "@/components/challenge/card/templates/character-template";
 import { LightningTemplate } from "@/components/challenge/card/templates/lightning-template";
+import { PhotoTemplate } from "@/components/challenge/card/templates/photo-template";
 import {
   CertificationCardRatio,
   CertificationCardRatioTypes,
@@ -31,6 +32,13 @@ const CardContent = ({
   const { template } = certification.card;
 
   switch (template) {
+    case "PHOTO":
+      return (
+        <PhotoTemplate
+          certification={certification}
+          ratio={templateProps.ratio}
+        />
+      );
     case "BASIC":
       return <BasicTemplate {...templateProps} />;
     case "LIGHTNING":
