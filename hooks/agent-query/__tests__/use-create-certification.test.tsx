@@ -226,6 +226,18 @@ describe("useCreateCertification", () => {
     expect(dismissActionToast).toHaveBeenCalledWith("failure-toast");
   });
 
+  it("거리는 서버 상한인 1000km 까지 받는다", async () => {
+    const { result } = await renderCertification();
+    const { values, validateForm } = result.current.formik;
+
+    await expect(
+      validateForm({ ...values, distanceKm: "1000" }),
+    ).resolves.not.toHaveProperty("distanceKm");
+    await expect(
+      validateForm({ ...values, distanceKm: "1000.01" }),
+    ).resolves.toHaveProperty("distanceKm", "distanceInvalid");
+  });
+
   it("전송 중 다시 불러도 한 번만 보낸다", async () => {
     let resolve: (value: typeof SUCCESS) => void = () => {};
     createCertification.mockReturnValue(
