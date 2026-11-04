@@ -3,6 +3,7 @@ import { RefObject, useCallback, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
+import { showActionToast } from "@/components/ui/action-toast";
 import { ImageShareTarget } from "@/core/share/enums";
 import { createElementImageBlob } from "@/util/element-image-util";
 import { downloadBlob, shareImageFile } from "@/util/share-util";
@@ -44,7 +45,7 @@ export function useElementImageShare(
         }
 
         downloadBlob(blob, fileName);
-        toast(t("saved"));
+        showActionToast({ tone: "success", title: t("saved") });
         if (target === "INSTAGRAM") window.location.href = INSTAGRAM_APP_URL;
       } catch {
         toast(t("failed"));

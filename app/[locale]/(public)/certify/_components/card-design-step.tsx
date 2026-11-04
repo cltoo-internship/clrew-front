@@ -51,6 +51,7 @@ const TileLabel = ({ selected, children }: TileLabelProps) => (
 interface CardDesignStepProps {
   formik: FormikProps<CertificationFormValues>;
   imageUrl: string | null;
+  hasFailed: boolean;
   onDecorate: () => void;
   onSubmit: () => void;
 }
@@ -58,6 +59,7 @@ interface CardDesignStepProps {
 export const CardDesignStep = ({
   formik,
   imageUrl,
+  hasFailed,
   onDecorate,
   onSubmit,
 }: CardDesignStepProps) => {
@@ -208,7 +210,9 @@ export const CardDesignStep = ({
 
       <BottomActionBar className="border-t-0">
         {isTemplate ? (
-          <CertifyCtaButton onClick={onSubmit}>{t("submit")}</CertifyCtaButton>
+          <CertifyCtaButton isLoading={formik.isSubmitting} onClick={onSubmit}>
+            {t(hasFailed ? "retry" : "submit")}
+          </CertifyCtaButton>
         ) : (
           <CertifyCtaButton disabled={!isPhoto} onClick={onDecorate}>
             {t("nextToDecorate")}

@@ -294,6 +294,8 @@
   },
   "Certify": {
     "title": "챌린지 인증하기",
+    "submitFailedTitle": "인증하지 못했어요",
+    "submitFailedNetwork": "네트워크를 확인하고 다시 시도해 주세요",
     "weekStepTitle": "어느 주차로 인증할까요?",
     "weekStepDescription": "같은 주차 챌린지끼리 함께 인증할 수 있어요",
     "weekGroup": "{weekNumber}주차 · {missionTitle}",
@@ -335,6 +337,7 @@
     "confirmSubmit": "인증하기"
   },
   "CardDesign": {
+    "retry": "다시 시도하기",
     "title": "인증카드 만들기",
     "photoTile": "내 사진",
     "changePhotoTile": "사진 바꾸기",
@@ -358,6 +361,7 @@
   },
   "CardDecoration": {
     "title": "인증카드 꾸미기",
+    "retry": "다시 시도하기",
     "categories": {
       "RECORD": "기록",
       "PROUD": "뿌듯",
@@ -383,6 +387,14 @@
     "done": "완료"
   },
   "CertificationCompletion": {
+    "title": "인증 완료!",
+    "progress": "{weekNumber}주차 {count}/{required} 인증 완료",
+    "oneMore": "{weekNumber}주차 {count}/{required} 인증 완료 · 한 번만 더!",
+    "achieved": "이번 주 목표 달성!",
+    "save": "저장하기",
+    "share": "공유하기",
+    "moreRaces": "+{count}",
+    "racesSheetTitle": "함께 인증한 챌린지",
     "succeededTitle": "인증 완료!",
     "succeededDescription": "챌린지 목표 달성에 기여했어요",
     "savedTitle": "인증했어요",

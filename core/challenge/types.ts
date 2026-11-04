@@ -37,6 +37,12 @@ export type CertifiableRace = components["schemas"]["CertifiableRaceResponse"];
 export type CreateCertificationResponse =
   components["schemas"]["CreateCertificationResponse"];
 
+// 인증 완료 화면에 필요한 값. 등록 응답이나, 재시도 복구로 다시 불러온 대회로 만든다
+export type CertificationResultView = Pick<
+  CreateCertificationResponse,
+  "weekNumber" | "races"
+>;
+
 export type MyCertifiedRaces =
   components["schemas"]["MyCertifiedRacesResponse"];
 

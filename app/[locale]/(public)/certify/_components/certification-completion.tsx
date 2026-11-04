@@ -1,175 +1,147 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
-import { Check, ChevronRight, Minus } from "lucide-react";
-import Link from "next/link";
+import { Check, Download, Share } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
-import { CertificationCard } from "@/components/challenge/certification-card";
-import { CertificationShareSheet } from "@/components/challenge/certification-share-sheet";
+import { CertifiedRacesSheet } from "@/app/[locale]/(public)/certify/_components/certified-races-sheet";
+import { CertifyCtaButton } from "@/app/[locale]/(public)/certify/_components/certify-cta-button";
+import { CertificationCard } from "@/components/challenge/card/certification-card";
+import {
+  CERTIFICATION_CARD_FILE_NAME,
+  CertificationCardShareSheet,
+} from "@/components/challenge/card/certification-card-share-sheet";
+import { BottomActionBar } from "@/components/layout/bottom-action-bar";
 import { NavBar } from "@/components/layout/nav-bar";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Tag } from "@/components/ui/tag";
 import {
   CertificationCardData,
-  CreateCertificationResponse,
-} from "@/core/challenge/legacy-types";
-import {
-  formatDistance,
-  formatDuration,
-  formatPace,
-  formatRemainingDistance,
-} from "@/core/challenge/utils";
+  CertificationResultView,
+} from "@/core/challenge/types";
+import { getWeekProgressKey } from "@/core/challenge/utils";
+import { useElementImageShare } from "@/hooks/use-element-image-share";
+
+interface CardActionButtonProps {
+  label: string;
+  disabled?: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}
+
+const CardActionButton = ({
+  label,
+  disabled,
+  onClick,
+  children,
+}: CardActionButtonProps) => (
+  <Button
+    variant="ghost"
+    size={null}
+    fontSize={null}
+    disabled={disabled}
+    onClick={onClick}
+    className="flex-col gap-1 text-[10px] font-bold leading-normal text-gray-700 disabled:bg-transparent"
+  >
+    <span className="grid size-[42px] place-items-center rounded-full bg-[rgba(242,242,242,0.24)]">
+      {children}
+    </span>
+    {label}
+  </Button>
+);
 
 interface CertificationCompletionProps {
-  result: CreateCertificationResponse;
-  cardData: CertificationCardData;
+  result: CertificationResultView;
+  certification: CertificationCardData;
+  exitPath: string;
 }
 
 export const CertificationCompletion = ({
   result,
-  cardData,
+  certification,
+  exitPath,
 }: CertificationCompletionProps) => {
   const t = useTranslations("CertificationCompletion");
   const router = useRouter();
-  const { distanceKm, durationSeconds, missionDistanceKm } = cardData;
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [isRacesSheetOpen, setIsRacesSheetOpen] = useState(false);
   const [isShareSheetOpen, setIsShareSheetOpen] = useState(false);
+  const { pendingTarget, share } = useElementImageShare(cardRef, {
+    fileName: CERTIFICATION_CARD_FILE_NAME,
+  });
+  const { weekNumber, races } = result;
+  const [firstRace] = races;
+  const moreRaceCount = races.length - 1;
+
+  // 뒤로가기로 인증 흐름에 돌아오지 않게 바꿔 간다
+  const exit = () => router.replace(exitPath);
 
   return (
     <>
-      <NavBar left="close" onBack={() => router.replace("/")} />
-      <main className="flex-1 px-5 pb-6 text-center">
-        <span className="mx-auto grid size-14 place-items-center rounded-full bg-brand-500 text-gray-950">
-          <Check size={28} strokeWidth={3} />
-        </span>
-        <h2 className="mt-3 text-title-bold-22">
-          {t(result.succeeded ? "succeededTitle" : "savedTitle")}
-        </h2>
-        <p className="mt-1 text-body-regular-14 text-gray-500">
-          {t(result.succeeded ? "succeededDescription" : "savedDescription")}
+      <NavBar left="close" onBack={exit} />
+      <main className="flex flex-1 flex-col items-center gap-4 px-5 pb-6 pt-4 text-center">
+        <h2 className="text-display-bold-28">{t("title")}</h2>
+        <p className="text-body-regular-14 text-gray-600">
+          {t(getWeekProgressKey(firstRace), {
+            weekNumber,
+            count: firstRace.myCertificationCount,
+            required: firstRace.requiredCount,
+          })}
         </p>
 
-        {result.succeeded ? (
-          <>
-            <div className="mx-auto mt-5 w-1/2">
-              <CertificationCard certification={cardData} />
-            </div>
-            <h3 className="mt-6 text-left text-title-bold-16">
-              {t("successListTitle")}
-            </h3>
-            <ul className="mt-2 text-left">
-              {result.races.map(race => (
-                <li key={race.raceId}>
-                  <Link
-                    href={`/races/${race.raceId}?tab=run`}
-                    className="flex items-center gap-2 py-2.5"
-                  >
-                    <Check
-                      size={16}
-                      strokeWidth={3}
-                      className="text-green-600"
-                    />
-                    <span className="flex-1 truncate text-label-medium-14">
-                      {race.name}
-                    </span>
-                    <span className="flex items-center text-body-regular-12 text-gray-500">
-                      {t("view")} <ChevronRight size={14} />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : (
-          <Card asChild className="mt-5 text-left">
-            <section>
-              <h3 className="text-title-bold-16">{t("shortfallTitle")}</h3>
-              <Tag className="mt-2 bg-red-50 text-red-600">
-                {t("shortfall", {
-                  distanceKm: formatRemainingDistance(
-                    distanceKm,
-                    missionDistanceKm,
-                  ),
-                })}
-              </Tag>
-              <ul className="mt-3">
-                {result.races.map(race => (
-                  <li
-                    key={race.raceId}
-                    className="flex items-center gap-2 rounded-8 bg-white px-3 py-2.5 text-label-medium-14"
-                  >
-                    <Minus size={16} className="text-gray-400" /> {race.name}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 text-body-regular-12 text-gray-600">
-                {t("shortfallDescription", {
-                  distanceKm: formatRemainingDistance(
-                    distanceKm,
-                    missionDistanceKm,
-                  ),
-                })}
-              </p>
-              <Card asChild tone="brand" radius="12" padding="sm">
-                <div className="mt-3 flex items-baseline justify-between tabular-nums">
-                  <span className="text-title-bold-18">
-                    {formatDistance(distanceKm)} km
-                  </span>
-                  <span className="text-body-regular-12">
-                    {formatDuration(durationSeconds)} ·{" "}
-                    {formatPace(distanceKm, durationSeconds)}/km
-                  </span>
-                </div>
-              </Card>
-            </section>
-          </Card>
-        )}
+        <div ref={cardRef} className="w-[46.15%]">
+          <CertificationCard certification={certification} ratio="STORY" />
+        </div>
+
+        <div className="flex justify-center gap-4">
+          <CardActionButton
+            label={t("save")}
+            disabled={pendingTarget !== null}
+            onClick={() => share("SAVE")}
+          >
+            <Download size={24} />
+          </CardActionButton>
+          <CardActionButton
+            label={t("share")}
+            onClick={() => setIsShareSheetOpen(true)}
+          >
+            <Share size={24} />
+          </CardActionButton>
+        </div>
+
+        <div className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#cfcfcf] bg-white py-1.5 pl-2.5 pr-1.5">
+          <span className="grid size-4 shrink-0 place-items-center rounded-full bg-brand-500 text-[#173404]">
+            <Check size={10} strokeWidth={3} />
+          </span>
+          <span className="min-w-0 truncate text-label-medium-13 text-gray-950">
+            {firstRace.name}
+          </span>
+          {moreRaceCount > 0 && (
+            <Button
+              variant="ghost"
+              size={null}
+              fontSize={null}
+              onClick={() => setIsRacesSheetOpen(true)}
+              className="relative shrink-0 px-[7px] py-0.5 text-[11px] font-bold text-brand-500 before:absolute before:-inset-2"
+            >
+              {t("moreRaces", { count: moreRaceCount })}
+            </Button>
+          )}
+        </div>
       </main>
 
-      <div className="sticky bottom-0 grid gap-2 bg-white px-5 pb-safe pt-3">
-        {result.succeeded ? (
-          <>
-            <Button
-              variant="ink"
-              size="lg"
-              onClick={() =>
-                router.replace(`/races/${result.races[0].raceId}?tab=run`)
-              }
-            >
-              {t("viewHistory")}
-            </Button>
-            <Button
-              variant="line"
-              size="lg"
-              onClick={() => setIsShareSheetOpen(true)}
-            >
-              {t("shareCard")}
-            </Button>
-          </>
-        ) : (
-          <>
-            <Button
-              variant="ink"
-              size="lg"
-              onClick={() => router.replace("/my")}
-            >
-              {t("viewMy")}
-            </Button>
-            <Button
-              variant="line"
-              size="lg"
-              onClick={() => router.replace("/")}
-            >
-              {t("confirm")}
-            </Button>
-          </>
-        )}
-      </div>
-      <CertificationShareSheet
+      <BottomActionBar className="border-t-0">
+        <CertifyCtaButton onClick={exit}>{t("confirm")}</CertifyCtaButton>
+      </BottomActionBar>
+
+      <CertifiedRacesSheet
+        open={isRacesSheetOpen}
+        onOpenChange={setIsRacesSheetOpen}
+        races={races}
+      />
+      <CertificationCardShareSheet
         open={isShareSheetOpen}
         onOpenChange={setIsShareSheetOpen}
-        certification={cardData}
+        certification={certification}
       />
     </>
   );

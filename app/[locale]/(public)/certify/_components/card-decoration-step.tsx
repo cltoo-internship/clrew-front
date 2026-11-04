@@ -121,6 +121,7 @@ interface CardDecorationStepProps {
   formik: FormikProps<CertificationFormValues>;
   imageUrl: string | null;
   setBackGuard: (guard: (() => boolean) | null) => void;
+  hasFailed: boolean;
   onSubmit: () => void;
 }
 
@@ -128,6 +129,7 @@ export const CardDecorationStep = ({
   formik,
   imageUrl,
   setBackGuard,
+  hasFailed,
   onSubmit,
 }: CardDecorationStepProps) => {
   const t = useTranslations("CardDecoration");
@@ -297,7 +299,9 @@ export const CardDecorationStep = ({
         </div>
 
         <div className="px-5 pt-5">
-          <CertifyCtaButton onClick={onSubmit}>{t("submit")}</CertifyCtaButton>
+          <CertifyCtaButton isLoading={formik.isSubmitting} onClick={onSubmit}>
+            {t(hasFailed ? "retry" : "submit")}
+          </CertifyCtaButton>
         </div>
       </section>
 

@@ -22,7 +22,12 @@ vi.mock("sonner", () => ({ toast: vi.fn() }));
 
 type SetBackGuard = (guard: (() => boolean) | null) => void;
 
-const Harness = ({ setBackGuard }: { setBackGuard: SetBackGuard }) => {
+interface HarnessProps {
+  setBackGuard: SetBackGuard;
+  hasFailed?: boolean;
+}
+
+const Harness = ({ setBackGuard, hasFailed = false }: HarnessProps) => {
   const formik = useFormik<CertificationFormValues>({
     initialValues: {
       raceIds: [1],
@@ -46,6 +51,7 @@ const Harness = ({ setBackGuard }: { setBackGuard: SetBackGuard }) => {
       formik={formik}
       imageUrl="/photo.jpg"
       setBackGuard={setBackGuard}
+      hasFailed={hasFailed}
       onSubmit={vi.fn()}
     />
   );
@@ -104,6 +110,13 @@ describe("CardDecorationStep", () => {
     const { container } = renderStep();
 
     expect(container.querySelector("input")).toBeNull();
+  });
+
+  it("실패한 뒤에는 CTA 를 [다시 시도하기]로 바꾼다", () => {
+    render(<Harness setBackGuard={vi.fn()} hasFailed />);
+
+    expect(screen.queryByText("retry")).not.toBeNull();
+    expect(screen.queryByText("submit")).toBeNull();
   });
 
   it("[나가기]는 스티커를 지우고 한 단계 뒤로 간다", () => {

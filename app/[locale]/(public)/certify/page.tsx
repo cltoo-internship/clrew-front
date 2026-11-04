@@ -5,11 +5,16 @@ import { useTranslations } from "next-intl";
 
 import { CardDecorationStep } from "@/app/[locale]/(public)/certify/_components/card-decoration-step";
 import { CardDesignStep } from "@/app/[locale]/(public)/certify/_components/card-design-step";
+import { CertificationCompletion } from "@/app/[locale]/(public)/certify/_components/certification-completion";
 import { RunRecordStep } from "@/app/[locale]/(public)/certify/_components/run-record-step";
 import { WeekSelectStep } from "@/app/[locale]/(public)/certify/_components/week-select-step";
 import { NavBar } from "@/components/layout/nav-bar";
 import { Loading } from "@/components/loading";
-import { findInitialWeek } from "@/core/challenge/utils";
+import {
+  findInitialWeek,
+  toCardPreviewData,
+  toCertificationPayload,
+} from "@/core/challenge/utils";
 import { useCertifiableRaces } from "@/hooks/agent-query/use-certifiable-races";
 import { useCreateCertification } from "@/hooks/agent-query/use-create-certification";
 import { useCertifyFlow } from "@/hooks/use-certify-flow";
@@ -23,7 +28,7 @@ const CertifyPage = () => {
   const presetRaceId = Number(useSearchParams().get("raceId")) || null;
   const { isReady } = useRequireLoginPage();
   const { weeks, isLoading } = useCertifiableRaces(presetRaceId, isReady);
-  const { formik } = useCreateCertification();
+  const { formik, result, hasFailed } = useCreateCertification(presetRaceId);
   const { step, goTo, setBackGuard } = useCertifyFlow();
   const imageUrl = useObjectUrl(formik.values.image);
 
@@ -41,7 +46,21 @@ const CertifyPage = () => {
     );
   }
 
-  const { raceIds } = formik.values;
+  const { values } = formik;
+  const { raceIds } = values;
+
+  if (result) {
+    return (
+      <CertificationCompletion
+        result={result}
+        certification={{
+          ...toCardPreviewData(values, imageUrl),
+          card: toCertificationPayload(values.draft, values.image).card,
+        }}
+        exitPath={presetRaceId ? `/races/${presetRaceId}?tab=run` : "/"}
+      />
+    );
+  }
 
   if (step === "select") {
     return (
@@ -69,6 +88,7 @@ const CertifyPage = () => {
       <CardDesignStep
         formik={formik}
         imageUrl={imageUrl}
+        hasFailed={hasFailed}
         onDecorate={() => goTo("decorate")}
         onSubmit={formik.submitForm}
       />
@@ -80,6 +100,7 @@ const CertifyPage = () => {
       formik={formik}
       imageUrl={imageUrl}
       setBackGuard={setBackGuard}
+      hasFailed={hasFailed}
       onSubmit={formik.submitForm}
     />
   );

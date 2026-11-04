@@ -16,9 +16,11 @@ import {
   getDistanceSizeStep,
   getSelectableRaceIds,
   isCertificationClosed,
+  getWeekProgressKey,
   parseDuration,
   toCardPreviewData,
   toCertificationPayload,
+  toCertificationRequest,
   validateCardImage,
 } from "@/core/challenge/utils";
 
@@ -199,6 +201,51 @@ describe("challenge utils", () => {
       ),
     ).toMatchObject({ distanceKm: 0, durationSeconds: 0 });
   });
+
+  it("toCertificationRequest 는 입력값을 서버 요청 값으로 바꾼다", () => {
+    const image = new File(["photo"], "photo.jpg", { type: "image/jpeg" });
+    const record = {
+      style: 4,
+      color: "WHITE" as const,
+      x: 50,
+      y: 74,
+      scale: 1,
+      rotation: 0,
+    };
+
+    expect(
+      toCertificationRequest({
+        raceIds: [1, 2],
+        distanceKm: "5.20",
+        duration: "00:29:48",
+        image,
+        draft: { template: "PHOTO", colorIndex: 0, record, stickers: [] },
+      }),
+    ).toEqual({
+      raceIds: [1, 2],
+      distanceKm: 5.2,
+      durationSeconds: 1788,
+      card: { template: "PHOTO", colorIndex: null, record, stickers: [] },
+      image,
+    });
+  });
+
+  it.each([
+    [2, 3, false, "oneMore"],
+    [3, 3, true, "achieved"],
+    [1, 3, false, "progress"],
+  ] as const)(
+    "getWeekProgressKey 는 %i/%i 달성 %s 이면 %s 다",
+    (myCertificationCount, requiredCount, weekAchievedByMe, key) => {
+      expect(
+        getWeekProgressKey({
+          myCertificationCount,
+          requiredCount,
+          weekAchievedByMe,
+        }),
+      ).toBe(key);
+    },
+  );
 
   it("validateCardImage 는 이미지 형식과 10MB 를 검사한다", () => {
     const tenMegabytes = 10 * 1024 * 1024;

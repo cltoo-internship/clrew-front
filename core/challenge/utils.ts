@@ -4,11 +4,14 @@ import {
 } from "@/core/challenge/enums";
 import {
   CardFigures,
+  CertifiableRace,
   CertifiableWeek,
   CertificationCardData,
   CertificationCardDesign,
   CertificationCardDraft,
   CertificationFormValues,
+  CertificationRequest,
+  CertificationResultView,
   CHALLENGE_WEEK_COUNT,
 } from "@/core/challenge/types";
 import { getDaysUntilRace } from "@/core/race/utils";
@@ -164,3 +167,47 @@ export const toCardPreviewData = (
   distanceKm: Number(distanceKm) || 0,
   durationSeconds: parseDuration(duration) ?? 0,
 });
+
+export const toCertificationRequest = ({
+  raceIds,
+  distanceKm,
+  duration,
+  image,
+  draft,
+}: CertificationFormValues): CertificationRequest => ({
+  raceIds,
+  distanceKm: Number(distanceKm),
+  durationSeconds: parseDuration(duration) ?? 0,
+  ...toCertificationPayload(draft, image),
+});
+
+// 고른 대회가 모두 오늘 인증된 주차를 찾아 완료 화면 값으로 만든다
+export const findCertifiedTodayResult = (
+  weeks: CertifiableWeek[],
+  raceIds: number[],
+): CertificationResultView | null => {
+  const week = weeks.find(({ races }) =>
+    raceIds.every(raceId =>
+      races.some(race => race.raceId === raceId && race.certifiedTodayByMe),
+    ),
+  );
+
+  return week
+    ? {
+        weekNumber: week.weekNumber,
+        races: week.races.filter(race => raceIds.includes(race.raceId)),
+      }
+    : null;
+};
+
+export const getWeekProgressKey = ({
+  myCertificationCount,
+  requiredCount,
+  weekAchievedByMe,
+}: Pick<
+  CertifiableRace,
+  "myCertificationCount" | "requiredCount" | "weekAchievedByMe"
+>): "achieved" | "oneMore" | "progress" => {
+  if (weekAchievedByMe) return "achieved";
+  return requiredCount - myCertificationCount === 1 ? "oneMore" : "progress";
+};

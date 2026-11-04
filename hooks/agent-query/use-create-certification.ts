@@ -1,17 +1,45 @@
-import { useMemo } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import { useFormik } from "formik";
+import { StatusCodes } from "http-status-codes";
 import { useTranslations } from "next-intl";
 import * as yup from "yup";
 
 import {
+  dismissActionToast,
+  showActionToast,
+} from "@/components/ui/action-toast";
+import {
   CertificationFormValues,
+  CertificationResultView,
   DEFAULT_CARD_RECORD,
 } from "@/core/challenge/types";
-import { parseDuration } from "@/core/challenge/utils";
+import {
+  findCertifiedTodayResult,
+  parseDuration,
+  toCertificationRequest,
+} from "@/core/challenge/utils";
+import { ChallengeAgent } from "@/lib/agent/wrapper/challenge/challenge-agent";
+import {
+  ApiRequestError,
+  ERROR_MESSAGES_FROM_SERVER,
+  isNetworkFetchError,
+} from "@/util/error-utils";
 
-export function useCreateCertification() {
+const isConflictError = (error: unknown) =>
+  error instanceof ApiRequestError && error.status === StatusCodes.CONFLICT;
+
+export function useCreateCertification(presetRaceId: number | null) {
   const t = useTranslations("Validation");
+  const tCertify = useTranslations("Certify");
+  const [result, setResult] = useState<CertificationResultView | null>(null);
+  const [hasFailed, setHasFailed] = useState(false);
+  const isSendingRef = useRef(false);
+  const failureToastIdRef = useRef<string | number | null>(null);
+
+  // 응답을 못 받은 요청은 서버에 저장됐을 수 있다. 그 뒤의 409 만 이미 인증된 것인지 다시 확인한다
+  const hadNetworkFailureRef = useRef(false);
+
   const certificationSchema = useMemo(
     () =>
       yup.object({
@@ -30,6 +58,82 @@ export function useCreateCertification() {
     [t],
   );
 
+  const failSubmit = (description: string) => {
+    setHasFailed(true);
+    failureToastIdRef.current = showActionToast({
+      tone: "error",
+      title: tCertify("submitFailedTitle"),
+      description,
+    });
+  };
+
+  const findRecoveredResult = async (raceIds: number[]) => {
+    try {
+      const response = await ChallengeAgent.getCertifiableRaces({
+        includeRaceId: presetRaceId ?? undefined,
+      });
+      return findCertifiedTodayResult(response.data ?? [], raceIds);
+    } catch {
+      return null;
+    }
+  };
+
+  const handleSubmitError = async (
+    error: unknown,
+    { raceIds }: CertificationFormValues,
+  ) => {
+    if (isConflictError(error) && hadNetworkFailureRef.current) {
+      const recovered = await findRecoveredResult(raceIds);
+      if (recovered) {
+        setResult(recovered);
+        setHasFailed(false);
+        return;
+      }
+    }
+
+    if (isNetworkFetchError(error)) {
+      hadNetworkFailureRef.current = true;
+      failSubmit(tCertify("submitFailedNetwork"));
+      return;
+    }
+
+    failSubmit(
+      error instanceof ApiRequestError
+        ? error.errorMessage
+        : ERROR_MESSAGES_FROM_SERVER.UNEXPECTED_ERROR_MESSAGE,
+    );
+  };
+
+  const submit = async (values: CertificationFormValues) => {
+    if (isSendingRef.current) return;
+
+    // 3초 안에 재시도해 성공하면 완료 화면에 실패 토스트가 남으므로 먼저 지운다
+    if (failureToastIdRef.current !== null) {
+      dismissActionToast(failureToastIdRef.current);
+      failureToastIdRef.current = null;
+    }
+
+    try {
+      isSendingRef.current = true;
+      const response = await ChallengeAgent.createCertification(
+        toCertificationRequest(values),
+      );
+
+      if (response.data) {
+        setResult(response.data);
+        setHasFailed(false);
+      }
+
+      if (response.error) {
+        failSubmit(response.error.errorMessage);
+      }
+    } catch (error) {
+      await handleSubmitError(error, values);
+    } finally {
+      isSendingRef.current = false;
+    }
+  };
+
   const formik = useFormik<CertificationFormValues>({
     initialValues: {
       raceIds: [],
@@ -45,9 +149,8 @@ export function useCreateCertification() {
     },
     validationSchema: certificationSchema,
     validateOnMount: true,
-    // 인증 등록은 카드를 다 만든 뒤에 연결한다
-    onSubmit: () => {},
+    onSubmit: submit,
   });
 
-  return { formik };
+  return { formik, result, hasFailed };
 }
