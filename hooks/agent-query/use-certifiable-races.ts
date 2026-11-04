@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { CertifiableRace } from "@/core/challenge/types";
-import { ChallengeAgent } from "@/lib/agent/wrapper/challenge/challenge-agent";
+import { CertifiableRace } from "@/core/challenge/legacy-types";
+import { ChallengeMockAgent } from "@/lib/mock/mock-challenge-agent";
 import { handleApiErrorToast } from "@/util/error-utils";
 
 export function useCertifiableRaces(
@@ -14,7 +14,7 @@ export function useCertifiableRaces(
   const fetchRaces = useCallback(async () => {
     try {
       setIsLoading(true);
-      const response = await ChallengeAgent.getCertifiableRaces({
+      const response = await ChallengeMockAgent.getCertifiableRaces({
         includeRaceId: includeRaceId ?? undefined,
       });
 

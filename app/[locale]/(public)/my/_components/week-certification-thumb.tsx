@@ -5,7 +5,7 @@ import { CheerEmojiTypes } from "@/core/challenge/enums";
 import {
   CertificationCardData,
   MyChallengeWeekCertification,
-} from "@/core/challenge/types";
+} from "@/core/challenge/legacy-types";
 import { formatMonthDayWithWeekday } from "@/util/date-util";
 
 const TOP_REACTION_COUNT = 2;

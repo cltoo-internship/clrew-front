@@ -11,7 +11,7 @@ import { Tag } from "@/components/ui/tag";
 import {
   CertifiableRace,
   CertificationFormValues,
-} from "@/core/challenge/types";
+} from "@/core/challenge/legacy-types";
 import {
   formatDistanceInput,
   formatDurationInput,

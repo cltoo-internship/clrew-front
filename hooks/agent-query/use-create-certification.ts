@@ -8,9 +8,9 @@ import {
   CertificationCardDesign,
   CertificationFormValues,
   CreateCertificationResponse,
-} from "@/core/challenge/types";
+} from "@/core/challenge/legacy-types";
 import { parseDuration } from "@/core/challenge/utils";
-import { ChallengeAgent } from "@/lib/agent/wrapper/challenge/challenge-agent";
+import { ChallengeMockAgent } from "@/lib/mock/mock-challenge-agent";
 import { handleApiErrorToast } from "@/util/error-utils";
 
 const DEFAULT_CARD_DESIGN: CertificationCardDesign = {
@@ -60,7 +60,7 @@ export function useCreateCertification(presetRaceId: number | null) {
       if (durationSeconds === null) return;
 
       try {
-        const response = await ChallengeAgent.createCertification({
+        const response = await ChallengeMockAgent.createCertification({
           raceIds: values.raceIds,
           distanceKm: Number(values.distanceKm),
           durationSeconds,

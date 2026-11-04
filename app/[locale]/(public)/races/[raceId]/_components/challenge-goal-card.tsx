@@ -1,7 +1,10 @@
 import { useTranslations } from "next-intl";
 
 import { Card } from "@/components/ui/card";
-import { CHALLENGE_GOAL_STEP, ChallengeSummary } from "@/core/challenge/types";
+import {
+  CHALLENGE_GOAL_STEP,
+  ChallengeSummary,
+} from "@/core/challenge/legacy-types";
 import { useRaceFormatter } from "@/hooks/use-race-formatter";
 import { formatHourMinute, formatMonthDayWithWeekday } from "@/util/date-util";
 

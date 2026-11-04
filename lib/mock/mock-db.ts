@@ -1,9 +1,6 @@
-import {
-  CertificationTemplate,
-  CheerEmoji,
-  CheerEmojiTypes,
-} from "@/core/challenge/enums";
-import { CertificationCardDesign } from "@/core/challenge/types";
+import { CheerEmoji, CheerEmojiTypes } from "@/core/challenge/enums";
+import { CertificationTemplate } from "@/core/challenge/legacy-enums";
+import { CertificationCardDesign } from "@/core/challenge/legacy-types";
 import { RaceRegion, RaceRegistrationStatus } from "@/core/race/enums";
 import { MOCK_ME_ID } from "@/lib/mock/mock-member";
 

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { ChallengeSummary } from "@/core/challenge/types";
+import { ChallengeSummary } from "@/core/challenge/legacy-types";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
-import { ChallengeAgent } from "@/lib/agent/wrapper/challenge/challenge-agent";
+import { ChallengeMockAgent } from "@/lib/mock/mock-challenge-agent";
 import { handleApiErrorToast } from "@/util/error-utils";
 
 export function useChallenge(raceId: number) {
@@ -11,7 +11,7 @@ export function useChallenge(raceId: number) {
 
   const fetchChallenge = useCallback(async () => {
     try {
-      const response = await ChallengeAgent.getChallenge(raceId);
+      const response = await ChallengeMockAgent.getChallenge(raceId);
 
       if (response.data) {
         setChallenge(response.data);

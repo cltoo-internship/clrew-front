@@ -9,7 +9,6 @@ import {
   ChallengeResult,
   CertificationSearchParams,
   CHALLENGE_GOAL_STEP,
-  CHALLENGE_WEEK_COUNT,
   ChallengeSummary,
   CreateCertificationResponse,
   HomeCertificationFeed,
@@ -18,7 +17,8 @@ import {
   MyChallengeRace,
   MyChallengeRecord,
   MyChallengeWeek,
-} from "@/core/challenge/types";
+} from "@/core/challenge/legacy-types";
+import { CHALLENGE_WEEK_COUNT } from "@/core/challenge/types";
 import {
   getChallengeWeek,
   isCertificationClosed,

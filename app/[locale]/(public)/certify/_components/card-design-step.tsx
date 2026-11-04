@@ -9,11 +9,11 @@ import { ImagePicker } from "@/components/ui/image-picker";
 import {
   CertificationCardRatioTypes,
   CertificationTemplateTypes,
-} from "@/core/challenge/enums";
+} from "@/core/challenge/legacy-enums";
 import {
   CertificationCardData,
   CertificationCardDesign,
-} from "@/core/challenge/types";
+} from "@/core/challenge/legacy-types";
 import { cn } from "@/util/other-utils";
 
 const TEMPLATES = Object.values(CertificationTemplateTypes);

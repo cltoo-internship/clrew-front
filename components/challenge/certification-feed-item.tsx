@@ -6,7 +6,7 @@ import { RunRecordStats } from "@/components/challenge/run-record-stats";
 import { Avatar } from "@/components/ui/avatar";
 import { Tag } from "@/components/ui/tag";
 import { CheerEmoji } from "@/core/challenge/enums";
-import { Certification } from "@/core/challenge/types";
+import { Certification } from "@/core/challenge/legacy-types";
 import { formatMonthDayWithWeekday } from "@/util/date-util";
 
 interface CertificationFeedItemProps {

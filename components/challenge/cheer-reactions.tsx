@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
 import { CheerEmoji, CheerEmojiTypes } from "@/core/challenge/enums";
-import { CertificationReaction } from "@/core/challenge/types";
+import { CertificationReaction } from "@/core/challenge/legacy-types";
 
 const CHEER_EMOJIS = Object.values(CheerEmojiTypes).map(({ value }) => value);
 

@@ -14,7 +14,7 @@ import { Tag } from "@/components/ui/tag";
 import {
   CertificationCardData,
   CreateCertificationResponse,
-} from "@/core/challenge/types";
+} from "@/core/challenge/legacy-types";
 import {
   formatDistance,
   formatDuration,
@@ -133,7 +133,9 @@ export const CertificationCompletion = ({
             <Button
               variant="ink"
               size="lg"
-              onClick={() => router.replace(`/races/${firstRaceId}?tab=run`)}
+              onClick={() =>
+                router.replace(`/races/${result.races[0].raceId}?tab=run`)
+              }
             >
               {t("viewHistory")}
             </Button>

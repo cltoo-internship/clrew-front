@@ -12,8 +12,11 @@ import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
 import { Input } from "@/components/ui/input";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
-import { CardDecorationKind } from "@/core/challenge/enums";
-import { CardDecoration, CertificationCardData } from "@/core/challenge/types";
+import { CardDecorationKind } from "@/core/challenge/legacy-enums";
+import {
+  CardDecoration,
+  CertificationCardData,
+} from "@/core/challenge/legacy-types";
 
 const STICKERS = ["🏃", "🔥", "🎉", "💪", "⭐", "🥇", "👟", "❤️", "🌙", "☀️"];
 

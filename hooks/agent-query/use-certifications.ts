@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 
 import { CheerEmoji } from "@/core/challenge/enums";
-import { Certification } from "@/core/challenge/types";
+import { Certification } from "@/core/challenge/legacy-types";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
-import { ChallengeAgent } from "@/lib/agent/wrapper/challenge/challenge-agent";
+import { ChallengeMockAgent } from "@/lib/mock/mock-challenge-agent";
 import { handleApiErrorToast } from "@/util/error-utils";
 
 const CERTIFICATION_PAGE_SIZE = 30;
@@ -44,7 +44,7 @@ export function useCertifications(raceId: number) {
   const fetchCertifications = useCallback(async () => {
     try {
       setIsLoading(true);
-      const response = await ChallengeAgent.getCertifications(raceId, {
+      const response = await ChallengeMockAgent.getCertifications(raceId, {
         page: 0,
         size: CERTIFICATION_PAGE_SIZE,
       });
@@ -77,8 +77,8 @@ export function useCertifications(raceId: number) {
 
     try {
       const response = reacted
-        ? await ChallengeAgent.removeReaction(certificationId, emoji)
-        : await ChallengeAgent.addReaction(certificationId, emoji);
+        ? await ChallengeMockAgent.removeReaction(certificationId, emoji)
+        : await ChallengeMockAgent.addReaction(certificationId, emoji);
 
       if (response.statusFlag) {
         setCertifications(prev =>

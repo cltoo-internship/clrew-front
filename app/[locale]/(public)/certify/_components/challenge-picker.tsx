@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { DdayBadge } from "@/components/race/dday-badge";
 import { Button } from "@/components/ui/button";
 import { Tag } from "@/components/ui/tag";
-import { CertifiableRace } from "@/core/challenge/types";
+import { CertifiableRace } from "@/core/challenge/legacy-types";
 import { formatDistance } from "@/core/challenge/utils";
 import { useRaceFormatter } from "@/hooks/use-race-formatter";
 import { formatMonthDay } from "@/util/date-util";

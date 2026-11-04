@@ -1,7 +1,10 @@
 import { useTranslations } from "next-intl";
 
-import { CertificationCardRatioTypes } from "@/core/challenge/enums";
-import { CardDecoration, CertificationCardData } from "@/core/challenge/types";
+import { CertificationCardRatioTypes } from "@/core/challenge/legacy-enums";
+import {
+  CardDecoration,
+  CertificationCardData,
+} from "@/core/challenge/legacy-types";
 import {
   formatDistance,
   formatDuration,

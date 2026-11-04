@@ -4,79 +4,65 @@ import {
   CertificationRequest,
   CertificationSearchParams,
 } from "@/core/challenge/types";
-import { mockApi } from "@/lib/mock/mock-api";
-import { ChallengeMock } from "@/lib/mock/mock-challenge";
+import {
+  typeSafeDelete,
+  typeSafeGet,
+  typeSafePost,
+} from "@/lib/agent/type-safe-agent";
 
-/*
- * 챌린지(함께 달려요)·러닝 인증 API. 백엔드가 없어 mockApi 로 응답한다.
- * createCertification 은 연동 시 FormData(image + 기록 + 카드 디자인)로 typeSafePost 한다.
- */
 export const ChallengeAgent = {
   getChallenge: (raceId: number) =>
-    mockApi("get", "/api/v1/public/races/{raceId}/challenge", () =>
-      ChallengeMock.getChallenge(raceId),
-    ),
+    typeSafeGet("/api/v1/public/races/{raceId}/challenge", { raceId }),
 
   getCertifications: (raceId: number, params: CertificationSearchParams) =>
-    mockApi("get", "/api/v1/public/races/{raceId}/certifications", () =>
-      ChallengeMock.getCertifications(raceId, params),
-    ),
+    typeSafeGet("/api/v1/public/races/{raceId}/certifications", {
+      raceId,
+      ...params,
+    }),
 
-  getHomeFeed: () =>
-    mockApi("get", "/api/v1/public/certifications/home-feed", () =>
-      ChallengeMock.getHomeFeed(),
-    ),
+  getHomeFeed: () => typeSafeGet("/api/v1/public/certifications/home-feed"),
 
   getMyChallengeRaces: () =>
-    mockApi("get", "/api/v1/client/members/me/challenge-races", () =>
-      ChallengeMock.getMyChallengeRaces(),
-    ),
-
-  getMyChallengeHistory: () =>
-    mockApi("get", "/api/v1/client/members/me/challenge-history", () =>
-      ChallengeMock.getMyChallengeHistory(),
-    ),
-
-  getMyChallengeRecord: (raceId: number) =>
-    mockApi(
-      "get",
-      "/api/v1/client/members/me/challenge-races/{raceId}/certifications",
-      () => ChallengeMock.getMyChallengeRecord(raceId),
-    ),
+    typeSafeGet("/api/v1/client/members/me/challenge-races"),
 
   getCertifiableRaces: (params: CertifiableRaceSearchParams) =>
-    mockApi("get", "/api/v1/client/members/me/certifiable-races", () =>
-      ChallengeMock.getCertifiableRaces(params),
-    ),
+    typeSafeGet("/api/v1/client/members/me/certifiable-races", params),
 
-  createCertification: (body: CertificationRequest) =>
-    mockApi("post", "/api/v1/client/certifications", () =>
-      ChallengeMock.createCertification(body),
-    ),
+  // 기록은 query, 카드는 JSON 파트, 사진은 있을 때만 image 파트로 보낸다
+  createCertification: ({ card, image, ...query }: CertificationRequest) => {
+    const formData = new FormData();
+    formData.append(
+      "card",
+      new Blob([JSON.stringify(card)], { type: "application/json" }),
+    );
+    if (image) formData.append("image", image);
+    return typeSafePost("/api/v1/client/certifications", formData, query);
+  },
 
-  getMyCertifications: () =>
-    mockApi("get", "/api/v1/client/members/me/certifications", () =>
-      ChallengeMock.getMyCertifications(),
+  getMyCertifiedRaces: () =>
+    typeSafeGet("/api/v1/client/members/me/certified-races"),
+
+  getMyRaceCertifications: (raceId: number) =>
+    typeSafeGet(
+      "/api/v1/client/members/me/certified-races/{raceId}/certifications",
+      { raceId },
     ),
 
   getMyCertification: (certificationId: number) =>
-    mockApi(
-      "get",
-      "/api/v1/client/members/me/certifications/{certificationId}",
-      () => ChallengeMock.getMyCertification(certificationId),
-    ),
+    typeSafeGet("/api/v1/client/members/me/certifications/{certificationId}", {
+      certificationId,
+    }),
 
   addReaction: (certificationId: number, emoji: CheerEmoji) =>
-    mockApi(
-      "post",
+    typeSafePost(
       "/api/v1/client/certifications/{certificationId}/reactions/{emoji}",
-      () => ChallengeMock.addReaction(certificationId, emoji),
+      undefined,
+      { certificationId, emoji },
     ),
 
   removeReaction: (certificationId: number, emoji: CheerEmoji) =>
-    mockApi(
-      "delete",
+    typeSafeDelete(
       "/api/v1/client/certifications/{certificationId}/reactions/{emoji}",
-      () => ChallengeMock.removeReaction(certificationId, emoji),
+      { certificationId, emoji },
     ),
 };

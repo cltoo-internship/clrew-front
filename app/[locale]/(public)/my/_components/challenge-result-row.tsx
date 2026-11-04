@@ -1,7 +1,7 @@
 import { Check, Minus } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { ChallengeResult } from "@/core/challenge/types";
+import { ChallengeResult } from "@/core/challenge/legacy-types";
 import { formatRemainingDistance } from "@/core/challenge/utils";
 import { useRaceFormatter } from "@/hooks/use-race-formatter";
 import { cn } from "@/util/other-utils";

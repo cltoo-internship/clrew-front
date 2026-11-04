@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { MyCertification } from "@/core/challenge/types";
-import { ChallengeAgent } from "@/lib/agent/wrapper/challenge/challenge-agent";
+import { MyCertification } from "@/core/challenge/legacy-types";
+import { ChallengeMockAgent } from "@/lib/mock/mock-challenge-agent";
 import { handleApiErrorToast } from "@/util/error-utils";
 
 export function useMyCertifications(enabled: boolean) {
@@ -11,7 +11,7 @@ export function useMyCertifications(enabled: boolean) {
   const fetchCertifications = useCallback(async () => {
     try {
       setIsLoading(true);
-      const response = await ChallengeAgent.getMyCertifications();
+      const response = await ChallengeMockAgent.getMyCertifications();
 
       if (response.data) {
         setCertifications(response.data);

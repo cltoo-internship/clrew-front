@@ -12,7 +12,7 @@ import { RunRecordStep } from "@/app/[locale]/(public)/certify/_components/run-r
 import { NavBar } from "@/components/layout/nav-bar";
 import { Loading } from "@/components/loading";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { CertificationCardData } from "@/core/challenge/types";
+import { CertificationCardData } from "@/core/challenge/legacy-types";
 import { parseDuration } from "@/core/challenge/utils";
 import { useCertifiableRaces } from "@/hooks/agent-query/use-certifiable-races";
 import { useCreateCertification } from "@/hooks/agent-query/use-create-certification";

@@ -4,8 +4,8 @@ import { useTranslations } from "next-intl";
 
 import { CertificationCard } from "@/components/challenge/certification-card";
 import { ImageShareSheet } from "@/components/ui/image-share-sheet";
-import { CertificationCardRatioTypes } from "@/core/challenge/enums";
-import { CertificationCardData } from "@/core/challenge/types";
+import { CertificationCardRatioTypes } from "@/core/challenge/legacy-enums";
+import { CertificationCardData } from "@/core/challenge/legacy-types";
 
 interface CertificationShareSheetProps {
   open: boolean;

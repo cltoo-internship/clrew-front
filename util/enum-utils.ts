@@ -8,6 +8,7 @@ export interface EnumEntry {
   textColor?: string;
   tagClassName?: string;
   aspectClassName?: string;
+  colorCount?: number;
   icon?: string;
 }
 

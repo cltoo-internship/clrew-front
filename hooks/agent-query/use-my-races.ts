@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { MyChallengeRace } from "@/core/challenge/types";
+import { MyChallengeRace } from "@/core/challenge/legacy-types";
 import { MyBookmarkedRace } from "@/core/race/types";
-import { ChallengeAgent } from "@/lib/agent/wrapper/challenge/challenge-agent";
 import { RaceAgent } from "@/lib/agent/wrapper/race/race-agent";
+import { ChallengeMockAgent } from "@/lib/mock/mock-challenge-agent";
 import { handleApiErrorToast } from "@/util/error-utils";
 
 export function useMyRaces() {
@@ -17,7 +17,7 @@ export function useMyRaces() {
     try {
       setIsLoading(true);
       const [challengeResponse, bookmarkResponse] = await Promise.all([
-        ChallengeAgent.getMyChallengeRaces(),
+        ChallengeMockAgent.getMyChallengeRaces(),
         RaceAgent.getMyBookmarkedRaces(),
       ]);
 
