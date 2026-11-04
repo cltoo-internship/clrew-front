@@ -1,7 +1,7 @@
 # Clrew Front Rule
 
 ## 프로젝트 성격
-- clrew 프론트다. 아직 도메인·인증·외부 연동(결제/지도/분석/대기열/웹뷰)이 없고, API 에이전트·에러 처리·i18n·디자인 토큰·UI 프리미티브 골격만 있다.
+- clrew 프론트다. 인증·대회·커뮤니티·챌린지가 clrew-api 와 연결돼 있고, 외부 연동(결제/지도/분석/대기열/웹뷰)은 아직 없다. 챌린지 규칙은 `.claude/rules/challenge.md`(`.cursor/rules/challenge.mdc`) 에 있다.
 - 백엔드 짝은 clrew-api (`NEXT_PUBLIC_API_URL`, 기본 `http://localhost:8080`). 응답은 항상 `{ status, message, error, data, statusFlag }` 봉투다.
 
 ## 기본 원칙

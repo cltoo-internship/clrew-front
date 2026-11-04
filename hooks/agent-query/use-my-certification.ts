@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { MyCertification } from "@/core/challenge/legacy-types";
-import { ChallengeMockAgent } from "@/lib/mock/mock-challenge-agent";
-import { handleApiErrorToast } from "@/util/error-utils";
+import { MyCertification } from "@/core/challenge/types";
+import { ChallengeAgent } from "@/lib/agent/wrapper/challenge/challenge-agent";
+import { handleApiErrorToast, isNotFoundError } from "@/util/error-utils";
 
 export function useMyCertification(certificationId: number, enabled: boolean) {
   const [certification, setCertification] = useState<MyCertification | null>(
@@ -13,8 +13,7 @@ export function useMyCertification(certificationId: number, enabled: boolean) {
   const fetchCertification = useCallback(async () => {
     try {
       setIsLoading(true);
-      const response =
-        await ChallengeMockAgent.getMyCertification(certificationId);
+      const response = await ChallengeAgent.getMyCertification(certificationId);
 
       if (response.data) {
         setCertification(response.data);
@@ -24,7 +23,8 @@ export function useMyCertification(certificationId: number, enabled: boolean) {
         handleApiErrorToast(response.error);
       }
     } catch (error) {
-      handleApiErrorToast(error);
+      // 남의 인증도 서버가 404 로 응답한다. 화면의 없음 안내로 충분해 토스트를 띄우지 않는다
+      if (!isNotFoundError(error)) handleApiErrorToast(error);
     } finally {
       setIsLoading(false);
     }

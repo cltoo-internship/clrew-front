@@ -1,13 +1,10 @@
 import { useTranslations } from "next-intl";
 
 import { CertificationCard } from "@/components/challenge/card/certification-card";
+import { ReactionSummary } from "@/components/challenge/reaction-summary";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { CheerEmojiTypes } from "@/core/challenge/enums";
 import { Certification } from "@/core/challenge/types";
-import { getTopReactions, getTotalReactionCount } from "@/core/challenge/utils";
-
-const TOP_REACTION_LIMIT = 2;
 
 interface CertificationGridProps {
   certifications: Certification[];
@@ -47,25 +44,10 @@ export const CertificationGrid = ({
               </span>
             </span>
 
-            {reactions.length > 0 && (
-              <span
-                data-reaction-summary
-                className="absolute bottom-1.5 right-[7px] flex items-center gap-[3px] rounded-full bg-[rgba(0,0,0,0.55)] py-[3px] pl-[5px] pr-[7px]"
-              >
-                <span className="flex text-[11px] leading-normal [&>*+*]:ml-[-3px]">
-                  {getTopReactions(reactions, TOP_REACTION_LIMIT).map(
-                    ({ emoji }) => (
-                      <span key={emoji}>
-                        {CheerEmojiTypes[emoji].optionLabel}
-                      </span>
-                    ),
-                  )}
-                </span>
-                <span className="text-[10px] font-bold tabular-nums text-white">
-                  {getTotalReactionCount(reactions)}
-                </span>
-              </span>
-            )}
+            <ReactionSummary
+              reactions={reactions}
+              className="absolute bottom-1.5 right-[7px]"
+            />
           </Button>
         );
       })}

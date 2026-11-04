@@ -16,13 +16,11 @@ import {
   CertificationRequest,
   CertificationResultView,
   CertifyButtonState,
-  CHALLENGE_WEEK_COUNT,
   ChallengePhase,
   ChallengeSummary,
   HomeCertifyButtonState,
   MyChallengeRace,
 } from "@/core/challenge/types";
-import { getDaysUntilRace } from "@/core/race/utils";
 import { dateToYmdStr, pad2 } from "@/util/date-util";
 
 // "00:28:51" | "01:08:40" → 초. 시:분:초가 다 채워지지 않았거나 분·초가 59를 넘으면 null
@@ -106,13 +104,6 @@ export const getCardColorIndex = (
     ? colorIndex
     : 0;
 
-// 미션까지 남은 거리. 4.6km / 5km 미션 → "0.4"
-export const formatRemainingDistance = (
-  distanceKm: number,
-  missionDistanceKm: number,
-) =>
-  String(Math.max(0, Math.round((missionDistanceKm - distanceKm) * 10) / 10));
-
 export const findInitialWeek = (
   weeks: CertifiableWeek[],
   presetRaceId: number | null,
@@ -175,15 +166,6 @@ export const getCertifyButtonState = (
   if (currentWeek?.weekAchievedByMe) return "WEEK_ACHIEVED";
   if (currentWeek?.certifiedTodayByMe) return "CERTIFIED_TODAY";
   return currentWeek?.certifiableToday ? "CERTIFIABLE" : "RACE_DAY_ONLY";
-};
-
-const DAYS_PER_WEEK = 7;
-
-// 1주차 D-55 ~ D-49 … 8주차 D-6 ~ 대회 당일. 기간 밖이면 null
-export const getChallengeWeek = (startAt: string, date: Date = new Date()) => {
-  const daysUntilRace = getDaysUntilRace(startAt, date);
-  const week = CHALLENGE_WEEK_COUNT - Math.floor(daysUntilRace / DAYS_PER_WEEK);
-  return daysUntilRace >= 0 && week >= 1 ? week : null;
 };
 
 // 입력한 기록과 오늘 날짜로 카드를 미리 보여 준다

@@ -74,6 +74,9 @@ export class ApiRequestError extends Error {
   }
 }
 
+export const isNotFoundError = (error: unknown) =>
+  error instanceof ApiRequestError && error.status === StatusCodes.NOT_FOUND;
+
 export const logErrorSafely = (error: unknown): void => {
   if (error && typeof error === "object") {
     try {
