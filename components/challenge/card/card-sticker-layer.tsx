@@ -4,6 +4,9 @@ import {
   STICKER_CATALOG,
 } from "@/core/challenge/stickers";
 import { CardSticker } from "@/core/challenge/types";
+import { cn } from "@/util/other-utils";
+
+export const CARD_STICKER_CLASS_NAME = "w-[45cqw] max-w-none";
 
 interface CardStickerLayerProps {
   stickers: CardSticker[];
@@ -18,7 +21,7 @@ export const CardStickerLayer = ({ stickers }: CardStickerLayerProps) => (
           key={index}
           src={STICKER_CATALOG[sticker.stickerKey].src}
           alt=""
-          className="absolute w-[45cqw] max-w-none"
+          className={cn("absolute", CARD_STICKER_CLASS_NAME)}
           style={getCardItemStyle(sticker)}
         />
       ) : null,

@@ -113,12 +113,14 @@ interface CardRecordStickerProps {
 }
 
 // 값은 저장하지 않고 인증 기록으로 그린다. 크기는 시안의 스티커 시트 기준 cqw 다
-export const CardRecordSticker = ({ record, data }: CardRecordStickerProps) => {
+export const CardRecordContent = ({ record, data }: CardRecordStickerProps) => {
   const RecordStyle = RECORD_STYLES[record.style - 1] ?? PlainRecord;
 
-  return (
-    <div className="absolute w-max" style={getCardItemStyle(record)}>
-      <RecordStyle figures={getCardFigures(data)} color={record.color} />
-    </div>
-  );
+  return <RecordStyle figures={getCardFigures(data)} color={record.color} />;
 };
+
+export const CardRecordSticker = ({ record, data }: CardRecordStickerProps) => (
+  <div className="absolute w-max" style={getCardItemStyle(record)}>
+    <CardRecordContent record={record} data={data} />
+  </div>
+);

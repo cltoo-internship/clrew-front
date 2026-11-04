@@ -8,10 +8,11 @@ import {
   CertificationCardData,
   CertificationCardDesign,
   CertificationCardDraft,
+  CertificationFormValues,
   CHALLENGE_WEEK_COUNT,
 } from "@/core/challenge/types";
 import { getDaysUntilRace } from "@/core/race/utils";
-import { pad2 } from "@/util/date-util";
+import { dateToYmdStr, pad2 } from "@/util/date-util";
 
 // "00:28:51" | "01:08:40" → 초. 시:분:초가 다 채워지지 않았거나 분·초가 59를 넘으면 null
 export const parseDuration = (value: string): number | null => {
@@ -148,3 +149,18 @@ export const getChallengeWeek = (startAt: string, date: Date = new Date()) => {
   const week = CHALLENGE_WEEK_COUNT - Math.floor(daysUntilRace / DAYS_PER_WEEK);
   return daysUntilRace >= 0 && week >= 1 ? week : null;
 };
+
+// 입력한 기록과 오늘 날짜로 카드를 미리 보여 준다
+export const toCardPreviewData = (
+  {
+    distanceKm,
+    duration,
+  }: Pick<CertificationFormValues, "distanceKm" | "duration">,
+  imageUrl: string | null,
+  now = new Date(),
+): Omit<CertificationCardData, "card"> => ({
+  imageUrl,
+  runDate: dateToYmdStr(now),
+  distanceKm: Number(distanceKm) || 0,
+  durationSeconds: parseDuration(duration) ?? 0,
+});

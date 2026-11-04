@@ -13,16 +13,12 @@ import {
   CertificationTemplate,
   CertificationTemplateTypes,
 } from "@/core/challenge/enums";
+import { CertificationFormValues } from "@/core/challenge/types";
 import {
-  CertificationCardData,
-  CertificationFormValues,
-} from "@/core/challenge/types";
-import {
-  parseDuration,
+  toCardPreviewData,
   toCertificationPayload,
   validateCardImage,
 } from "@/core/challenge/utils";
-import { dateToYmdStr } from "@/util/date-util";
 import { changeFormikField } from "@/util/formik-util";
 import { cn } from "@/util/other-utils";
 
@@ -72,13 +68,7 @@ export const CardDesignStep = ({
   const isPhoto = draft.template === "PHOTO";
   const isTemplate = !!draft.template && !isPhoto;
 
-  // 입력한 기록과 오늘 날짜로 미리 보여 준다
-  const previewData: Omit<CertificationCardData, "card"> = {
-    imageUrl,
-    runDate: dateToYmdStr(new Date()),
-    distanceKm: Number(values.distanceKm) || 0,
-    durationSeconds: parseDuration(values.duration) ?? 0,
-  };
+  const previewData = toCardPreviewData(values, imageUrl);
 
   const selectTemplate = (template: CertificationTemplate) =>
     changeFormikField(formik, "draft", { ...draft, template, colorIndex: 0 });

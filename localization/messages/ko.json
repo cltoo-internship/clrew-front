@@ -358,18 +358,26 @@
   },
   "CardDecoration": {
     "title": "인증카드 꾸미기",
+    "categories": {
+      "RECORD": "기록",
+      "PROUD": "뿌듯",
+      "TIRED": "힘듦",
+      "WILL": "의지 활활",
+      "ROUTINE": "러닝 루틴"
+    },
+    "recordStyle": "기록 스타일 {number}",
+    "addSticker": "스티커 붙이기",
+    "removeSticker": "스티커 빼기",
+    "stickerLimit": "스티커는 {max}개까지 붙일 수 있어요.",
+    "submit": "이 카드로 인증하기",
+    "exitTitle": "꾸미기를 그만할까요?",
+    "exitDescription": "지금 나가면 붙인 스티커와 기록 위치가\n처음 상태로 돌아가요.",
+    "exitLeave": "나가기",
+    "exitContinue": "계속 꾸미기",
     "remove": "빼기",
     "dragHint": "끌어서 위치를 옮길 수 있어요",
     "bubbleTab": "말풍선",
     "stickerTab": "스티커",
-    "bubblePresets": [
-      "간 김에 한강 야간러닝 야~호",
-      "오늘도 완주!",
-      "PB 경신 🔥",
-      "힘들다..",
-      "또 뛰자",
-      "다리 후들후들"
-    ],
     "customPlaceholder": "직접 쓰기",
     "add": "추가",
     "done": "완료"

@@ -5,9 +5,10 @@ export const changeFormikField = <V, K extends keyof V & string>(
   formik: Pick<FormikProps<V>, "setFieldTouched" | "setFieldValue">,
   field: K,
   value: V[K],
+  shouldValidate?: boolean,
 ) => {
   formik.setFieldTouched(field, true, false);
-  formik.setFieldValue(field, value);
+  formik.setFieldValue(field, value, shouldValidate);
 };
 
 export const getFormikFieldError = <V>(

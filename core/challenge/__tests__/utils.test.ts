@@ -17,6 +17,7 @@ import {
   getSelectableRaceIds,
   isCertificationClosed,
   parseDuration,
+  toCardPreviewData,
   toCertificationPayload,
   validateCardImage,
 } from "@/core/challenge/utils";
@@ -172,6 +173,31 @@ describe("challenge utils", () => {
       },
       image: null,
     });
+  });
+
+  it("toCardPreviewData 는 입력값과 오늘 날짜로 카드 값을 만든다", () => {
+    expect(
+      toCardPreviewData(
+        { distanceKm: "5.20", duration: "00:29:48" },
+        "blob:photo",
+        new Date(2026, 9, 27),
+      ),
+    ).toEqual({
+      imageUrl: "blob:photo",
+      runDate: "2026-10-27",
+      distanceKm: 5.2,
+      durationSeconds: 1788,
+    });
+  });
+
+  it("toCardPreviewData 는 입력이 없으면 0 으로 둔다", () => {
+    expect(
+      toCardPreviewData(
+        { distanceKm: "", duration: "" },
+        null,
+        new Date(2026, 9, 27),
+      ),
+    ).toMatchObject({ distanceKm: 0, durationSeconds: 0 });
   });
 
   it("validateCardImage 는 이미지 형식과 10MB 를 검사한다", () => {

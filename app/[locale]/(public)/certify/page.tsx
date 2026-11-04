@@ -3,8 +3,8 @@
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
+import { CardDecorationStep } from "@/app/[locale]/(public)/certify/_components/card-decoration-step";
 import { CardDesignStep } from "@/app/[locale]/(public)/certify/_components/card-design-step";
-import { CertifyProgress } from "@/app/[locale]/(public)/certify/_components/certify-progress";
 import { RunRecordStep } from "@/app/[locale]/(public)/certify/_components/run-record-step";
 import { WeekSelectStep } from "@/app/[locale]/(public)/certify/_components/week-select-step";
 import { NavBar } from "@/components/layout/nav-bar";
@@ -24,7 +24,7 @@ const CertifyPage = () => {
   const { isReady } = useRequireLoginPage();
   const { weeks, isLoading } = useCertifiableRaces(presetRaceId, isReady);
   const { formik } = useCreateCertification();
-  const { step, goTo } = useCertifyFlow();
+  const { step, goTo, setBackGuard } = useCertifyFlow();
   const imageUrl = useObjectUrl(formik.values.image);
 
   const changeRaceIds = (raceIds: number[]) =>
@@ -76,12 +76,12 @@ const CertifyPage = () => {
   }
 
   return (
-    <>
-      <CertifyProgress title="인증카드 꾸미기" current={3} />
-      <main className="flex-1 p-5 text-body-regular-14 text-gray-500">
-        다음 단계에서 구현
-      </main>
-    </>
+    <CardDecorationStep
+      formik={formik}
+      imageUrl={imageUrl}
+      setBackGuard={setBackGuard}
+      onSubmit={formik.submitForm}
+    />
   );
 };
 

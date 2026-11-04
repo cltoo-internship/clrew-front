@@ -10,6 +10,12 @@ const STAGE_CLASS_NAMES = {
   FEED: "inset-x-0 top-[-21.11%] h-[142.22%]",
 };
 
+export const PhotoCardBrand = () => (
+  <span className="pointer-events-none absolute left-[5.76cqw] top-[5.76cqw] whitespace-nowrap font-card-noto text-[3.5cqw] font-black leading-none text-white">
+    Together, CLRUNNERS!
+  </span>
+);
+
 interface PhotoTemplateProps {
   certification: CertificationCardData;
   ratio: CertificationCardRatio;
@@ -33,9 +39,7 @@ export const PhotoTemplate = ({ certification, ratio }: PhotoTemplateProps) => {
           <CardRecordSticker record={card.record} data={certification} />
         )}
       </div>
-      <span className="absolute left-[5.76cqw] top-[5.76cqw] whitespace-nowrap font-card-noto text-[3.5cqw] font-black leading-none text-white">
-        Together, CLRUNNERS!
-      </span>
+      <PhotoCardBrand />
     </div>
   );
 };
