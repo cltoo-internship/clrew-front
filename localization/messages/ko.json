@@ -114,6 +114,7 @@
     "registrationPeriodInvalid": "접수 마감일은 접수 시작일보다 빠를 수 없어요."
   },
   "RootHeader": {
+    "search": "검색",
     "myMenu": "내 메뉴",
     "memberName": "{name}님",
     "logout": "로그아웃",
