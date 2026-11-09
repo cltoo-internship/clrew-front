@@ -13,6 +13,10 @@
     "loginAction": "로그인하기",
     "signupAction": "회원가입하기"
   },
+  "ApiError": {
+    "unexpected": "문제가 생겼어요. 잠시 후 다시 시도해 주세요",
+    "network": "네트워크를 확인하고 다시 시도해 주세요"
+  },
   "Metadata": {
     "description": "같은 대회를 준비하는 러너들과 정보 나누고 함께 달려요"
   },
@@ -332,6 +336,7 @@
     "title": "챌린지 인증하기",
     "submitFailedTitle": "인증하지 못했어요",
     "submitFailedNetwork": "네트워크를 확인하고 다시 시도해 주세요",
+    "submitFailedConflict": "이미 인증했거나 이번 주 목표를 달성한 챌린지가 있어요",
     "weekStepTitle": "어느 주차로 인증할까요?",
     "weekStepDescription": "같은 주차 챌린지끼리 함께 인증할 수 있어요",
     "weekGroup": "{weekNumber}주차 · {missionTitle}",
@@ -409,7 +414,8 @@
     "emailPlaceholder": "이메일 주소",
     "password": "비밀번호",
     "submit": "로그인",
-    "signup": "회원가입"
+    "signup": "회원가입",
+    "loginFailed": "이메일 또는 비밀번호를 확인해 주세요"
   },
   "SignUp": {
     "title": "회원가입",
@@ -427,7 +433,8 @@
     "agreeTerms": "[필수] 이용약관 · 개인정보 수집 및 이용 동의",
     "marketingAgreed": "[선택] 대회 · 챌린지 추천 알림 받기",
     "viewTerms": "보기",
-    "submit": "가입하고 시작하기"
+    "submit": "가입하고 시작하기",
+    "signupConflict": "이미 가입된 이메일이거나 사용 중인 닉네임이에요"
   },
   "TermsSheet": {
     "title": "이용약관 · 개인정보 수집 및 이용 동의",

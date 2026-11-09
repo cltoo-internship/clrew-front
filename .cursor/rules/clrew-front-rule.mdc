@@ -51,7 +51,10 @@ alwaysApply: true
 ## API / Agent 규칙
 - `tanstackquery`는 내가 특별히 말하지 않는 한 쓰지 마 (QueryProvider 는 있지만 기본은 agent + useState 훅 패턴).
 - API 호출은 `lib/agent/wrapper/{도메인}/{도메인}-agent.ts` 에 만들고 `type-safe-agent.ts`에 이미 만들어둔 `typeSafeGet/Post/Put/Patch/Delete` 를 사용해. 비슷한 함수를 새로 만들지 마. `lib/agent/agent.ts` 의 `requests` 를 직접 호출하지 마.
-- 페이지에서 API 호출 에러는 `handleApiErrorToast`로 처리해. 네트워크 실패·서버 문구·필드별 문구(errorMessages)를 알아서 토스트로 보여준다.
+- 페이지에서 API 호출 에러는 `handleApiErrorToast`로 처리해. 화면에는 서버 문구(errorMessage·errorMessages·"Failed to fetch" 같은 원문)를 절대 내지 않고 고정 문구만 띄운다. 원인은 `logErrorSafely` 로 콘솔에만 남긴다.
+  - 고정 문구는 `localization/messages/ko.json` 에 둔다. 공통은 `ApiError.unexpected`, 네트워크 실패는 `ApiError.network`, 401 은 토스트를 띄우지 않는다.
+  - 상태 코드로 뜻이 정해지는 실패(로그인 400, 회원가입 409 …)는 두 번째 인자로 화면 문구를 넘긴다: `handleApiErrorToast(error, { [StatusCodes.BAD_REQUEST]: tSignIn("loginFailed") })`.
+  - `showActionToast` 처럼 화면이 직접 실패 토스트를 띄울 때도 같은 방침이다 (예: `use-create-community-post.ts`, `use-create-certification.ts`).
 - 리스트 조회 API 파라미터는 page(0부터)/size/sort 의 서버 페이징(`core/types.ts` 의 `ServerPagination`)을 따른다.
 - API 호출 함수는 아래 패턴처럼 `try/catch/finally`를 유지하고, agent가 이미 throw하면 다시 `throw error` 하지 마 (예: `hooks/agent-query/use-health-check.ts`).
 

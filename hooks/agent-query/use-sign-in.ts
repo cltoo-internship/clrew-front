@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 
 import { useFormik } from "formik";
+import { StatusCodes } from "http-status-codes";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import * as yup from "yup";
@@ -13,6 +14,7 @@ import { getSafeRedirect } from "@/util/redirect-util";
 
 export function useSignIn(redirect: string | null) {
   const t = useTranslations("Validation");
+  const tSignIn = useTranslations("SignIn");
   const router = useRouter();
   const { signIn } = useMyProfile();
 
@@ -24,6 +26,11 @@ export function useSignIn(redirect: string | null) {
       }),
     [t],
   );
+
+  // 이메일·비밀번호 불일치는 400 으로 온다. 서버 문구 대신 고정 문구로 알린다
+  const statusMessages = {
+    [StatusCodes.BAD_REQUEST]: tSignIn("loginFailed"),
+  };
 
   return useFormik<LoginRequest>({
     initialValues: { email: "", password: "" },
@@ -38,10 +45,10 @@ export function useSignIn(redirect: string | null) {
         }
 
         if (response.error) {
-          handleApiErrorToast(response.error);
+          handleApiErrorToast(response.error, statusMessages);
         }
       } catch (error) {
-        handleApiErrorToast(error);
+        handleApiErrorToast(error, statusMessages);
       }
     },
   });

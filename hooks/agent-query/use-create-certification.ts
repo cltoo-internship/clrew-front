@@ -22,8 +22,8 @@ import {
 import { ChallengeAgent } from "@/lib/agent/wrapper/challenge/challenge-agent";
 import {
   ApiRequestError,
-  ERROR_MESSAGES_FROM_SERVER,
   isNetworkFetchError,
+  logErrorSafely,
 } from "@/util/error-utils";
 
 const isConflictError = (error: unknown) =>
@@ -35,6 +35,7 @@ const MAX_CERTIFICATION_DISTANCE_KM = 1000;
 export function useCreateCertification(presetRaceId: number | null) {
   const t = useTranslations("Validation");
   const tCertify = useTranslations("Certify");
+  const tApiError = useTranslations("ApiError");
   const [result, setResult] = useState<CertificationResultView | null>(null);
   const [hasFailed, setHasFailed] = useState(false);
   const isSendingRef = useRef(false);
@@ -87,10 +88,13 @@ export function useCreateCertification(presetRaceId: number | null) {
     }
   };
 
+  // 서버 문구는 화면에 내지 않고 콘솔에만 남긴다. 409 는 상태 코드로 뜻이 정해져 고정 문구를 따로 둔다
   const handleSubmitError = async (
     error: unknown,
     { raceIds }: CertificationFormValues,
   ) => {
+    logErrorSafely(error);
+
     if (isConflictError(error) && hadNetworkFailureRef.current) {
       const recovered = await findRecoveredResult(raceIds);
       if (recovered) {
@@ -107,9 +111,9 @@ export function useCreateCertification(presetRaceId: number | null) {
     }
 
     failSubmit(
-      error instanceof ApiRequestError
-        ? error.errorMessage
-        : ERROR_MESSAGES_FROM_SERVER.UNEXPECTED_ERROR_MESSAGE,
+      isConflictError(error)
+        ? tCertify("submitFailedConflict")
+        : tApiError("unexpected"),
     );
   };
 
@@ -134,7 +138,8 @@ export function useCreateCertification(presetRaceId: number | null) {
       }
 
       if (response.error) {
-        failSubmit(response.error.errorMessage);
+        logErrorSafely(response.error);
+        failSubmit(tApiError("unexpected"));
       }
     } catch (error) {
       await handleSubmitError(error, values);
