@@ -10,6 +10,9 @@ export interface RaceSearchParams extends Partial<ServerPagination> {
   keyword?: string;
 }
 
+// 이벤트 상세 탭. info 정보 나눠요(기본, 쿼리 없음) / run 함께 달려요(?tab=run)
+export type RaceDetailTab = "info" | "run";
+
 // 종료된 대회도 포함하고 뒤에 둔다
 export type MyBookmarkedRace =
   components["schemas"]["MyBookmarkedRaceResponse"];

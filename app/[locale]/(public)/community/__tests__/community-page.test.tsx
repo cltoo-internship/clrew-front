@@ -166,8 +166,9 @@ describe("CommunityPage", () => {
 
     expect(screen.getByText("물품 보관 어디서 해요?")).not.toBeNull();
     expect(screen.getByText('commentCount:{"count":12}')).not.toBeNull();
+    // 더보기로 들어간 이벤트 상세는 하단 탭 [커뮤니티] 를 활성으로 둔다
     expect(linkHrefs()).toEqual(
-      expect.arrayContaining(["/races/7", "/races/7/posts/11"]),
+      expect.arrayContaining(["/races/7?from=community", "/races/7/posts/11"]),
     );
   });
 
@@ -188,7 +189,7 @@ describe("CommunityPage", () => {
     expect(screen.getByText("대회 당일 장비로 달려보기")).not.toBeNull();
     // 아바타는 4명까지라 인원 수는 todayCertifiedCount 로 그린다
     expect(screen.getByText('todayCertified:{"count":47}')).not.toBeNull();
-    expect(linkHrefs()).toContain("/races/7?tab=run");
+    expect(linkHrefs()).toContain("/races/7?tab=run&from=community");
   });
 
   it("인증할 수 있으면 인증하기로 이 대회 인증에 들어간다", () => {

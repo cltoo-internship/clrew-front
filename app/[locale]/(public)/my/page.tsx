@@ -137,7 +137,8 @@ const MyPage = () => {
               {visibleBookmarkedRaces.map(race => (
                 <li key={race.raceId}>
                   <MyRaceRow
-                    href={`/races/${race.raceId}`}
+                    // 이벤트 상세 탭 바에서 [마이] 를 활성으로 유지한다
+                    href={`/races/${race.raceId}?from=my`}
                     name={race.name}
                     startAt={race.startAt}
                   />

@@ -1,5 +1,6 @@
 import {
   RaceDetail,
+  RaceDetailTab,
   RaceUpdateFormValues,
   RaceUpdateRequest,
 } from "@/core/race/types";
@@ -22,6 +23,22 @@ export const sortRacesUpcomingFirst = <T extends { startAt: string }>(
     ...upcoming.sort((a, b) => a.startAt.localeCompare(b.startAt)),
     ...ended.sort((a, b) => b.startAt.localeCompare(a.startAt)),
   ];
+};
+
+// 이벤트 상세 탭을 바꾼 주소. 들어온 하단 탭(from) 같은 다른 쿼리는 그대로 둔다
+export const getRaceDetailTabHref = (
+  pathname: string,
+  searchParams: URLSearchParams,
+  tab: RaceDetailTab,
+) => {
+  const params = new URLSearchParams(searchParams);
+  if (tab === "run") {
+    params.set("tab", "run");
+  } else {
+    params.delete("tab");
+  }
+  const query = params.toString();
+  return query ? `${pathname}?${query}` : pathname;
 };
 
 // 후기는 대회 당일 00시부터 쓸 수 있다

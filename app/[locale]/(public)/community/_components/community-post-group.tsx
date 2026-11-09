@@ -19,7 +19,8 @@ export const CommunityPostGroup = ({
       <CommunityRaceHeader
         name={name}
         startAt={startAt}
-        moreHref={`/races/${raceId}`}
+        // 이벤트 상세 탭 바에서 [커뮤니티] 를 활성으로 유지한다
+        moreHref={`/races/${raceId}?from=community`}
       />
       {communityPosts.length > 0 ? (
         <ul>

@@ -4,14 +4,18 @@ import { useTranslations } from "next-intl";
 
 import { cn } from "@/util/other-utils";
 
-type TabBarItem = "home" | "community" | "my";
-
 // 커뮤니티 탭은 관심 이벤트의 정보 나눠요 / 함께 달려요를 모아 보는 화면(E5)으로 보낸다
 const TABS = [
   { value: "home", href: "/", icon: Home },
   { value: "community", href: "/community", icon: MessageSquare },
   { value: "my", href: "/my", icon: UserRound },
 ] as const;
+
+export type TabBarItem = (typeof TABS)[number]["value"];
+
+// 이벤트 상세는 들어온 하단 탭을 활성으로 유지한다(772:42). 링크의 from 쿼리로 받고, 없거나 모르는 값이면 홈이다
+export const parseTabBarItem = (value: string | null): TabBarItem =>
+  TABS.find(tab => tab.value === value)?.value ?? "home";
 
 interface TabBarProps {
   active: TabBarItem;
