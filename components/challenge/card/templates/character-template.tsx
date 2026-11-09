@@ -1,6 +1,6 @@
+import { CharacterFigures } from "@/components/challenge/card/templates/character-figures";
 import { Icons } from "@/components/icons";
 import { CardTemplateProps } from "@/core/challenge/types";
-import { getDistanceSizeStep } from "@/core/challenge/utils";
 import { cn } from "@/util/other-utils";
 
 // colorIndex 는 DB 에 저장되므로 순서를 바꾸지 않는다
@@ -80,23 +80,14 @@ const LAYOUTS = {
     paperB: "left-[10.17cqw] top-[27.72cqw] w-[7.13cqw]",
     paperC: "left-[86.51cqw] top-[56.51cqw] w-[5.19cqw]",
     wave: "top-[110.28cqw]",
-    figures: "top-[122.63cqw]",
   },
   FEED: {
     paperA: "left-[65.75cqw] top-[19.56cqw] w-[4.06cqw]",
     paperB: "left-[28.75cqw] top-[23.18cqw] w-[4.28cqw]",
     paperC: "left-[69.05cqw] top-[38.36cqw] w-[3.11cqw]",
     wave: "top-[65.83cqw]",
-    figures: "top-[78.19cqw]",
   },
 };
-
-const DISTANCE_SIZE_CLASS_NAMES = [
-  "text-[24.26cqw]",
-  "text-[24.26cqw]",
-  "text-[22cqw]",
-  "text-[19cqw]",
-];
 
 interface CharacterTemplateProps extends CardTemplateProps {
   template: keyof typeof CHARACTERS;
@@ -149,36 +140,12 @@ export const CharacterTemplate = ({
         alt=""
         className={cn("absolute", character.image[ratio])}
       />
-      <div className={cn("absolute inset-x-0", layout.figures)}>
-        <p
-          className={cn(
-            "text-center font-card-noto text-[3.33cqw] font-black leading-none",
-            colors.tag,
-          )}
-        >
-          {character.label}
-        </p>
-        <div className="mt-[1.23cqw] flex translate-x-[0.82cqw] items-baseline justify-center gap-[2.47cqw] whitespace-nowrap font-card-noto font-black leading-none">
-          <span
-            className={cn(
-              DISTANCE_SIZE_CLASS_NAMES[getDistanceSizeStep(figures.distance)],
-              "skew-x-[-9.09deg] scale-y-[0.99] leading-[24.26cqw]",
-              colors.figure,
-            )}
-          >
-            {figures.distance}
-          </span>
-          <span className={cn("text-[8.33cqw]", colors.unit)}>km</span>
-        </div>
-        <p
-          className={cn(
-            "mt-[2.25cqw] translate-x-[4.1cqw] whitespace-pre text-center font-card-noto text-[5.37cqw] font-bold leading-none",
-            colors.figure,
-          )}
-        >
-          {`${figures.clock}  ·  ${figures.pace}/km`}
-        </p>
-      </div>
+      <CharacterFigures
+        figures={figures}
+        ratio={ratio}
+        label={character.label}
+        colors={colors}
+      />
     </div>
   );
 };

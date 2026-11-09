@@ -22,7 +22,7 @@ const Harness = () => {
       duration: "00:29:48",
       image: null,
       draft: {
-        template: "LIGHTNING",
+        template: "CHARACTER_COLOR",
         colorIndex: 0,
         record: DEFAULT_CARD_RECORD,
         stickers: [],
@@ -49,11 +49,11 @@ const Harness = () => {
 
 const SLIDE_WIDTH = 300;
 
-const swipeToThirdColor = (container: HTMLElement) => {
+const swipeToColor = (container: HTMLElement, colorIndex: number) => {
   const carousel = container.querySelector<HTMLElement>(".snap-x");
   if (!carousel) throw new Error("carousel not found");
   Object.defineProperty(carousel, "clientWidth", { value: SLIDE_WIDTH });
-  carousel.scrollLeft = SLIDE_WIDTH * 2;
+  carousel.scrollLeft = SLIDE_WIDTH * colorIndex;
   fireEvent.scroll(carousel);
 };
 
@@ -66,23 +66,43 @@ describe("CardDesignStep", () => {
 
   afterEach(cleanup);
 
+  it("템플릿 타일은 내 사진, 기본, 캐릭터1, 캐릭터2, 캐릭터 컬러 순서다", () => {
+    render(<Harness />);
+
+    // 내 사진 타일은 파일 입력의 aria-label, 템플릿 타일은 아래 라벨 글자로 읽는다
+    const tiles = Array.from(
+      screen.getByRole("radiogroup").children,
+      tile =>
+        tile.querySelector("input[type=file]")?.getAttribute("aria-label") ??
+        tile.lastElementChild?.textContent,
+    );
+
+    expect(tiles).toEqual([
+      "photoTile",
+      "BASIC",
+      "CHARACTER_1",
+      "CHARACTER_2",
+      "CHARACTER_COLOR",
+    ]);
+  });
+
   it("고른 템플릿을 다시 눌러도 넘겨 둔 색이 그대로다", () => {
     const { container } = render(<Harness />);
 
-    swipeToThirdColor(container);
-    expect(draftText()).toBe("LIGHTNING:2");
+    swipeToColor(container, 5);
+    expect(draftText()).toBe("CHARACTER_COLOR:5");
 
-    fireEvent.click(screen.getByRole("radio", { name: /LIGHTNING/ }));
+    fireEvent.click(screen.getByRole("radio", { name: /CHARACTER_COLOR/ }));
 
-    expect(draftText()).toBe("LIGHTNING:2");
+    expect(draftText()).toBe("CHARACTER_COLOR:5");
   });
 
   it("다른 템플릿을 고르면 0번 색부터 시작한다", () => {
     const { container } = render(<Harness />);
 
-    swipeToThirdColor(container);
-    fireEvent.click(screen.getByRole("radio", { name: /BIB/ }));
+    swipeToColor(container, 5);
+    fireEvent.click(screen.getByRole("radio", { name: /BASIC/ }));
 
-    expect(draftText()).toBe("BIB:0");
+    expect(draftText()).toBe("BASIC:0");
   });
 });

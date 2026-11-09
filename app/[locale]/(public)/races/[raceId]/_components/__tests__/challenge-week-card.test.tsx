@@ -20,6 +20,7 @@ const createWeek = (overrides: Partial<ChallengeWeek> = {}): ChallengeWeek => ({
   endDate: "2026-11-01",
   requiredCount: 3,
   todayCertifiedCount: 47,
+  todayCertifiedMembers: [],
   weekAchievedCount: 50,
   goalCount: 55,
   myCertificationCount: 2,
@@ -32,6 +33,7 @@ const createWeek = (overrides: Partial<ChallengeWeek> = {}): ChallengeWeek => ({
 const PREVIOUS_WEEK = {
   weekNumber: 5,
   missionTitle: "평소보다 긴 거리 도전하기",
+  missionDescription: "평소보다 1km 더 달려봐요",
   certifiedCount: 52,
   startDate: "2026-10-19",
   endDate: "2026-10-25",

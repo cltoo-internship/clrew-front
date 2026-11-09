@@ -79,6 +79,7 @@ const createChallengeWeek = (
   endDate: "2026-11-01",
   requiredCount: 3,
   todayCertifiedCount: 47,
+  todayCertifiedMembers: [],
   weekAchievedCount: 50,
   goalCount: 55,
   myCertificationCount: 0,
@@ -208,11 +209,11 @@ describe("challenge utils", () => {
   });
 
   it("toCertificationPayload 템플릿은 색만 보내고 사진을 골랐어도 보내지 않는다", () => {
-    const draft = createDraft({ template: "LIGHTNING", colorIndex: 2 });
+    const draft = createDraft({ template: "CHARACTER_COLOR", colorIndex: 2 });
 
     expect(toCertificationPayload(draft, createFile("image/png"))).toEqual({
       card: {
-        template: "LIGHTNING",
+        template: "CHARACTER_COLOR",
         colorIndex: 2,
         record: null,
         stickers: [],
@@ -305,8 +306,8 @@ describe("challenge utils", () => {
   });
 
   it("getCardColorIndex 는 범위 밖의 값을 0번 색으로 바꾼다", () => {
-    expect(getCardColorIndex("LIGHTNING", 2)).toBe(2);
-    expect(getCardColorIndex("LIGHTNING", 3)).toBe(0);
+    expect(getCardColorIndex("CHARACTER_COLOR", 6)).toBe(6);
+    expect(getCardColorIndex("CHARACTER_COLOR", 7)).toBe(0);
     expect(getCardColorIndex("BASIC", 2)).toBe(0);
     expect(getCardColorIndex("BASIC", undefined)).toBe(0);
   });

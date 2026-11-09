@@ -42,10 +42,9 @@
     "CertificationTemplate": {
       "PHOTO": "포토",
       "BASIC": "기본",
-      "LIGHTNING": "번개",
-      "BIB": "배번",
       "CHARACTER_1": "캐릭터1",
-      "CHARACTER_2": "캐릭터2"
+      "CHARACTER_2": "캐릭터2",
+      "CHARACTER_COLOR": "캐릭터 컬러"
     },
     "RunningKeyword": {
       "DISTANCE_5K": "5km",

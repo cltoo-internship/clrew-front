@@ -4,10 +4,9 @@ import { EnumObject } from "@/util/enum-utils";
 export const CertificationTemplateTypes = {
   PHOTO: { value: "PHOTO", colorCount: 0 },
   BASIC: { value: "BASIC", colorCount: 2 },
-  LIGHTNING: { value: "LIGHTNING", colorCount: 3 },
-  BIB: { value: "BIB", colorCount: 2 },
   CHARACTER_1: { value: "CHARACTER_1", colorCount: 2 },
   CHARACTER_2: { value: "CHARACTER_2", colorCount: 2 },
+  CHARACTER_COLOR: { value: "CHARACTER_COLOR", colorCount: 7 },
 } as const satisfies EnumObject;
 
 export type CertificationTemplate = keyof typeof CertificationTemplateTypes;

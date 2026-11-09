@@ -1,7 +1,6 @@
 import { BasicTemplate } from "@/components/challenge/card/templates/basic-template";
-import { BibTemplate } from "@/components/challenge/card/templates/bib-template";
+import { CharacterColorTemplate } from "@/components/challenge/card/templates/character-color-template";
 import { CharacterTemplate } from "@/components/challenge/card/templates/character-template";
-import { LightningTemplate } from "@/components/challenge/card/templates/lightning-template";
 import { PhotoTemplate } from "@/components/challenge/card/templates/photo-template";
 import {
   CertificationCardRatio,
@@ -41,13 +40,11 @@ const CardContent = ({
       );
     case "BASIC":
       return <BasicTemplate {...templateProps} />;
-    case "LIGHTNING":
-      return <LightningTemplate {...templateProps} />;
-    case "BIB":
-      return <BibTemplate {...templateProps} />;
     case "CHARACTER_1":
     case "CHARACTER_2":
       return <CharacterTemplate template={template} {...templateProps} />;
+    case "CHARACTER_COLOR":
+      return <CharacterColorTemplate {...templateProps} />;
     default:
       return null;
   }
