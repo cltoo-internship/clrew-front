@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { BottomActionBar } from "@/components/layout/bottom-action-bar";
 import { NavBar } from "@/components/layout/nav-bar";
 import { Loading } from "@/components/loading";
+import { DdayBadge } from "@/components/race/dday-badge";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
 import { ImagePicker } from "@/components/ui/image-picker";
@@ -92,6 +93,20 @@ const CommunityPostNewPage = ({ params }: { params: { raceId: string } }) => {
         onSubmit={formik.handleSubmit}
         className="grid flex-1 content-start gap-4 px-5 pb-6 pt-4"
       >
+        <section>
+          <h3 className={LABEL_CLASS_NAME}>{t("eventLabel")}</h3>
+          {/* 진입한 이벤트로 자동 지정되어 바꿀 수 없다 (E3 692:287) */}
+          <div className="flex items-center gap-2 rounded-12 bg-gray-50 px-3.5 py-3">
+            <DdayBadge startAt={race.startAt} />
+            <p className="min-w-0 flex-1 text-[14px] font-bold leading-normal text-gray-950">
+              {race.name}
+            </p>
+            <span className="shrink-0 text-body-regular-12 text-gray-500">
+              {t("board")}
+            </span>
+          </div>
+        </section>
+
         <fieldset>
           <legend className={LABEL_CLASS_NAME}>{t("category")}</legend>
           <div className="flex flex-wrap gap-2">

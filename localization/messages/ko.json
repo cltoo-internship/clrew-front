@@ -310,7 +310,11 @@
     "removePhoto": "사진 빼기",
     "privacyNotice": "연락처 · 계좌번호 · 배번 사진 등 개인정보가 노출되는 내용은 올리지 말아 주세요.",
     "submit": "등록하기",
-    "reviewLockedHint": "후기는 대회 당일 0시부터 쓸 수 있어요."
+    "reviewLockedHint": "후기는 대회 당일 0시부터 쓸 수 있어요.",
+    "eventLabel": "이벤트",
+    "board": "정보 나눠요",
+    "createdToast": "게시글이 등록됐어요",
+    "createFailedToast": "등록하지 못했어요. 다시 시도해 주세요"
   },
   "PostDetail": {
     "title": "게시글",
