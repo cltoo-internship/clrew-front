@@ -3,10 +3,12 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import SignUpPage from "@/app/[locale]/(public)/signup/page";
 
-const { handleSubmit } = vi.hoisted(() => ({
+const { handleSubmit, setFieldTouched, setFieldValue } = vi.hoisted(() => ({
   handleSubmit: vi.fn((event?: { preventDefault?: () => void }) =>
     event?.preventDefault?.(),
   ),
+  setFieldTouched: vi.fn(),
+  setFieldValue: vi.fn(),
 }));
 
 vi.mock("next-intl", () => ({
@@ -27,7 +29,7 @@ vi.mock("@/hooks/agent-query/use-sign-up", () => ({
         passwordConfirm: "password1",
         name: "러너",
         nameChecked: true,
-        agreeTerms: true,
+        agreeTerms: false,
         marketingAgreed: false,
       },
       touched: {},
@@ -36,8 +38,8 @@ vi.mock("@/hooks/agent-query/use-sign-up", () => ({
       dirty: true,
       isSubmitting: false,
       handleSubmit,
-      setFieldTouched: vi.fn(),
-      setFieldValue: vi.fn(),
+      setFieldTouched,
+      setFieldValue,
     },
     changeName: vi.fn(),
     checkName: vi.fn(),
@@ -47,6 +49,8 @@ vi.mock("@/hooks/agent-query/use-sign-up", () => ({
 afterEach(() => {
   cleanup();
   handleSubmit.mockClear();
+  setFieldTouched.mockClear();
+  setFieldValue.mockClear();
 });
 
 describe("SignUpPage", () => {
@@ -61,5 +65,28 @@ describe("SignUpPage", () => {
     fireEvent.click(submit);
 
     expect(handleSubmit).toHaveBeenCalledTimes(1);
+  });
+
+  it("보기를 누르면 약관 시트가 열리고 [필수] 체크는 바뀌지 않는다", () => {
+    render(<SignUpPage />);
+
+    fireEvent.click(screen.getByRole("button", { name: "viewTerms" }));
+
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(setFieldValue).not.toHaveBeenCalled();
+  });
+
+  it("약관 시트에서 동의하기를 누르면 [필수] 약관을 touched 후 체크한다", () => {
+    render(<SignUpPage />);
+
+    fireEvent.click(screen.getByRole("button", { name: "viewTerms" }));
+    fireEvent.click(screen.getByRole("button", { name: "agree" }));
+
+    expect(setFieldTouched).toHaveBeenCalledWith("agreeTerms", true, false);
+    expect(setFieldValue).toHaveBeenCalledWith("agreeTerms", true, undefined);
+    expect(setFieldTouched.mock.invocationCallOrder[0]).toBeLessThan(
+      setFieldValue.mock.invocationCallOrder[0],
+    );
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 });

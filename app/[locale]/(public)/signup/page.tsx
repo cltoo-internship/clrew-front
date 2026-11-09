@@ -1,10 +1,13 @@
 "use client";
 
+import { useState } from "react";
+
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import { BottomActionBar } from "@/components/layout/bottom-action-bar";
 import { NavBar } from "@/components/layout/nav-bar";
+import { TermsSheet } from "@/components/member/terms-sheet";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -21,6 +24,7 @@ const SignUpPage = () => {
   const { formik, changeName, checkName } = useSignUp(
     useSearchParams().get("redirect"),
   );
+  const [isTermsOpen, setIsTermsOpen] = useState(false);
 
   return (
     <>
@@ -90,15 +94,27 @@ const SignUpPage = () => {
 
         <div className="border-t border-gray-100 pt-2">
           {AGREEMENTS.map(field => (
-            <label key={field} className="flex items-center gap-2.5 py-2">
-              <Checkbox
-                checked={formik.values[field]}
-                onChange={e =>
-                  changeFormikField(formik, field, e.target.checked)
-                }
-              />
-              <span className="text-body-regular-14">{t(field)}</span>
-            </label>
+            <div key={field} className="flex items-center gap-2.5 py-2">
+              <label className="flex flex-1 items-center gap-2.5">
+                <Checkbox
+                  checked={formik.values[field]}
+                  onChange={e =>
+                    changeFormikField(formik, field, e.target.checked)
+                  }
+                />
+                <span className="text-body-regular-14">{t(field)}</span>
+              </label>
+              {/* label 밖에 둬서 누를 때 체크가 토글되지 않게 한다 */}
+              {field === "agreeTerms" && (
+                <button
+                  type="button"
+                  onClick={() => setIsTermsOpen(true)}
+                  className="shrink-0 text-body-medium-12 text-gray-500 underline"
+                >
+                  {t("viewTerms")}
+                </button>
+              )}
+            </div>
           ))}
         </div>
       </form>
@@ -114,6 +130,12 @@ const SignUpPage = () => {
           {t("submit")}
         </Button>
       </BottomActionBar>
+
+      <TermsSheet
+        open={isTermsOpen}
+        onOpenChange={setIsTermsOpen}
+        onAgree={() => changeFormikField(formik, "agreeTerms", true)}
+      />
     </>
   );
 };
