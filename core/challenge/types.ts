@@ -13,6 +13,10 @@ export type ChallengeWeek = components["schemas"]["ChallengeWeekResponse"];
 export type ChallengePreviousWeek =
   components["schemas"]["ChallengePreviousWeekResponse"];
 
+// 오늘 인증한 회원. 최근 인증 순으로 최대 4명이 오고, 탈퇴 회원은 memberName 이 없다
+export type TodayCertifiedMember =
+  components["schemas"]["TodayCertifiedMemberResponse"];
+
 export type CertificationFeedView = "LATEST" | "ALL";
 
 export type ChallengePhase = "BEFORE_START" | "IN_PROGRESS" | "CLOSED";
