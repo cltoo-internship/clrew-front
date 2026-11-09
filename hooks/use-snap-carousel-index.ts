@@ -1,4 +1,10 @@
-import { useCallback, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 
 export const getSnapIndex = (
   scrollLeft: number,
@@ -22,10 +28,22 @@ const getSlideStride = (container: HTMLElement) => {
   return stride > 0 ? stride : container.clientWidth;
 };
 
-// 가로 scroll-snap 캐러셀에서 지금 보이는 장의 순서를 스크롤 위치로 계산한다
-export const useSnapCarouselIndex = (slideCount: number) => {
+// 서버 렌더에서는 레이아웃 effect 가 돌지 않아 경고가 나므로 useEffect 로 바꿔 둔다
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+// 가로 scroll-snap 캐러셀에서 지금 보이는 장의 순서를 스크롤 위치로 계산한다.
+// initialIndex 를 주면 첫 화면을 그 장으로 그린다(그리기 전에 옮겨 첫 장이 잠깐 보이지 않게 한다)
+export const useSnapCarouselIndex = (slideCount: number, initialIndex = 0) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(initialIndex);
+
+  // 첫 진입에서만 옮긴다. 이후에는 사용자가 넘긴 위치를 지킨다
+  useIsomorphicLayoutEffect(() => {
+    const container = containerRef.current;
+    if (!container || initialIndex === 0) return;
+    container.scrollLeft = getSlideStride(container) * initialIndex;
+  }, []);
 
   const handleScroll = useCallback(() => {
     const container = containerRef.current;

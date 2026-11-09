@@ -9,6 +9,7 @@ import { CertificationCardShareSheet } from "@/components/challenge/card/certifi
 import { CertificationDetailDialog } from "@/components/challenge/certification-detail-dialog";
 import { CertificationFeedItem } from "@/components/challenge/certification-feed-item";
 import { CertificationGrid } from "@/components/challenge/certification-grid";
+import { Icons } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { CheerEmoji } from "@/core/challenge/enums";
@@ -23,8 +24,6 @@ import { useChallenge } from "@/hooks/agent-query/use-challenge";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
 import { formatHourMinute, formatMonthDayWithWeekday } from "@/util/date-util";
 import { cn } from "@/util/other-utils";
-
-const FEED_VIEWS: CertificationFeedView[] = ["LATEST", "ALL"];
 
 interface ChallengeCertifyButtonProps {
   challenge: ChallengeSummary;
@@ -109,7 +108,11 @@ export const ChallengeRunTab = ({
     <div className="px-5 pb-6 pt-4">
       {challenge && (
         <>
-          <ChallengeWeekCard challenge={challenge} isLoggedIn={isLoggedIn} />
+          <ChallengeWeekCard
+            challenge={challenge}
+            isLoggedIn={isLoggedIn}
+            onLogin={() => requireLogin()}
+          />
 
           <div className="mt-4">
             <ChallengeCertifyButton
@@ -122,25 +125,27 @@ export const ChallengeRunTab = ({
         </>
       )}
 
-      <div className="mt-4 h-px bg-gray-100" />
+      {/* 대시보드와 피드 사이 회색 띠(724:37). 탭 좌우 여백까지 채운다 */}
+      <div className="-mx-5 mt-4 py-2">
+        <div className="h-2 bg-[#f2f3ef]" />
+      </div>
 
-      <div className="mt-4">
+      <div className="mt-4 flex items-center justify-between pb-2.5">
         <h3 className="text-title-bold-18">{t("feedTitle")}</h3>
-        <div className="mt-0.5 flex justify-end gap-2.5">
-          {FEED_VIEWS.map(view => (
-            <Button
-              key={view}
-              variant="ghost"
-              size={null}
-              fontSize={null}
-              aria-pressed={feedView === view}
-              onClick={() => setFeedView(view)}
-              className="text-body-regular-12 text-gray-500 aria-pressed:text-gray-950"
-            >
-              {t(`feedView.${view}`)}
-            </Button>
-          ))}
-        </div>
+        {/* 누르면 전체보기(그리드), 다시 누르면 최신순. 켜지면 #828282, 꺼지면 #D9D9D9 */}
+        <Button
+          variant="ghost"
+          size={null}
+          fontSize={null}
+          aria-label={t("feedAllView")}
+          aria-pressed={feedView === "ALL"}
+          onClick={() =>
+            setFeedView(view => (view === "ALL" ? "LATEST" : "ALL"))
+          }
+          className="-m-2 p-2 text-[#d9d9d9] aria-pressed:text-gray-500"
+        >
+          <Icons.feedGrid className="size-[13px]" />
+        </Button>
       </div>
       {feedView === "ALL" ? (
         <CertificationGrid

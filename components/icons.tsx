@@ -25,6 +25,15 @@ export const Icons = {
       <path d="M35.6686 0H83.2698L67.0568 32.368H100.066L64.398 103.578H16.7966L33.0096 71.2096H0L35.6686 0Z" />
     </svg>
   ),
+  // 인증 피드 전체보기(그리드) 토글. 시안 739:1193
+  feedGrid: (props: React.SVGProps<SVGSVGElement>) => (
+    <svg viewBox="0 0 13 13" fill="currentColor" aria-hidden="true" {...props}>
+      <rect width="6.067" height="6.067" rx="0.867" />
+      <rect x="6.933" width="6.067" height="6.067" rx="0.867" />
+      <rect y="6.933" width="6.067" height="6.067" rx="0.867" />
+      <rect x="6.933" y="6.933" width="6.067" height="6.067" rx="0.867" />
+    </svg>
+  ),
   cardPaperA: (props: React.SVGProps<SVGSVGElement>) => (
     <svg
       viewBox="0 0 16.425 13.95"

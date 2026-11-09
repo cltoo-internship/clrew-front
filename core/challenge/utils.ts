@@ -18,6 +18,7 @@ import {
   CertifyButtonState,
   ChallengePhase,
   ChallengeSummary,
+  ChallengeWeek,
   HomeCertifyButtonState,
   MyChallengeRace,
 } from "@/core/challenge/types";
@@ -225,6 +226,18 @@ export const getWeekProgressKey = ({
 >): "achieved" | "oneMore" | "progress" => {
   if (weekAchievedByMe) return "achieved";
   return requiredCount - myCertificationCount === 1 ? "oneMore" : "progress";
+};
+
+// 함께 달려요 대시보드 "이번 주 내 인증" 타일의 독려 문구. 0회는 참여 유도, 1번 남으면 한 번만 더, 그 외는 남은 횟수
+export const getWeekCheerKey = ({
+  myCertificationCount,
+  requiredCount,
+}: Pick<ChallengeWeek, "myCertificationCount" | "requiredCount">):
+  | "notStarted"
+  | "oneMore"
+  | "remaining" => {
+  if (myCertificationCount === 0) return "notStarted";
+  return requiredCount - myCertificationCount === 1 ? "oneMore" : "remaining";
 };
 
 // 서버 성공 후 내 응원을 화면에 반영한다. 응원 인원은 회원 수라 내 첫 응원과 마지막 취소에서만 변한다

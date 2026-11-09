@@ -26,6 +26,7 @@ import {
   getTopReactions,
   getTotalReactionCount,
   isCertificationClosed,
+  getWeekCheerKey,
   getWeekProgressKey,
   parseDuration,
   toCardPreviewData,
@@ -289,6 +290,20 @@ describe("challenge utils", () => {
           weekAchievedByMe,
         }),
       ).toBe(key);
+    },
+  );
+
+  it.each([
+    [0, 3, "notStarted"],
+    [1, 3, "remaining"],
+    [2, 3, "oneMore"],
+    [0, 1, "notStarted"],
+  ] as const)(
+    "getWeekCheerKey 는 %i/%i 이면 %s 다",
+    (myCertificationCount, requiredCount, key) => {
+      expect(getWeekCheerKey({ myCertificationCount, requiredCount })).toBe(
+        key,
+      );
     },
   );
 
