@@ -19,6 +19,7 @@ import {
   ChallengePhase,
   ChallengeSummary,
   ChallengeWeek,
+  CurrentWeekCertifyState,
   HomeCertifyButtonState,
   MyChallengeRace,
 } from "@/core/challenge/types";
@@ -164,9 +165,23 @@ export const getCertifyButtonState = (
   if (phase !== "IN_PROGRESS") return phase;
 
   const { currentWeek } = challenge;
-  if (currentWeek?.weekAchievedByMe) return "WEEK_ACHIEVED";
-  if (currentWeek?.certifiedTodayByMe) return "CERTIFIED_TODAY";
-  return currentWeek?.certifiableToday ? "CERTIFIABLE" : "RACE_DAY_ONLY";
+  // 기기 날짜와 서버 날짜가 어긋나 이번 주 값이 없으면 누를 수 없는 상태로 둔다
+  if (!currentWeek) return "RACE_DAY_ONLY";
+  return getCurrentWeekCertifyState(currentWeek);
+};
+
+// 성공 > 오늘 인증 > 인증 가능 > 대회 당일만 순으로 고른다
+export const getCurrentWeekCertifyState = ({
+  weekAchievedByMe,
+  certifiedTodayByMe,
+  certifiableToday,
+}: Pick<
+  ChallengeWeek,
+  "weekAchievedByMe" | "certifiedTodayByMe" | "certifiableToday"
+>): CurrentWeekCertifyState => {
+  if (weekAchievedByMe) return "WEEK_ACHIEVED";
+  if (certifiedTodayByMe) return "CERTIFIED_TODAY";
+  return certifiableToday ? "CERTIFIABLE" : "RACE_DAY_ONLY";
 };
 
 // 입력한 기록과 오늘 날짜로 카드를 미리 보여 준다

@@ -227,14 +227,17 @@
     "meta": "{name} · {time} · 조회 {viewCount} · 댓글 {commentCount}"
   },
   "ChallengeRun": {
-    "closed": "인증 마감 · {date} {time}",
-    "certifyButton": {
+    "certifyFab": {
       "CERTIFIABLE": "챌린지 인증하기",
-      "CERTIFIED_TODAY": "오늘 인증 완료! 내일 또 달려요",
+      "CERTIFIED_TODAY": "챌린지 인증하기",
       "WEEK_ACHIEVED": "다음 챌린지도 함께 달려요!",
       "RACE_DAY_ONLY": "대회 당일에 인증할 수 있어요",
       "BEFORE_START": "챌린지 시작 전이에요"
     },
+    "certifiedTodayTitle": "이미 인증한 챌린지예요!",
+    "certifiedTodayDescription": "챌린지는 하루 한 번 인증할 수 있어요.\n내일 다시 만나요!",
+    "certifiedTodayCancel": "취소",
+    "certifiedTodayConfirm": "확인",
     "feedTitle": "챌린지 인증 피드",
     "feedAllView": "전체보기",
     "emptyTitle": "아직 인증이 없어요",

@@ -30,6 +30,12 @@ export type CertifyButtonState =
   | "CERTIFIABLE"
   | "RACE_DAY_ONLY";
 
+// 진행 중인 주차 하나만 보고 정하는 인증 상태. 커뮤니티 탭(E5)처럼 마감·시작 전 대회가 오지 않는 곳에서 쓴다
+export type CurrentWeekCertifyState = Exclude<
+  CertifyButtonState,
+  "CLOSED" | "BEFORE_START"
+>;
+
 export type Certification = components["schemas"]["CertificationFeedResponse"];
 
 export type CertificationCardDesign =

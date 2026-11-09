@@ -5,14 +5,8 @@ import { ChallengeRunTab } from "@/app/[locale]/(public)/races/[raceId]/_compone
 import { RaceDetail } from "@/core/race/types";
 
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ back: vi.fn(), push: vi.fn() }),
-}));
 vi.mock("@/hooks/agent-query/use-my-profile", () => ({
   useMyProfile: () => ({ isLoggedIn: false }),
-}));
-vi.mock("@/hooks/agent-query/use-challenge", () => ({
-  useChallenge: () => ({ challenge: null }),
 }));
 vi.mock("@/hooks/agent-query/use-certifications", () => ({
   useCertifications: () => ({
@@ -30,7 +24,9 @@ describe("ChallengeRunTab", () => {
   afterEach(cleanup);
 
   it("전체보기 아이콘은 누를 때마다 전체보기와 최신순을 오간다", () => {
-    render(<ChallengeRunTab race={race} requireLogin={vi.fn()} />);
+    render(
+      <ChallengeRunTab race={race} challenge={null} requireLogin={vi.fn()} />,
+    );
     const toggle = screen.getByRole("button", { name: "feedAllView" });
 
     expect(toggle.getAttribute("aria-pressed")).toBe("false");

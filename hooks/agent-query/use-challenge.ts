@@ -5,7 +5,8 @@ import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
 import { ChallengeAgent } from "@/lib/agent/wrapper/challenge/challenge-agent";
 import { handleApiErrorToast } from "@/util/error-utils";
 
-export function useChallenge(raceId: number) {
+// enabled 가 false 면 부르지 않는다. 이벤트 상세는 함께 달려요 탭에서만 챌린지를 쓴다
+export function useChallenge(raceId: number, enabled = true) {
   const { sessionKey } = useMyProfile();
   const [challenge, setChallenge] = useState<ChallengeSummary | null>(null);
 
@@ -26,8 +27,8 @@ export function useChallenge(raceId: number) {
   }, [raceId]);
 
   useEffect(() => {
-    if (sessionKey) fetchChallenge();
-  }, [sessionKey, fetchChallenge]);
+    if (sessionKey && enabled) fetchChallenge();
+  }, [sessionKey, enabled, fetchChallenge]);
 
   return { challenge };
 }

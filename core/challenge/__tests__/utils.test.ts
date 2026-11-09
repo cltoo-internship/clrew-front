@@ -21,6 +21,7 @@ import {
   getCardFigures,
   getCertifyButtonState,
   getChallengePhase,
+  getCurrentWeekCertifyState,
   getDistanceSizeStep,
   getSelectableRaceIds,
   getTopReactions,
@@ -411,6 +412,29 @@ describe("getCertifyButtonState", () => {
 
     expect(getCertifyButtonState(challenge, NOW)).toBe("RACE_DAY_ONLY");
   });
+});
+
+describe("getCurrentWeekCertifyState", () => {
+  it.each([
+    [
+      {
+        weekAchievedByMe: true,
+        certifiedTodayByMe: true,
+        certifiableToday: false,
+      },
+      "WEEK_ACHIEVED",
+    ],
+    [{ certifiedTodayByMe: true, certifiableToday: false }, "CERTIFIED_TODAY"],
+    [{ certifiableToday: true }, "CERTIFIABLE"],
+    [{ certifiableToday: false }, "RACE_DAY_ONLY"],
+  ] as const)(
+    "성공 > 오늘 인증 > 인증 가능 > 대회 당일만 순으로 고른다 (%o → %s)",
+    (overrides, state) => {
+      expect(getCurrentWeekCertifyState(createChallengeWeek(overrides))).toBe(
+        state,
+      );
+    },
+  );
 });
 
 describe("CheerEmojiTypes", () => {

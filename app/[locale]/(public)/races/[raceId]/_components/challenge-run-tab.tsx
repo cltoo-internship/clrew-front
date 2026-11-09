@@ -1,6 +1,5 @@
 import { useState } from "react";
 
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useInView } from "react-intersection-observer";
 
@@ -17,52 +16,9 @@ import {
   CertificationFeedView,
   ChallengeSummary,
 } from "@/core/challenge/types";
-import { getCertifyButtonState } from "@/core/challenge/utils";
 import { RaceDetail } from "@/core/race/types";
 import { useCertifications } from "@/hooks/agent-query/use-certifications";
-import { useChallenge } from "@/hooks/agent-query/use-challenge";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
-import { formatHourMinute, formatMonthDayWithWeekday } from "@/util/date-util";
-import { cn } from "@/util/other-utils";
-
-interface ChallengeCertifyButtonProps {
-  challenge: ChallengeSummary;
-  onCertify: () => void;
-}
-
-const ChallengeCertifyButton = ({
-  challenge,
-  onCertify,
-}: ChallengeCertifyButtonProps) => {
-  const t = useTranslations("ChallengeRun");
-  const state = getCertifyButtonState(challenge);
-  const { certificationClosedAt } = challenge;
-
-  return (
-    <Button
-      variant="neon"
-      size="lg"
-      fontSize="16_bold"
-      disabled={state !== "CERTIFIABLE"}
-      iconLeft={
-        state === "CERTIFIABLE" ? <span aria-hidden="true">📷</span> : undefined
-      }
-      className={cn(
-        "rounded-12 disabled:bg-gray-100",
-        (state === "CERTIFIED_TODAY" || state === "WEEK_ACHIEVED") &&
-          "disabled:text-white",
-      )}
-      onClick={onCertify}
-    >
-      {state === "CLOSED"
-        ? t("closed", {
-            date: formatMonthDayWithWeekday(certificationClosedAt),
-            time: formatHourMinute(certificationClosedAt),
-          })
-        : t(`certifyButton.${state}`)}
-    </Button>
-  );
-};
 
 const FeedLoadMoreTrigger = ({ onVisible }: { onVisible: () => void }) => {
   const { ref } = useInView({
@@ -77,17 +33,18 @@ const FeedLoadMoreTrigger = ({ onVisible }: { onVisible: () => void }) => {
 
 interface ChallengeRunTabProps {
   race: RaceDetail;
+  // 탭 바의 인증 FAB 도 같은 값을 쓰므로 페이지에서 한 번 받아 넘긴다
+  challenge: ChallengeSummary | null;
   requireLogin: (action?: () => void) => void;
 }
 
 export const ChallengeRunTab = ({
   race,
+  challenge,
   requireLogin,
 }: ChallengeRunTabProps) => {
   const t = useTranslations("ChallengeRun");
-  const router = useRouter();
   const { isLoggedIn } = useMyProfile();
-  const { challenge } = useChallenge(race.id);
   const { certifications, isLoading, hasMore, loadMore, toggleReaction } =
     useCertifications(race.id);
   const [feedView, setFeedView] = useState<CertificationFeedView>("LATEST");
@@ -104,25 +61,15 @@ export const ChallengeRunTab = ({
     requireLogin(action);
   };
 
+  // 아래 여백은 탭 바 위에 떠 있는 인증 FAB(46px + 위 간격 26px)에 마지막 피드가 가리지 않게 둔다
   return (
-    <div className="px-5 pb-6 pt-4">
+    <div className="px-5 pb-[88px] pt-4">
       {challenge && (
-        <>
-          <ChallengeWeekCard
-            challenge={challenge}
-            isLoggedIn={isLoggedIn}
-            onLogin={() => requireLogin()}
-          />
-
-          <div className="mt-4">
-            <ChallengeCertifyButton
-              challenge={challenge}
-              onCertify={() =>
-                requireLogin(() => router.push(`/certify?raceId=${race.id}`))
-              }
-            />
-          </div>
-        </>
+        <ChallengeWeekCard
+          challenge={challenge}
+          isLoggedIn={isLoggedIn}
+          onLogin={() => requireLogin()}
+        />
       )}
 
       {/* 대시보드와 피드 사이 회색 띠(724:37). 탭 좌우 여백까지 채운다 */}
