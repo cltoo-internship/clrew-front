@@ -4,8 +4,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import SignUpPage from "@/app/[locale]/(public)/signup/page";
 
 const { handleSubmit, setFieldTouched, setFieldValue } = vi.hoisted(() => ({
-  handleSubmit: vi.fn((event?: { preventDefault?: () => void }) =>
-    event?.preventDefault?.(),
+  handleSubmit: vi.fn(
+    (event?: { preventDefault?: () => void }) => event?.preventDefault?.(),
   ),
   setFieldTouched: vi.fn(),
   setFieldValue: vi.fn(),

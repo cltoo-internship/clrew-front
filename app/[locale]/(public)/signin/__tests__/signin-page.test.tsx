@@ -4,8 +4,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import SignInPage from "@/app/[locale]/(public)/signin/page";
 
 const { handleSubmit } = vi.hoisted(() => ({
-  handleSubmit: vi.fn((event?: { preventDefault?: () => void }) =>
-    event?.preventDefault?.(),
+  handleSubmit: vi.fn(
+    (event?: { preventDefault?: () => void }) => event?.preventDefault?.(),
   ),
 }));
 
@@ -72,8 +72,7 @@ describe("SignInPage", () => {
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(
-      signup.compareDocumentPosition(submit) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
+      signup.compareDocumentPosition(submit) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
   });
 });

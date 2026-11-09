@@ -43,12 +43,17 @@ export const showActionToast = ({
           >
             {tone === "success" ? <Check size={12} strokeWidth={3} /> : "!"}
           </span>
-          <div className="min-w-0 flex-1 leading-[1.35]">
-            <p className="text-[14px] font-bold text-white">{title}</p>
+          {/* 버튼 안에도 들어가므로 div · p 대신 block span 을 쓴다 */}
+          <span className="block min-w-0 flex-1 leading-[1.35]">
+            <span className="block text-[14px] font-bold text-white">
+              {title}
+            </span>
             {description && (
-              <p className="mt-px text-[12px] text-gray-200">{description}</p>
+              <span className="mt-px block text-[12px] text-gray-200">
+                {description}
+              </span>
             )}
-          </div>
+          </span>
         </>
       );
 

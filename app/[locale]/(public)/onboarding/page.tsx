@@ -168,8 +168,10 @@ const OnboardingPage = () => {
       </form>
 
       <BottomActionBar className="border-t-0">
+        {/* key 로 두 버튼을 다른 DOM 으로 둔다. 같은 버튼을 재사용하면 다음을 누른 클릭의 기본 동작 시점에 이미 submit 이라 form 이 제출된다 */}
         {step === 1 ? (
           <Button
+            key="next"
             type="button"
             variant="ink"
             size="cta"
@@ -180,6 +182,7 @@ const OnboardingPage = () => {
           </Button>
         ) : (
           <Button
+            key="submit"
             type="submit"
             form={ONBOARDING_FORM_ID}
             variant="neon"

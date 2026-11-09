@@ -4,8 +4,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import OnboardingPage from "@/app/[locale]/(public)/onboarding/page";
 
 const { handleSubmit } = vi.hoisted(() => ({
-  handleSubmit: vi.fn((event?: { preventDefault?: () => void }) =>
-    event?.preventDefault?.(),
+  handleSubmit: vi.fn(
+    (event?: { preventDefault?: () => void }) => event?.preventDefault?.(),
   ),
 }));
 
@@ -50,6 +50,16 @@ describe("OnboardingPage", () => {
 
     expect(screen.queryByText("paceTitle")).not.toBeNull();
     expect(handleSubmit).not.toHaveBeenCalled();
+  });
+
+  it("다음 버튼과 제출 버튼은 서로 다른 버튼이라 다음을 눌러도 제출되지 않는다", () => {
+    render(<OnboardingPage />);
+    const next = screen.getByRole("button", { name: "next" });
+
+    fireEvent.click(next);
+
+    // 같은 DOM 버튼을 재사용하면 실제 브라우저에서는 클릭 기본 동작 시점에 이미 submit 이라 form 이 제출된다
+    expect(screen.getByRole("button", { name: "submit" })).not.toBe(next);
   });
 
   it("2단계 제출 버튼은 form 밖 하단 바에 있어도 누르면 form 을 제출한다", () => {

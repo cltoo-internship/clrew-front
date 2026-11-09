@@ -58,6 +58,16 @@ describe("useScrollTabContentToTop", () => {
     expect(scrollBy).toHaveBeenCalledWith({ top: 148 });
   });
 
+  it("탭이 붙지 않았어도 새 탭의 위 영역이 짧아져 탭이 헤더 위로 올라가면 다시 헤더 아래에 붙인다", () => {
+    const scrollBy = vi.spyOn(window, "scrollBy").mockImplementation(() => {});
+    // 정보 나눠요 → 함께 달려요: 위 영역(이미지 · 정보 카드 · 버튼)이 사라져 탭 원래 위치가 화면 위로 올라간 경우
+    const { rerender } = renderTabs(createAnchor(-250), false);
+
+    rerender({ tab: "run" });
+
+    expect(scrollBy).toHaveBeenCalledWith({ top: -298 });
+  });
+
   it("탭이 붙지 않은 상태면 탭을 바꿔도 스크롤하지 않는다", () => {
     const scrollBy = vi.spyOn(window, "scrollBy").mockImplementation(() => {});
     const { rerender } = renderTabs(createAnchor(300), false);
