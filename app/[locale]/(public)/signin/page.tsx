@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
+import { BottomActionBar } from "@/components/layout/bottom-action-bar";
 import { NavBar } from "@/components/layout/nav-bar";
 import { Wordmark } from "@/components/layout/wordmark";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,9 @@ import { Input } from "@/components/ui/input";
 import { useSignIn } from "@/hooks/agent-query/use-sign-in";
 import { changeFormikField, getFormikFieldError } from "@/util/formik-util";
 import { getAuthPath } from "@/util/redirect-util";
+
+// 로그인 버튼이 form 밖 하단 바에 있어 form 속성으로 연결한다
+const SIGN_IN_FORM_ID = "signin-form";
 
 const SignInPage = () => {
   const t = useTranslations("SignIn");
@@ -26,7 +30,11 @@ const SignInPage = () => {
         </h2>
         <p className="text-body-regular-14 text-gray-500">{t("description")}</p>
 
-        <form onSubmit={formik.handleSubmit} className="mt-6 grid gap-4">
+        <form
+          id={SIGN_IN_FORM_ID}
+          onSubmit={formik.handleSubmit}
+          className="mt-6 grid gap-4"
+        >
           <Input
             id="email"
             label={t("email")}
@@ -49,18 +57,6 @@ const SignInPage = () => {
             }
             error={getFormikFieldError(formik, "password")}
           />
-          <Button
-            type="submit"
-            variant="ink"
-            size="lg"
-            disabled={
-              !formik.values.email.trim() ||
-              !formik.values.password ||
-              formik.isSubmitting
-            }
-          >
-            {t("submit")}
-          </Button>
         </form>
 
         <Link
@@ -70,6 +66,22 @@ const SignInPage = () => {
           {t("signup")}
         </Link>
       </main>
+
+      <BottomActionBar className="border-t-0">
+        <Button
+          type="submit"
+          form={SIGN_IN_FORM_ID}
+          variant="ink"
+          size="cta"
+          disabled={
+            !formik.values.email.trim() ||
+            !formik.values.password ||
+            formik.isSubmitting
+          }
+        >
+          {t("submit")}
+        </Button>
+      </BottomActionBar>
     </>
   );
 };

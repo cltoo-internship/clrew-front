@@ -6,6 +6,7 @@ import { Plane } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
+import { BottomActionBar } from "@/components/layout/bottom-action-bar";
 import { NavBar } from "@/components/layout/nav-bar";
 import { OnboardingProgress } from "@/components/member/onboarding-progress";
 import { Button } from "@/components/ui/button";
@@ -31,6 +32,8 @@ const KEYWORDS_BY_GROUP: Record<
   readonly RunningKeyword[]
 > = RunningKeywordGroups;
 const PACES = Object.values(RunningPaceTypes).map(p => p.value);
+// 제출 버튼이 form 밖 하단 바에 있어 form 속성으로 연결한다
+const ONBOARDING_FORM_ID = "onboarding-form";
 
 const OnboardingPage = () => {
   const t = useTranslations("Onboarding");
@@ -74,6 +77,7 @@ const OnboardingPage = () => {
         }
       />
       <form
+        id={ONBOARDING_FORM_ID}
         onSubmit={formik.handleSubmit}
         className="flex flex-1 flex-col px-5 pb-8"
       >
@@ -120,17 +124,6 @@ const OnboardingPage = () => {
                 {t("travelNotice")}
               </p>
             )}
-            <div className="flex-1" />
-            <Button
-              type="button"
-              variant="ink"
-              size="lg"
-              className="mt-8"
-              disabled={values.interestKeywords.length === 0}
-              onClick={() => setStep(2)}
-            >
-              {t("next")}
-            </Button>
           </>
         ) : (
           <>
@@ -170,20 +163,33 @@ const OnboardingPage = () => {
                 );
               })}
             </div>
-
-            <div className="flex-1" />
-            <Button
-              type="submit"
-              variant="neon"
-              size="lg"
-              className="mt-8"
-              disabled={!values.runningPace || formik.isSubmitting}
-            >
-              {t("submit")}
-            </Button>
           </>
         )}
       </form>
+
+      <BottomActionBar className="border-t-0">
+        {step === 1 ? (
+          <Button
+            type="button"
+            variant="ink"
+            size="cta"
+            disabled={values.interestKeywords.length === 0}
+            onClick={() => setStep(2)}
+          >
+            {t("next")}
+          </Button>
+        ) : (
+          <Button
+            type="submit"
+            form={ONBOARDING_FORM_ID}
+            variant="neon"
+            size="cta"
+            disabled={!values.runningPace || formik.isSubmitting}
+          >
+            {t("submit")}
+          </Button>
+        )}
+      </BottomActionBar>
     </>
   );
 };

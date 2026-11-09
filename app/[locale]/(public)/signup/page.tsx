@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
+import { BottomActionBar } from "@/components/layout/bottom-action-bar";
 import { NavBar } from "@/components/layout/nav-bar";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -12,6 +13,8 @@ import { useSignUp } from "@/hooks/agent-query/use-sign-up";
 import { changeFormikField, getFormikFieldError } from "@/util/formik-util";
 
 const AGREEMENTS = ["agreeTerms", "marketingAgreed"] as const;
+// 가입 버튼이 form 밖 하단 바에 있어 form 속성으로 연결한다
+const SIGN_UP_FORM_ID = "signup-form";
 
 const SignUpPage = () => {
   const t = useTranslations("SignUp");
@@ -23,6 +26,7 @@ const SignUpPage = () => {
     <>
       <NavBar title={t("title")} />
       <form
+        id={SIGN_UP_FORM_ID}
         onSubmit={formik.handleSubmit}
         className="grid flex-1 content-start gap-4 px-5 pb-8"
       >
@@ -97,16 +101,19 @@ const SignUpPage = () => {
             </label>
           ))}
         </div>
+      </form>
 
+      <BottomActionBar className="border-t-0">
         <Button
           type="submit"
+          form={SIGN_UP_FORM_ID}
           variant="ink"
-          size="lg"
+          size="cta"
           disabled={!formik.isValid || !formik.dirty || formik.isSubmitting}
         >
           {t("submit")}
         </Button>
-      </form>
+      </BottomActionBar>
     </>
   );
 };
