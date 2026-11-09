@@ -39,25 +39,22 @@ describe("RootHeader", () => {
   it("비로그인이면 검색 링크와 로그인 버튼을 함께 그린다", () => {
     render(<RootHeader />);
 
-    expect(screen.getByRole("link", { name: "search" })).toHaveAttribute(
-      "href",
-      "/races/search",
-    );
-    expect(screen.getByRole("link", { name: "login" })).toHaveAttribute(
-      "href",
-      "/signin",
-    );
+    expect(
+      screen.getByRole("link", { name: "search" }).getAttribute("href"),
+    ).toBe("/races/search");
+    expect(
+      screen.getByRole("link", { name: "login" }).getAttribute("href"),
+    ).toBe("/signin");
   });
 
   it("로그인이면 검색 링크와 내 메뉴를 함께 그린다", () => {
     profile.myProfile = { name: "러너" };
     render(<RootHeader />);
 
-    expect(screen.getByRole("link", { name: "search" })).toHaveAttribute(
-      "href",
-      "/races/search",
-    );
-    expect(screen.getByRole("button", { name: "myMenu" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "search" }).getAttribute("href"),
+    ).toBe("/races/search");
+    expect(screen.queryByRole("button", { name: "myMenu" })).not.toBeNull();
     expect(screen.queryByRole("link", { name: "login" })).toBeNull();
   });
 
@@ -65,7 +62,7 @@ describe("RootHeader", () => {
     profile.isLoaded = false;
     render(<RootHeader />);
 
-    expect(screen.getByRole("link", { name: "search" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "search" })).not.toBeNull();
     expect(screen.queryByRole("link", { name: "login" })).toBeNull();
   });
 });

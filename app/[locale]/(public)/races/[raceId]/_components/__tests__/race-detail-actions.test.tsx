@@ -76,8 +76,8 @@ describe("RaceDetailActions", () => {
     expect(screen.queryByRole("button")).toBeNull();
     // 관심 러너 줄은 종료 뒤에도 남는다
     expect(
-      screen.getByText('bookmarkedMemberCount:{"count":12}'),
-    ).toBeInTheDocument();
+      screen.queryByText('bookmarkedMemberCount:{"count":12}'),
+    ).not.toBeNull();
   });
 
   it("관심 등록 시 북마크 버튼 테두리가 검정이다", () => {
@@ -85,17 +85,17 @@ describe("RaceDetailActions", () => {
     renderActions();
 
     const button = screen.getByRole("button", { name: "bookmarked" });
-    expect(button).toHaveAttribute("aria-pressed", "true");
-    expect(button).toHaveClass("border-gray-950");
-    expect(button).not.toHaveClass("border-gray-200");
+    expect(button.getAttribute("aria-pressed")).toBe("true");
+    expect(button.classList.contains("border-gray-950")).toBe(true);
+    expect(button.classList.contains("border-gray-200")).toBe(false);
   });
 
   it("관심 등록 전에는 북마크 버튼 테두리가 회색이다", () => {
     renderActions();
 
     const button = screen.getByRole("button", { name: "bookmark" });
-    expect(button).toHaveAttribute("aria-pressed", "false");
-    expect(button).toHaveClass("border-gray-200");
+    expect(button.getAttribute("aria-pressed")).toBe("false");
+    expect(button.classList.contains("border-gray-200")).toBe(true);
   });
 
   it("비로그인이면 참가 신청을 눌러도 외부 링크를 열지 않고 로그인 안내를 연다", () => {
@@ -106,7 +106,7 @@ describe("RaceDetailActions", () => {
     fireEvent.click(screen.getByRole("button", { name: "register" }));
 
     expect(open).not.toHaveBeenCalled();
-    expect(screen.getByText("loginSheetOpen")).toBeInTheDocument();
+    expect(screen.queryByText("loginSheetOpen")).not.toBeNull();
   });
 
   it("비로그인이면 관심 버튼을 눌러도 등록하지 않고 로그인 안내를 연다", () => {
@@ -116,7 +116,7 @@ describe("RaceDetailActions", () => {
     fireEvent.click(screen.getByRole("button", { name: "bookmark" }));
 
     expect(bookmark.toggleMyRaceBookmark).not.toHaveBeenCalled();
-    expect(screen.getByText("loginSheetOpen")).toBeInTheDocument();
+    expect(screen.queryByText("loginSheetOpen")).not.toBeNull();
   });
 
   it("로그인이면 참가 신청을 누를 때 접수 페이지를 새 창으로 연다", () => {

@@ -48,7 +48,7 @@ describe("OnboardingPage", () => {
 
     fireEvent.click(next);
 
-    expect(screen.getByText("paceTitle")).toBeInTheDocument();
+    expect(screen.queryByText("paceTitle")).not.toBeNull();
     expect(handleSubmit).not.toHaveBeenCalled();
   });
 

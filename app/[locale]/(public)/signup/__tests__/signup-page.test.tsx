@@ -72,7 +72,7 @@ describe("SignUpPage", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "viewTerms" }));
 
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).not.toBeNull();
     expect(setFieldValue).not.toHaveBeenCalled();
   });
 

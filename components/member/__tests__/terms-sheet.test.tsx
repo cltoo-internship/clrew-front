@@ -46,20 +46,22 @@ describe("TermsSheet", () => {
   it("탭을 바꾸면 해당 원문이 보인다", () => {
     renderSheet();
 
-    expect(screen.getByRole("tab", { name: "tabs.privacy" })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
-    expect(screen.getByText("privacy.title")).toBeInTheDocument();
+    expect(
+      screen
+        .getByRole("tab", { name: "tabs.privacy" })
+        .getAttribute("aria-selected"),
+    ).toBe("true");
+    expect(screen.queryByText("privacy.title")).not.toBeNull();
     expect(screen.queryByText("service.preparing")).toBeNull();
 
     fireEvent.click(screen.getByRole("tab", { name: "tabs.service" }));
 
-    expect(screen.getByRole("tab", { name: "tabs.service" })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
-    expect(screen.getByText("service.preparing")).toBeInTheDocument();
+    expect(
+      screen
+        .getByRole("tab", { name: "tabs.service" })
+        .getAttribute("aria-selected"),
+    ).toBe("true");
+    expect(screen.queryByText("service.preparing")).not.toBeNull();
     expect(screen.queryByText("privacy.title")).toBeNull();
   });
 });
