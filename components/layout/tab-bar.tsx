@@ -15,13 +15,12 @@ const TABS = [
 
 interface TabBarProps {
   active: TabBarItem;
-  // 탭 위에 한 줄을 차지하는 버튼(예: 글쓰기)
-  action?: React.ReactNode;
-  // 탭 위 오른쪽에 떠 있는 버튼(예: 챌린지 인증 FAB). 뒤 내용이 비쳐 보이도록 자리를 차지하지 않는다
+  // 탭 위 오른쪽에 떠 있는 버튼(예: 글쓰기·챌린지 인증 FAB). 뒤 내용이 비쳐 보이도록 자리를 차지하지 않는다.
+  // 자리를 차지하지 않으니 마지막 콘텐츠가 가리지 않게 페이지 쪽에서 아래 여백을 둔다
   floatingAction?: React.ReactNode;
 }
 
-export const TabBar = ({ active, action, floatingAction }: TabBarProps) => {
+export const TabBar = ({ active, floatingAction }: TabBarProps) => {
   const t = useTranslations("TabBar");
   return (
     <div className="sticky bottom-0 z-20 bg-white">
@@ -30,7 +29,6 @@ export const TabBar = ({ active, action, floatingAction }: TabBarProps) => {
           {floatingAction}
         </div>
       )}
-      {action && <div className="px-5 pb-3 pt-2">{action}</div>}
       <nav className="grid grid-cols-3 border-t border-gray-100 pb-[env(safe-area-inset-bottom)]">
         {TABS.map(({ value, href, icon: Icon }) => (
           <Link
