@@ -17,6 +17,10 @@ export type ChallengePreviousWeek =
 export type TodayCertifiedMember =
   components["schemas"]["TodayCertifiedMemberResponse"];
 
+// 커뮤니티 탭 함께 달려요(E5-2). 진행 중인 주차가 있는 관심 대회만 대회일 가까운 순으로 온다
+export type BookmarkedRaceChallenge =
+  components["schemas"]["BookmarkedRaceChallengeResponse"];
+
 export type CertificationFeedView = "LATEST" | "ALL";
 
 export type ChallengePhase = "BEFORE_START" | "IN_PROGRESS" | "CLOSED";

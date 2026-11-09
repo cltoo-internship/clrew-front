@@ -6,10 +6,10 @@ import { cn } from "@/util/other-utils";
 
 type TabBarItem = "home" | "community" | "my";
 
-// 커뮤니티는 이벤트마다 있어서, 탭은 이벤트를 고르는 전체 이벤트 목록으로 보낸다
+// 커뮤니티 탭은 관심 이벤트의 정보 나눠요 / 함께 달려요를 모아 보는 화면(E5)으로 보낸다
 const TABS = [
   { value: "home", href: "/", icon: Home },
-  { value: "community", href: "/races/search", icon: MessageSquare },
+  { value: "community", href: "/community", icon: MessageSquare },
   { value: "my", href: "/my", icon: UserRound },
 ] as const;
 

@@ -10,6 +10,9 @@ export const CommunityAgent = {
   getMyActivity: () =>
     typeSafeGet("/api/v1/client/members/me/community-activity"),
 
+  getBookmarkedRaceCommunityPosts: () =>
+    typeSafeGet("/api/v1/client/members/me/race-bookmarks/community-posts"),
+
   getMyPosts: (params: MyCommunityActivitySearchParams) =>
     typeSafeGet("/api/v1/client/members/me/community-posts", params),
 
