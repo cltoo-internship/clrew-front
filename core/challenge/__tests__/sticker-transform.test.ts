@@ -117,10 +117,10 @@ describe("스티커 추가, 삭제", () => {
     ]);
   });
 
-  it("11개째는 추가하지 않는다", () => {
+  it("4개째는 추가하지 않는다", () => {
     const stickers = Array.from({ length: MAX_CARD_STICKERS }, () => sticker);
 
-    expect(MAX_CARD_STICKERS).toBe(10);
+    expect(MAX_CARD_STICKERS).toBe(3);
     expect(addCardSticker(stickers, "WILL_1")).toBe(stickers);
   });
 

@@ -6,15 +6,21 @@ import {
   screen,
 } from "@testing-library/react";
 import { useFormik } from "formik";
+import { toast } from "sonner";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { CardDecorationStep } from "@/app/[locale]/(public)/certify/_components/card-decoration-step";
 import {
+  CardSticker,
   CertificationFormValues,
   DEFAULT_CARD_RECORD,
 } from "@/core/challenge/types";
 
-vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
+// 문구에 넘긴 값(예: 스티커 최대 개수)도 확인할 수 있게 key 뒤에 붙인다
+vi.mock("next-intl", () => ({
+  useTranslations: () => (key: string, values?: Record<string, unknown>) =>
+    values ? `${key}:${JSON.stringify(values)}` : key,
+}));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ back: vi.fn(), push: vi.fn() }),
 }));
@@ -25,9 +31,22 @@ type SetBackGuard = (guard: (() => boolean) | null) => void;
 interface HarnessProps {
   setBackGuard: SetBackGuard;
   hasFailed?: boolean;
+  stickers?: CardSticker[];
 }
 
-const Harness = ({ setBackGuard, hasFailed = false }: HarnessProps) => {
+const STICKER: CardSticker = {
+  stickerKey: "PROUD_1",
+  x: 30,
+  y: 30,
+  scale: 1,
+  rotation: 0,
+};
+
+const Harness = ({
+  setBackGuard,
+  hasFailed = false,
+  stickers = [STICKER],
+}: HarnessProps) => {
   const formik = useFormik<CertificationFormValues>({
     initialValues: {
       raceIds: [1],
@@ -38,9 +57,7 @@ const Harness = ({ setBackGuard, hasFailed = false }: HarnessProps) => {
         template: "PHOTO",
         colorIndex: 0,
         record: DEFAULT_CARD_RECORD,
-        stickers: [
-          { stickerKey: "PROUD_1", x: 30, y: 30, scale: 1, rotation: 0 },
-        ],
+        stickers,
       },
     },
     onSubmit: () => {},
@@ -128,6 +145,33 @@ describe("CardDecorationStep", () => {
 
     expect(findItems(container)).toHaveLength(1);
     expect(back).toHaveBeenCalledOnce();
+  });
+
+  it("스티커가 3개면 4번째는 붙이지 않고 3개까지라고 알린다", () => {
+    vi.mocked(toast).mockClear();
+    const { container } = render(
+      <Harness setBackGuard={vi.fn()} stickers={[STICKER, STICKER, STICKER]} />,
+    );
+
+    fireEvent.click(screen.getByText("PROUD"));
+    fireEvent.click(screen.getAllByLabelText("addSticker")[0]);
+
+    // 스티커 3개 + 기록 1개
+    expect(findItems(container)).toHaveLength(4);
+    expect(toast).toHaveBeenCalledWith('stickerLimit:{"max":3}');
+  });
+
+  it("스티커가 2개면 3번째는 붙인다", () => {
+    vi.mocked(toast).mockClear();
+    const { container } = render(
+      <Harness setBackGuard={vi.fn()} stickers={[STICKER, STICKER]} />,
+    );
+
+    fireEvent.click(screen.getByText("PROUD"));
+    fireEvent.click(screen.getAllByLabelText("addSticker")[0]);
+
+    expect(findItems(container)).toHaveLength(4);
+    expect(toast).not.toHaveBeenCalled();
   });
 
   it("[계속 꾸미기]는 닫기만 한다", () => {

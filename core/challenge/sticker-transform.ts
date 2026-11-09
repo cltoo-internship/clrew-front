@@ -4,7 +4,8 @@ import {
   DEFAULT_CARD_RECORD,
 } from "@/core/challenge/types";
 
-export const MAX_CARD_STICKERS = 10;
+// 서버 CertificationCardDesign.stickers 의 @Size(max = 3) 와 같다. 넘기면 400 이 난다
+export const MAX_CARD_STICKERS = 3;
 
 // 9:16 무대를 4:5 로 잘랐을 때 남는 세로 범위(%)
 export const FEED_SAFE_AREA = { top: 14.84, bottom: 85.16 };
