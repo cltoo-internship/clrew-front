@@ -21,8 +21,11 @@ import {
 } from "@/util/date-util";
 import { cn } from "@/util/other-utils";
 
-const lineBreak = () => <br />;
+// 시안의 기간 표기. 예: 10.19~10.25
+const formatPeriod = (startDate: string, endDate: string) =>
+  `${formatMonthDay(startDate)}~${formatMonthDay(endDate)}`;
 
+// 타일 높이는 시안의 101px 를 최소값으로 둔다. 320px 같은 좁은 화면에서는 문구가 줄바꿈돼 더 길어진다
 // 대시보드 카드(E4 763:1556, 지난 주차 729:1063). 크기·색은 시안 그대로다
 const DashboardCard = ({
   className,
@@ -78,7 +81,7 @@ const DashboardTile = ({
 }) => (
   <div
     className={cn(
-      "flex h-[101px] min-w-0 flex-1 flex-col overflow-hidden rounded-12 bg-gray-100 px-4 py-3.5",
+      "flex min-h-[101px] min-w-0 flex-1 flex-col rounded-12 bg-gray-100 px-4 py-3.5",
       className,
     )}
   >
@@ -135,15 +138,15 @@ const MyWeekTile = ({
         filledCount={isLoggedIn ? myCertificationCount : 0}
       />
       {isLoggedIn ? (
-        <p className="flex items-baseline gap-1.5 whitespace-nowrap">
-          <span className="text-body-medium-16 leading-[1.4] text-[#1e1f1b]">
+        <p className="flex flex-wrap items-baseline gap-x-1.5">
+          <span className="whitespace-nowrap text-body-medium-16 leading-[1.4] text-[#1e1f1b]">
             {t("weekProgress", {
               count: myCertificationCount,
               required: requiredCount,
             })}
           </span>
           {!achieved && (
-            <span className="truncate text-[9px] leading-[1.4] text-[#5f605a]">
+            <span className="text-[9px] leading-[1.4] text-[#5f605a]">
               {cheerKey === "notStarted"
                 ? t("cheerNotStarted")
                 : cheerKey === "oneMore"
@@ -200,7 +203,7 @@ const WeekAchievedTile = ({
               : t("achievedNext", { week: week.weekNumber + 1 })}
           </p>
         ) : (
-          <div className="flex items-center gap-[4.54px]">
+          <div className="flex flex-wrap items-center gap-x-[4.54px] gap-y-0.5">
             <AvatarStack members={week.todayCertifiedMembers} size="sm" />
             {/* 아바타는 최근 4명까지만 오므로 인원 수는 todayCertifiedCount 로 그린다 */}
             <p className="whitespace-nowrap text-[7.95px] font-medium leading-normal text-gray-800">
@@ -272,9 +275,7 @@ const PreviousWeekCard = ({
       <DashboardHeader
         chip={t("previousLabel")}
         chipClassName="bg-[#e0e0e0] text-white"
-        aside={`${formatMonthDay(previousWeek.startDate)}~${formatMonthDay(
-          previousWeek.endDate,
-        )}`}
+        aside={formatPeriod(previousWeek.startDate, previousWeek.endDate)}
       />
       <div className="flex flex-col gap-1">
         <h3 className="text-title-bold-20 text-gray-400">
@@ -284,7 +285,7 @@ const PreviousWeekCard = ({
           {previousWeek.missionDescription}
         </p>
       </div>
-      <div className="flex h-[101px] flex-col justify-center rounded-12 bg-gray-25 px-4 py-3.5 text-gray-500">
+      <div className="flex min-h-[101px] flex-col justify-center rounded-12 bg-gray-25 px-4 py-3.5 text-gray-500">
         <p className="text-caption-regular-11 leading-[1.4]">
           {t("previousCount")}
         </p>
@@ -369,40 +370,11 @@ const PeriodFigure = ({
   );
 };
 
-const CardFigures = ({
-  countLabel,
-  count,
-  startDate,
-  endDate,
-}: {
-  countLabel: string;
-  count: number;
-  startDate: string;
-  endDate: string;
-}) => {
-  const t = useTranslations("ChallengeWeekCard");
-
-  return (
-    <div className="flex items-start">
-      <div className="flex w-[45%] shrink-0 flex-col gap-0.5">
-        <p className="text-body-medium-12 text-gray-300">{countLabel}</p>
-        <p className="text-title-bold-20 text-white">
-          {t("peopleCount", { count })}
-        </p>
-      </div>
-      <PeriodFigure
-        startDate={startDate}
-        endDate={endDate}
-        className="min-w-0 flex-1"
-      />
-    </div>
-  );
-};
-
 const CardNotice = ({ children }: { children: ReactNode }) => (
   <p className="text-caption-regular-11 font-medium text-white">{children}</p>
 );
 
+// 인증이 마감된 대회(E7, 740:1194). 지난 주차 내역은 보여 주지 않고 최종 결과만 남긴다
 const ClosedCard = ({
   challenge: { startDate, endDate, certificationClosedAt, finalCertifiedCount },
 }: {
@@ -411,27 +383,38 @@ const ClosedCard = ({
   const t = useTranslations("ChallengeWeekCard");
 
   return (
-    <Card asChild tone="dark" className="flex flex-col gap-3">
-      <section>
-        <p className="text-body-medium-12 text-gray-300">{t("missionLabel")}</p>
-        <h3 className="text-title-bold-22 text-brand-500">
-          {t("closedTitle")}
-        </h3>
-        <CardFigures
-          countLabel={t("closedCount")}
-          count={finalCertifiedCount}
-          startDate={startDate}
-          endDate={endDate}
-        />
-        <CardNotice>
-          {t.rich("closedNotice", {
+    <DashboardCard className="gap-[13px] bg-white py-2">
+      <DashboardHeader
+        chip={t("closedLabel", { count: CHALLENGE_WEEK_COUNT })}
+        chipClassName="bg-[#e0e0e0] text-white"
+        aside={formatPeriod(startDate, endDate)}
+      />
+      <div className="flex flex-col gap-1">
+        <h3 className="text-title-bold-20 text-gray-400">{t("closedTitle")}</h3>
+        <p className="text-caption-regular-11 text-gray-600">
+          {t("closedDescription")}
+        </p>
+      </div>
+      <div className="flex min-h-[101px] flex-col justify-center rounded-12 bg-gray-300 px-4 py-3.5 text-white">
+        <p className="text-caption-regular-11 leading-[1.4]">
+          {t("closedCount")}
+        </p>
+        <p className="text-[22px] font-medium leading-[1.4]">
+          {t("peopleCount", { count: finalCertifiedCount })}
+        </p>
+        <p className="text-caption-regular-11 font-medium leading-normal">
+          {t("closedNotice", {
             date: formatMonthDayWithWeekday(certificationClosedAt),
             time: formatHourMinute(certificationClosedAt),
-            br: lineBreak,
           })}
-        </CardNotice>
-      </section>
-    </Card>
+        </p>
+      </div>
+      {/* 시안의 한 장짜리 인디케이터. 넘길 장이 없어 회색으로만 둔다 */}
+      <span
+        aria-hidden="true"
+        className="mx-auto h-1.5 w-4 rounded-[3px] bg-gray-200"
+      />
+    </DashboardCard>
   );
 };
 

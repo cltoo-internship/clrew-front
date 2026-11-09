@@ -16,6 +16,7 @@ import {
   CertificationFeedView,
   ChallengeSummary,
 } from "@/core/challenge/types";
+import { getChallengePhase } from "@/core/challenge/utils";
 import { RaceDetail } from "@/core/race/types";
 import { useCertifications } from "@/hooks/agent-query/use-certifications";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
@@ -48,6 +49,9 @@ export const ChallengeRunTab = ({
   const { certifications, isLoading, hasMore, loadMore, toggleReaction } =
     useCertifications(race.id);
   const [feedView, setFeedView] = useState<CertificationFeedView>("LATEST");
+  // 인증이 마감된 대회(E7)는 지난 피드를 최신순으로 열람만 하므로 보기 토글을 두지 않는다
+  const closed = !!challenge && getChallengePhase(challenge) === "CLOSED";
+  const visibleFeedView = closed ? "LATEST" : feedView;
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [isShareOpen, setIsShareOpen] = useState(false);
   const selected = certifications.find(({ id }) => id === selectedId) ?? null;
@@ -80,21 +84,23 @@ export const ChallengeRunTab = ({
       <div className="mt-4 flex items-center justify-between pb-2.5">
         <h3 className="text-title-bold-18">{t("feedTitle")}</h3>
         {/* 누르면 전체보기(그리드), 다시 누르면 최신순. 켜지면 #828282, 꺼지면 #D9D9D9 */}
-        <Button
-          variant="ghost"
-          size={null}
-          fontSize={null}
-          aria-label={t("feedAllView")}
-          aria-pressed={feedView === "ALL"}
-          onClick={() =>
-            setFeedView(view => (view === "ALL" ? "LATEST" : "ALL"))
-          }
-          className="-m-2 p-2 text-[#d9d9d9] aria-pressed:text-gray-500"
-        >
-          <Icons.feedGrid className="size-[13px]" />
-        </Button>
+        {!closed && (
+          <Button
+            variant="ghost"
+            size={null}
+            fontSize={null}
+            aria-label={t("feedAllView")}
+            aria-pressed={feedView === "ALL"}
+            onClick={() =>
+              setFeedView(view => (view === "ALL" ? "LATEST" : "ALL"))
+            }
+            className="-m-2 p-2 text-[#d9d9d9] aria-pressed:text-gray-500"
+          >
+            <Icons.feedGrid className="size-[13px]" />
+          </Button>
+        )}
       </div>
-      {feedView === "ALL" ? (
+      {visibleFeedView === "ALL" ? (
         <CertificationGrid
           certifications={certifications}
           onSelect={setSelectedId}

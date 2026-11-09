@@ -256,6 +256,20 @@ describe("ChallengeWeekCard", () => {
     expect(container.querySelectorAll("section").length).toBe(1);
   });
 
+  it("종료 카드에 8주 챌린지 칩, 챌린지 기간, 최종 인증 인원, 마감 안내를 그린다", () => {
+    renderCard(
+      createChallenge({ certificationClosedAt: "2026-10-27T11:59:00" }),
+    );
+
+    expect(screen.getByText('closedLabel:{"count":8}')).not.toBeNull();
+    expect(screen.getByText("9.21~11.15")).not.toBeNull();
+    expect(screen.getByText("closedDescription")).not.toBeNull();
+    expect(screen.getByText("closedCount")).not.toBeNull();
+    expect(
+      screen.getByText('closedNotice:{"date":"10.27(화)","time":"11:59"}'),
+    ).not.toBeNull();
+  });
+
   it("시작 전이면 시작일 안내 카드를 보여 준다", () => {
     renderCard(
       createChallenge({ startDate: "2026-10-28", currentWeek: undefined }),
