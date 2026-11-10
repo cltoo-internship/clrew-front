@@ -13,7 +13,7 @@
     "start": "next start",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "lint": "next lint",
+    "lint": "eslint .",
     "fixlint": "eslint --fix .",
     "format": "prettier --write .",
     "predev": "bun gen",

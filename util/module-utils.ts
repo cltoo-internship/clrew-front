@@ -159,7 +159,9 @@ export function safeFindLabelByValueInModule(
 export function findItemByValueOrElseEmptyObjectInModule(
   commonModuleData: LabelValueMandatoryModuleType,
   value: LabelValueMandatoryModuleItemType["value"] | undefined | null,
-): LabelValueMandatoryModuleItemType | {} {
+  // `{}` 는 non-nullish 아무 값이나 허용해서 eslint no-empty-object-type 에 걸린다.
+  // "빈 객체" 를 뜻하는 타입은 Record<string, never> 다.
+): LabelValueMandatoryModuleItemType | Record<string, never> {
   if (value === undefined) {
     return {};
   }
@@ -209,7 +211,7 @@ export function findValueByValueIgnoreCaseInModule(
 export function findValuesInModule<T extends string | number | boolean>(
   commonModuleData: CommonModuleType,
 ): T[] {
-  let re: T[] = [];
+  const re: T[] = [];
   for (const key in commonModuleData) {
     const item = commonModuleData[key];
     // T 타입인지 확인

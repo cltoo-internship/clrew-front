@@ -29,9 +29,12 @@ export function truncateText(text: string, maxLength: number): string {
   return text.slice(0, maxLength) + "...";
 }
 
-export function formatNumberWithCommasSafely(amount: number | null | undefined): string {
+export function formatNumberWithCommasSafely(
+  amount: number | null | undefined,
+): string {
   try {
-    if (amount === null || amount === undefined || Number.isNaN(amount)) return "0";
+    if (amount === null || amount === undefined || Number.isNaN(amount))
+      return "0";
     return amount.toLocaleString("ko-KR");
   } catch {
     return String(amount ?? 0);

@@ -171,8 +171,7 @@ export function handleApiErrorToast(
 
   const title = isNetworkFetchError(error)
     ? API_ERROR_TEXT.network
-    : (status != null && statusMessages?.[status]) ||
-      API_ERROR_TEXT.unexpected;
+    : (status != null && statusMessages?.[status]) || API_ERROR_TEXT.unexpected;
 
   toast({
     title,

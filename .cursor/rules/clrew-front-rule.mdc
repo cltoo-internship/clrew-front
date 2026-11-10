@@ -29,10 +29,12 @@ alwaysApply: true
 - 같은 주제는 관리자/클라이언트 양쪽에 대응 구조가 있어야 한다.
 - 타입과 enum은 이곳저곳에 만들지 말고 `api.d.ts`를 먼저 확인한 뒤 `core/주제/types.ts` 또는 `core/주제/enums.ts` 파일로 모아 정의해. enum 은 `util/enum-utils.ts` 의 `EnumObject` 패턴(`core/types.ts` 의 `CommonLanguageTypes` 예시)을 따른다.
 - `typeSafeGet/Post/Put` 계열 함수에서는 generated 타입을 가능한 그대로 활용해.
-- `api.d.ts`는 `/public/generated/types/api.d.ts`에 있어. `bun gen`(predev/prebuild)이 백엔드 `/v3/api-docs` 에서 생성한다. 백엔드가 갱신됐다고 하면 이 파일을 다시 리로드해서 읽어.
-- 백엔드가 꺼져 있으면 `bun gen` 이 `lib/api-types.placeholder.d.ts`(헬스체크·공통 봉투만) 를 복사한다. placeholder 상태에서 실제 도메인 API 코드를 짜지 마 — 백엔드를 띄우고 `bun gen` 으로 진짜 타입을 받은 뒤 작업해. placeholder 파일을 직접 고쳐 타입을 흉내내지 마.
+- `api.d.ts`는 `/public/generated/types/api.d.ts`에 있어. gitignore 대상인 생성물이고, 커밋되는 진실의 원천은 `openapi/api-docs.json`(백엔드 OpenAPI 스펙 스냅샷)이다. `bun gen`(predev/prebuild)은 ① 백엔드 `/v3/api-docs` 접속 성공 → 스냅샷을 갱신하고 그 파일에서 생성 ② 접속 실패 + 스냅샷 있음 → 스냅샷으로 생성 (CI 가 타는 경로) ③ 스냅샷도 없음 → `lib/api-types.placeholder.d.ts` 복사, 순으로 동작한다. 백엔드가 갱신됐다고 하면 이 파일을 다시 리로드해서 읽어.
+- 백엔드 API 를 바꿨으면 백엔드를 띄우고 `bun gen` 한 뒤 바뀐 `openapi/api-docs.json` 을 같은 PR 에 커밋해줘. CI 러너에는 백엔드가 없어서 이 스냅샷이 유일한 타입 소스다 — 스냅샷이 낡으면 CI 타입체크·빌드가 깨지거나 엉뚱하게 통과한다.
+- placeholder(③, 헬스체크·공통 봉투만)까지 떨어지는 건 백엔드도 스냅샷도 없는 신규 클론뿐이다. 그 상태에서 실제 도메인 API 코드를 짜지 마 — 백엔드를 띄우고 `bun gen` 으로 진짜 타입을 받은 뒤 작업해. placeholder 파일을 직접 고쳐 타입을 흉내내지 마.
 - `api.d.ts`가 최신이 아니면(필요한 타입이 없으면) 작업을 중단하고 나한테 요청해. 내가 백엔드 돌리고 `bun run dev` 해서 갱신할게.
 - 백엔드를 같이 작업해서 `api.d.ts` 갱신이 예정된 경우에는 재생성 후 생길 스키마를 기준으로 코드를 짜되, 그 사이 타입 오류는 그냥 남겨둬. `as` 강제 캐스팅으로 오류를 숨기지 마.
+- `openapi/api-docs.json` 을 손으로 고치지 마. 항상 백엔드에서 `bun gen` 으로 재생성한다. 스냅샷은 키 정렬 + 2-space pretty-print 로 저장되므로 diff 가 그대로 API 변경 내역이다.
 - enum 파일명은 `CTxxx`처럼 짓지 말고 `enums.ts` 등 일반 이름을 사용해. 서버는 숫자값이 아니라 key string을 받는다.
 
 ## Form / Component 규칙
