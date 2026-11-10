@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 
-import { Check, Download, Share } from "lucide-react";
+import { Check, ChevronRight, Download, Share } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
@@ -20,6 +21,9 @@ import {
 } from "@/core/challenge/types";
 import { getWeekProgressKey } from "@/core/challenge/utils";
 import { useElementImageShare } from "@/hooks/use-element-image-share";
+import { truncateText } from "@/util/value-util";
+
+const RACE_CHIP_NAME_MAX_LENGTH = 12;
 
 interface CardActionButtonProps {
   label: string;
@@ -112,9 +116,15 @@ export const CertificationCompletion = ({
           <span className="grid size-4 shrink-0 place-items-center rounded-full bg-brand-500 text-[#173404]">
             <Check size={10} strokeWidth={3} />
           </span>
-          <span className="min-w-0 truncate text-label-medium-13 text-gray-950">
-            {firstRace.name}
-          </span>
+          <Link
+            replace
+            href={`/races/${firstRace.raceId}?tab=run`}
+            aria-label={firstRace.name}
+            className="flex min-w-0 items-center text-label-medium-13 text-gray-950"
+          >
+            {truncateText(firstRace.name, RACE_CHIP_NAME_MAX_LENGTH)}
+            <ChevronRight size={14} aria-hidden="true" className="shrink-0" />
+          </Link>
           {moreRaceCount > 0 && (
             <Button
               variant="ghost"

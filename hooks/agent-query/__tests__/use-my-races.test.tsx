@@ -4,15 +4,20 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { MyChallengeRace } from "@/core/challenge/types";
 import { useMyRaces } from "@/hooks/agent-query/use-my-races";
 
-const { getMyBookmarkedRaces, getMyChallengeRaces, handleApiErrorToast } =
-  vi.hoisted(() => ({
-    getMyBookmarkedRaces: vi.fn(),
-    getMyChallengeRaces: vi.fn(),
-    handleApiErrorToast: vi.fn(),
-  }));
+const {
+  getBookmarkedRaceChallenges,
+  getMyBookmarkedRaces,
+  getMyChallengeRaces,
+  handleApiErrorToast,
+} = vi.hoisted(() => ({
+  getBookmarkedRaceChallenges: vi.fn(),
+  getMyBookmarkedRaces: vi.fn(),
+  getMyChallengeRaces: vi.fn(),
+  handleApiErrorToast: vi.fn(),
+}));
 
 vi.mock("@/lib/agent/wrapper/challenge/challenge-agent", () => ({
-  ChallengeAgent: { getMyChallengeRaces },
+  ChallengeAgent: { getMyChallengeRaces, getBookmarkedRaceChallenges },
 }));
 vi.mock("@/lib/agent/wrapper/race/race-agent", () => ({
   RaceAgent: { getMyBookmarkedRaces },
@@ -45,6 +50,7 @@ describe("useMyRaces", () => {
   beforeEach(() => {
     vi.resetAllMocks();
     getMyBookmarkedRaces.mockResolvedValue({ data: [] });
+    getBookmarkedRaceChallenges.mockResolvedValue({ data: [] });
   });
 
   it("인증할 수 있는 대회가 하나라도 있으면 CERTIFIABLE 이다", async () => {
@@ -96,6 +102,31 @@ describe("useMyRaces", () => {
     expect(result.current.bookmarkedRaces.map(({ raceId }) => raceId)).toEqual([
       3,
     ]);
+  });
+
+  it("관심 이벤트 챌린지는 참여 중인 대회를 빼고 3개까지만 담는다", async () => {
+    const bookmarked = (raceId: number) => ({
+      raceId,
+      name: `대회 ${raceId}`,
+      startAt: "2026-12-15T09:00:00",
+      currentWeek: { weekNumber: 1 },
+    });
+    getBookmarkedRaceChallenges.mockResolvedValue({
+      data: [1, 2, 3, 4, 5].map(bookmarked),
+    });
+
+    const { result } = await renderLoaded([race(1)]);
+
+    expect(
+      result.current.bookmarkedChallenges.map(({ raceId }) => raceId),
+    ).toEqual([2, 3, 4]);
+  });
+
+  it("enabled 가 false 면 부르지 않는다", () => {
+    renderHook(() => useMyRaces(false));
+
+    expect(getMyChallengeRaces).not.toHaveBeenCalled();
+    expect(getBookmarkedRaceChallenges).not.toHaveBeenCalled();
   });
 
   it("요청이 실패하면 토스트로 알린다", async () => {

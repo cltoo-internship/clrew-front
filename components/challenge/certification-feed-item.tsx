@@ -11,12 +11,14 @@ interface CertificationFeedItemProps {
   certification: Certification;
   onToggleReaction: (certificationId: number, emoji: CheerEmoji) => void;
   requireLogin: (action?: () => void) => void;
+  readOnly?: boolean;
 }
 
 export const CertificationFeedItem = ({
   certification,
   onToggleReaction,
   requireLogin,
+  readOnly,
 }: CertificationFeedItemProps) => {
   const t = useTranslations("CertificationFeedItem");
   const { memberName, reactions, firstReactorName, reactorCount } =
@@ -46,6 +48,7 @@ export const CertificationFeedItem = ({
           reactorCount={reactorCount}
           onToggle={emoji => onToggleReaction(certification.id, emoji)}
           requireLogin={requireLogin}
+          readOnly={readOnly}
         />
       </div>
     </article>

@@ -65,7 +65,12 @@ const MyCertificationPage = ({
 
   return (
     <>
-      <NavBar title={t("title")} />
+      <NavBar
+        title={t("detailTitle", {
+          date: formatMonthDayWithWeekday(runDate),
+          week: certification.weekNumber,
+        })}
+      />
       <main className="flex-1 px-5 pb-6">
         <CertificationCard
           certification={certification}

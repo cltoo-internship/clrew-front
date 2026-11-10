@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { CertifyCtaButton } from "@/app/[locale]/(public)/certify/_components/certify-cta-button";
 import { CertifyProgress } from "@/app/[locale]/(public)/certify/_components/certify-progress";
+import { CardDateContent } from "@/components/challenge/card/card-date-sticker";
 import {
   CardRecordContent,
   CardRecordSticker,
@@ -22,8 +23,12 @@ import {
 } from "@/core/challenge/sticker-transform";
 import {
   getCardItemStyle,
-  isStickerKey,
+  DATE_STICKERS,
+  DateStickerKey,
+  isDateStickerKey,
+  isRenderableStickerKey,
   STICKER_CATALOG,
+  isStickerKey,
   STICKER_CATEGORIES,
 } from "@/core/challenge/stickers";
 import {
@@ -39,7 +44,7 @@ import { cn } from "@/util/other-utils";
 
 import type { FormikProps } from "formik";
 
-const DECORATION_TABS = ["RECORD", ...STICKER_CATEGORIES] as const;
+const DECORATION_TABS = ["RECORD", "DATE", ...STICKER_CATEGORIES] as const;
 
 type DecorationTab = (typeof DECORATION_TABS)[number];
 
@@ -186,7 +191,7 @@ export const CardDecorationStep = ({
                 />
               )}
               {draft.stickers.map((sticker, index) =>
-                isStickerKey(sticker.stickerKey) ? (
+                isRenderableStickerKey(sticker.stickerKey) ? (
                   <CanvasItem
                     key={index}
                     item={sticker}
@@ -197,14 +202,21 @@ export const CardDecorationStep = ({
                     removeLabel={t("removeSticker")}
                     onRemove={() => removeSticker(index)}
                   >
-                    <img
-                      src={STICKER_CATALOG[sticker.stickerKey].src}
-                      alt=""
-                      className={cn(
-                        "pointer-events-none",
-                        CARD_STICKER_CLASS_NAME,
-                      )}
-                    />
+                    {isDateStickerKey(sticker.stickerKey) ? (
+                      <CardDateContent
+                        stickerKey={sticker.stickerKey}
+                        runDate={previewData.runDate}
+                      />
+                    ) : isStickerKey(sticker.stickerKey) ? (
+                      <img
+                        src={STICKER_CATALOG[sticker.stickerKey].src}
+                        alt=""
+                        className={cn(
+                          "pointer-events-none",
+                          CARD_STICKER_CLASS_NAME,
+                        )}
+                      />
+                    ) : null}
                   </CanvasItem>
                 ) : null,
               )}
@@ -274,6 +286,35 @@ export const CardDecorationStep = ({
                       }}
                       data={previewData}
                     />
+                  </span>
+                </Button>
+              ))
+            : tab === "DATE"
+            ? (
+                Object.entries(DATE_STICKERS) as [
+                  DateStickerKey,
+                  { color: string },
+                ][]
+              ).map(([stickerKey, { color }]) => (
+                <Button
+                  key={stickerKey}
+                  variant="ghost"
+                  size="tile"
+                  fontSize={null}
+                  aria-label={t("addSticker")}
+                  onClick={() => attachSticker(stickerKey)}
+                  className={cn(
+                    CELL_CLASS_NAME,
+                    color === "WHITE" ? "bg-[#2b2b2b]" : "bg-[#f5f5f5]",
+                  )}
+                >
+                  <span className="absolute left-1/2 top-1/2 block size-[110px] -translate-x-1/2 -translate-y-1/2 [container-type:inline-size]">
+                    <span className="absolute left-1/2 top-1/2 block w-max -translate-x-1/2 -translate-y-1/2">
+                      <CardDateContent
+                        stickerKey={stickerKey}
+                        runDate={previewData.runDate}
+                      />
+                    </span>
                   </span>
                 </Button>
               ))

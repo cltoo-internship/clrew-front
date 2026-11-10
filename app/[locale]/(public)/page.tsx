@@ -6,10 +6,12 @@ import { RaceListSection } from "@/app/[locale]/(public)/_components/race-list-s
 import { RootHeader } from "@/components/layout/root-header";
 import { TabBar } from "@/components/layout/tab-bar";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
+import { useMyRaces } from "@/hooks/agent-query/use-my-races";
 import { useRedirectToIntroOnFirstVisit } from "@/hooks/use-intro-seen";
 
 const HomePage = () => {
   const { myProfile } = useMyProfile();
+  const myRaces = useMyRaces(!!myProfile);
   useRedirectToIntroOnFirstVisit();
 
   return (
@@ -17,11 +19,17 @@ const HomePage = () => {
       <RootHeader />
       <main className="flex-1 pb-8">
         {myProfile && (
-          <div className="px-5 pt-2">
-            <MyRacesCard memberName={myProfile.name} />
+          <div className="pt-2">
+            <MyRacesCard memberName={myProfile.name} myRaces={myRaces} />
           </div>
         )}
-        <CertificationCarousel />
+        <CertificationCarousel
+          firstCertifyState={
+            myProfile && myRaces.challengeRaces.length > 0
+              ? myRaces.certifyButtonState
+              : undefined
+          }
+        />
         <RaceListSection />
       </main>
       <TabBar active="home" />

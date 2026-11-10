@@ -32,6 +32,13 @@ const isConflictError = (error: unknown) =>
 // 서버 검증(@Max)과 같은 값이다. 마지막 등록 단계에서야 400 을 받지 않도록 입력 단계에서 막는다
 const MAX_CERTIFICATION_DISTANCE_KM = 1000;
 
+// 대회 당일 23:59 인증 마감 이후 인증을 보냈을 때 서버가 주는 오류 코드
+const CERTIFICATION_CLOSED_ERROR_CODE = "E006";
+
+const isCertificationClosedError = (error: unknown) =>
+  error instanceof ApiRequestError &&
+  error.errorCode === CERTIFICATION_CLOSED_ERROR_CODE;
+
 export function useCreateCertification(presetRaceId: number | null) {
   const t = useTranslations("Validation");
   const tCertify = useTranslations("Certify");
@@ -110,6 +117,10 @@ export function useCreateCertification(presetRaceId: number | null) {
       return;
     }
 
+    if (isCertificationClosedError(error)) {
+      failSubmit(tCertify("closedMessage"));
+      return;
+    }
     failSubmit(
       isConflictError(error)
         ? tCertify("submitFailedConflict")
@@ -139,7 +150,11 @@ export function useCreateCertification(presetRaceId: number | null) {
 
       if (response.error) {
         logErrorSafely(response.error);
-        failSubmit(tApiError("unexpected"));
+        failSubmit(
+          response.error.errorCode === CERTIFICATION_CLOSED_ERROR_CODE
+            ? tCertify("closedMessage")
+            : tApiError("unexpected"),
+        );
       }
     } catch (error) {
       await handleSubmitError(error, values);

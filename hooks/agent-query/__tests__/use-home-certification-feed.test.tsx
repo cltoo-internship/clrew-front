@@ -3,16 +3,31 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useHomeCertificationFeed } from "@/hooks/agent-query/use-home-certification-feed";
 
-const { getHomeFeed, handleApiErrorToast, profile } = vi.hoisted(() => {
-  const profile: { sessionKey: string | null } = { sessionKey: null };
-  return { getHomeFeed: vi.fn(), handleApiErrorToast: vi.fn(), profile };
-});
+const { getHomeFeed, handleApiErrorToast, profile, preference } = vi.hoisted(
+  () => {
+    const profile: { sessionKey: string | null } = { sessionKey: null };
+    const preference = {
+      isReady: true,
+      interestKeywords: ["DISTANCE_10K"],
+      runningPace: undefined,
+    };
+    return {
+      getHomeFeed: vi.fn(),
+      handleApiErrorToast: vi.fn(),
+      profile,
+      preference,
+    };
+  },
+);
 
 vi.mock("@/lib/agent/wrapper/challenge/challenge-agent", () => ({
   ChallengeAgent: { getHomeFeed },
 }));
 vi.mock("@/hooks/agent-query/use-my-profile", () => ({
   useMyProfile: () => profile,
+}));
+vi.mock("@/hooks/use-interest-preference", () => ({
+  useInterestPreference: () => preference,
 }));
 vi.mock("@/util/error-utils", () => ({ handleApiErrorToast }));
 
@@ -37,6 +52,10 @@ describe("useHomeCertificationFeed", () => {
     const { result } = renderHook(() => useHomeCertificationFeed());
 
     await waitFor(() => expect(result.current.feed).toEqual(FEED));
+    expect(getHomeFeed).toHaveBeenCalledWith({
+      interestKeywords: ["DISTANCE_10K"],
+      runningPace: undefined,
+    });
     expect(result.current.isLoading).toBe(false);
   });
 

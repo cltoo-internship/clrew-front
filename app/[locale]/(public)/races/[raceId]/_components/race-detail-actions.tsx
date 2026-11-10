@@ -28,6 +28,13 @@ export const RaceDetailActions = ({ race }: { race: RaceDetail }) => {
     race.registrationStatus === RaceRegistrationStatusTypes.CLOSED.value;
 
   const renderRegistrationButton = () => {
+    if (race.appliedByMe) {
+      return (
+        <Button variant="ink" size="cta" disabled>
+          {t("applied")}
+        </Button>
+      );
+    }
     if (registrationClosed) {
       return (
         <Button variant="ink" size="cta" disabled>
@@ -84,7 +91,11 @@ export const RaceDetailActions = ({ race }: { race: RaceDetail }) => {
           {renderRegistrationButton()}
         </div>
       )}
-      <RaceRunnerCount count={bookmarkedMemberCount} />
+      <RaceRunnerCount
+        bookmarkedCount={bookmarkedMemberCount}
+        certifiedCount={race.certifiedMemberCount}
+        ended={isRaceEnded(race.startAt)}
+      />
     </div>
   );
 };

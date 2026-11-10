@@ -91,6 +91,30 @@ export const getCardFigures = ({
   monthDay: runDate.slice(5).replace("-", "."),
 });
 
+const WEEKDAYS_EN = [
+  "SUNDAY",
+  "MONDAY",
+  "TUESDAY",
+  "WEDNESDAY",
+  "THURSDAY",
+  "FRIDAY",
+  "SATURDAY",
+];
+const WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"];
+
+// 날짜 스티커용. runDate 는 "2026-10-27" 처럼 시간이 없는 값이라 문자열로 쪼개 요일만 계산한다
+export const getCardDateFigures = (runDate: string) => {
+  const [year, month, day] = runDate.split("-").map(Number);
+  const weekday = new Date(year, month - 1, day).getDay();
+  return {
+    monthDay: runDate.slice(5).replace("-", "."),
+    year: String(year),
+    weekdayEn: WEEKDAYS_EN[weekday],
+    weekdayEnShort: WEEKDAYS_EN[weekday].slice(0, 3),
+    weekdayKo: `${WEEKDAYS_KO[weekday]}요일`,
+  };
+};
+
 // 거리 자릿수가 늘면 카드 안에 들어오도록 글자를 줄이는 단계. "5.20" 0, "42.20" 1, "100.00" 2, "1000.00" 3
 export const getDistanceSizeStep = (distance: string) =>
   Math.min(Math.max(distance.length - 4, 0), 3);

@@ -112,6 +112,7 @@ export const ChallengeRunTab = ({
             certification={certification}
             onToggleReaction={handleToggleReaction}
             requireLogin={requireLogin}
+            readOnly={closed}
           />
         ))
       )}

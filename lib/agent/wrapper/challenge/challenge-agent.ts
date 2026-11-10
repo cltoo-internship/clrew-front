@@ -3,6 +3,7 @@ import {
   CertifiableRaceSearchParams,
   CertificationRequest,
   CertificationSearchParams,
+  HomeFeedSearchParams,
 } from "@/core/challenge/types";
 import {
   typeSafeDelete,
@@ -20,7 +21,10 @@ export const ChallengeAgent = {
       ...params,
     }),
 
-  getHomeFeed: () => typeSafeGet("/api/v1/public/certifications/home-feed"),
+  getHomeFeed: (params: HomeFeedSearchParams) =>
+    typeSafeGet("/api/v1/public/certifications/home-feed", params),
+
+  getRaceChallenges: () => typeSafeGet("/api/v1/public/races/challenges"),
 
   getMyChallengeRaces: () =>
     typeSafeGet("/api/v1/client/members/me/challenge-races"),

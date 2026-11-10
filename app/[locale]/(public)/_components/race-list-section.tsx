@@ -10,12 +10,17 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isRegistrationOpen } from "@/core/race/utils";
 import { useUpcomingRaces } from "@/hooks/agent-query/use-upcoming-races";
+import { useInterestPreference } from "@/hooks/use-interest-preference";
 
 const HOME_RACE_COUNT = 3;
 
 export const RaceListSection = () => {
   const t = useTranslations("RaceList");
-  const { races: upcomingRaces, isLoading } = useUpcomingRaces({});
+  const { isReady, interestKeywords, runningPace } = useInterestPreference();
+  const { races: upcomingRaces, isLoading } = useUpcomingRaces(
+    { sort: "RECOMMENDED", interestKeywords, runningPace },
+    isReady,
+  );
   const races = upcomingRaces
     .filter(isRegistrationOpen)
     .slice(0, HOME_RACE_COUNT);

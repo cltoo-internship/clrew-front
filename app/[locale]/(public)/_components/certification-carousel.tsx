@@ -1,8 +1,11 @@
+import { Camera, Zap } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { CertificationCard } from "@/components/challenge/card/certification-card";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { HomeCertifyButtonState } from "@/core/challenge/types";
 import { useHomeCertificationFeed } from "@/hooks/agent-query/use-home-certification-feed";
 import { useSnapCarouselIndex } from "@/hooks/use-snap-carousel-index";
 import { cn } from "@/util/other-utils";
@@ -10,7 +13,50 @@ import { cn } from "@/util/other-utils";
 // 카드 크기는 바깥 요소가 정한다. 시안 카드 너비 243px ÷ 콘텐츠 너비 350px
 const CARD_WIDTH_CLASS_NAME = "w-[69.43%] shrink-0";
 
-export const CertificationCarousel = () => {
+interface CertificationCarouselProps {
+  // 참여 중인 챌린지가 있는 회원만 준다. 인증카드가 하나도 없을 때 첫 인증을 유도한다
+  firstCertifyState?: HomeCertifyButtonState;
+}
+
+const FirstCertifyPrompt = ({ state }: { state: HomeCertifyButtonState }) => {
+  const t = useTranslations("HomeCarousel");
+  return (
+    <section className="px-5 pt-6">
+      <h2 className="mb-3 text-title-bold-18">{t("personalizedTitle")}</h2>
+      <div className="flex flex-col items-center rounded-12 bg-gray-25 px-5 py-8 text-center">
+        <span className="flex size-10 items-center justify-center rounded-full bg-gray-950 text-brand-500">
+          <Zap size={20} fill="currentColor" />
+        </span>
+        <p className="mt-3 text-title-semibold-16">{t("emptyTitle")}</p>
+        <p className="mt-1 whitespace-pre-line text-body-regular-14 text-gray-500">
+          {t(
+            state === "CERTIFIED_TODAY"
+              ? "emptyCertifiedToday"
+              : "emptyDescription",
+          )}
+        </p>
+        {state === "CERTIFIABLE" && (
+          <Button
+            asChild
+            variant="neon"
+            size="md"
+            fontSize="16_bold"
+            className="mt-4 rounded-12"
+          >
+            <Link href="/certify">
+              <Camera size={18} />
+              {t("emptyCertify")}
+            </Link>
+          </Button>
+        )}
+      </div>
+    </section>
+  );
+};
+
+export const CertificationCarousel = ({
+  firstCertifyState,
+}: CertificationCarouselProps) => {
   const t = useTranslations("HomeCarousel");
   const { feed, isLoading } = useHomeCertificationFeed();
   const certifications = feed?.certifications ?? [];
@@ -18,7 +64,11 @@ export const CertificationCarousel = () => {
     certifications.length,
   );
 
-  if (!isLoading && certifications.length === 0) return null;
+  if (!isLoading && certifications.length === 0) {
+    return firstCertifyState ? (
+      <FirstCertifyPrompt state={firstCertifyState} />
+    ) : null;
+  }
 
   return (
     <section className="pt-6">

@@ -34,7 +34,10 @@ export const PhotoTemplate = ({ certification, ratio }: PhotoTemplateProps) => {
             className="absolute inset-0 size-full object-cover"
           />
         )}
-        <CardStickerLayer stickers={card.stickers} />
+        <CardStickerLayer
+          stickers={card.stickers}
+          runDate={certification.runDate}
+        />
         {card.record && (
           <CardRecordSticker record={card.record} data={certification} />
         )}

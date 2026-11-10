@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
@@ -19,12 +20,15 @@ const PILL_CLASS_NAME =
 
 interface CommunityChallengeGroupProps {
   group: BookmarkedRaceChallenge;
+  // 참여하지 않은 이벤트는 내 인증 현황과 인증 버튼 대신 [구경하기 ›] 를 보여 준다
+  participating?: boolean;
 }
 
 // 함께 달려요(E5-2): 관심 이벤트마다 이번 주 미션, 내 인증, 오늘 인증 인원과 인증 버튼.
 // 이벤트마다 버튼이 있어 이 화면에는 떠 있는 인증 버튼(FAB)을 두지 않는다
 export const CommunityChallengeGroup = ({
   group: { raceId, name, startAt, currentWeek },
+  participating = true,
 }: CommunityChallengeGroupProps) => {
   const t = useTranslations("CommunityHome");
   const state = getCurrentWeekCertifyState(currentWeek);
@@ -39,11 +43,13 @@ export const CommunityChallengeGroup = ({
       />
       <div className="flex flex-col gap-0.5">
         <p className="text-body-regular-12 leading-[1.4] text-[#6b6c66]">
-          {t("weekSummary", {
-            week: currentWeek.weekNumber,
-            count: currentWeek.myCertificationCount,
-            required: currentWeek.requiredCount,
-          })}
+          {participating
+            ? t("weekSummary", {
+                week: currentWeek.weekNumber,
+                count: currentWeek.myCertificationCount,
+                required: currentWeek.requiredCount,
+              })
+            : t("weekLabel", { week: currentWeek.weekNumber })}
         </p>
         <p className="text-title-bold-16 leading-[1.4]">
           {currentWeek.missionTitle}
@@ -60,7 +66,15 @@ export const CommunityChallengeGroup = ({
           })}
         </p>
         <div className="ml-auto">
-          {state === "CERTIFIABLE" ? (
+          {!participating ? (
+            <Link
+              href={`/races/${raceId}?tab=run&from=community`}
+              className="flex items-center text-label-semibold-13 text-gray-600"
+            >
+              {t("browse")}
+              <ChevronRight size={14} aria-hidden="true" />
+            </Link>
+          ) : state === "CERTIFIABLE" ? (
             <Button
               asChild
               variant="ink"

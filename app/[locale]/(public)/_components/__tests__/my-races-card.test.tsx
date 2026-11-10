@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { MyRacesCard } from "@/app/[locale]/(public)/_components/my-races-card";
 import { HomeCertifyButtonState } from "@/core/challenge/types";
+import { useMyRaces } from "@/hooks/agent-query/use-my-races";
 
 const { myRaces } = vi.hoisted(() => {
   const myRaces: {
@@ -13,11 +14,18 @@ const { myRaces } = vi.hoisted(() => {
       missionTitle?: string;
     }[];
     bookmarkedRaces: never[];
+    bookmarkedChallenges: {
+      raceId: number;
+      name: string;
+      startAt: string;
+      currentWeek: { weekNumber: number };
+    }[];
     isLoading: boolean;
     certifyButtonState: string;
   } = {
     challengeRaces: [],
     bookmarkedRaces: [],
+    bookmarkedChallenges: [],
     isLoading: false,
     certifyButtonState: "CERTIFIABLE",
   };
@@ -39,20 +47,23 @@ vi.mock("next/link", () => ({
     </a>
   ),
 }));
-vi.mock("@/hooks/agent-query/use-my-races", () => ({
-  useMyRaces: () => myRaces,
-}));
 vi.mock("@/hooks/use-race-formatter", () => ({
   useRaceFormatter: () => ({ formatDday: () => "D-5" }),
 }));
 
 const renderWithState = (state: HomeCertifyButtonState) => {
   myRaces.certifyButtonState = state;
-  return render(<MyRacesCard memberName="하늘" />);
+  return render(
+    <MyRacesCard
+      memberName="하늘"
+      myRaces={myRaces as unknown as ReturnType<typeof useMyRaces>}
+    />,
+  );
 };
 
 describe("MyRacesCard", () => {
   beforeEach(() => {
+    myRaces.bookmarkedChallenges = [];
     myRaces.challengeRaces = [
       {
         raceId: 7,
@@ -95,6 +106,33 @@ describe("MyRacesCard", () => {
         .getByRole("link", { name: "certifyButton.CERTIFIABLE" })
         .getAttribute("href"),
     ).toBe("/certify");
+  });
+
+  it("관심 이벤트 챌린지가 있으면 두 번째 장에 주차와 구경하기 링크를 보여 준다", () => {
+    myRaces.bookmarkedChallenges = [
+      {
+        raceId: 9,
+        name: "호놀룰루 런투어",
+        startAt: "2026-12-13T09:00:00",
+        currentWeek: { weekNumber: 1 },
+      },
+    ];
+
+    const { container } = renderWithState("CERTIFIABLE");
+
+    expect(screen.getByText('week:{"week":1}')).not.toBeNull();
+    expect(
+      screen
+        .getByRole("link", { name: "browseChallenge" })
+        .getAttribute("href"),
+    ).toBe("/races/9?tab=run");
+    expect(container.querySelectorAll("[data-indicator-dot]").length).toBe(2);
+  });
+
+  it("참여 챌린지만 있으면 인디케이터를 숨긴다", () => {
+    const { container } = renderWithState("CERTIFIABLE");
+
+    expect(container.querySelectorAll("[data-indicator-dot]").length).toBe(0);
   });
 
   it.each<HomeCertifyButtonState>(["CERTIFIED_TODAY", "NOT_CERTIFIABLE"])(

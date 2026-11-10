@@ -24,6 +24,7 @@ export const RunningKeywordTypes = {
 
 export type RunningKeyword = keyof typeof RunningKeywordTypes;
 
+// 선택지는 Figma S3 시안(거리 4개 · 러닝 스타일 6개)을 따른다. 서버 enum 의 GROUP_RUN · RUNNING_CLASS 는 값만 남긴다
 export const RunningKeywordGroups = {
   DISTANCE: ["DISTANCE_5K", "DISTANCE_10K", "DISTANCE_HALF", "DISTANCE_FULL"],
   STYLE: [
@@ -31,8 +32,6 @@ export const RunningKeywordGroups = {
     "DOMESTIC_RUN_TRIP",
     "TRAIL_RUNNING",
     "THEMED_BRAND_RUN",
-    "GROUP_RUN",
-    "RUNNING_CLASS",
     "OFFICIAL_RACE",
     "FAMILY_KIDS",
   ],

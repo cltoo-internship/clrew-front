@@ -7,7 +7,13 @@ import { handleApiErrorToast } from "@/util/error-utils";
 const RACE_PAGE_SIZE = 50;
 
 export function useUpcomingRaces(
-  { keyword, size = RACE_PAGE_SIZE }: RaceSearchParams,
+  {
+    keyword,
+    sort,
+    interestKeywords,
+    runningPace,
+    size = RACE_PAGE_SIZE,
+  }: RaceSearchParams,
   enabled = true,
 ) {
   const [races, setRaces] = useState<RaceSummary[]>([]);
@@ -19,6 +25,9 @@ export function useUpcomingRaces(
       setIsLoading(true);
       const response = await RaceAgent.getUpcomingRaces({
         keyword,
+        sort,
+        interestKeywords,
+        runningPace,
         page: 0,
         size,
       });
@@ -36,7 +45,7 @@ export function useUpcomingRaces(
     } finally {
       setIsLoading(false);
     }
-  }, [keyword, size]);
+  }, [keyword, sort, interestKeywords, runningPace, size]);
 
   useEffect(() => {
     if (enabled) loadUpcomingRaces();

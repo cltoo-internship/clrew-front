@@ -135,7 +135,8 @@
     "reason": "관심 이벤트 · 게시글 · 댓글 · 이모지 응원 · 러닝 인증은 로그인 후 이용할 수 있어요."
   },
   "RaceRow": {
-    "bookmarkedMemberCount": "관심 {count}"
+    "bookmarkedMemberCount": "관심 {count}",
+    "certifiedMemberCount": "인증 {count}"
   },
   "CertificationFeedItem": {
     "runDate": "{date} 러닝"
@@ -157,7 +158,11 @@
     "personalizedTitle": "내가 달린 대회의 인증카드",
     "recommendedTitle": "함께 달린 러너들",
     "personalizedCaption": "참여 이벤트",
-    "recommendedCaption": "추천 이벤트"
+    "recommendedCaption": "추천 이벤트",
+    "emptyTitle": "아직 올라온 인증카드가 없어요",
+    "emptyDescription": "오늘 달리고 첫 번째 인증카드의 주인공이 되어 보세요!\n같은 대회를 준비하는 러너들이 응원해 줄 거예요.",
+    "emptyCertify": "러닝 인증하러 가기",
+    "emptyCertifiedToday": "오늘 인증을 마쳤어요. 다른 러너들의 인증카드를 기다려 봐요!"
   },
   "MyRaces": {
     "certifyButton": {
@@ -171,7 +176,10 @@
     "challengeTitle": "{name}님이 참여 중인 대회의 챌린지",
     "bookmarkedTitle": "관심 이벤트",
     "ended": "종료",
-    "community": "커뮤니티"
+    "community": "커뮤니티",
+    "bookmarkedChallengeTitle": "{name}님이 관심 있는 대회의 챌린지",
+    "week": "{week}주차",
+    "browseChallenge": "함께 달려요 구경하기"
   },
   "RaceList": {
     "title": "대회 · 이벤트",
@@ -186,7 +194,11 @@
     "resultCount": "'{keyword}' 이벤트 {count}개",
     "openOnly": "접수 중인 대회만 보기",
     "emptyTitle": "찾는 이벤트가 아직 없어요",
-    "emptyDescription": "지금은 클투에 올라온 대회 · 이벤트만 있어요."
+    "emptyDescription": "지금은 클투에 올라온 대회 · 이벤트만 있어요.",
+    "sort": {
+      "RECOMMENDED": "추천순",
+      "DDAY": "D-day 가까운 순"
+    }
   },
   "RaceDetail": {
     "title": "이벤트 상세",
@@ -212,10 +224,13 @@
   "RaceDetailActions": {
     "bookmarked": "관심 이벤트 등록됨",
     "bookmark": "관심 이벤트 등록",
-    "register": "참가 신청하기"
+    "register": "참가 신청하기",
+    "applied": "참가 신청 완료"
   },
   "RaceRunnerCount": {
-    "bookmarkedMemberCount": "관심 러너 {count}명"
+    "bookmarkedMemberCount": "관심 러너 {count}명",
+    "certifiedOngoing": "{count}명이 함께 달리는 중!",
+    "certifiedEnded": "{count}명이 함께 달렸어요!"
   },
   "ShareCurrentPageButton": {
     "share": "공유하기",
@@ -247,8 +262,8 @@
     "certifiedTodayConfirm": "확인",
     "feedTitle": "챌린지 인증 피드",
     "feedAllView": "전체보기",
-    "emptyTitle": "아직 인증이 없어요",
-    "emptyDescription": "첫 번째로 러닝을 인증해 보세요."
+    "emptyTitle": "아직 올라온 인증이 없어요",
+    "emptyDescription": "오늘 달리고 첫 번째 인증의 주인공이 되어 보세요!"
   },
   "CommunityHome": {
     "title": "커뮤니티",
@@ -272,7 +287,20 @@
     "emptyTitle": "아직 관심 이벤트가 없어요",
     "emptyDescription": "관심 있는 이벤트를 추가하면\n게시판과 챌린지가 여기에 모여요",
     "noChallengeTitle": "진행 중인 챌린지가 없어요",
-    "noChallengeDescription": "관심 이벤트의 챌린지가 시작되면\n여기에서 함께 달릴 수 있어요"
+    "noChallengeDescription": "관심 이벤트의 챌린지가 시작되면\n여기에서 함께 달릴 수 있어요",
+    "scopeAll": "전체 이벤트",
+    "scopeBookmarked": "관심 이벤트",
+    "scopeSheetTitle": "이벤트 선택",
+    "ended": "종료",
+    "categoryAll": "전체",
+    "emptyCategory": "아직 {category} 글이 없어요",
+    "viewAllEvents": "전체 이벤트 보기",
+    "reviewNotOpen": "후기는 대회 당일부터 쓸 수 있어요",
+    "eventBoard": "이벤트 상세 게시판 보기",
+    "write": "글쓰기",
+    "browse": "구경하기",
+    "weekLabel": "{week}주차 챌린지",
+    "postMeta": "{name} · {time} · 댓글 {commentCount}"
   },
   "ChallengeWeekCard": {
     "weekLabel": "{week}주차 챌린지",
@@ -358,7 +386,9 @@
     "distance": "거리 (km)",
     "duration": "시간",
     "pace": "평균 페이스",
-    "autoCalculated": "자동 계산"
+    "autoCalculated": "자동 계산",
+    "recordConfirmFooter": "인증 후에는 기록을 수정하거나 삭제할 수 없어요",
+    "closedMessage": "인증이 마감됐어요"
   },
   "CardDesign": {
     "retry": "다시 시도하기",
@@ -369,7 +399,7 @@
     "photoPlaceholderDescription": "사진 1장 · 9:16 비율로 맞춰져요",
     "background": "카드 배경",
     "photoHint": "사진을 고르면 꾸미기로 넘어가요",
-    "templateHint": "템플릿 5종 · 옆으로 넘겨 보기",
+    "templateHint": "템플릿 4종 · 옆으로 넘겨 보기",
     "swipeHint": "좌우로 넘겨 색상 바꾸기",
     "nextToDecorate": "다음 · 꾸미기",
     "imageNotImage": "이미지 파일만 올릴 수 있어요.",
@@ -381,6 +411,7 @@
     "retry": "다시 시도하기",
     "categories": {
       "RECORD": "기록",
+      "DATE": "날짜",
       "PROUD": "뿌듯",
       "TIRED": "힘듦",
       "WILL": "의지 활활",
@@ -509,7 +540,8 @@
     "challengeTitle": "챌린지 인증 내역",
     "ended": "종료",
     "expand": "{title} 펼치기",
-    "collapse": "{title} 접기"
+    "collapse": "{title} 접기",
+    "myCertificationCount": "내 인증 {count}회"
   },
   "MyCommunity": {
     "title": "내 커뮤니티 활동",
@@ -551,7 +583,8 @@
     "pace": "평균 페이스",
     "reactionsTitle": "받은 응원",
     "immutableNotice": "인증 기록과 인증카드는 수정하거나 삭제할 수 없어요.",
-    "shareCard": "인증카드 공유하기"
+    "shareCard": "인증카드 공유하기",
+    "detailTitle": "{date} · {week}주차 챌린지"
   },
   "DashboardMenu": {
     "races": "대회"

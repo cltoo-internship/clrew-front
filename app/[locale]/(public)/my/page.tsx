@@ -158,6 +158,7 @@ const MyPage = () => {
                     href={`/my/challenges/${race.raceId}`}
                     name={race.name}
                     startAt={race.startAt}
+                    certificationCount={race.myCertificationCount}
                   />
                 </li>
               ))}

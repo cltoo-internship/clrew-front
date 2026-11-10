@@ -33,6 +33,11 @@ export const RaceRow = ({ race }: { race: RaceSummary }) => {
           <span className="text-body-regular-12 tabular-nums text-gray-500">
             {t("bookmarkedMemberCount", { count: race.bookmarkedMemberCount })}
           </span>
+          <span className="text-body-regular-12 tabular-nums text-gray-500">
+            {t("certifiedMemberCount", {
+              count: race.certifiedMemberCount,
+            })}
+          </span>
         </div>
       </div>
     </Link>

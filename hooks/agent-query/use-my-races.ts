@@ -1,26 +1,36 @@
 import { useCallback, useEffect, useState } from "react";
 
-import { MyChallengeRace } from "@/core/challenge/types";
+import {
+  BookmarkedRaceChallenge,
+  MyChallengeRace,
+} from "@/core/challenge/types";
 import { getHomeCertifyButtonState } from "@/core/challenge/utils";
 import { MyBookmarkedRace } from "@/core/race/types";
 import { ChallengeAgent } from "@/lib/agent/wrapper/challenge/challenge-agent";
 import { RaceAgent } from "@/lib/agent/wrapper/race/race-agent";
 import { handleApiErrorToast } from "@/util/error-utils";
 
-export function useMyRaces() {
+const MAX_BOOKMARKED_CHALLENGES = 3;
+
+export function useMyRaces(enabled = true) {
   const [challengeRaces, setChallengeRaces] = useState<MyChallengeRace[]>([]);
   const [bookmarkedRaces, setBookmarkedRaces] = useState<MyBookmarkedRace[]>(
     [],
   );
-  const [isLoading, setIsLoading] = useState(true);
+  const [bookmarkedChallenges, setBookmarkedChallenges] = useState<
+    BookmarkedRaceChallenge[]
+  >([]);
+  const [isLoading, setIsLoading] = useState(enabled);
 
   const fetchMyRaces = useCallback(async () => {
     try {
       setIsLoading(true);
-      const [challengeResponse, bookmarkResponse] = await Promise.all([
-        ChallengeAgent.getMyChallengeRaces(),
-        RaceAgent.getMyBookmarkedRaces(),
-      ]);
+      const [challengeResponse, bookmarkResponse, bookmarkedChallengeResponse] =
+        await Promise.all([
+          ChallengeAgent.getMyChallengeRaces(),
+          RaceAgent.getMyBookmarkedRaces(),
+          ChallengeAgent.getBookmarkedRaceChallenges(),
+        ]);
 
       if (challengeResponse.data) {
         setChallengeRaces(challengeResponse.data);
@@ -30,8 +40,16 @@ export function useMyRaces() {
         setBookmarkedRaces(bookmarkResponse.data);
       }
 
-      if (challengeResponse.error || bookmarkResponse.error) {
-        handleApiErrorToast(challengeResponse.error ?? bookmarkResponse.error);
+      if (bookmarkedChallengeResponse.data) {
+        setBookmarkedChallenges(bookmarkedChallengeResponse.data);
+      }
+
+      const error =
+        challengeResponse.error ??
+        bookmarkResponse.error ??
+        bookmarkedChallengeResponse.error;
+      if (error) {
+        handleApiErrorToast(error);
       }
     } catch (error) {
       handleApiErrorToast(error);
@@ -41,8 +59,8 @@ export function useMyRaces() {
   }, []);
 
   useEffect(() => {
-    fetchMyRaces();
-  }, [fetchMyRaces]);
+    if (enabled) fetchMyRaces();
+  }, [enabled, fetchMyRaces]);
 
   // 챌린지에 참여 중인 대회는 챌린지 영역에만 보인다
   const challengeRaceIds = new Set(challengeRaces.map(({ raceId }) => raceId));
@@ -52,6 +70,9 @@ export function useMyRaces() {
     bookmarkedRaces: bookmarkedRaces.filter(
       ({ raceId }) => !challengeRaceIds.has(raceId),
     ),
+    bookmarkedChallenges: bookmarkedChallenges
+      .filter(({ raceId }) => !challengeRaceIds.has(raceId))
+      .slice(0, MAX_BOOKMARKED_CHALLENGES),
     isLoading,
     certifyButtonState: getHomeCertifyButtonState(challengeRaces),
   };

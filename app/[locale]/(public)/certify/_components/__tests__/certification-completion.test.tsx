@@ -85,7 +85,21 @@ describe("CertificationCompletion", () => {
     const links = screen
       .getAllByRole("link", { hidden: true })
       .map(link => link.getAttribute("href"));
-    expect(links).toEqual(["/races/1?tab=run", "/races/2?tab=run"]);
+    expect(links).toEqual([
+      "/races/1?tab=run",
+      "/races/1?tab=run",
+      "/races/2?tab=run",
+    ]);
+  });
+
+  it("대표 대회 칩은 대회 이름을 12자까지만 보여 주고 함께 달려요로 간다", () => {
+    renderCompletion([race(1, "2026 JTBC 서울마라톤 5km 챌린지")]);
+
+    const chip = screen.getByRole("link", {
+      name: "2026 JTBC 서울마라톤 5km 챌린지",
+    });
+    expect(chip.getAttribute("href")).toBe("/races/1?tab=run");
+    expect(chip.textContent).toBe("2026 JTBC 서울...");
   });
 
   it("[확인]과 [✕]는 진입 화면으로 바꿔 간다", () => {

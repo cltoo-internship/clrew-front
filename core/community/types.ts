@@ -63,3 +63,28 @@ export interface CommunityPostFormValues {
   content: string;
   images: File[];
 }
+
+// 커뮤니티 탭(E5)의 이벤트 범위. 정보 나눠요와 함께 달려요가 각자 하나씩 유지한다
+export type CommunityScope =
+  | { kind: "ALL" }
+  | { kind: "BOOKMARKED" }
+  | { kind: "RACE"; raceId: number };
+
+export const COMMUNITY_FEED_PAGE_SIZE = 20;
+
+// 서버 말머리 이름과 같아야 한다. 이벤트마다 말머리 id 가 달라 이름으로 거른다
+export const COMMUNITY_FEED_CATEGORY_NAMES = [
+  "대회 정보",
+  "준비·교통",
+  "잡담",
+  "후기",
+] as const;
+
+export type CommunityFeedPost =
+  components["schemas"]["CommunityPostFeedResponse"];
+
+export type CommunityFeedSearchParams = Partial<ServerPagination> & {
+  scope?: "ALL" | "BOOKMARKED";
+  raceId?: number;
+  categoryName?: string;
+};

@@ -22,6 +22,8 @@ interface CheerReactionsProps
   requireLogin: (action?: () => void) => void;
   // overlay 는 사진 위에 얹는 반투명 막대다. 최초 응원자 문구 없이 칩만 보여 준다
   tone?: "default" | "overlay";
+  // 인증이 마감된 대회는 응원을 보내거나 취소할 수 없다
+  readOnly?: boolean;
 }
 
 export const CheerReactions = ({
@@ -31,6 +33,7 @@ export const CheerReactions = ({
   onToggle,
   requireLogin,
   tone = "default",
+  readOnly = false,
 }: CheerReactionsProps) => {
   const t = useTranslations("CheerReactions");
   const [isPickerOpen, setIsPickerOpen] = useState(false);
@@ -63,6 +66,7 @@ export const CheerReactions = ({
                 size={isOverlay ? "reactionSm" : "reaction"}
                 selected={reaction.reactedByMe}
                 onClick={() => onToggle(reaction.emoji)}
+                className={cn(readOnly && "pointer-events-none")}
               >
                 <span className={isOverlay ? "text-[14px]" : "text-[15px]"}>
                   {CheerEmojiTypes[reaction.emoji].optionLabel}
@@ -70,19 +74,21 @@ export const CheerReactions = ({
                 {reaction.count}
               </Chip>
             ))}
-            <Popover.Trigger asChild>
-              <Chip
-                variant="outline"
-                size="xs"
-                className={cn(
-                  "h-[30px] text-label-semibold-12 font-bold",
-                  isOverlay &&
-                    "ml-auto h-[26px] border-transparent bg-[rgba(255,255,255,0.16)] px-[9px] text-[11px] text-white",
-                )}
-              >
-                {t("cheer")}
-              </Chip>
-            </Popover.Trigger>
+            {!readOnly && (
+              <Popover.Trigger asChild>
+                <Chip
+                  variant="outline"
+                  size="xs"
+                  className={cn(
+                    "h-[30px] text-label-semibold-12 font-bold",
+                    isOverlay &&
+                      "ml-auto h-[26px] border-transparent bg-[rgba(255,255,255,0.16)] px-[9px] text-[11px] text-white",
+                  )}
+                >
+                  {t("cheer")}
+                </Chip>
+              </Popover.Trigger>
+            )}
           </div>
         </Popover.Anchor>
         <Popover.Portal>

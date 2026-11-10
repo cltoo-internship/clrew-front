@@ -1,5 +1,6 @@
 import { CSSProperties } from "react";
 
+import { CardRecordColor } from "@/core/challenge/enums";
 import { CardRecord } from "@/core/challenge/types";
 
 export const STICKER_CATEGORIES = [
@@ -45,6 +46,29 @@ export type StickerKey = keyof typeof STICKER_CATALOG;
 
 export const isStickerKey = (key: string): key is StickerKey =>
   Object.hasOwn(STICKER_CATALOG, key);
+
+// 날짜 스티커는 이미지가 아니라 인증한 러닝 날짜로 그린다. stickerKey 는 DB 에 저장되므로 이름을 바꾸지 않는다
+export const DATE_STICKERS = {
+  DATE_1_BLACK: { style: 1, color: "BLACK" },
+  DATE_1_WHITE: { style: 1, color: "WHITE" },
+  DATE_2_BLACK: { style: 2, color: "BLACK" },
+  DATE_2_WHITE: { style: 2, color: "WHITE" },
+  DATE_3_BLACK: { style: 3, color: "BLACK" },
+  DATE_3_WHITE: { style: 3, color: "WHITE" },
+} as const satisfies Record<
+  string,
+  { style: 1 | 2 | 3; color: CardRecordColor }
+>;
+
+export type DateStickerKey = keyof typeof DATE_STICKERS;
+
+export const isDateStickerKey = (key: string): key is DateStickerKey =>
+  Object.hasOwn(DATE_STICKERS, key);
+
+export const isRenderableStickerKey = (
+  key: string,
+): key is StickerKey | DateStickerKey =>
+  isStickerKey(key) || isDateStickerKey(key);
 
 // 기록과 스티커의 x, y 는 9:16 무대 기준 % 이고 요소의 가운데를 가리킨다
 export const getCardItemStyle = ({

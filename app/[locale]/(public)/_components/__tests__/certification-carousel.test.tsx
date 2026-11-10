@@ -2,7 +2,11 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { CertificationCarousel } from "@/app/[locale]/(public)/_components/certification-carousel";
-import { Certification, HomeCertificationFeed } from "@/core/challenge/types";
+import {
+  Certification,
+  HomeCertificationFeed,
+  HomeCertifyButtonState,
+} from "@/core/challenge/types";
 
 const { home } = vi.hoisted(() => {
   const home: { feed: unknown; isLoading: boolean } = {
@@ -49,10 +53,13 @@ const certification = (id: number): Certification => ({
 const renderWithFeed = (
   feed: HomeCertificationFeed | null,
   isLoading = false,
+  firstCertifyState?: HomeCertifyButtonState,
 ) => {
   home.feed = feed;
   home.isLoading = isLoading;
-  return render(<CertificationCarousel />);
+  return render(
+    <CertificationCarousel firstCertifyState={firstCertifyState} />,
+  );
 };
 
 describe("CertificationCarousel", () => {
@@ -122,5 +129,29 @@ describe("CertificationCarousel", () => {
     });
 
     expect(container.firstChild).toBeNull();
+  });
+
+  it("참여 챌린지가 있는데 카드가 없으면 첫 인증을 유도한다", () => {
+    renderWithFeed(
+      { personalized: true, certifications: [] },
+      false,
+      "CERTIFIABLE",
+    );
+
+    expect(screen.getByText("emptyTitle")).not.toBeNull();
+    expect(
+      screen.getByRole("link", { name: /emptyCertify/ }).getAttribute("href"),
+    ).toBe("/certify");
+  });
+
+  it("오늘 이미 인증했으면 인증 버튼 대신 기다리는 안내를 보여 준다", () => {
+    renderWithFeed(
+      { personalized: true, certifications: [] },
+      false,
+      "CERTIFIED_TODAY",
+    );
+
+    expect(screen.getByText("emptyCertifiedToday")).not.toBeNull();
+    expect(screen.queryByRole("link", { name: /emptyCertify/ })).toBeNull();
   });
 });

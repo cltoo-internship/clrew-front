@@ -2,6 +2,7 @@ import {
   CertificationCardRatio,
   CertificationTemplate,
 } from "@/core/challenge/enums";
+import { RunningKeyword, RunningPace } from "@/core/member/enums";
 import { ServerPagination } from "@/core/types";
 import { components } from "@/public/generated/types/api";
 
@@ -54,6 +55,14 @@ export type CertificationReaction =
 
 export type HomeCertificationFeed =
   components["schemas"]["HomeCertificationFeedResponse"];
+
+export interface HomeFeedSearchParams {
+  interestKeywords?: RunningKeyword[];
+  runningPace?: RunningPace;
+}
+
+export type RaceChallengeListItem =
+  components["schemas"]["RaceChallengeListItemResponse"];
 
 export type MyChallengeRace = components["schemas"]["MyChallengeRaceResponse"];
 

@@ -12,9 +12,15 @@ interface MyRaceRowProps {
   href: string;
   name: string;
   startAt: string;
+  certificationCount?: number;
 }
 
-export const MyRaceRow = ({ href, name, startAt }: MyRaceRowProps) => {
+export const MyRaceRow = ({
+  href,
+  name,
+  startAt,
+  certificationCount,
+}: MyRaceRowProps) => {
   const t = useTranslations("My");
   const ended = isRaceEnded(startAt);
   return (
@@ -37,6 +43,8 @@ export const MyRaceRow = ({ href, name, startAt }: MyRaceRowProps) => {
         </span>
         <span className="text-body-regular-12 tabular-nums text-gray-500">
           {formatMonthDayWithWeekday(startAt)}
+          {certificationCount !== undefined &&
+            ` · ${t("myCertificationCount", { count: certificationCount })}`}
         </span>
       </span>
       <ChevronRight size={16} className="shrink-0 text-gray-400" />

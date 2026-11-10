@@ -4,6 +4,9 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
+  DATE_STICKERS,
+  isDateStickerKey,
+  isRenderableStickerKey,
   isStickerKey,
   STICKER_CATALOG,
   STICKER_CATEGORIES,
@@ -34,5 +37,28 @@ describe("STICKER_CATALOG", () => {
     expect(isStickerKey("PROUD_9")).toBe(true);
     expect(isStickerKey("PROUD_10")).toBe(false);
     expect(isStickerKey("toString")).toBe(false);
+  });
+});
+
+describe("DATE_STICKERS", () => {
+  it("스타일 3종이 블랙 · 화이트로 6개다", () => {
+    expect(Object.keys(DATE_STICKERS)).toEqual([
+      "DATE_1_BLACK",
+      "DATE_1_WHITE",
+      "DATE_2_BLACK",
+      "DATE_2_WHITE",
+      "DATE_3_BLACK",
+      "DATE_3_WHITE",
+    ]);
+  });
+
+  it("날짜 key 는 이미지 key 와 구분하고 둘 다 그릴 수 있다", () => {
+    expect(isDateStickerKey("DATE_2_WHITE")).toBe(true);
+    expect(isDateStickerKey("DATE_4_BLACK")).toBe(false);
+    expect(isDateStickerKey("toString")).toBe(false);
+    expect(isStickerKey("DATE_1_BLACK")).toBe(false);
+    expect(isRenderableStickerKey("DATE_1_BLACK")).toBe(true);
+    expect(isRenderableStickerKey("PROUD_1")).toBe(true);
+    expect(isRenderableStickerKey("UNKNOWN")).toBe(false);
   });
 });

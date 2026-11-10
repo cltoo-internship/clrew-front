@@ -1,5 +1,6 @@
 import {
   CommunityCommentRequest,
+  CommunityFeedSearchParams,
   CommunityPostRequest,
   CommunityPostSearchParams,
   MyCommunityActivitySearchParams,
@@ -18,6 +19,9 @@ export const CommunityAgent = {
 
   getMyCommentedPosts: (params: MyCommunityActivitySearchParams) =>
     typeSafeGet("/api/v1/client/members/me/community-comments", params),
+
+  getFeed: (params: CommunityFeedSearchParams) =>
+    typeSafeGet("/api/v1/public/community-posts", params),
 
   getPostCategories: (communityId: number) =>
     typeSafeGet("/api/v1/public/communities/{communityId}/post-categories", {

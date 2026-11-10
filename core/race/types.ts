@@ -1,3 +1,5 @@
+import { RunningKeyword, RunningPace } from "@/core/member/enums";
+import { RaceSort } from "@/core/race/enums";
 import { ServerPagination } from "@/core/types";
 import { components } from "@/public/generated/types/api";
 
@@ -8,6 +10,9 @@ export type RaceDetail = components["schemas"]["RaceDetailResponse"];
 // keyword 는 대회명·장소 부분 일치. 오늘 이후 열리는 대회만 가까운 순으로 온다
 export interface RaceSearchParams extends Partial<ServerPagination> {
   keyword?: string;
+  sort?: RaceSort;
+  interestKeywords?: RunningKeyword[];
+  runningPace?: RunningPace;
 }
 
 // 이벤트 상세 탭. info 정보 나눠요(기본, 쿼리 없음) / run 함께 달려요(?tab=run)
