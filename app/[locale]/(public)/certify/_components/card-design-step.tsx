@@ -72,8 +72,11 @@ export const CardDesignStep = ({
 
   const previewData = toCardPreviewData(values, imageUrl);
 
-  const selectTemplate = (template: CertificationTemplate) =>
+  const selectTemplate = (template: CertificationTemplate) => {
+    // 같은 타일이면 캐러셀 위치가 그대로라, 색을 0번으로 되돌리면 미리보기와 저장값이 어긋난다
+    if (draft.template === template) return;
     changeFormikField(formik, "draft", { ...draft, template, colorIndex: 0 });
+  };
 
   const selectImage = (file: File) => {
     const validation = validateCardImage(file);

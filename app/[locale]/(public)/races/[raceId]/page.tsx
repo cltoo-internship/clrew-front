@@ -4,6 +4,7 @@ import { Pencil } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
+import { ChallengeCertifyFab } from "@/app/[locale]/(public)/races/[raceId]/_components/challenge-certify-fab";
 import { ChallengeRunTab } from "@/app/[locale]/(public)/races/[raceId]/_components/challenge-run-tab";
 import { CommunityInfoTab } from "@/app/[locale]/(public)/races/[raceId]/_components/community-info-tab";
 import { RaceDetailActions } from "@/app/[locale]/(public)/races/[raceId]/_components/race-detail-actions";
@@ -16,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { isRaceEnded } from "@/core/race/utils";
+import { useChallenge } from "@/hooks/agent-query/use-challenge";
 import { useRaceDetail } from "@/hooks/agent-query/use-race-detail";
 import { useRequireLogin } from "@/hooks/use-require-login";
 
@@ -29,6 +31,8 @@ const RaceDetailPage = ({ params }: { params: { raceId: string } }) => {
   const pathname = usePathname();
   const tab: RaceTab = useSearchParams().get("tab") === "run" ? "run" : "info";
   const { race, isLoading } = useRaceDetail(raceId);
+  // 함께 달려요 탭의 대시보드와 탭 바의 인증 FAB 가 같이 쓴다
+  const { challenge } = useChallenge(raceId, tab === "run");
   const requireLogin = useRequireLogin(tLogin("reason"));
 
   const tabs: { value: RaceTab; label: string }[] = [
@@ -78,11 +82,24 @@ const RaceDetailPage = ({ params }: { params: { raceId: string } }) => {
         {tab === "info" ? (
           <CommunityInfoTab race={race} requireLogin={requireLogin} />
         ) : (
-          <ChallengeRunTab race={race} requireLogin={requireLogin} />
+          <ChallengeRunTab
+            race={race}
+            challenge={challenge}
+            requireLogin={requireLogin}
+          />
         )}
       </main>
       <TabBar
         active="community"
+        floatingAction={
+          tab === "run" &&
+          challenge && (
+            <ChallengeCertifyFab
+              challenge={challenge}
+              requireLogin={requireLogin}
+            />
+          )
+        }
         action={
           tab === "info" && (
             <Button

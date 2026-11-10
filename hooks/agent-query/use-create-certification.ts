@@ -29,6 +29,9 @@ import {
 const isConflictError = (error: unknown) =>
   error instanceof ApiRequestError && error.status === StatusCodes.CONFLICT;
 
+// 서버 검증(@Max)과 같은 값이다. 마지막 등록 단계에서야 400 을 받지 않도록 입력 단계에서 막는다
+const MAX_CERTIFICATION_DISTANCE_KM = 1000;
+
 export function useCreateCertification(presetRaceId: number | null) {
   const t = useTranslations("Validation");
   const tCertify = useTranslations("Certify");
@@ -47,7 +50,13 @@ export function useCreateCertification(presetRaceId: number | null) {
         distanceKm: yup
           .string()
           .required(t("distanceRequired"))
-          .test("positive", t("distanceInvalid"), value => Number(value) > 0),
+          .test(
+            "range",
+            t("distanceInvalid"),
+            value =>
+              Number(value) > 0 &&
+              Number(value) <= MAX_CERTIFICATION_DISTANCE_KM,
+          ),
         duration: yup
           .string()
           .required(t("durationRequired"))

@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { getByText, render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { CertificationCard } from "@/components/challenge/card/certification-card";
@@ -80,18 +80,74 @@ describe("CertificationCard", () => {
     colorIndex => {
       const { container: actual } = render(
         <CertificationCard
-          certification={createCertification("LIGHTNING", colorIndex)}
+          certification={createCertification("CHARACTER_COLOR", colorIndex)}
           ratio="STORY"
         />,
       );
       const { container: firstColor } = render(
         <CertificationCard
-          certification={createCertification("LIGHTNING", 0)}
+          certification={createCertification("CHARACTER_COLOR", 0)}
           ratio="STORY"
         />,
       );
 
       expect(actual.innerHTML).toBe(firstColor.innerHTML);
+    },
+  );
+
+  it.each(RATIOS)(
+    "캐릭터 컬러 7가지 색은 %s 에서 서로 다른 카드로 그린다",
+    ratio => {
+      const cards = Array.from(
+        { length: CertificationTemplateTypes.CHARACTER_COLOR.colorCount },
+        (_, colorIndex) =>
+          render(
+            <CertificationCard
+              certification={createCertification("CHARACTER_COLOR", colorIndex)}
+              ratio={ratio}
+            />,
+          ).container.innerHTML,
+      );
+
+      expect(new Set(cards).size).toBe(7);
+    },
+  );
+
+  it.each(RATIOS)("캐릭터 컬러 기록증(5번)은 %s 에서 날짜를 그린다", ratio => {
+    const { container } = render(
+      <CertificationCard
+        certification={createCertification("CHARACTER_COLOR", 5)}
+        ratio={ratio}
+      />,
+    );
+
+    expect(container.textContent).toContain("2026.10.27");
+    expect(container.textContent).not.toContain("NO.");
+  });
+
+  // 실제 넘침은 jsdom 이 재지 못하므로 한 줄 유지(nowrap)와 글자 크기 단계만 확인한다. 화면 확인은 따로 한다
+  it.each([4, 5, 6])(
+    "캐릭터 컬러 %s번은 1000.00 같은 긴 거리를 한 줄에 더 작은 글자로 그린다",
+    colorIndex => {
+      const renderDistance = (distanceKm: number) =>
+        getByText(
+          render(
+            <CertificationCard
+              certification={{
+                ...createCertification("CHARACTER_COLOR", colorIndex),
+                distanceKm,
+              }}
+              ratio="FEED"
+            />,
+          ).container,
+          distanceKm.toFixed(2),
+        );
+
+      const short = renderDistance(5.2);
+      const long = renderDistance(1000);
+
+      expect(long.parentElement.className).toContain("whitespace-nowrap");
+      expect(long.className).not.toBe(short.className);
     },
   );
 

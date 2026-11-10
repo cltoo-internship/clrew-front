@@ -1,5 +1,5 @@
-import { act, renderHook } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { act, render, renderHook, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   getSnapIndex,
@@ -29,6 +29,26 @@ describe("useSnapCarouselIndex", () => {
     expect(result.current.index).toBe(0);
     act(() => result.current.handleScroll());
     expect(result.current.index).toBe(2);
+  });
+
+  it("initialIndex 를 주면 처음 그릴 때 그 장으로 스크롤하고 그 장 순서로 시작한다", () => {
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(300);
+    const Carousel = () => {
+      const { containerRef, index } = useSnapCarouselIndex(2, 1);
+      return (
+        <div ref={containerRef} data-testid="carousel" data-index={index}>
+          <div />
+          <div />
+        </div>
+      );
+    };
+
+    render(<Carousel />);
+    const carousel = screen.getByTestId("carousel");
+
+    expect(carousel.scrollLeft).toBe(300);
+    expect(carousel.dataset.index).toBe("1");
+    vi.restoreAllMocks();
   });
 
   it("옆 장이 보이는 캐러셀은 장 사이 간격으로 계산한다", () => {

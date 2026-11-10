@@ -19,13 +19,15 @@ const getAvatarTone = (name: string) =>
 interface AvatarProps {
   name: string | null;
   className?: string;
+  style?: React.CSSProperties;
 }
 
-export const Avatar = ({ name, className }: AvatarProps) => {
+export const Avatar = ({ name, className, style }: AvatarProps) => {
   const displayName = name ?? "?";
   return (
     <span
       aria-hidden="true"
+      style={style}
       className={cn(
         "grid size-7 shrink-0 place-items-center rounded-full text-caption-semibold-11 text-gray-800",
         getAvatarTone(displayName),

@@ -14,6 +14,10 @@ export type CommunityPostDetail =
 export type CommunityComment =
   components["schemas"]["CommunityCommentResponse"];
 
+// 커뮤니티 탭 정보 나눠요(E5-1). 끝나지 않은 관심 대회마다 최신 글 3개가 온다
+export type BookmarkedRaceCommunityPosts =
+  components["schemas"]["BookmarkedRaceCommunityPostsResponse"];
+
 // keyword 는 제목 · 말머리 이름 부분 일치
 export interface CommunityPostSearchParams extends Partial<ServerPagination> {
   communityPostCategoryId?: number;

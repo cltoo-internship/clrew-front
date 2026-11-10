@@ -1,0 +1,70 @@
+import { useState } from "react";
+
+import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+
+import { Icons } from "@/components/icons";
+import { Button } from "@/components/ui/button";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { ChallengeSummary } from "@/core/challenge/types";
+import { getCertifyButtonState } from "@/core/challenge/utils";
+
+interface ChallengeCertifyFabProps {
+  challenge: ChallengeSummary;
+  // 비로그인이면 로그인 안내(V0)를 띄우고, 로그인돼 있으면 action 을 실행한다
+  requireLogin: (action?: () => void) => void;
+}
+
+// 함께 달려요 탭 오른쪽 아래 고정 버튼(704:1507).
+// 인증 가능하면 인증하러 가고, 오늘 이미 인증했으면 E4-2 모달을 띄운다.
+// 이번 주 성공·대회 당일만·시작 전은 문구만 바꿔 비활성으로, 인증이 마감되면 그리지 않는다
+export const ChallengeCertifyFab = ({
+  challenge,
+  requireLogin,
+}: ChallengeCertifyFabProps) => {
+  const t = useTranslations("ChallengeRun");
+  const router = useRouter();
+  const [isCertifiedTodayOpen, setIsCertifiedTodayOpen] = useState(false);
+  const state = getCertifyButtonState(challenge);
+
+  if (state === "CLOSED") return null;
+
+  const enabled = state === "CERTIFIABLE" || state === "CERTIFIED_TODAY";
+
+  const certify = () => {
+    if (state === "CERTIFIED_TODAY") {
+      setIsCertifiedTodayOpen(true);
+      return;
+    }
+    requireLogin(() => router.push(`/certify?raceId=${challenge.raceId}`));
+  };
+
+  return (
+    <>
+      <Button
+        variant="ink"
+        size={null}
+        fontSize={null}
+        disabled={!enabled}
+        onClick={certify}
+        className="gap-2 rounded-full bg-[#0b0b0b] py-3.5 pl-[18px] pr-5 text-[15px] font-bold shadow-[0_6px_16px_0_rgba(0,0,0,0.22)] hover:bg-gray-800 disabled:bg-gray-300 disabled:text-white"
+      >
+        {enabled && <Icons.cardBolt className="w-[13.58px] text-brand-500" />}
+        {t(`certifyFab.${state}`)}
+      </Button>
+
+      <ConfirmDialog
+        open={isCertifiedTodayOpen}
+        onOpenChange={setIsCertifiedTodayOpen}
+        title={t("certifiedTodayTitle")}
+        cancelLabel={t("certifiedTodayCancel")}
+        confirmLabel={t("certifiedTodayConfirm")}
+        onConfirm={() => setIsCertifiedTodayOpen(false)}
+      >
+        <p className="whitespace-pre-line text-center">
+          {t("certifiedTodayDescription")}
+        </p>
+      </ConfirmDialog>
+    </>
+  );
+};

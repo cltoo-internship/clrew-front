@@ -25,6 +25,9 @@ export const ChallengeAgent = {
   getMyChallengeRaces: () =>
     typeSafeGet("/api/v1/client/members/me/challenge-races"),
 
+  getBookmarkedRaceChallenges: () =>
+    typeSafeGet("/api/v1/client/members/me/race-bookmarks/challenges"),
+
   getCertifiableRaces: (params: CertifiableRaceSearchParams) =>
     typeSafeGet("/api/v1/client/members/me/certifiable-races", params),
 

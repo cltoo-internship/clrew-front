@@ -18,6 +18,8 @@ import {
   CertifyButtonState,
   ChallengePhase,
   ChallengeSummary,
+  ChallengeWeek,
+  CurrentWeekCertifyState,
   HomeCertifyButtonState,
   MyChallengeRace,
 } from "@/core/challenge/types";
@@ -163,9 +165,23 @@ export const getCertifyButtonState = (
   if (phase !== "IN_PROGRESS") return phase;
 
   const { currentWeek } = challenge;
-  if (currentWeek?.weekAchievedByMe) return "WEEK_ACHIEVED";
-  if (currentWeek?.certifiedTodayByMe) return "CERTIFIED_TODAY";
-  return currentWeek?.certifiableToday ? "CERTIFIABLE" : "RACE_DAY_ONLY";
+  // 기기 날짜와 서버 날짜가 어긋나 이번 주 값이 없으면 누를 수 없는 상태로 둔다
+  if (!currentWeek) return "RACE_DAY_ONLY";
+  return getCurrentWeekCertifyState(currentWeek);
+};
+
+// 성공 > 오늘 인증 > 인증 가능 > 대회 당일만 순으로 고른다
+export const getCurrentWeekCertifyState = ({
+  weekAchievedByMe,
+  certifiedTodayByMe,
+  certifiableToday,
+}: Pick<
+  ChallengeWeek,
+  "weekAchievedByMe" | "certifiedTodayByMe" | "certifiableToday"
+>): CurrentWeekCertifyState => {
+  if (weekAchievedByMe) return "WEEK_ACHIEVED";
+  if (certifiedTodayByMe) return "CERTIFIED_TODAY";
+  return certifiableToday ? "CERTIFIABLE" : "RACE_DAY_ONLY";
 };
 
 // 입력한 기록과 오늘 날짜로 카드를 미리 보여 준다
@@ -225,6 +241,18 @@ export const getWeekProgressKey = ({
 >): "achieved" | "oneMore" | "progress" => {
   if (weekAchievedByMe) return "achieved";
   return requiredCount - myCertificationCount === 1 ? "oneMore" : "progress";
+};
+
+// 함께 달려요 대시보드 "이번 주 내 인증" 타일의 독려 문구. 0회는 참여 유도, 1번 남으면 한 번만 더, 그 외는 남은 횟수
+export const getWeekCheerKey = ({
+  myCertificationCount,
+  requiredCount,
+}: Pick<ChallengeWeek, "myCertificationCount" | "requiredCount">):
+  | "notStarted"
+  | "oneMore"
+  | "remaining" => {
+  if (myCertificationCount === 0) return "notStarted";
+  return requiredCount - myCertificationCount === 1 ? "oneMore" : "remaining";
 };
 
 // 서버 성공 후 내 응원을 화면에 반영한다. 응원 인원은 회원 수라 내 첫 응원과 마지막 취소에서만 변한다

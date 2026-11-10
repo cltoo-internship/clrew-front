@@ -40,6 +40,19 @@ describe("useChallenge", () => {
     expect(getChallenge).toHaveBeenCalledWith(7);
   });
 
+  it("enabled 가 false 면 부르지 않고, true 로 바뀌면 그때 받는다", async () => {
+    profile.sessionKey = "member-guest";
+    const { rerender } = renderHook(({ enabled }) => useChallenge(7, enabled), {
+      initialProps: { enabled: false },
+    });
+
+    expect(getChallenge).not.toHaveBeenCalled();
+
+    rerender({ enabled: true });
+
+    await waitFor(() => expect(getChallenge).toHaveBeenCalledTimes(1));
+  });
+
   it("로그인 회원이 바뀌면 내 값을 다시 받는다", async () => {
     profile.sessionKey = "member-guest";
     const { rerender } = renderHook(() => useChallenge(7));

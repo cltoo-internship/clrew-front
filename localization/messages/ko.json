@@ -42,10 +42,9 @@
     "CertificationTemplate": {
       "PHOTO": "포토",
       "BASIC": "기본",
-      "LIGHTNING": "번개",
-      "BIB": "배번",
       "CHARACTER_1": "캐릭터1",
-      "CHARACTER_2": "캐릭터2"
+      "CHARACTER_2": "캐릭터2",
+      "CHARACTER_COLOR": "캐릭터 컬러"
     },
     "RunningKeyword": {
       "DISTANCE_5K": "5km",
@@ -228,42 +227,71 @@
     "meta": "{name} · {time} · 조회 {viewCount} · 댓글 {commentCount}"
   },
   "ChallengeRun": {
-    "closed": "인증 마감 · {date} {time}",
-    "certifyButton": {
+    "certifyFab": {
       "CERTIFIABLE": "챌린지 인증하기",
-      "CERTIFIED_TODAY": "오늘 인증 완료! 내일 또 달려요",
+      "CERTIFIED_TODAY": "챌린지 인증하기",
       "WEEK_ACHIEVED": "다음 챌린지도 함께 달려요!",
       "RACE_DAY_ONLY": "대회 당일에 인증할 수 있어요",
       "BEFORE_START": "챌린지 시작 전이에요"
     },
+    "certifiedTodayTitle": "이미 인증한 챌린지예요!",
+    "certifiedTodayDescription": "챌린지는 하루 한 번 인증할 수 있어요.\n내일 다시 만나요!",
+    "certifiedTodayCancel": "취소",
+    "certifiedTodayConfirm": "확인",
     "feedTitle": "챌린지 인증 피드",
-    "feedView": {
-      "LATEST": "최신순",
-      "ALL": "전체보기"
-    },
+    "feedAllView": "전체보기",
     "emptyTitle": "아직 인증이 없어요",
     "emptyDescription": "첫 번째로 러닝을 인증해 보세요."
   },
+  "CommunityHome": {
+    "title": "커뮤니티",
+    "infoTab": "정보 나눠요",
+    "runTab": "함께 달려요",
+    "more": "더보기",
+    "commentCount": "댓글 {count}",
+    "noPosts": "아직 글이 없어요",
+    "weekSummary": "{week}주차 챌린지 · 내 인증 {count}/{required}",
+    "todayCertified": "오늘 <b>{count}명</b> 인증",
+    "certifyButton": {
+      "CERTIFIABLE": "인증하기",
+      "CERTIFIED_TODAY": "오늘 인증 완료",
+      "WEEK_ACHIEVED": "다음 챌린지도 함께 달려요!",
+      "RACE_DAY_ONLY": "대회 당일에 인증할 수 있어요"
+    },
+    "guestTitle": "로그인하고 관심 이벤트 소식을 모아보세요",
+    "guestDescription": "관심 이벤트의 게시판과 챌린지를\n한곳에서 볼 수 있어요",
+    "login": "로그인하기",
+    "browseEvents": "이벤트 둘러보기",
+    "emptyTitle": "아직 관심 이벤트가 없어요",
+    "emptyDescription": "관심 있는 이벤트를 추가하면\n게시판과 챌린지가 여기에 모여요",
+    "noChallengeTitle": "진행 중인 챌린지가 없어요",
+    "noChallengeDescription": "관심 이벤트의 챌린지가 시작되면\n여기에서 함께 달릴 수 있어요"
+  },
   "ChallengeWeekCard": {
     "weekLabel": "{week}주차 챌린지",
-    "weekProgress": "이번 주 {count}/{required}",
-    "cheerOneMore": "한 번만 더 하면 목표 달성!",
-    "cheerRemaining": "{remaining}번 더 인증하면 목표 달성!",
-    "weekStats": "오늘 <b>{todayCount}명</b> 인증 · 이번 주 <b>{achievedCount}명</b> 챌린지 성공!",
-    "achievedLabel": "{week}주차 챌린지 성공",
+    "myWeekLabel": "이번 주 내 인증",
+    "weekProgress": "{count}/{required}",
+    "cheerNotStarted": "우리 함께 달려봐요!",
+    "cheerOneMore": "한 번만 더 달리면 성공!",
+    "cheerRemaining": "{remaining}번만 더 달리면 성공!",
+    "loginToCertify": "<login>로그인</login> 후 인증할 수 있어요",
+    "weekAchievedLabel": "이번 주 성공",
+    "todayCertified": "오늘 {count}명 인증!",
     "achievedTitle": "이번 주 챌린지에 성공했어요!",
     "achievedDescription": "지금의 꾸준함이 목표를 이루는 자신감이 될 거예요.",
-    "achievedProgress": "{count}/{required}",
-    "achievedStats": "{mission} · 이번 주 <b>{achievedCount}명</b> 챌린지 성공!",
-    "previousLabel": "지난 주차 챌린지 · {week}주차",
+    "achievedNext": "{week}주차도 함께 달려요!",
+    "achievedLastWeek": "다음 챌린지도 함께 달려요!",
+    "previousLabel": "지난 주차 챌린지",
     "previousCount": "최종 인증 인원",
-    "previousNotice": "{date} {time}에 {week}주차 인증이 마감됐어요.<br></br>{currentWeek}주차 챌린지도 함께해요!",
+    "previousNotice": "{date} {time}에 {week}주차 인증이 마감됐어요.",
     "peopleCount": "{count}명",
     "period": "챌린지 기간",
     "missionLabel": "챌린지 미션",
+    "closedLabel": "{count}주 챌린지",
     "closedTitle": "모든 챌린지가 끝났어요!",
-    "closedCount": "최종 인증",
-    "closedNotice": "대회 당일인 {date} {time}에 인증과 집계가 마감됐어요.<br></br>함께 달려 뜻 깊은 순간이었어요!",
+    "closedDescription": "함께 달려 뜻 깊은 순간이었어요!",
+    "closedCount": "최종 인증 인원",
+    "closedNotice": "대회 당일인 {date} {time}에 인증과 집계가 마감됐어요.",
     "beforeStartTitle": "{date}에 챌린지가 시작돼요!",
     "beforeStartNotice": "시작일부터 주차별 미션을 인증할 수 있어요."
   },

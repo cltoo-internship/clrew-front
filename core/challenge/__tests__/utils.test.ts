@@ -21,11 +21,13 @@ import {
   getCardFigures,
   getCertifyButtonState,
   getChallengePhase,
+  getCurrentWeekCertifyState,
   getDistanceSizeStep,
   getSelectableRaceIds,
   getTopReactions,
   getTotalReactionCount,
   isCertificationClosed,
+  getWeekCheerKey,
   getWeekProgressKey,
   parseDuration,
   toCardPreviewData,
@@ -79,6 +81,7 @@ const createChallengeWeek = (
   endDate: "2026-11-01",
   requiredCount: 3,
   todayCertifiedCount: 47,
+  todayCertifiedMembers: [],
   weekAchievedCount: 50,
   goalCount: 55,
   myCertificationCount: 0,
@@ -208,11 +211,11 @@ describe("challenge utils", () => {
   });
 
   it("toCertificationPayload 템플릿은 색만 보내고 사진을 골랐어도 보내지 않는다", () => {
-    const draft = createDraft({ template: "LIGHTNING", colorIndex: 2 });
+    const draft = createDraft({ template: "CHARACTER_COLOR", colorIndex: 2 });
 
     expect(toCertificationPayload(draft, createFile("image/png"))).toEqual({
       card: {
-        template: "LIGHTNING",
+        template: "CHARACTER_COLOR",
         colorIndex: 2,
         record: null,
         stickers: [],
@@ -291,6 +294,20 @@ describe("challenge utils", () => {
     },
   );
 
+  it.each([
+    [0, 3, "notStarted"],
+    [1, 3, "remaining"],
+    [2, 3, "oneMore"],
+    [0, 1, "notStarted"],
+  ] as const)(
+    "getWeekCheerKey 는 %i/%i 이면 %s 다",
+    (myCertificationCount, requiredCount, key) => {
+      expect(getWeekCheerKey({ myCertificationCount, requiredCount })).toBe(
+        key,
+      );
+    },
+  );
+
   it("validateCardImage 는 이미지 형식과 10MB 를 검사한다", () => {
     const tenMegabytes = 10 * 1024 * 1024;
 
@@ -305,8 +322,8 @@ describe("challenge utils", () => {
   });
 
   it("getCardColorIndex 는 범위 밖의 값을 0번 색으로 바꾼다", () => {
-    expect(getCardColorIndex("LIGHTNING", 2)).toBe(2);
-    expect(getCardColorIndex("LIGHTNING", 3)).toBe(0);
+    expect(getCardColorIndex("CHARACTER_COLOR", 6)).toBe(6);
+    expect(getCardColorIndex("CHARACTER_COLOR", 7)).toBe(0);
     expect(getCardColorIndex("BASIC", 2)).toBe(0);
     expect(getCardColorIndex("BASIC", undefined)).toBe(0);
   });
@@ -395,6 +412,29 @@ describe("getCertifyButtonState", () => {
 
     expect(getCertifyButtonState(challenge, NOW)).toBe("RACE_DAY_ONLY");
   });
+});
+
+describe("getCurrentWeekCertifyState", () => {
+  it.each([
+    [
+      {
+        weekAchievedByMe: true,
+        certifiedTodayByMe: true,
+        certifiableToday: false,
+      },
+      "WEEK_ACHIEVED",
+    ],
+    [{ certifiedTodayByMe: true, certifiableToday: false }, "CERTIFIED_TODAY"],
+    [{ certifiableToday: true }, "CERTIFIABLE"],
+    [{ certifiableToday: false }, "RACE_DAY_ONLY"],
+  ] as const)(
+    "성공 > 오늘 인증 > 인증 가능 > 대회 당일만 순으로 고른다 (%o → %s)",
+    (overrides, state) => {
+      expect(getCurrentWeekCertifyState(createChallengeWeek(overrides))).toBe(
+        state,
+      );
+    },
+  );
 });
 
 describe("CheerEmojiTypes", () => {

@@ -13,6 +13,14 @@ export type ChallengeWeek = components["schemas"]["ChallengeWeekResponse"];
 export type ChallengePreviousWeek =
   components["schemas"]["ChallengePreviousWeekResponse"];
 
+// 오늘 인증한 회원. 최근 인증 순으로 최대 4명이 오고, 탈퇴 회원은 memberName 이 없다
+export type TodayCertifiedMember =
+  components["schemas"]["TodayCertifiedMemberResponse"];
+
+// 커뮤니티 탭 함께 달려요(E5-2). 진행 중인 주차가 있는 관심 대회만 대회일 가까운 순으로 온다
+export type BookmarkedRaceChallenge =
+  components["schemas"]["BookmarkedRaceChallengeResponse"];
+
 export type CertificationFeedView = "LATEST" | "ALL";
 
 export type ChallengePhase = "BEFORE_START" | "IN_PROGRESS" | "CLOSED";
@@ -25,6 +33,12 @@ export type CertifyButtonState =
   | "CERTIFIED_TODAY"
   | "CERTIFIABLE"
   | "RACE_DAY_ONLY";
+
+// 진행 중인 주차 하나만 보고 정하는 인증 상태. 커뮤니티 탭(E5)처럼 마감·시작 전 대회가 오지 않는 곳에서 쓴다
+export type CurrentWeekCertifyState = Exclude<
+  CertifyButtonState,
+  "CLOSED" | "BEFORE_START"
+>;
 
 export type Certification = components["schemas"]["CertificationFeedResponse"];
 
