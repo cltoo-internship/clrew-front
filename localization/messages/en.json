@@ -191,7 +191,7 @@
   "RaceSearch": {
     "inputLabel": "Search events",
     "placeholder": "Search by event name · place · region",
-    "resultCount": "{count, plural, one {# event} other {# events}} for '{keyword}'",
+    "resultCount": "{count, plural, one {# event} other {# events}} for ''{keyword}''",
     "openOnly": "Open for registration only",
     "emptyTitle": "No matching events yet",
     "emptyDescription": "Only races and events listed on CLRUNNERS are shown for now.",

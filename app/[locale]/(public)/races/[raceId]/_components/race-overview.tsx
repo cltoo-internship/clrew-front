@@ -52,7 +52,7 @@ export const RaceOverview = ({ race, showDetails }: RaceOverviewProps) => {
         <Card asChild radius="12" padding="none">
           <dl className="mx-5 mt-4 px-4 py-1.5">
             {rows.map(({ label, value }) => (
-              <div key={label} className="flex gap-4 py-1.5">
+              <div key={label} className="flex items-baseline gap-4 py-1.5">
                 <dt className="w-14 shrink-0 text-body-regular-12 text-gray-500">
                   {label}
                 </dt>

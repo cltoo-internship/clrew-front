@@ -39,6 +39,7 @@ const RaceSearchPage = () => {
           variant="filled"
           value={keyword}
           onChange={e => setKeyword(e.target.value)}
+          autoFocus
           aria-label={t("inputLabel")}
           placeholder={t("placeholder")}
           containerClassName="min-w-0 flex-1"
@@ -61,36 +62,41 @@ const RaceSearchPage = () => {
       </header>
 
       <main className="flex-1 px-5 pb-8 pt-3">
-        <label className="flex w-fit items-center gap-2 py-1">
-          <Checkbox
-            checked={isOpenOnly}
-            onChange={e => setIsOpenOnly(e.target.checked)}
-          />
-          <span className="text-body-regular-14">{t("openOnly")}</span>
-        </label>
+        <div className="flex items-center gap-3">
+          <div
+            role="radiogroup"
+            className="scrollbar-hide -mr-2 flex min-w-0 flex-1 gap-2 overflow-x-auto pr-2"
+          >
+            {(Object.keys(RaceSortTypes) as RaceSort[]).map(value => (
+              <Chip
+                key={value}
+                role="radio"
+                aria-checked={sort === value}
+                variant="outline"
+                size="xs"
+                selected={sort === value}
+                onClick={() => setSort(value)}
+              >
+                {t(`sort.${value}`)}
+              </Chip>
+            ))}
+          </div>
+          <label className="flex shrink-0 items-center gap-2 whitespace-nowrap py-1">
+            <Checkbox
+              checked={isOpenOnly}
+              onChange={e => setIsOpenOnly(e.target.checked)}
+            />
+            <span className="text-body-regular-14">{t("openOnly")}</span>
+          </label>
+        </div>
         {debouncedKeyword && (
-          <p className="mb-2.5 text-body-regular-12 tabular-nums text-gray-500">
+          <p className="mt-3 text-body-regular-12 tabular-nums text-gray-500">
             {t("resultCount", {
               keyword: debouncedKeyword,
               count: isOpenOnly ? visibleRaces.length : totalRaceCount,
             })}
           </p>
         )}
-        <div role="radiogroup" className="mt-2 flex gap-2">
-          {(Object.keys(RaceSortTypes) as RaceSort[]).map(value => (
-            <Chip
-              key={value}
-              role="radio"
-              aria-checked={sort === value}
-              variant="outline"
-              size="xs"
-              selected={sort === value}
-              onClick={() => setSort(value)}
-            >
-              {t(`sort.${value}`)}
-            </Chip>
-          ))}
-        </div>
         <div className="mt-2">
           {visibleRaces.map(race => (
             <RaceRow key={race.id} race={race} />

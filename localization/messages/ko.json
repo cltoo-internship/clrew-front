@@ -191,7 +191,7 @@
   "RaceSearch": {
     "inputLabel": "이벤트 검색",
     "placeholder": "이벤트명 · 장소 · 지역으로 찾기",
-    "resultCount": "'{keyword}' 이벤트 {count}개",
+    "resultCount": "''{keyword}'' 이벤트 {count}개",
     "openOnly": "접수 중인 대회만 보기",
     "emptyTitle": "찾는 이벤트가 아직 없어요",
     "emptyDescription": "지금은 클투에 올라온 대회 · 이벤트만 있어요.",
