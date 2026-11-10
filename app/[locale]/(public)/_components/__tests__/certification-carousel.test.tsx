@@ -58,7 +58,7 @@ const renderWithFeed = (
 describe("CertificationCarousel", () => {
   afterEach(cleanup);
 
-  it("카드 아래에 닉네임과 대회명을 보여 주고 대회 함께 달려요 탭으로 간다", () => {
+  it("추천 카드(H1 함께 달린 러너들)는 닉네임과 대회명을 보여 주고 대회 정보 나눠요 탭으로 간다", () => {
     renderWithFeed({
       personalized: false,
       certifications: [certification(1), certification(2)],
@@ -66,6 +66,17 @@ describe("CertificationCarousel", () => {
 
     expect(screen.getByText("러너 1")).not.toBeNull();
     expect(screen.getByText("대회 2")).not.toBeNull();
+    expect(
+      screen.getByRole("link", { name: /러너 2/ }).getAttribute("href"),
+    ).toBe("/races/12");
+  });
+
+  it("내가 달린 대회 카드(H2)는 대회 함께 달려요 탭으로 간다", () => {
+    renderWithFeed({
+      personalized: true,
+      certifications: [certification(2)],
+    });
+
     expect(
       screen.getByRole("link", { name: /러너 2/ }).getAttribute("href"),
     ).toBe("/races/12?tab=run");

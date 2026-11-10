@@ -34,7 +34,8 @@ export const CommunityChallengeGroup = ({
       <CommunityRaceHeader
         name={name}
         startAt={startAt}
-        moreHref={`/races/${raceId}?tab=run`}
+        // 함께 달려요 탭으로 열고, 이벤트 상세 탭 바에서 [커뮤니티] 를 활성으로 유지한다
+        moreHref={`/races/${raceId}?tab=run&from=community`}
       />
       <div className="flex flex-col gap-0.5">
         <p className="text-body-regular-12 leading-[1.4] text-[#6b6c66]">

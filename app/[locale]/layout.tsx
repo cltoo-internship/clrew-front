@@ -50,9 +50,11 @@ const CARD_FONT_VARIABLES = [
 
 const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
+// resizes-content: 키보드가 올라오면 레이아웃 높이가 줄어 하단 고정 버튼이 키보드 위로 올라온다 (Android Chrome, iOS Safari 는 미지원)
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  interactiveWidget: "resizes-content",
 };
 
 const SITE_TITLE = "Together, CLRUNNERS!";

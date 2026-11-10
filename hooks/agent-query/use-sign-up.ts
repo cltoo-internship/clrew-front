@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 
 import { useFormik } from "formik";
+import { StatusCodes } from "http-status-codes";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -21,6 +22,7 @@ import { changeFormikField } from "@/util/formik-util";
 // 가입하면 같은 계정으로 바로 로그인하고 맞춤 대회 찾기(S3)로 보낸다
 export function useSignUp(redirect: string | null) {
   const t = useTranslations("Validation");
+  const tSignUp = useTranslations("SignUp");
   const router = useRouter();
   const { signIn } = useMyProfile();
 
@@ -55,6 +57,11 @@ export function useSignUp(redirect: string | null) {
     });
   }, [t]);
 
+  // 이메일·닉네임 중복은 409 로 온다. 서버 문구 대신 고정 문구로 알린다
+  const signupStatusMessages = {
+    [StatusCodes.CONFLICT]: tSignUp("signupConflict"),
+  };
+
   const formik = useFormik<SignUpFormValues>({
     initialValues: {
       email: "",
@@ -76,7 +83,7 @@ export function useSignUp(redirect: string | null) {
         });
 
         if (signupResponse.error) {
-          handleApiErrorToast(signupResponse.error);
+          handleApiErrorToast(signupResponse.error, signupStatusMessages);
           return;
         }
 
@@ -95,7 +102,7 @@ export function useSignUp(redirect: string | null) {
           handleApiErrorToast(loginResponse.error);
         }
       } catch (error) {
-        handleApiErrorToast(error);
+        handleApiErrorToast(error, signupStatusMessages);
       }
     },
   });

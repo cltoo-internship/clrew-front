@@ -128,7 +128,7 @@ describe("useCreateCertification", () => {
     expect(result.current.formik.values.draft.template).toBe("BASIC");
   });
 
-  it("네트워크 실패 없이 받은 409 는 서버 문구로 실패 처리한다", async () => {
+  it("네트워크 실패 없이 받은 409 는 서버 문구 대신 고정 문구로 실패 처리한다", async () => {
     createCertification.mockRejectedValue(conflictError());
     const { result, submit } = await renderCertification();
 
@@ -138,11 +138,48 @@ describe("useCreateCertification", () => {
     expect(showActionToast).toHaveBeenCalledWith({
       tone: "error",
       title: "submitFailedTitle",
-      description: "오늘 이미 인증한 챌린지가 있어요.",
+      description: "submitFailedConflict",
     });
     expect(result.current.result).toBeNull();
     expect(result.current.hasFailed).toBe(true);
     expect(result.current.formik.values.draft.template).toBe("BASIC");
+  });
+
+  it("그 밖의 서버 실패는 서버 문구 대신 공통 문구를 띄우고 원인은 콘솔에 남긴다", async () => {
+    const error = new ApiRequestError({
+      message: "인증할 수 있는 기간이 아닌 챌린지가 있어요.",
+      status: 400,
+      statusText: "Bad Request",
+      errorMessage: "인증할 수 있는 기간이 아닌 챌린지가 있어요.",
+    });
+    createCertification.mockRejectedValue(error);
+    const { result, submit } = await renderCertification();
+
+    await submit();
+
+    expect(showActionToast).toHaveBeenCalledWith({
+      tone: "error",
+      title: "submitFailedTitle",
+      description: "unexpected",
+    });
+    expect(console.error).toHaveBeenCalledWith(error);
+    expect(result.current.hasFailed).toBe(true);
+  });
+
+  it("응답 봉투에 error 가 오면 서버 문구 대신 공통 문구를 띄운다", async () => {
+    const error = { errorCode: "E004", errorMessage: "서버 문구" };
+    createCertification.mockResolvedValue({ error });
+    const { result, submit } = await renderCertification();
+
+    await submit();
+
+    expect(showActionToast).toHaveBeenCalledWith({
+      tone: "error",
+      title: "submitFailedTitle",
+      description: "unexpected",
+    });
+    expect(console.error).toHaveBeenCalledWith(error);
+    expect(result.current.hasFailed).toBe(true);
   });
 
   it("네트워크 실패 후 409 이고 모두 오늘 인증했으면 완료로 본다", async () => {
@@ -180,7 +217,7 @@ describe("useCreateCertification", () => {
     expect(showActionToast).toHaveBeenLastCalledWith({
       tone: "error",
       title: "submitFailedTitle",
-      description: "오늘 이미 인증한 챌린지가 있어요.",
+      description: "submitFailedConflict",
     });
   });
 

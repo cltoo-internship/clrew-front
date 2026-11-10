@@ -43,7 +43,8 @@ export const CommunityInfoTab = ({
   );
 
   return (
-    <div className="px-5 pb-6 pt-4">
+    // 아래 여백: 탭 바 위 글쓰기 FAB(56px + 간격 26px)에 마지막 게시물이 가리지 않게 둔다
+    <div className="px-5 pb-[94px] pt-4">
       <Input
         variant="filled"
         value={keyword}

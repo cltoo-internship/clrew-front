@@ -34,6 +34,8 @@ const buttonVariants = cva(
       size: {
         default: "px-10 py-5",
         lg: "h-14 w-full rounded-6 px-4",
+        // 화면 하단 고정 CTA (BottomActionBar 안의 52px 버튼)
+        cta: "h-[52px] w-full rounded-12 px-4",
         md: "h-12 w-full rounded-6 px-4",
         sm: "h-8 rounded-6 px-3",
         row: "h-12 w-full justify-start rounded-none text-left",

@@ -48,7 +48,12 @@ export const CertificationCarousel = () => {
           : certifications.map(certification => (
               <Link
                 key={certification.id}
-                href={`/races/${certification.raceId}?tab=run`}
+                // 내가 달린 대회 카드(H2)는 함께 달려요, 추천 카드(H1 함께 달린 러너들)는 정보 나눠요로 연다
+                href={
+                  feed?.personalized
+                    ? `/races/${certification.raceId}?tab=run`
+                    : `/races/${certification.raceId}`
+                }
                 className={cn(CARD_WIDTH_CLASS_NAME, "snap-start")}
               >
                 <CertificationCard certification={certification} ratio="FEED" />
