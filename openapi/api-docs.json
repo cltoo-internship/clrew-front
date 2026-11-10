@@ -1,0 +1,4369 @@
+{
+  "components": {
+    "schemas": {
+      "ApiError": {
+        "properties": {
+          "errorCode": {
+            "enum": [
+              "E000",
+              "E001",
+              "E002",
+              "E003",
+              "E004",
+              "E005"
+            ],
+            "type": "string"
+          },
+          "errorMessage": {
+            "type": "string"
+          },
+          "errorMessages": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "errorCode",
+          "errorMessage"
+        ],
+        "type": "object"
+      },
+      "ApiResponseChallengeSummaryResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ChallengeSummaryResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseCommunityPostDetailResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CommunityPostDetailResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseCommunityResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CommunityResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseCreateCertificationResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CreateCertificationResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseCreateCommunityCommentResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CreateCommunityCommentResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseCreateCommunityPostResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CreateCommunityPostResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseHomeCertificationFeedResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/HomeCertificationFeedResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseListBookmarkedRaceChallengeResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/BookmarkedRaceChallengeResponse"
+            },
+            "type": "array"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseListBookmarkedRaceCommunityPostsResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/BookmarkedRaceCommunityPostsResponse"
+            },
+            "type": "array"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseListCertifiableWeekResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/CertifiableWeekResponse"
+            },
+            "type": "array"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseListCommunityCommentResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/CommunityCommentResponse"
+            },
+            "type": "array"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseListCommunityPostCategoryResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/CommunityPostCategoryResponse"
+            },
+            "type": "array"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseListMyBookmarkedRaceResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/MyBookmarkedRaceResponse"
+            },
+            "type": "array"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseListMyChallengeRaceResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/MyChallengeRaceResponse"
+            },
+            "type": "array"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseLoginResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/LoginResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseMemberNameAvailabilityResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/MemberNameAvailabilityResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseMemberProfileResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/MemberProfileResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseMyCertificationResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/MyCertificationResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseMyCertifiedRacesResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/MyCertifiedRacesResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseMyCommunityActivityResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/MyCommunityActivityResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseMyProfileResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/MyProfileResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseMyRaceCertificationsResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/MyRaceCertificationsResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseObject": {
+        "properties": {
+          "data": {
+            "type": "object"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponsePageCertificationFeedResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PageCertificationFeedResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponsePageCommunityPostSummaryResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PageCommunityPostSummaryResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponsePageMyCommentedPostResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PageMyCommentedPostResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponsePageMyCommunityPostResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PageMyCommunityPostResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponsePageRaceSummaryResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PageRaceSummaryResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseRaceDetailResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/RaceDetailResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseRaceFetchResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/RaceFetchResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseSignupResponse": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SignupResponse"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "ApiResponseString": {
+        "properties": {
+          "data": {
+            "type": "string"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "statusFlag": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "statusFlag"
+        ],
+        "type": "object"
+      },
+      "BookmarkedRaceChallengeResponse": {
+        "properties": {
+          "currentWeek": {
+            "$ref": "#/components/schemas/ChallengeWeekResponse"
+          },
+          "name": {
+            "type": "string"
+          },
+          "raceId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "startAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "currentWeek",
+          "name",
+          "raceId",
+          "startAt"
+        ],
+        "type": "object"
+      },
+      "BookmarkedRaceCommunityPostsResponse": {
+        "properties": {
+          "communityId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "communityPosts": {
+            "items": {
+              "$ref": "#/components/schemas/LatestCommunityPostResponse"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "raceId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "startAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "communityId",
+          "communityPosts",
+          "name",
+          "raceId",
+          "startAt"
+        ],
+        "type": "object"
+      },
+      "CardRecord": {
+        "properties": {
+          "color": {
+            "enum": [
+              "BLACK",
+              "WHITE"
+            ],
+            "type": "string"
+          },
+          "rotation": {
+            "format": "double",
+            "type": "number"
+          },
+          "scale": {
+            "format": "double",
+            "type": "number"
+          },
+          "style": {
+            "format": "int32",
+            "maximum": 4,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "x": {
+            "format": "double",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number"
+          },
+          "y": {
+            "format": "double",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "color",
+          "rotation",
+          "scale",
+          "style",
+          "x",
+          "y"
+        ],
+        "type": "object"
+      },
+      "CardSticker": {
+        "properties": {
+          "rotation": {
+            "format": "double",
+            "type": "number"
+          },
+          "scale": {
+            "format": "double",
+            "type": "number"
+          },
+          "stickerKey": {
+            "maxLength": 50,
+            "minLength": 0,
+            "type": "string"
+          },
+          "x": {
+            "format": "double",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number"
+          },
+          "y": {
+            "format": "double",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "rotation",
+          "scale",
+          "stickerKey",
+          "x",
+          "y"
+        ],
+        "type": "object"
+      },
+      "CertifiableRaceResponse": {
+        "properties": {
+          "certifiedTodayByMe": {
+            "type": "boolean"
+          },
+          "myCertificationCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "raceId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "requiredCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "startAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "weekAchievedByMe": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "certifiedTodayByMe",
+          "myCertificationCount",
+          "name",
+          "raceId",
+          "requiredCount",
+          "startAt",
+          "weekAchievedByMe"
+        ],
+        "type": "object"
+      },
+      "CertifiableWeekResponse": {
+        "properties": {
+          "missionTitle": {
+            "type": "string"
+          },
+          "races": {
+            "items": {
+              "$ref": "#/components/schemas/CertifiableRaceResponse"
+            },
+            "type": "array"
+          },
+          "weekNumber": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "missionTitle",
+          "races",
+          "weekNumber"
+        ],
+        "type": "object"
+      },
+      "CertificationCardDesign": {
+        "properties": {
+          "colorIndex": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "record": {
+            "$ref": "#/components/schemas/CardRecord"
+          },
+          "stickers": {
+            "items": {
+              "$ref": "#/components/schemas/CardSticker"
+            },
+            "maxItems": 3,
+            "minItems": 0,
+            "type": "array"
+          },
+          "template": {
+            "enum": [
+              "PHOTO",
+              "BASIC",
+              "CHARACTER_1",
+              "CHARACTER_2",
+              "CHARACTER_COLOR"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "stickers",
+          "template"
+        ],
+        "type": "object"
+      },
+      "CertificationFeedResponse": {
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/CertificationCardDesign"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "distanceKm": {
+            "format": "double",
+            "type": "number"
+          },
+          "durationSeconds": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "firstReactorName": {
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "imageUrl": {
+            "type": "string"
+          },
+          "memberId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "memberName": {
+            "type": "string"
+          },
+          "mine": {
+            "type": "boolean"
+          },
+          "raceId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "raceName": {
+            "type": "string"
+          },
+          "reactions": {
+            "items": {
+              "$ref": "#/components/schemas/CertificationReactionResponse"
+            },
+            "type": "array"
+          },
+          "reactorCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "runDate": {
+            "format": "date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "card",
+          "createdAt",
+          "distanceKm",
+          "durationSeconds",
+          "id",
+          "memberId",
+          "mine",
+          "raceId",
+          "raceName",
+          "reactions",
+          "reactorCount",
+          "runDate"
+        ],
+        "type": "object"
+      },
+      "CertificationReactionResponse": {
+        "properties": {
+          "count": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "emoji": {
+            "enum": [
+              "THUMBS_UP",
+              "HEART",
+              "FIRE",
+              "CLAP",
+              "MUSCLE",
+              "PARTY",
+              "HEART_EYES",
+              "RAISED_HANDS",
+              "RUNNER",
+              "SPORTS_MEDAL"
+            ],
+            "type": "string"
+          },
+          "reactedByMe": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "count",
+          "emoji",
+          "reactedByMe"
+        ],
+        "type": "object"
+      },
+      "CertifiedRaceResponse": {
+        "properties": {
+          "myCertificationCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "raceId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "requiredCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "startAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "weekAchievedByMe": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "myCertificationCount",
+          "name",
+          "raceId",
+          "requiredCount",
+          "startAt",
+          "weekAchievedByMe"
+        ],
+        "type": "object"
+      },
+      "ChallengePreviousWeekResponse": {
+        "properties": {
+          "certifiedCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "endDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "missionDescription": {
+            "type": "string"
+          },
+          "missionTitle": {
+            "type": "string"
+          },
+          "startDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "weekNumber": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "certifiedCount",
+          "endDate",
+          "missionDescription",
+          "missionTitle",
+          "startDate",
+          "weekNumber"
+        ],
+        "type": "object"
+      },
+      "ChallengeSummaryResponse": {
+        "properties": {
+          "certificationClosedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "currentWeek": {
+            "$ref": "#/components/schemas/ChallengeWeekResponse"
+          },
+          "endDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "finalCertifiedCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "previousWeek": {
+            "$ref": "#/components/schemas/ChallengePreviousWeekResponse"
+          },
+          "raceId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "startDate": {
+            "format": "date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "certificationClosedAt",
+          "endDate",
+          "finalCertifiedCount",
+          "raceId",
+          "startDate"
+        ],
+        "type": "object"
+      },
+      "ChallengeWeekResponse": {
+        "properties": {
+          "certifiableToday": {
+            "type": "boolean"
+          },
+          "certifiedTodayByMe": {
+            "type": "boolean"
+          },
+          "endDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "goalCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "missionDescription": {
+            "type": "string"
+          },
+          "missionTitle": {
+            "type": "string"
+          },
+          "myCertificationCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "requiredCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "startDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "todayCertifiedCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "todayCertifiedMembers": {
+            "items": {
+              "$ref": "#/components/schemas/TodayCertifiedMemberResponse"
+            },
+            "type": "array"
+          },
+          "weekAchievedByMe": {
+            "type": "boolean"
+          },
+          "weekAchievedCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "weekNumber": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "certifiableToday",
+          "certifiedTodayByMe",
+          "endDate",
+          "goalCount",
+          "missionDescription",
+          "missionTitle",
+          "myCertificationCount",
+          "requiredCount",
+          "startDate",
+          "todayCertifiedCount",
+          "todayCertifiedMembers",
+          "weekAchievedByMe",
+          "weekAchievedCount",
+          "weekNumber"
+        ],
+        "type": "object"
+      },
+      "CommunityCommentRequest": {
+        "properties": {
+          "content": {
+            "maxLength": 1000,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "type": "object"
+      },
+      "CommunityCommentResponse": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "memberId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "memberName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "content",
+          "createdAt",
+          "id",
+          "memberId"
+        ],
+        "type": "object"
+      },
+      "CommunityPostCategoryResponse": {
+        "properties": {
+          "afterRaceOnly": {
+            "type": "boolean"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "afterRaceOnly",
+          "id",
+          "name"
+        ],
+        "type": "object"
+      },
+      "CommunityPostDetailResponse": {
+        "properties": {
+          "commentCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "communityId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "communityPostCategoryId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "communityPostCategoryName": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "imageUrls": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "memberId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "memberName": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "viewCount": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "commentCount",
+          "communityId",
+          "content",
+          "createdAt",
+          "id",
+          "imageUrls",
+          "memberId",
+          "title",
+          "viewCount"
+        ],
+        "type": "object"
+      },
+      "CommunityPostRequest": {
+        "properties": {
+          "communityPostCategoryId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "content": {
+            "maxLength": 5000,
+            "minLength": 0,
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 40,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "communityPostCategoryId",
+          "content",
+          "title"
+        ],
+        "type": "object"
+      },
+      "CommunityPostSummaryResponse": {
+        "properties": {
+          "commentCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "communityPostCategoryId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "communityPostCategoryName": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "memberId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "memberName": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "viewCount": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "commentCount",
+          "createdAt",
+          "id",
+          "memberId",
+          "title",
+          "viewCount"
+        ],
+        "type": "object"
+      },
+      "CommunityResponse": {
+        "properties": {
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "memberCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "raceId": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "memberCount",
+          "raceId"
+        ],
+        "type": "object"
+      },
+      "CreateCertificationResponse": {
+        "properties": {
+          "certificationId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "races": {
+            "items": {
+              "$ref": "#/components/schemas/CertifiedRaceResponse"
+            },
+            "type": "array"
+          },
+          "weekNumber": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "certificationId",
+          "races",
+          "weekNumber"
+        ],
+        "type": "object"
+      },
+      "CreateCommunityCommentResponse": {
+        "properties": {
+          "communityCommentId": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "communityCommentId"
+        ],
+        "type": "object"
+      },
+      "CreateCommunityPostResponse": {
+        "properties": {
+          "communityPostId": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "communityPostId"
+        ],
+        "type": "object"
+      },
+      "HomeCertificationFeedResponse": {
+        "properties": {
+          "certifications": {
+            "items": {
+              "$ref": "#/components/schemas/CertificationFeedResponse"
+            },
+            "type": "array"
+          },
+          "personalized": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "certifications",
+          "personalized"
+        ],
+        "type": "object"
+      },
+      "LatestCommunityPostResponse": {
+        "properties": {
+          "commentCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "communityId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "communityPostId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "commentCount",
+          "communityId",
+          "communityPostId",
+          "title"
+        ],
+        "type": "object"
+      },
+      "LoginRequest": {
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 24,
+            "minLength": 0,
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ],
+        "type": "object"
+      },
+      "LoginResponse": {
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "expiresIn": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "tokenType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "accessToken",
+          "expiresIn",
+          "tokenType"
+        ],
+        "type": "object"
+      },
+      "MemberNameAvailabilityResponse": {
+        "properties": {
+          "available": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "available"
+        ],
+        "type": "object"
+      },
+      "MemberProfileResponse": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "createdAt",
+          "id",
+          "name"
+        ],
+        "type": "object"
+      },
+      "MyBookmarkedRaceResponse": {
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "raceId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "startAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "raceId",
+          "startAt"
+        ],
+        "type": "object"
+      },
+      "MyCertificationResponse": {
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/CertificationCardDesign"
+          },
+          "distanceKm": {
+            "format": "double",
+            "type": "number"
+          },
+          "durationSeconds": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "imageUrl": {
+            "type": "string"
+          },
+          "reactions": {
+            "items": {
+              "$ref": "#/components/schemas/CertificationReactionResponse"
+            },
+            "type": "array"
+          },
+          "runDate": {
+            "format": "date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "card",
+          "distanceKm",
+          "durationSeconds",
+          "id",
+          "reactions",
+          "runDate"
+        ],
+        "type": "object"
+      },
+      "MyCertificationWeekResponse": {
+        "properties": {
+          "certifications": {
+            "items": {
+              "$ref": "#/components/schemas/MyCertificationResponse"
+            },
+            "type": "array"
+          },
+          "missionTitle": {
+            "type": "string"
+          },
+          "myCertificationCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "requiredCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "weekAchievedByMe": {
+            "type": "boolean"
+          },
+          "weekNumber": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "certifications",
+          "missionTitle",
+          "myCertificationCount",
+          "requiredCount",
+          "weekAchievedByMe",
+          "weekNumber"
+        ],
+        "type": "object"
+      },
+      "MyCertifiedRaceResponse": {
+        "properties": {
+          "myCertificationCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "raceId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "startAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "myCertificationCount",
+          "name",
+          "raceId",
+          "startAt"
+        ],
+        "type": "object"
+      },
+      "MyCertifiedRacesResponse": {
+        "properties": {
+          "races": {
+            "items": {
+              "$ref": "#/components/schemas/MyCertifiedRaceResponse"
+            },
+            "type": "array"
+          },
+          "totalCertificationCount": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "races",
+          "totalCertificationCount"
+        ],
+        "type": "object"
+      },
+      "MyChallengeRaceResponse": {
+        "properties": {
+          "certifiableToday": {
+            "type": "boolean"
+          },
+          "certifiedTodayByMe": {
+            "type": "boolean"
+          },
+          "currentWeekNumber": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "missionTitle": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "raceId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "startAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "weekAchievedByMe": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "certifiableToday",
+          "certifiedTodayByMe",
+          "name",
+          "raceId",
+          "startAt",
+          "weekAchievedByMe"
+        ],
+        "type": "object"
+      },
+      "MyCommentedPostResponse": {
+        "properties": {
+          "commentCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "communityId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "communityPostCategoryName": {
+            "type": "string"
+          },
+          "communityPostId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "contentPreview": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "myCommentContent": {
+            "type": "string"
+          },
+          "myCommentId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "myCommentedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "raceId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "raceName": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "commentCount",
+          "communityId",
+          "communityPostId",
+          "contentPreview",
+          "createdAt",
+          "myCommentContent",
+          "myCommentId",
+          "myCommentedAt",
+          "raceId",
+          "title"
+        ],
+        "type": "object"
+      },
+      "MyCommunityActivityResponse": {
+        "properties": {
+          "commentedPostCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "postCount": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "commentedPostCount",
+          "postCount"
+        ],
+        "type": "object"
+      },
+      "MyCommunityPostResponse": {
+        "properties": {
+          "commentCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "communityId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "communityPostCategoryName": {
+            "type": "string"
+          },
+          "communityPostId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "contentPreview": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "raceId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "raceName": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "commentCount",
+          "communityId",
+          "communityPostId",
+          "contentPreview",
+          "createdAt",
+          "raceId",
+          "title"
+        ],
+        "type": "object"
+      },
+      "MyProfileResponse": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "interestKeywords": {
+            "items": {
+              "enum": [
+                "DISTANCE_5K",
+                "DISTANCE_10K",
+                "DISTANCE_HALF",
+                "DISTANCE_FULL",
+                "OVERSEAS_MARATHON_TRIP",
+                "DOMESTIC_RUN_TRIP",
+                "TRAIL_RUNNING",
+                "THEMED_BRAND_RUN",
+                "GROUP_RUN",
+                "RUNNING_CLASS",
+                "OFFICIAL_RACE",
+                "FAMILY_KIDS"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "USER",
+              "ADMIN"
+            ],
+            "type": "string"
+          },
+          "runningPace": {
+            "enum": [
+              "OVER_7",
+              "FROM_6_TO_7",
+              "FROM_5_TO_6",
+              "UNDER_5",
+              "UNKNOWN"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "createdAt",
+          "email",
+          "id",
+          "interestKeywords",
+          "name",
+          "role"
+        ],
+        "type": "object"
+      },
+      "MyRaceCertificationsResponse": {
+        "properties": {
+          "achievedWeekNumbers": {
+            "items": {
+              "format": "int32",
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "certificationCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "currentWeekNumber": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "firstWeekNumber": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "raceId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "startAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "totalDistanceKm": {
+            "format": "double",
+            "type": "number"
+          },
+          "weeks": {
+            "items": {
+              "$ref": "#/components/schemas/MyCertificationWeekResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "achievedWeekNumbers",
+          "certificationCount",
+          "firstWeekNumber",
+          "name",
+          "raceId",
+          "startAt",
+          "totalDistanceKm",
+          "weeks"
+        ],
+        "type": "object"
+      },
+      "OnboardingRequest": {
+        "properties": {
+          "interestKeywords": {
+            "items": {
+              "enum": [
+                "DISTANCE_5K",
+                "DISTANCE_10K",
+                "DISTANCE_HALF",
+                "DISTANCE_FULL",
+                "OVERSEAS_MARATHON_TRIP",
+                "DOMESTIC_RUN_TRIP",
+                "TRAIL_RUNNING",
+                "THEMED_BRAND_RUN",
+                "GROUP_RUN",
+                "RUNNING_CLASS",
+                "OFFICIAL_RACE",
+                "FAMILY_KIDS"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "runningPace": {
+            "enum": [
+              "OVER_7",
+              "FROM_6_TO_7",
+              "FROM_5_TO_6",
+              "UNDER_5",
+              "UNKNOWN"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "interestKeywords"
+        ],
+        "type": "object"
+      },
+      "PageCertificationFeedResponse": {
+        "properties": {
+          "content": {
+            "items": {
+              "$ref": "#/components/schemas/CertificationFeedResponse"
+            },
+            "type": "array"
+          },
+          "empty": {
+            "type": "boolean"
+          },
+          "first": {
+            "type": "boolean"
+          },
+          "last": {
+            "type": "boolean"
+          },
+          "number": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "numberOfElements": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "pageable": {
+            "$ref": "#/components/schemas/PageableObject"
+          },
+          "size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "sort": {
+            "items": {
+              "$ref": "#/components/schemas/SortObject"
+            },
+            "type": "array"
+          },
+          "totalElements": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PageCommunityPostSummaryResponse": {
+        "properties": {
+          "content": {
+            "items": {
+              "$ref": "#/components/schemas/CommunityPostSummaryResponse"
+            },
+            "type": "array"
+          },
+          "empty": {
+            "type": "boolean"
+          },
+          "first": {
+            "type": "boolean"
+          },
+          "last": {
+            "type": "boolean"
+          },
+          "number": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "numberOfElements": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "pageable": {
+            "$ref": "#/components/schemas/PageableObject"
+          },
+          "size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "sort": {
+            "items": {
+              "$ref": "#/components/schemas/SortObject"
+            },
+            "type": "array"
+          },
+          "totalElements": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PageMyCommentedPostResponse": {
+        "properties": {
+          "content": {
+            "items": {
+              "$ref": "#/components/schemas/MyCommentedPostResponse"
+            },
+            "type": "array"
+          },
+          "empty": {
+            "type": "boolean"
+          },
+          "first": {
+            "type": "boolean"
+          },
+          "last": {
+            "type": "boolean"
+          },
+          "number": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "numberOfElements": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "pageable": {
+            "$ref": "#/components/schemas/PageableObject"
+          },
+          "size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "sort": {
+            "items": {
+              "$ref": "#/components/schemas/SortObject"
+            },
+            "type": "array"
+          },
+          "totalElements": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PageMyCommunityPostResponse": {
+        "properties": {
+          "content": {
+            "items": {
+              "$ref": "#/components/schemas/MyCommunityPostResponse"
+            },
+            "type": "array"
+          },
+          "empty": {
+            "type": "boolean"
+          },
+          "first": {
+            "type": "boolean"
+          },
+          "last": {
+            "type": "boolean"
+          },
+          "number": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "numberOfElements": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "pageable": {
+            "$ref": "#/components/schemas/PageableObject"
+          },
+          "size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "sort": {
+            "items": {
+              "$ref": "#/components/schemas/SortObject"
+            },
+            "type": "array"
+          },
+          "totalElements": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PageRaceSummaryResponse": {
+        "properties": {
+          "content": {
+            "items": {
+              "$ref": "#/components/schemas/RaceSummaryResponse"
+            },
+            "type": "array"
+          },
+          "empty": {
+            "type": "boolean"
+          },
+          "first": {
+            "type": "boolean"
+          },
+          "last": {
+            "type": "boolean"
+          },
+          "number": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "numberOfElements": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "pageable": {
+            "$ref": "#/components/schemas/PageableObject"
+          },
+          "size": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "sort": {
+            "items": {
+              "$ref": "#/components/schemas/SortObject"
+            },
+            "type": "array"
+          },
+          "totalElements": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalPages": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PageableObject": {
+        "properties": {
+          "offset": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "pageNumber": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "pageSize": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "paged": {
+            "type": "boolean"
+          },
+          "sort": {
+            "items": {
+              "$ref": "#/components/schemas/SortObject"
+            },
+            "type": "array"
+          },
+          "unpaged": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "RaceDetailResponse": {
+        "properties": {
+          "bookmarkedMemberCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "communityId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "courses": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "imageUrl": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "productType": {
+            "enum": [
+              "RACE",
+              "RUN_TOUR",
+              "CL_TO_EDITION",
+              "RUNNER_CLASS",
+              "RUN_GYEONG_GI_TRIP",
+              "RUN_GYEONG_GI_PACER",
+              "RUN_GYEONG_GI_EXPERIENCE",
+              "RUN_GYEONG_GI",
+              "ETC"
+            ],
+            "type": "string"
+          },
+          "rawCourses": {
+            "type": "string",
+            "writeOnly": true
+          },
+          "registrationEndDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "registrationStartDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "registrationStatus": {
+            "enum": [
+              "UPCOMING",
+              "OPEN",
+              "CLOSING_SOON",
+              "CLOSED",
+              "FINISHED"
+            ],
+            "type": "string"
+          },
+          "registrationUrl": {
+            "type": "string"
+          },
+          "startAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bookmarkedMemberCount",
+          "communityId",
+          "courses",
+          "id",
+          "location",
+          "name",
+          "registrationStatus",
+          "startAt"
+        ],
+        "type": "object"
+      },
+      "RaceFetchResponse": {
+        "properties": {
+          "failedCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "fetchedCount": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "failedCount",
+          "fetchedCount"
+        ],
+        "type": "object"
+      },
+      "RaceSummaryResponse": {
+        "properties": {
+          "bookmarkedMemberCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "courses": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "imageUrl": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "productType": {
+            "enum": [
+              "RACE",
+              "RUN_TOUR",
+              "CL_TO_EDITION",
+              "RUNNER_CLASS",
+              "RUN_GYEONG_GI_TRIP",
+              "RUN_GYEONG_GI_PACER",
+              "RUN_GYEONG_GI_EXPERIENCE",
+              "RUN_GYEONG_GI",
+              "ETC"
+            ],
+            "type": "string"
+          },
+          "rawCourses": {
+            "type": "string",
+            "writeOnly": true
+          },
+          "registrationEndDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "registrationStartDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "registrationStatus": {
+            "enum": [
+              "UPCOMING",
+              "OPEN",
+              "CLOSING_SOON",
+              "CLOSED",
+              "FINISHED"
+            ],
+            "type": "string"
+          },
+          "startAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bookmarkedMemberCount",
+          "courses",
+          "id",
+          "location",
+          "name",
+          "registrationStatus",
+          "startAt"
+        ],
+        "type": "object"
+      },
+      "RaceUpdateRequest": {
+        "properties": {
+          "imageUrl": {
+            "maxLength": 1000,
+            "minLength": 0,
+            "pattern": "^https?://.*",
+            "type": "string"
+          },
+          "location": {
+            "maxLength": 300,
+            "minLength": 0,
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 0,
+            "type": "string"
+          },
+          "registrationEndDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "registrationStartDate": {
+            "format": "date",
+            "type": "string"
+          },
+          "registrationUrl": {
+            "maxLength": 1000,
+            "minLength": 0,
+            "pattern": "^https?://.*",
+            "type": "string"
+          },
+          "startAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "location",
+          "name",
+          "startAt"
+        ],
+        "type": "object"
+      },
+      "SignupRequest": {
+        "properties": {
+          "email": {
+            "maxLength": 100,
+            "minLength": 0,
+            "pattern": "^[\\w-_.+]*[\\w-_.]@([\\w]+\\.)+[\\w]+[\\w]$",
+            "type": "string"
+          },
+          "marketingAgreed": {
+            "type": "boolean"
+          },
+          "name": {
+            "maxLength": 33,
+            "minLength": 0,
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 24,
+            "minLength": 8,
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "marketingAgreed",
+          "name",
+          "password"
+        ],
+        "type": "object"
+      },
+      "SignupResponse": {
+        "properties": {
+          "memberId": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "memberId"
+        ],
+        "type": "object"
+      },
+      "SortObject": {
+        "properties": {
+          "ascending": {
+            "type": "boolean"
+          },
+          "direction": {
+            "type": "string"
+          },
+          "ignoreCase": {
+            "type": "boolean"
+          },
+          "nullHandling": {
+            "type": "string"
+          },
+          "property": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "TodayCertifiedMemberResponse": {
+        "properties": {
+          "memberId": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "memberName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "memberId"
+        ],
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "bearerFormat": "JWT",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "OpenAPI definition",
+    "version": "v0"
+  },
+  "openapi": "3.0.1",
+  "paths": {
+    "/api/v1/admin/races": {
+      "get": {
+        "operationId": "getRaces",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "keyword",
+            "required": false,
+            "schema": {
+              "maxLength": 100,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "format": "int32",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponsePageRaceSummaryResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "race-admin-controller"
+        ]
+      }
+    },
+    "/api/v1/admin/races/fetch": {
+      "post": {
+        "operationId": "fetchAndSaveRaces",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseRaceFetchResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "race-admin-controller"
+        ]
+      }
+    },
+    "/api/v1/admin/races/{raceId}": {
+      "put": {
+        "operationId": "updateRace",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "raceId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RaceUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "race-admin-controller"
+        ]
+      }
+    },
+    "/api/v1/client/auth/logout": {
+      "post": {
+        "operationId": "logout",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "auth-client-controller"
+        ]
+      }
+    },
+    "/api/v1/client/certifications": {
+      "post": {
+        "operationId": "createCertification",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "raceIds",
+            "required": true,
+            "schema": {
+              "items": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "distanceKm",
+            "required": true,
+            "schema": {
+              "format": "double",
+              "maximum": 1000,
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "durationSeconds",
+            "required": true,
+            "schema": {
+              "format": "int32",
+              "maximum": 360000,
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "card": {
+                    "$ref": "#/components/schemas/CertificationCardDesign"
+                  },
+                  "image": {
+                    "format": "binary",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "card"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseCreateCertificationResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "certification-client-controller"
+        ]
+      }
+    },
+    "/api/v1/client/certifications/{certificationId}/reactions/{emoji}": {
+      "delete": {
+        "operationId": "deleteReaction",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "certificationId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "emoji",
+            "required": true,
+            "schema": {
+              "enum": [
+                "THUMBS_UP",
+                "HEART",
+                "FIRE",
+                "CLAP",
+                "MUSCLE",
+                "PARTY",
+                "HEART_EYES",
+                "RAISED_HANDS",
+                "RUNNER",
+                "SPORTS_MEDAL"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "certification-reaction-client-controller"
+        ]
+      },
+      "post": {
+        "operationId": "createReaction",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "certificationId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "emoji",
+            "required": true,
+            "schema": {
+              "enum": [
+                "THUMBS_UP",
+                "HEART",
+                "FIRE",
+                "CLAP",
+                "MUSCLE",
+                "PARTY",
+                "HEART_EYES",
+                "RAISED_HANDS",
+                "RUNNER",
+                "SPORTS_MEDAL"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "certification-reaction-client-controller"
+        ]
+      }
+    },
+    "/api/v1/client/communities/{communityId}/members/me": {
+      "delete": {
+        "operationId": "leaveCommunity",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "communityId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "community-member-client-controller"
+        ]
+      },
+      "post": {
+        "operationId": "joinCommunity",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "communityId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "community-member-client-controller"
+        ]
+      }
+    },
+    "/api/v1/client/communities/{communityId}/posts": {
+      "post": {
+        "operationId": "createCommunityPost",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "communityId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "images": {
+                    "items": {
+                      "format": "binary",
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "request": {
+                    "$ref": "#/components/schemas/CommunityPostRequest"
+                  }
+                },
+                "required": [
+                  "request"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseCreateCommunityPostResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "community-post-client-controller"
+        ]
+      }
+    },
+    "/api/v1/client/communities/{communityId}/posts/{communityPostId}": {
+      "delete": {
+        "operationId": "deleteCommunityPost",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "communityId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "communityPostId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "community-post-client-controller"
+        ]
+      },
+      "put": {
+        "operationId": "updateCommunityPost",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "communityId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "communityPostId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommunityPostRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "community-post-client-controller"
+        ]
+      }
+    },
+    "/api/v1/client/communities/{communityId}/posts/{communityPostId}/comments": {
+      "post": {
+        "operationId": "createCommunityComment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "communityId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "communityPostId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommunityCommentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseCreateCommunityCommentResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "community-comment-client-controller"
+        ]
+      }
+    },
+    "/api/v1/client/communities/{communityId}/posts/{communityPostId}/comments/{communityCommentId}": {
+      "delete": {
+        "operationId": "deleteCommunityComment",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "communityId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "communityPostId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "communityCommentId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "community-comment-client-controller"
+        ]
+      }
+    },
+    "/api/v1/client/members/me": {
+      "get": {
+        "operationId": "getMyProfile",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMyProfileResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "member-client-controller"
+        ]
+      }
+    },
+    "/api/v1/client/members/me/certifiable-races": {
+      "get": {
+        "operationId": "getCertifiableRaces",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "includeRaceId",
+            "required": false,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListCertifiableWeekResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "my-challenge-client-controller"
+        ]
+      }
+    },
+    "/api/v1/client/members/me/certifications/{certificationId}": {
+      "get": {
+        "operationId": "getMyCertification",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "certificationId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMyCertificationResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "my-challenge-client-controller"
+        ]
+      }
+    },
+    "/api/v1/client/members/me/certified-races": {
+      "get": {
+        "operationId": "getMyCertifiedRaces",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMyCertifiedRacesResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "my-challenge-client-controller"
+        ]
+      }
+    },
+    "/api/v1/client/members/me/certified-races/{raceId}/certifications": {
+      "get": {
+        "operationId": "getMyRaceCertifications",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "raceId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMyRaceCertificationsResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "my-challenge-client-controller"
+        ]
+      }
+    },
+    "/api/v1/client/members/me/challenge-races": {
+      "get": {
+        "operationId": "getMyChallengeRaces",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMyChallengeRaceResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "my-challenge-client-controller"
+        ]
+      }
+    },
+    "/api/v1/client/members/me/community-activity": {
+      "get": {
+        "operationId": "getMyCommunityActivity",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMyCommunityActivityResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "my-community-activity-client-controller"
+        ]
+      }
+    },
+    "/api/v1/client/members/me/community-comments": {
+      "get": {
+        "operationId": "getMyCommentedCommunityPosts",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "format": "int32",
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponsePageMyCommentedPostResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "my-community-activity-client-controller"
+        ]
+      }
+    },
+    "/api/v1/client/members/me/community-posts": {
+      "get": {
+        "operationId": "getMyCommunityPosts",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "format": "int32",
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponsePageMyCommunityPostResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "my-community-activity-client-controller"
+        ]
+      }
+    },
+    "/api/v1/client/members/me/onboarding": {
+      "put": {
+        "operationId": "saveOnboarding",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OnboardingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "member-client-controller"
+        ]
+      }
+    },
+    "/api/v1/client/members/me/race-bookmarks": {
+      "get": {
+        "operationId": "getMyBookmarkedRaces",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMyBookmarkedRaceResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "race-bookmark-client-controller"
+        ]
+      }
+    },
+    "/api/v1/client/members/me/race-bookmarks/challenges": {
+      "get": {
+        "operationId": "getBookmarkedRaceChallenges",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListBookmarkedRaceChallengeResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "my-challenge-client-controller"
+        ]
+      }
+    },
+    "/api/v1/client/members/me/race-bookmarks/community-posts": {
+      "get": {
+        "operationId": "getBookmarkedRaceCommunityPosts",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListBookmarkedRaceCommunityPostsResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "my-community-activity-client-controller"
+        ]
+      }
+    },
+    "/api/v1/client/members/me/race-bookmarks/{raceId}": {
+      "delete": {
+        "operationId": "unbookmarkRace",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "raceId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "race-bookmark-client-controller"
+        ]
+      },
+      "post": {
+        "operationId": "bookmarkRace",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "raceId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "race-bookmark-client-controller"
+        ]
+      }
+    },
+    "/api/v1/public/auth/login": {
+      "post": {
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseLoginResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "auth-public-controller"
+        ]
+      }
+    },
+    "/api/v1/public/auth/signup": {
+      "post": {
+        "operationId": "signup",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignupRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseSignupResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "auth-public-controller"
+        ]
+      }
+    },
+    "/api/v1/public/certifications/home-feed": {
+      "get": {
+        "operationId": "getHomeCertificationFeed",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseHomeCertificationFeedResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "certification-public-controller"
+        ]
+      }
+    },
+    "/api/v1/public/communities": {
+      "get": {
+        "operationId": "getCommunityByRaceId",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "raceId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseCommunityResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "community-public-controller"
+        ]
+      }
+    },
+    "/api/v1/public/communities/{communityId}/post-categories": {
+      "get": {
+        "operationId": "getCommunityPostCategories",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "communityId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListCommunityPostCategoryResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "community-public-controller"
+        ]
+      }
+    },
+    "/api/v1/public/communities/{communityId}/posts": {
+      "get": {
+        "operationId": "searchCommunityPosts",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "communityId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "communityPostCategoryId",
+            "required": false,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "keyword",
+            "required": false,
+            "schema": {
+              "maxLength": 100,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "format": "int32",
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponsePageCommunityPostSummaryResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "community-post-public-controller"
+        ]
+      }
+    },
+    "/api/v1/public/communities/{communityId}/posts/{communityPostId}": {
+      "get": {
+        "operationId": "getCommunityPostDetail",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "communityId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "communityPostId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseCommunityPostDetailResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "community-post-public-controller"
+        ]
+      }
+    },
+    "/api/v1/public/communities/{communityId}/posts/{communityPostId}/comments": {
+      "get": {
+        "operationId": "getCommunityComments",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "communityId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "communityPostId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListCommunityCommentResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "community-comment-public-controller"
+        ]
+      }
+    },
+    "/api/v1/public/healths": {
+      "get": {
+        "operationId": "healthCheck",
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseString"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "health-public-controller"
+        ]
+      }
+    },
+    "/api/v1/public/members/names/availability": {
+      "get": {
+        "operationId": "checkNameAvailability",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "maxLength": 33,
+              "minLength": 0,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMemberNameAvailabilityResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "member-public-controller"
+        ]
+      }
+    },
+    "/api/v1/public/members/{memberId}": {
+      "get": {
+        "operationId": "getMemberProfile",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "memberId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMemberProfileResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "member-public-controller"
+        ]
+      }
+    },
+    "/api/v1/public/races": {
+      "get": {
+        "operationId": "getUpcomingRaces",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "keyword",
+            "required": false,
+            "schema": {
+              "maxLength": 100,
+              "minLength": 0,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "format": "int32",
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponsePageRaceSummaryResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "race-public-controller"
+        ]
+      }
+    },
+    "/api/v1/public/races/{raceId}": {
+      "get": {
+        "operationId": "getRaceDetail",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "raceId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseRaceDetailResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "race-public-controller"
+        ]
+      }
+    },
+    "/api/v1/public/races/{raceId}/certifications": {
+      "get": {
+        "operationId": "getRaceCertifications",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "raceId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "format": "int32",
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponsePageCertificationFeedResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "challenge-public-controller"
+        ]
+      }
+    },
+    "/api/v1/public/races/{raceId}/challenge": {
+      "get": {
+        "operationId": "getRaceChallenge",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "raceId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseChallengeSummaryResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "challenge-public-controller"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "servers": [
+    {
+      "description": "Generated server url",
+      "url": "http://localhost:8080"
+    }
+  ]
+}

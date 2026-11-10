@@ -1,10 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { RaceDetail } from "@/core/race/types";
-import {
-  toRaceUpdateFormValues,
-  toRaceUpdateRequest,
-} from "@/core/race/utils";
+import { toRaceUpdateFormValues, toRaceUpdateRequest } from "@/core/race/utils";
 
 const race = {
   id: 8,

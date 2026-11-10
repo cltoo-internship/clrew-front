@@ -26,7 +26,11 @@ interface TermsSheetProps {
 }
 
 // 회원가입 [필수] 약관 원문 시트(S2-1). 동의 여부는 아직 서버에 저장하지 않는다
-export const TermsSheet = ({ open, onOpenChange, onAgree }: TermsSheetProps) => {
+export const TermsSheet = ({
+  open,
+  onOpenChange,
+  onAgree,
+}: TermsSheetProps) => {
   const t = useTranslations("TermsSheet");
   const [tab, setTab] = useState<TermsTab>("privacy");
 

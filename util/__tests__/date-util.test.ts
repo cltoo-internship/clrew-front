@@ -14,7 +14,9 @@ describe("date-util", () => {
   });
 
   it("formatDateWithDayAndDot 은 요일을 붙인다", () => {
-    expect(formatDateWithDayAndDot(new Date(2025, 0, 27))).toBe("2025.01.27(월)");
+    expect(formatDateWithDayAndDot(new Date(2025, 0, 27))).toBe(
+      "2025.01.27(월)",
+    );
     expect(formatDateWithDayAndDot("not-a-date")).toBe("");
   });
 

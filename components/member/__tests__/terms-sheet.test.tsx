@@ -11,9 +11,7 @@ const onOpenChange = vi.fn<(open: boolean) => void>();
 const onAgree = vi.fn<() => void>();
 
 const renderSheet = () =>
-  render(
-    <TermsSheet open onOpenChange={onOpenChange} onAgree={onAgree} />,
-  );
+  render(<TermsSheet open onOpenChange={onOpenChange} onAgree={onAgree} />);
 
 afterEach(() => {
   cleanup();

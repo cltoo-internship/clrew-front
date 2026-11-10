@@ -8,7 +8,7 @@
 | 영역 | 내용 | 위치 |
 | --- | --- | --- |
 | API 호출 | `typeSafeGet/Post/Put/Patch/Delete` (백엔드 OpenAPI → `api.d.ts` 타입으로 경로·응답 타입 보장), 도메인별 Agent 예시 | `lib/agent/`, `lib/agent/wrapper/common/common-agent.ts` |
-| 타입 생성 | `bun gen` 이 백엔드 `/v3/api-docs` 에서 `public/generated/types/api.d.ts` 생성. 백엔드가 없으면 placeholder 로 대체 | `lib/generate-api-types.mjs`, `lib/api-types.placeholder.d.ts` |
+| 타입 생성 | `bun gen` 이 백엔드 `/v3/api-docs` → 스냅샷 `openapi/api-docs.json`(커밋됨) → `public/generated/types/api.d.ts`(gitignore) 생성. 백엔드가 없으면 스냅샷으로, 스냅샷도 없으면 placeholder 로 대체 | `lib/generate-api-types.mjs`, `openapi/api-docs.json`, `lib/api-types.placeholder.d.ts` |
 | 에러 처리 | `handleApiErrorToast` (서버 문구·필드별 문구 → warning 토스트), `ApiRequestError` | `util/error-utils.ts` |
 | 전역 에러 수집 | 렌더링 오류(`error.tsx`) · 런타임/Promise 오류(`global-error-listener.tsx`) → `/api/error-log` (console.error → 서버 로그) | `app/[locale]/error.tsx`, `components/global-error-listener.tsx`, `app/[locale]/api/error-log/route.ts` |
 | i18n | `ko`/`en`, locale prefix 라우팅(`/ko/...`), `X-Creative-Tour-Language` 대신 `Accept-Language` 를 API 에 전달 | `localization/`, `middleware.ts` |
@@ -37,7 +37,8 @@ bun dev                       # predev 에서 bun gen 실행 → http://localhos
 ```
 
 - 백엔드(`creative-tour-api-boilerplate`)를 8080 에 띄우면 `bun gen` 이 진짜 API 타입을 받아온다.
-- 백엔드가 없으면 `lib/api-types.placeholder.d.ts`(헬스체크·공통 봉투만) 가 복사된다. 실제 API 를 붙일 때는 반드시 백엔드를 띄우고 `bun gen` 을 다시 돈다.
+- 백엔드를 띄우고 `bun gen` 하면 `openapi/api-docs.json`(커밋되는 스펙 스냅샷)도 함께 갱신된다. 스펙이 바뀌면 git diff 에 나타나므로 **같은 PR 에 커밋한다** — CI 러너에는 백엔드가 없어 이 스냅샷이 유일한 타입 소스다.
+- 백엔드가 없으면 커밋된 스냅샷으로 타입을 생성한다. 스냅샷도 없는 신규 클론에서만 `lib/api-types.placeholder.d.ts`(헬스체크·공통 봉투만) 가 복사되며, 그 상태로는 실제 API 를 붙일 수 없다.
 - 홈(`/ko`)의 [API 헬스체크] 버튼으로 연결을 확인한다.
 
 ```bash
@@ -49,7 +50,7 @@ bun run build       # prebuild 에서 bun gen 실행
 
 ## 새 도메인(화면) 추가하는 순서
 
-1. 백엔드 API 가 준비되면 `bun gen` 으로 `api.d.ts` 갱신. 필요한 타입이 없으면 멈추고 백엔드부터.
+1. 백엔드 API 가 준비되면 백엔드를 띄운 뒤 `bun gen` 으로 `api.d.ts` 갱신 + `openapi/api-docs.json` 커밋. 필요한 타입이 없으면 멈추고 백엔드부터.
 2. `lib/agent/wrapper/{도메인}/{도메인}-agent.ts` 에 `typeSafeGet/Post/...` 로 Agent 작성.
 3. `core/{도메인}/types.ts`(api.d.ts 별칭·핵심 타입), `core/{도메인}/enums.ts`(`EnumObject` 패턴) 정리.
 4. `hooks/agent-query/use-{관심사}.ts` 에 호출 훅 (try/catch/finally + `handleApiErrorToast`). 테스트는 `hooks/__tests__`.
