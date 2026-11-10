@@ -41,6 +41,16 @@ describe("TermsSheet", () => {
     expect(onAgree).not.toHaveBeenCalled();
   });
 
+  it("이용약관 탭은 조항을 모두 보여 준다", () => {
+    renderSheet();
+
+    fireEvent.click(screen.getByRole("tab", { name: "tabs.service" }));
+
+    const articles = screen.getAllByText(/^service\.articles\..+\.title$/);
+    expect(articles).toHaveLength(17);
+    expect(screen.queryByText("service.articles.law.body")).not.toBeNull();
+  });
+
   it("탭을 바꾸면 해당 원문이 보인다", () => {
     renderSheet();
 
@@ -50,7 +60,7 @@ describe("TermsSheet", () => {
         .getAttribute("aria-selected"),
     ).toBe("true");
     expect(screen.queryByText("privacy.title")).not.toBeNull();
-    expect(screen.queryByText("service.preparing")).toBeNull();
+    expect(screen.queryByText("service.title")).toBeNull();
 
     fireEvent.click(screen.getByRole("tab", { name: "tabs.service" }));
 
@@ -59,7 +69,8 @@ describe("TermsSheet", () => {
         .getByRole("tab", { name: "tabs.service" })
         .getAttribute("aria-selected"),
     ).toBe("true");
-    expect(screen.queryByText("service.preparing")).not.toBeNull();
+    expect(screen.queryByText("service.title")).not.toBeNull();
+    expect(screen.queryByText("service.effective")).not.toBeNull();
     expect(screen.queryByText("privacy.title")).toBeNull();
   });
 });

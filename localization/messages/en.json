@@ -499,7 +499,79 @@
       }
     },
     "service": {
-      "preparing": "The Terms of Service text is being prepared."
+      "title": "Terms of Service (required)",
+      "intro": "These Terms set out the rights, obligations and responsibilities between the operator and members in connection with the use of the service provided by CLRUNNERS.",
+      "articles": {
+        "purpose": {
+          "title": "Article 1 (Purpose)",
+          "body": "These Terms set out the conditions and procedures for using CLRUNNERS, which the operator provides so that runners preparing for the same race can share information and run together, as well as the rights, obligations and responsibilities of the operator and its members."
+        },
+        "definitions": {
+          "title": "Article 2 (Definitions)",
+          "body": "1. \"Service\" means CLRUNNERS and every feature that comes with it, which the operator provides on web and mobile screens.\n2. \"Member\" means a person who agrees to these Terms, creates an account and uses the Service.\n3. \"Event\" means any running event introduced in the Service, including races, special runs, pacer runs, run tours and Run Gyeonggi events.\n4. \"Challenge\" means the feature in which members certify their runs against weekly missions set around the race day.\n5. \"Certification\" means a member leaving their own run record (date · distance · time · pace) in the Service, and \"certification card\" means the image made from that record.\n6. \"Content\" means everything a member posts in the Service, including posts, photos, comments and emoji cheers."
+        },
+        "notice": {
+          "title": "Article 3 (Effect and Changes of the Terms)",
+          "body": "1. These Terms take effect when they are posted on the Service screens and a member agrees to them.\n2. The operator may change these Terms within the limits of applicable law. When doing so, the operator will announce the effective date and the changes on the Service screens from 7 days before the effective date. Changes that are unfavorable or material to members will be announced from 30 days before the effective date.\n3. If a member does not object by the effective date of the changed Terms and keeps using the Service, the member is considered to have agreed to the changed Terms."
+        },
+        "account": {
+          "title": "Article 4 (Sign-up and Account Management)",
+          "body": "1. Sign-up is complete once you enter an email, a password and a nickname and agree to the required terms. Your nickname must not be the same as another member's.\n2. When signing up, members must not provide false information or use another person's information.\n3. Members must manage their own account and password and must not share or lend them to anyone else. Members are responsible for any loss caused by failing to manage their account.\n4. If a member learns that their account is being used without permission, they must tell the operator immediately."
+        },
+        "services": {
+          "title": "Article 5 (Content of the Service)",
+          "body": "The operator provides the following services.\n1. Information on event schedules, locations and registration, search, and bookmarking events\n2. The per-event community \"Share Info\" (posts, comments and reviews)\n3. The per-event challenge \"Run Together\" (run certification, certification feed and emoji cheers)\n4. Making, saving and sharing certification cards\n5. Event and certification card recommendations based on your interest keywords and running pace\n6. Any other features the operator decides on and announces on the Service screens\n\nNon-members can read events and posts. Only logged-in members can bookmark events, write posts and comments, give emoji cheers and certify runs."
+        },
+        "external": {
+          "title": "Article 6 (Event Information and External Services)",
+          "body": "1. Event information is collected from external sources. The operator works to keep it accurate and up to date but does not guarantee it. Always double-check schedules, courses and registration conditions against the official notice.\n2. The operator is neither the organizer nor a registration agent of any event. [Register] only links to the event's official registration page, and registration, payment, cancellation and refunds are governed by the terms and policies of that page.\n3. The operator is not responsible for any loss caused by the cancellation, change or postponement of an event."
+        },
+        "challenge": {
+          "title": "Article 7 (Challenges and Run Certification)",
+          "body": "1. A challenge runs for a set period around the race day according to weekly missions and achievement criteria. The period, missions, achievement criteria and certification deadline are as shown on the Service screens.\n2. Members may only certify a run they ran themselves on the day they certify, and may certify the same race only once a day.\n3. Members must enter distance, time and other records truthfully. Members must not certify false records, another person's records, or records fabricated with programs or devices.\n4. Once certification is complete, the record and the certification card cannot be edited or deleted. Members must double-check the record before certifying.\n5. Certification is not possible after the set deadline, and the participant count and results of a closed challenge do not change.\n6. Members take part in challenges at their own discretion and within limits that do not harm their health or safety, and must not run recklessly in order to certify."
+        },
+        "card": {
+          "title": "Article 8 (Certification Cards and Photos)",
+          "body": "1. When making a certification card, members may only upload photos they took or have the right to use, and must not infringe other people's portrait rights, copyright or other rights.\n2. The rights in design materials provided by the Service, such as templates, characters and stickers, belong to the operator or the rightful owners. Members may use these materials only to make, save and share certification cards in the Service, and may not extract them for commercial use.\n3. Whether to save a certification card or share it to another service such as KakaoTalk or Instagram is the member's own choice, and what happens there afterwards is governed by that service's terms."
+        },
+        "content": {
+          "title": "Article 9 (Rights and Responsibility for Content)",
+          "body": "1. Copyright in content belongs to the member.\n2. Members grant the operator a free, non-exclusive right to display their content within the Service and to store, reproduce and display it as needed to operate, improve and promote the Service. This right ends once the time needed to take the content down from the Service has passed after the member leaves or deletes the content. It may remain, to that extent, where another member has already quoted the content or the law requires it to be kept.\n3. The member who wrote the content is responsible for it, and the operator is not responsible for the content of posts made by other members.\n4. When writing a review, members must upload the required number of photos showing they actually took part in the race, and must not post anything that exposes personal information such as contact details, account numbers or bib photos."
+        },
+        "prohibited": {
+          "title": "Article 10 (Prohibited Conduct)",
+          "body": "Members must not:\n1. provide false information or use another person's name, account, records or photos;\n2. certify false records or manipulate challenge counts;\n3. slander, insult, threaten, discriminate against or harass others;\n4. post obscene or violent content, or content that violates the law;\n5. post or collect another person's personal information without permission;\n6. interfere with the use of the Service by posting advertisements, promotions, sales posts or repeated identical content;\n7. interfere with the normal operation of the Service or access its systems without authorization (including scraping information by automated means);\n8. infringe the intellectual property rights of the operator or third parties; or\n9. do anything else that violates the law, these Terms or public order and morals."
+        },
+        "restriction": {
+          "title": "Article 11 (Restriction of Content and Use)",
+          "body": "1. If the operator judges that content violates Article 10 or applicable law, the operator may hide or delete it.\n2. If a member violates these Terms, the operator may take action in this order: warning, deletion of content, temporary restriction of use, and termination of the account. If the violation is serious or repeated, the operator may terminate the account immediately.\n3. When the operator takes action, it will tell the member the reason. Members may object through the contact method shown on the Service screens, and the operator will correct the action if it finds the objection justified."
+        },
+        "change": {
+          "title": "Article 12 (Changing and Suspending the Service)",
+          "body": "1. The operator may change all or part of the Service as needed for operational or technical reasons.\n2. The operator may temporarily suspend the Service for unavoidable reasons such as equipment maintenance, failures or the interruption of external services, and will give notice in advance where possible. Where advance notice was not possible, the operator will give notice once the situation is resolved.\n3. If the Service is to be ended completely, members will be notified at least 30 days before the end date."
+        },
+        "termination": {
+          "title": "Article 13 (Leaving the Service and Terminating the Contract)",
+          "body": "1. Members may leave at any time by asking the operator, and the operator will process the request without delay unless doing so would violate the law.\n2. When a member leaves, their account information and personal information are handled as set out in the consent to the collection and use of personal information.\n3. How posts and certification records made before leaving are handled will be announced separately on the Service screens. Members should delete any posts they want removed before leaving, and certification records cannot be deleted by members themselves under Article 7, paragraph 4."
+        },
+        "disclaimer": {
+          "title": "Article 14 (Limitation of Liability)",
+          "body": "1. Running is a physical activity, so members must look after their own health and not overexert themselves. Unless the operator acts intentionally or with gross negligence, the operator is not responsible for injuries, accidents or similar harm that occur while taking part in challenges or events.\n2. The operator is not responsible for any loss caused by being unable to provide the Service due to reasons beyond its control, such as natural disasters, communication failures or failures of external services.\n3. The operator has no obligation to intervene in disputes between members, or between members and third parties, that arise through the Service, and is not responsible for any loss resulting from them.\n4. Where a member suffers loss due to the operator's intent or negligence, the operator is liable as provided by applicable law."
+        },
+        "privacy": {
+          "title": "Article 15 (Protection of Personal Information)",
+          "body": "The operator treats members' personal information with care. The collection, use, retention and destruction of personal information are governed by applicable law and the consent to the collection and use of personal information that the member has agreed to."
+        },
+        "marketing": {
+          "title": "Article 16 (Notifications and Promotional Information)",
+          "body": "1. The operator sends promotional information, such as race and challenge recommendation alerts, only to members who have separately agreed. This consent is optional, and you can use the Service without it.\n2. Members may withdraw their consent to receive promotional information at any time.\n3. Notices that are essential to using the Service (changes to the Terms, suspension of the Service, restriction of use and so on) may be sent regardless of whether the member has consented to receive promotions."
+        },
+        "law": {
+          "title": "Article 17 (Governing Law and Jurisdiction)",
+          "body": "The laws of the Republic of Korea apply to these Terms and to disputes about the use of the Service. If a dispute arises, the operator and the member will first try in good faith to settle it by consultation. If it cannot be settled and goes to court, it will be brought before the court with jurisdiction under the Civil Procedure Act."
+        }
+      },
+      "effective": "Addendum\nThese Terms take effect on November 11, 2026."
     }
   },
   "Onboarding": {

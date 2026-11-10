@@ -19,6 +19,26 @@ type TermsTab = (typeof TERMS_TABS)[number];
 
 const PRIVACY_SECTIONS = ["items", "purpose", "period", "refusal"] as const;
 
+const SERVICE_ARTICLES = [
+  "purpose",
+  "definitions",
+  "notice",
+  "account",
+  "services",
+  "external",
+  "challenge",
+  "card",
+  "content",
+  "prohibited",
+  "restriction",
+  "change",
+  "termination",
+  "disclaimer",
+  "privacy",
+  "marketing",
+  "law",
+] as const;
+
 interface TermsSheetProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -103,7 +123,22 @@ export const TermsSheet = ({
               ))}
             </div>
           ) : (
-            <p>{t("service.preparing")}</p>
+            <div className="grid gap-2.5">
+              <p className="text-title-semibold-14 text-gray-950">
+                {t("service.title")}
+              </p>
+              <p>{t("service.intro")}</p>
+              {SERVICE_ARTICLES.map(article => (
+                <p key={article}>
+                  {t(`service.articles.${article}.title`)}
+                  <br />
+                  <span className="whitespace-pre-line">
+                    {t(`service.articles.${article}.body`)}
+                  </span>
+                </p>
+              ))}
+              <p className="whitespace-pre-line">{t("service.effective")}</p>
+            </div>
           )}
         </div>
 
