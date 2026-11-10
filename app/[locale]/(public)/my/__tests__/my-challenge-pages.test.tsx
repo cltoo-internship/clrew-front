@@ -31,16 +31,13 @@ vi.mock("next/link", () => ({
 }));
 vi.mock("@/components/layout/nav-bar", () => ({
   NavBar: ({ title }: { title?: string }) => <h1>{title}</h1>,
+  BackButton: () => <button type="button">close</button>,
 }));
-vi.mock("@/components/race/dday-badge", () => ({
-  DdayBadge: () => <span>D-11</span>,
-}));
-vi.mock("@/components/layout/bottom-action-bar", () => ({
-  BottomActionBar: ({ children }: { children: React.ReactNode }) => (
-    <div>{children}</div>
-  ),
+vi.mock("@/hooks/use-element-image-share", () => ({
+  useElementImageShare: () => ({ pendingTarget: null, share: vi.fn() }),
 }));
 vi.mock("@/components/challenge/card/certification-card-share-sheet", () => ({
+  CERTIFICATION_CARD_FILE_NAME: "card.png",
   CertificationCardShareSheet: () => null,
 }));
 vi.mock("@/hooks/use-require-login-page", () => ({
@@ -118,24 +115,6 @@ describe("M1-2-1 대회별 인증 기록", () => {
 
   afterEach(cleanup);
 
-  it("진행 중이면 참여 시작 주차와 현재 주차를 보여 준다", () => {
-    renderRecord();
-
-    expect(
-      screen.getByText('ongoingSummary:{"joinedWeek":4,"currentWeek":6}'),
-    ).not.toBeNull();
-    expect(screen.getByText("D-11")).not.toBeNull();
-  });
-
-  it("현재 주차가 없으면 종료 요약을 보여 준다", () => {
-    renderRecord({ ...RECORD, currentWeekNumber: undefined });
-
-    expect(
-      screen.getByText('endedSummary:{"achieved":1,"total":8}'),
-    ).not.toBeNull();
-    expect(screen.queryByText("D-11")).toBeNull();
-  });
-
   it("주차 헤더에 미션과 진행, 달성을 구분해 보여 준다", () => {
     renderRecord();
 
@@ -182,34 +161,33 @@ describe("M1-2-2 인증카드 상세", () => {
 
   afterEach(cleanup);
 
-  it("거리, 시간, 페이스, 날짜를 보여 준다", () => {
-    renderCertification(CERTIFICATION);
+  it("러닝 날짜와 주차를 상단 제목으로 보여 준다", () => {
+    renderCertification({ ...CERTIFICATION, weekNumber: 6 });
 
-    expect(screen.getByText("5.20 km")).not.toBeNull();
-    expect(screen.getByText("29:48")).not.toBeNull();
-    expect(screen.getByText(`5'44"/km`)).not.toBeNull();
-    expect(screen.getByText("10.27(화)")).not.toBeNull();
+    expect(
+      screen.getByText('detailTitle:{"date":"10.27(화)","week":6}'),
+    ).not.toBeNull();
   });
 
-  it("받은 응원은 버튼 없이 표시만 한다", () => {
+  it("받은 응원은 이모지별 수를 버튼 없이 표시만 한다", () => {
     renderCertification(CERTIFICATION);
 
-    expect(screen.getByText("reactionsTitle")).not.toBeNull();
-    expect(screen.getByText("12").className).toContain("bg-brand-50");
-    expect(screen.getByText("12").className).not.toContain("bg-gray-800");
+    expect(screen.getByText("🔥")).not.toBeNull();
+    expect(screen.getByText("12")).not.toBeNull();
+    expect(screen.getByText("5")).not.toBeNull();
     expect(screen.queryByRole("button", { name: /🔥/ })).toBeNull();
-    expect(screen.queryByRole("button", { name: /응원|cheer/ })).toBeNull();
   });
 
   it("받은 응원이 없으면 영역을 숨긴다", () => {
     renderCertification({ ...CERTIFICATION, reactions: [] });
 
-    expect(screen.queryByText("reactionsTitle")).toBeNull();
+    expect(screen.queryByText("🔥")).toBeNull();
   });
 
-  it("공유 버튼이 있고, 없는 인증은 없음 안내를 보여 준다", () => {
+  it("저장 · 공유 버튼이 있고, 없는 인증은 없음 안내를 보여 준다", () => {
     renderCertification(CERTIFICATION);
-    expect(screen.getByRole("button", { name: "shareCard" })).not.toBeNull();
+    expect(screen.getByRole("button", { name: "save" })).not.toBeNull();
+    expect(screen.getByRole("button", { name: "share" })).not.toBeNull();
     cleanup();
 
     renderCertification(null);

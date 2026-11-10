@@ -42,7 +42,7 @@ const CommunityPostPage = ({
   if (!post) {
     return (
       <>
-        <NavBar title={t("title")} />
+        <NavBar title={race?.name ?? t("title")} />
         {isRaceLoading || (race && isLoading) ? (
           <Loading className="flex-1" />
         ) : (
@@ -60,7 +60,7 @@ const CommunityPostPage = ({
   return (
     <>
       <NavBar
-        title={t("title")}
+        title={race?.name ?? t("title")}
         right={<ShareCurrentPageButton title={post.title} />}
       />
       <main className="flex-1">

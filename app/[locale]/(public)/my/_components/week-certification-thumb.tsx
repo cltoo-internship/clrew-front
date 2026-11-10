@@ -20,7 +20,7 @@ export const WeekCertificationThumb = ({
         className="absolute bottom-1.5 right-[7px]"
       />
     </div>
-    <p className="mt-1.5 text-body-regular-12 tabular-nums text-gray-500">
+    <p className="mt-1.5 text-caption-regular-11 tabular-nums text-gray-700">
       {formatMonthDayWithWeekday(certification.runDate)}
     </p>
   </Link>

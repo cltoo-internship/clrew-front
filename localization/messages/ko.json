@@ -647,15 +647,10 @@
     "weekAchieved": "{count}/{goal} 달성"
   },
   "MyCertification": {
+    "save": "저장하기",
+    "share": "공유하기",
     "title": "인증 기록",
     "notFoundTitle": "인증 기록을 찾을 수 없어요",
-    "runDate": "러닝 날짜",
-    "distance": "거리",
-    "duration": "시간",
-    "pace": "평균 페이스",
-    "reactionsTitle": "받은 응원",
-    "immutableNotice": "인증 기록과 인증카드는 수정하거나 삭제할 수 없어요.",
-    "shareCard": "인증카드 공유하기",
     "detailTitle": "{date} · {week}주차 챌린지"
   },
   "DashboardMenu": {

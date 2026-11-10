@@ -647,15 +647,10 @@
     "weekAchieved": "{count}/{goal} met"
   },
   "MyCertification": {
+    "save": "Save",
+    "share": "Share",
     "title": "Certification record",
     "notFoundTitle": "Certification record not found",
-    "runDate": "Run date",
-    "distance": "Distance",
-    "duration": "Time",
-    "pace": "Avg pace",
-    "reactionsTitle": "Cheers received",
-    "immutableNotice": "Certification records and cards can't be edited or deleted.",
-    "shareCard": "Share certification card",
     "detailTitle": "{date} · Week {week} challenge"
   },
   "DashboardMenu": {
