@@ -9,8 +9,10 @@ import { BackButton } from "@/components/layout/nav-bar";
 import { TabBar } from "@/components/layout/tab-bar";
 import { RaceRow } from "@/components/race/race-row";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
+import { isRegistrationOpen } from "@/core/race/utils";
 import { useUpcomingRaces } from "@/hooks/agent-query/use-upcoming-races";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 
@@ -18,10 +20,12 @@ const RaceSearchPage = () => {
   const t = useTranslations("RaceSearch");
   const tCommon = useTranslations("Common");
   const [keyword, setKeyword] = useState("");
+  const [isOpenOnly, setIsOpenOnly] = useState(false);
   const debouncedKeyword = useDebouncedValue(keyword.trim());
   const { races, totalRaceCount, isLoading } = useUpcomingRaces({
     keyword: debouncedKeyword || undefined,
   });
+  const visibleRaces = isOpenOnly ? races.filter(isRegistrationOpen) : races;
 
   return (
     <>
@@ -53,20 +57,27 @@ const RaceSearchPage = () => {
       </header>
 
       <main className="flex-1 px-5 pb-8 pt-3">
+        <label className="flex w-fit items-center gap-2 py-1">
+          <Checkbox
+            checked={isOpenOnly}
+            onChange={e => setIsOpenOnly(e.target.checked)}
+          />
+          <span className="text-body-regular-14">{t("openOnly")}</span>
+        </label>
         {debouncedKeyword && (
           <p className="mb-2.5 text-body-regular-12 tabular-nums text-gray-500">
             {t("resultCount", {
               keyword: debouncedKeyword,
-              count: totalRaceCount,
+              count: isOpenOnly ? visibleRaces.length : totalRaceCount,
             })}
           </p>
         )}
         <div className="mt-2">
-          {races.map(race => (
+          {visibleRaces.map(race => (
             <RaceRow key={race.id} race={race} />
           ))}
         </div>
-        {!isLoading && races.length === 0 && (
+        {!isLoading && visibleRaces.length === 0 && (
           <EmptyState
             title={t("emptyTitle")}
             description={t("emptyDescription")}
