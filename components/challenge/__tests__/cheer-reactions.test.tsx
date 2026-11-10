@@ -62,6 +62,50 @@ describe("CheerReactions", () => {
     vi.unstubAllGlobals();
   });
 
+  it("overlay 는 많이 받은 순으로 한 줄에 놓고 밀어서 나머지를 본다", () => {
+    renderReactions({
+      tone: "overlay",
+      reactions: [
+        CLAP,
+        { emoji: "MUSCLE", count: 2, reactedByMe: false },
+        FIRE,
+      ],
+    });
+
+    const chips = screen
+      .getAllByRole("button")
+      .filter(button => /\d/.test(button.textContent ?? ""));
+
+    expect(chips.map(chip => chip.textContent)).toEqual(["🔥12", "👏4", "💪2"]);
+    expect(chips[0].parentElement?.className).toContain("overflow-x-auto");
+  });
+
+  it("overlay 는 응원 수가 바뀌어도 칩 자리를 옮기지 않는다", () => {
+    const { rerender } = renderReactions({
+      tone: "overlay",
+      reactions: [FIRE, CLAP],
+    });
+
+    rerender(
+      <CheerReactions
+        tone="overlay"
+        reactions={[
+          { ...FIRE, count: 11, reactedByMe: false },
+          { ...CLAP, count: 13 },
+        ]}
+        firstReactorName="수진"
+        reactorCount={18}
+        onToggle={onToggle}
+        requireLogin={allowLogin}
+      />,
+    );
+
+    const chips = screen
+      .getAllByRole("button")
+      .filter(button => /\d/.test(button.textContent ?? ""));
+    expect(chips.map(chip => chip.textContent)).toEqual(["🔥11", "👏13"]);
+  });
+
   it("이모지별 칩을 보여 주고 누르면 그 이모지를 토글한다", () => {
     renderReactions();
 

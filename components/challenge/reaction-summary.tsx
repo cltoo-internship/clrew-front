@@ -25,7 +25,7 @@ export const ReactionSummary = ({
         className,
       )}
     >
-      <span className="flex text-[11px] leading-normal [&>*+*]:ml-[-3px]">
+      <span className="flex gap-0.5 text-[11px] leading-normal">
         {getTopReactions(reactions, TOP_REACTION_LIMIT).map(({ emoji }) => (
           <span key={emoji}>{CheerEmojiTypes[emoji].optionLabel}</span>
         ))}
