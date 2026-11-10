@@ -3,10 +3,676 @@
     "or": "or",
     "confirm": "OK",
     "cancel": "Cancel",
-    "home": "Go home"
+    "home": "Go home",
+    "back": "Back",
+    "close": "Close",
+    "clear": "Clear",
+    "share": "Share",
+    "all": "All",
+    "login": "Log in",
+    "loginAction": "Log in",
+    "signupAction": "Sign up"
+  },
+  "ApiError": {
+    "unexpected": "Something went wrong. Please try again in a moment",
+    "network": "Check your network connection and try again"
+  },
+  "Metadata": {
+    "description": "Share info and run together with runners training for the same race"
   },
   "NotFound": {
     "title": "Please check the address",
     "description": "The page you requested could not be found. It may have been moved or deleted."
+  },
+  "Enums": {
+    "RaceRegistrationStatus": {
+      "UPCOMING": "Opening soon",
+      "OPEN": "Registration open",
+      "CLOSING_SOON": "Closing soon",
+      "CLOSED": "Registration closed",
+      "FINISHED": "Race ended"
+    },
+    "RaceRegion": {
+      "SEOUL": "Seoul",
+      "GYEONGGI": "Gyeonggi",
+      "INCHEON": "Incheon",
+      "DAEGU": "Daegu",
+      "GANGWON": "Gangwon"
+    },
+    "RaceSort": {
+      "RECOMMENDED": "Recommended",
+      "START_AT": "Nearest D-day"
+    },
+    "CertificationTemplate": {
+      "PHOTO": "Photo",
+      "BASIC": "Basic",
+      "CHARACTER_1": "Character 1",
+      "CHARACTER_2": "Character 2",
+      "CHARACTER_COLOR": "Character color"
+    },
+    "RunningKeyword": {
+      "DISTANCE_5K": "5km",
+      "DISTANCE_10K": "10km",
+      "DISTANCE_HALF": "Half",
+      "DISTANCE_FULL": "Full",
+      "OVERSEAS_MARATHON_TRIP": "✈ Overseas marathon trip",
+      "DOMESTIC_RUN_TRIP": "Domestic run trip",
+      "TRAIL_RUNNING": "Trail running",
+      "THEMED_BRAND_RUN": "Themed · brand run",
+      "GROUP_RUN": "Group run",
+      "RUNNING_CLASS": "Running class",
+      "OFFICIAL_RACE": "Official race",
+      "FAMILY_KIDS": "Family · kids"
+    },
+    "RunningPace": {
+      "OVER_7": "7'00\" or slower",
+      "FROM_6_TO_7": "6'00\" ~ 7'00\"",
+      "FROM_5_TO_6": "5'00\" ~ 6'00\"",
+      "UNDER_5": "Under 5'00\"",
+      "UNKNOWN": "Not sure yet"
+    }
+  },
+  "RelativeTime": {
+    "justNow": "Just now",
+    "minutesAgo": "{count}m ago",
+    "hoursAgo": "{count}h ago",
+    "yesterday": "Yesterday",
+    "daysAgo": "{count}d ago"
+  },
+  "RaceFormat": {
+    "dday": "{days, plural, =0 {D-DAY} other {D-#}}",
+    "ended": "Ended",
+    "registrationUntil": "~ {date}"
+  },
+  "Validation": {
+    "emailRequired": "Please enter your email.",
+    "emailInvalid": "The email format is not valid.",
+    "passwordRequired": "Please enter your password.",
+    "passwordLength": "Password must be {min}–{max} characters.",
+    "nameRequired": "Please enter a nickname.",
+    "nameTooLong": "That nickname is too long.",
+    "agreeTermsRequired": "Please agree to the required terms.",
+    "categoryRequired": "Please choose a category.",
+    "titleRequired": "Please enter a title.",
+    "titleTooLong": "Title must be {max} characters or fewer.",
+    "contentRequired": "Please enter some content.",
+    "contentTooLong": "Content must be {max} characters or fewer.",
+    "commentRequired": "Please enter a comment.",
+    "commentTooLong": "Comments must be {max} characters or fewer.",
+    "raceRequired": "Please choose a challenge to certify.",
+    "distanceRequired": "Please enter the distance.",
+    "distanceInvalid": "Please check the distance.",
+    "durationRequired": "Please enter the time.",
+    "durationInvalid": "Enter the time as hours:minutes:seconds, like 00:30:00. Minutes and seconds go up to 59.",
+    "passwordCombination": "Use both letters and numbers in your password.",
+    "passwordConfirmRequired": "Please re-enter your password.",
+    "passwordMismatch": "The passwords don't match.",
+    "nameCheckRequired": "Please check that your nickname is available.",
+    "nameTaken": "That nickname is already taken.",
+    "nameAvailable": "That nickname is available.",
+    "reviewImagesRequired": "Upload {min}–{max} photos proving you took part in the race.",
+    "raceNameRequired": "Please enter the race name.",
+    "raceLocationRequired": "Please enter the location.",
+    "raceStartAtRequired": "Please enter the race date and time.",
+    "urlInvalid": "Enter an address starting with http:// or https://.",
+    "registrationPeriodInvalid": "The registration end date can't be earlier than the start date."
+  },
+  "RootHeader": {
+    "search": "Search",
+    "myMenu": "My menu",
+    "memberName": "{name}",
+    "logout": "Log out",
+    "my": "My"
+  },
+  "TabBar": {
+    "home": "Home",
+    "community": "Community",
+    "my": "My"
+  },
+  "LoginSheet": {
+    "title": "Please log in",
+    "keepBrowsing": "Keep browsing",
+    "reason": "Bookmarks, posts, comments, emoji cheers and run certifications are available after you log in."
+  },
+  "RaceRow": {
+    "bookmarkedMemberCount": "{count} interested",
+    "certifiedMemberCount": "{count} certified"
+  },
+  "CertificationFeedItem": {
+    "runDate": "{date} run"
+  },
+  "CertificationGrid": {
+    "openDetail": "View {name}'s certification card"
+  },
+  "CertificationDetailDialog": {
+    "runDate": "{date} run",
+    "share": "Share"
+  },
+  "CheerReactions": {
+    "cheer": "＋ Cheer",
+    "pickerLabel": "Choose a cheer emoji",
+    "reactedOne": "{name} cheered",
+    "reactedMany": "{name} and {count, plural, one {# other} other {# others}} cheered"
+  },
+  "HomeCarousel": {
+    "personalizedTitle": "Cards from races I ran",
+    "recommendedTitle": "Runners running together",
+    "personalizedCaption": "My events",
+    "recommendedCaption": "Recommended events",
+    "emptyTitle": "No certification cards yet",
+    "emptyDescription": "Run today and be the star of the first card!\nRunners training for the same race will cheer you on.",
+    "emptyCertify": "Certify a run",
+    "emptyCertifiedToday": "You've certified today. Wait for other runners' cards!"
+  },
+  "MyRaces": {
+    "certifyButton": {
+      "CERTIFIABLE": "Certify a challenge run",
+      "CERTIFIED_TODAY": "Certified today! Run again tomorrow",
+      "NOT_CERTIFIABLE": "See you at the next challenge!"
+    },
+    "emptyTitle": "{name}, ready to start your first challenge?",
+    "emptyDescription": "Bookmark an event or certify a run and it shows up here.",
+    "browse": "Browse events",
+    "challengeTitle": "{name}'s race challenges",
+    "bookmarkedTitle": "Bookmarked events",
+    "ended": "Ended",
+    "community": "Community",
+    "bookmarkedChallengeTitle": "Challenges of races {name} follows",
+    "week": "Week {week}",
+    "browseChallenge": "Check out Run Together"
+  },
+  "RaceList": {
+    "title": "Races · Events",
+    "caption": "Picked for you",
+    "more": "More races · events",
+    "emptyTitle": "No open events in this region",
+    "emptyDescription": "Try picking another region."
+  },
+  "RaceSearch": {
+    "inputLabel": "Search events",
+    "placeholder": "Search by event name · place · region",
+    "resultCount": "{count, plural, one {# event} other {# events}} for '{keyword}'",
+    "openOnly": "Open for registration only",
+    "emptyTitle": "No matching events yet",
+    "emptyDescription": "Only races and events listed on CLRUNNERS are shown for now.",
+    "sort": {
+      "RECOMMENDED": "Recommended",
+      "DDAY": "Nearest D-day"
+    }
+  },
+  "RaceDetail": {
+    "title": "Event details",
+    "infoTab": "Share Info",
+    "runTab": "Run Together",
+    "notFoundTitle": "Event not found",
+    "notFoundDescription": "Please check the address.",
+    "status": "{interest} interested · {certification} certified",
+    "finalStatus": "{interest} interested · {certification} certified (final)",
+    "write": "Write a post",
+    "raceBookmarked": "Added to your bookmarked events",
+    "raceUnbookmarked": "Removed from your bookmarked events",
+    "left": "You left the race"
+  },
+  "RaceOverview": {
+    "schedule": "Schedule",
+    "location": "Location",
+    "course": "Course",
+    "registration": "Registration",
+    "startTime": "Starts {date} {time}",
+    "endedAt": "Ended {date}"
+  },
+  "RaceDetailActions": {
+    "bookmarked": "Bookmarked",
+    "bookmark": "Bookmark event",
+    "register": "Register",
+    "applied": "Registered"
+  },
+  "RaceRunnerCount": {
+    "bookmarkedMemberCount": "{count, plural, one {# runner interested} other {# runners interested}}",
+    "certifiedOngoing": "{count, plural, one {# runner} other {# runners}} running together!",
+    "certifiedEnded": "{count, plural, one {# runner} other {# runners}} ran together!"
+  },
+  "ShareCurrentPageButton": {
+    "share": "Share",
+    "linkCopied": "Link copied"
+  },
+  "CommunityInfo": {
+    "searchLabel": "Search posts",
+    "searchPlaceholder": "Search posts by title · category",
+    "reviewPromptTitle": "How was the race?",
+    "reviewPromptDescription": "It really helps the next runner!",
+    "writeReview": "Write a {category}",
+    "emptyTitle": "No posts yet",
+    "emptyDescription": "Ask what you're curious about. Fellow runners will answer."
+  },
+  "PostRow": {
+    "meta": "{name} · {time} · {viewCount} views · {commentCount} comments"
+  },
+  "ChallengeRun": {
+    "certifyFab": {
+      "CERTIFIABLE": "Certify a run",
+      "CERTIFIED_TODAY": "Certify a run",
+      "WEEK_ACHIEVED": "See you at the next challenge!",
+      "RACE_DAY_ONLY": "Certify on race day",
+      "BEFORE_START": "The challenge hasn't started yet"
+    },
+    "certifiedTodayTitle": "Already certified!",
+    "certifiedTodayDescription": "You can certify a challenge once a day.\nSee you tomorrow!",
+    "certifiedTodayCancel": "Cancel",
+    "certifiedTodayConfirm": "OK",
+    "feedTitle": "Challenge feed",
+    "feedAllView": "View all",
+    "emptyTitle": "No certifications yet",
+    "emptyDescription": "Run today and be the star of the first certification!"
+  },
+  "CommunityHome": {
+    "title": "Community",
+    "infoTab": "Share Info",
+    "runTab": "Run Together",
+    "more": "More",
+    "commentCount": "{count} comments",
+    "noPosts": "No posts yet",
+    "weekSummary": "Week {week} challenge · My certifications {count}/{required}",
+    "todayCertified": "<b>{count, plural, one {# runner} other {# runners}}</b> certified today",
+    "certifyButton": {
+      "CERTIFIABLE": "Certify",
+      "CERTIFIED_TODAY": "Certified today",
+      "WEEK_ACHIEVED": "See you at the next challenge!",
+      "RACE_DAY_ONLY": "Certify on race day"
+    },
+    "guestTitle": "Log in to collect news from your bookmarked events",
+    "guestDescription": "See the boards and challenges of your\nbookmarked events in one place",
+    "login": "Log in",
+    "browseEvents": "Browse events",
+    "emptyTitle": "No bookmarked events yet",
+    "emptyDescription": "Add events you like and their\nboards and challenges will gather here",
+    "noChallengeTitle": "No challenge in progress",
+    "noChallengeDescription": "When a bookmarked event's challenge starts,\nyou can run together here",
+    "scopeAll": "All events",
+    "scopeBookmarked": "Bookmarked events",
+    "scopeSheetTitle": "Choose an event",
+    "ended": "Ended",
+    "categoryAll": "All",
+    "emptyCategory": "No {category} posts yet",
+    "viewAllEvents": "View all events",
+    "reviewNotOpen": "Reviews open on race day",
+    "eventBoard": "Go to the event board",
+    "write": "Write",
+    "browse": "Take a look",
+    "weekLabel": "Week {week} challenge",
+    "postMeta": "{name} · {time} · {commentCount} comments"
+  },
+  "ChallengeWeekCard": {
+    "weekLabel": "Week {week} challenge",
+    "myWeekLabel": "My certifications this week",
+    "weekProgress": "{count}/{required}",
+    "cheerNotStarted": "Let's run together!",
+    "cheerOneMore": "One more run to succeed!",
+    "cheerRemaining": "{remaining, plural, one {# more run} other {# more runs}} to succeed!",
+    "loginToCertify": "<login>Log in</login> to certify",
+    "weekAchievedLabel": "Succeeded this week",
+    "todayCertified": "{count, plural, one {# runner} other {# runners}} certified today!",
+    "achievedTitle": "You completed this week's challenge!",
+    "achievedDescription": "Your consistency now will become the confidence to reach your goal.",
+    "achievedNext": "See you in week {week}!",
+    "achievedLastWeek": "See you at the next challenge!",
+    "previousLabel": "Last week's challenge",
+    "previousCount": "Final certified runners",
+    "previousNotice": "Week {week} certification closed on {date} at {time}.",
+    "peopleCount": "{count, plural, one {# runner} other {# runners}}",
+    "period": "Challenge period",
+    "missionLabel": "Challenge mission",
+    "closedLabel": "{count}-week challenge",
+    "closedTitle": "All challenges are over!",
+    "closedDescription": "It was a meaningful moment running together!",
+    "closedCount": "Final certified runners",
+    "closedNotice": "Certification and counting closed on race day, {date} at {time}.",
+    "beforeStartTitle": "The challenge starts on {date}!",
+    "beforeStartNotice": "You can certify each week's mission from the start date."
+  },
+  "PostNew": {
+    "title": "Write a post",
+    "category": "Category",
+    "titleLabel": "Title",
+    "titlePlaceholder": "Enter a title",
+    "contentLabel": "Content",
+    "contentPlaceholder": "Share your race experience freely",
+    "photosLabel": "Race participation photos (required · {min}–{max})",
+    "photosHint": "Upload photos that show you really took part, like a finisher medal, certificate or the race venue.",
+    "addPhoto": "Add photo",
+    "removePhoto": "Remove photo",
+    "privacyNotice": "Please don't post anything that exposes personal info, such as contacts, account numbers or bib photos.",
+    "submit": "Post",
+    "reviewLockedHint": "Reviews open at 12:00 AM on race day.",
+    "eventLabel": "Event",
+    "board": "Share Info",
+    "createdToast": "Your post is up",
+    "createFailedToast": "Couldn't post. Please try again"
+  },
+  "PostDetail": {
+    "title": "Post",
+    "loginReason": "Only logged-in runners can comment. Anyone can read.",
+    "notFoundTitle": "Post not found",
+    "notFoundDescription": "It may have been deleted, or the address is wrong.",
+    "meta": "{time} · {viewCount} views",
+    "comments": "{count} comments",
+    "commentPlaceholder": "Leave a comment",
+    "commentLabel": "Comment",
+    "submit": "Post",
+    "loginToComment": "Log in to leave a comment"
+  },
+  "Certify": {
+    "title": "Certify a challenge run",
+    "submitFailedTitle": "Couldn't certify",
+    "submitFailedNetwork": "Check your network connection and try again",
+    "submitFailedConflict": "One of the challenges is already certified or this week's goal is already met",
+    "weekStepTitle": "Which week do you want to certify?",
+    "weekStepDescription": "Challenges in the same week can be certified together",
+    "weekGroup": "Week {weekNumber} · {missionTitle}",
+    "raceProgress": "{count}/{required} · {dday}",
+    "certifiedToday": "Certified today",
+    "weekAchieved": "Goal met this week",
+    "weekStepNotice": "You can certify the same race once a day.\nCertify challenges from other weeks separately.",
+    "nextStep": "Next",
+    "selectedChip": "Week {weekNumber} · {count, plural, one {# race} other {# races}}",
+    "recordTitle": "Shall we log\ntoday's run?",
+    "recordDescription": "{date} You can only certify a run from today",
+    "recordConfirmTitle": "Please double-check your record",
+    "recordConfirmDescription": "Once the certification card is issued,\nyou can't edit or delete the record",
+    "recordConfirmCancel": "Check again",
+    "emptyTitle": "No challenges you're in",
+    "emptyDescription": "Bookmark an event to certify its challenge.",
+    "browseRaces": "Browse races",
+    "distance": "Distance (km)",
+    "duration": "Time",
+    "pace": "Avg pace",
+    "autoCalculated": "auto-calculated",
+    "recordConfirmFooter": "You can't edit or delete the record after certifying",
+    "closedMessage": "Certification has closed"
+  },
+  "CardDesign": {
+    "retry": "Try again",
+    "title": "Make a certification card",
+    "photoTile": "My photo",
+    "changePhotoTile": "Change photo",
+    "photoPlaceholderTitle": "Add a photo!",
+    "photoPlaceholderDescription": "1 photo · fitted to 9:16",
+    "background": "Card background",
+    "photoHint": "Pick a photo to continue to decorating",
+    "templateHint": "4 templates · swipe to browse",
+    "swipeHint": "Swipe left or right to change colors",
+    "nextToDecorate": "Next · Decorate",
+    "imageNotImage": "Only image files can be uploaded.",
+    "imageTooLarge": "Photos must be 10MB or smaller.",
+    "submit": "Certify with this card"
+  },
+  "CardDecoration": {
+    "title": "Decorate your card",
+    "retry": "Try again",
+    "categories": {
+      "RECORD": "Record",
+      "DATE": "Date",
+      "PROUD": "Proud",
+      "TIRED": "Tough",
+      "WILL": "Fired up",
+      "ROUTINE": "Running routine"
+    },
+    "recordStyle": "Record style {number}",
+    "addSticker": "Add sticker",
+    "removeSticker": "Remove sticker",
+    "stickerLimit": "You can add up to {max} stickers.",
+    "submit": "Certify with this card",
+    "exitTitle": "Stop decorating?",
+    "exitDescription": "If you leave now, the stickers and record position\nwill go back to how they started.",
+    "exitLeave": "Leave",
+    "exitContinue": "Keep decorating"
+  },
+  "CertificationCompletion": {
+    "title": "Certified!",
+    "progress": "Week {weekNumber}: {count}/{required} certified",
+    "oneMore": "Week {weekNumber}: {count}/{required} certified · one more to go!",
+    "achieved": "You hit this week's goal!",
+    "save": "Save",
+    "share": "Share",
+    "moreRaces": "+{count}",
+    "racesSheetTitle": "Challenges certified together",
+    "confirm": "OK"
+  },
+  "SignIn": {
+    "title": "Log in",
+    "headline": "Same race,<br></br>prepare together",
+    "description": "Log in to ask questions, cheer and run together in the race community.",
+    "email": "Email",
+    "emailPlaceholder": "Email address",
+    "password": "Password",
+    "submit": "Log in",
+    "signup": "Sign up",
+    "loginFailed": "Please check your email or password"
+  },
+  "SignUp": {
+    "title": "Sign up",
+    "headline": "Create your account",
+    "email": "Email",
+    "emailPlaceholder": "Email address",
+    "password": "Password",
+    "passwordPlaceholder": "At least {min} characters, letters + numbers",
+    "passwordConfirm": "Confirm password",
+    "passwordConfirmPlaceholder": "Enter your password once more",
+    "name": "Nickname",
+    "namePlaceholder": "Nickname for the community",
+    "checkName": "Check",
+    "nameChecked": "Checked",
+    "agreeTerms": "[Required] Terms of Service · Consent to collect and use personal information",
+    "marketingAgreed": "[Optional] Get race · challenge recommendation alerts",
+    "viewTerms": "View",
+    "submit": "Sign up and start",
+    "signupConflict": "That email is already registered or the nickname is taken"
+  },
+  "TermsSheet": {
+    "title": "Terms of Service · Consent to collect and use personal information",
+    "close": "Close",
+    "agree": "Agree",
+    "tabs": {
+      "privacy": "Personal information",
+      "service": "Terms of Service"
+    },
+    "privacy": {
+      "title": "Consent to collect and use personal information (required)",
+      "intro": "To provide sign-up and our service, CLRUNNERS collects and uses personal information as follows.",
+      "sections": {
+        "items": {
+          "title": "1. Items collected",
+          "body": "Email, password, nickname, interest keywords · running pace, run certification records (date · distance · time · pace · photos), posts · comments"
+        },
+        "purpose": {
+          "title": "2. Purpose of collection and use",
+          "body": "Identifying members and logging in, recommending races for you, providing challenge certification and community services, and statistical analysis to improve the service"
+        },
+        "period": {
+          "title": "3. Retention period",
+          "body": "Until you leave the service. Where the law requires us to keep data, we keep it for that period."
+        },
+        "refusal": {
+          "title": "4. Right to refuse consent",
+          "body": "You may refuse to consent to the collection and use of personal information. If you refuse, sign-up is restricted."
+        }
+      }
+    },
+    "service": {
+      "preparing": "The Terms of Service text is being prepared."
+    }
+  },
+  "Onboarding": {
+    "progress": "Find your races · {step} / {total}",
+    "skip": "Skip",
+    "introTitle": "Let's find races for you!",
+    "introDescription": "Just tell us your interests and usual pace. It takes 30 seconds.",
+    "keywordTitle": "What kind of running are you into?",
+    "keywordDescription": "Pick as many as you like. They shape your race and card recommendations.",
+    "keywordGroup": {
+      "DISTANCE": "Distance",
+      "STYLE": "Running style"
+    },
+    "travelNotice": "If you pick 'Overseas marathon trip' or 'Domestic run trip', we'll also recommend CLRUNNERS Run Tour · Run Trip products.",
+    "next": "Next",
+    "paceTitle": "What's your usual running pace?",
+    "paceDescription": {
+      "OVER_7": "I enjoy it slow and easy",
+      "FROM_6_TO_7": "I run steadily",
+      "FROM_5_TO_6": "I care about my race time too",
+      "UNDER_5": "I'm aiming to cut my time"
+    },
+    "submit": "See races for me"
+  },
+  "My": {
+    "title": "My",
+    "pace": "Avg pace {pace}",
+    "keywords": "Interests: {keywords}",
+    "bookmarkedCount": "Bookmarked events",
+    "certificationCount": "Total certifications",
+    "challengeRaceCount": "Events I ran together",
+    "times": "{count, plural, one {# time} other {# times}}",
+    "items": "{count}",
+    "communityTitle": "My community activity",
+    "myPosts": "Posts I wrote",
+    "myCommentedPosts": "Posts I commented on",
+    "bookmarkedTitle": "Bookmarked events",
+    "challengeTitle": "Certification history",
+    "ended": "Ended",
+    "expand": "Expand {title}",
+    "collapse": "Collapse {title}",
+    "myCertificationCount": "My certifications: {count}"
+  },
+  "MyCommunity": {
+    "title": "My community activity",
+    "tab": {
+      "posts": "Posts I wrote {count}",
+      "comments": "Commented {count}"
+    },
+    "empty": {
+      "posts": "You haven't written any posts yet",
+      "comments": "You haven't commented on any posts yet"
+    },
+    "browseCommunity": "Browse the community",
+    "myComment": "My comment · {content}",
+    "commentCount": "{count} comments"
+  },
+  "MyChallenge": {
+    "notFoundTitle": "Certification record not found",
+    "ended": "Ended",
+    "ongoingSummary": "Joined from week {joinedWeek} · now week {currentWeek}",
+    "endedSummary": "Finished all 8 weeks · hit the weekly goal in {achieved}/{total} weeks",
+    "progressLabel": "Hit the weekly goal in {achieved} of 8 weeks",
+    "certificationCount": "Total certifications",
+    "totalDistance": "Total distance",
+    "achievedWeeks": "Weeks goal met",
+    "times": "{count, plural, one {# time} other {# times}}",
+    "weeks": "{count, plural, one {# week} other {# weeks}}",
+    "recordTitle": "My certification records",
+    "latestWeekFirst": "Latest week first",
+    "weekTitle": "Week {week} · {mission}",
+    "weekProgress": "{count}/{goal}",
+    "weekAchieved": "{count}/{goal} met"
+  },
+  "MyCertification": {
+    "title": "Certification record",
+    "notFoundTitle": "Certification record not found",
+    "runDate": "Run date",
+    "distance": "Distance",
+    "duration": "Time",
+    "pace": "Avg pace",
+    "reactionsTitle": "Cheers received",
+    "immutableNotice": "Certification records and cards can't be edited or deleted.",
+    "shareCard": "Share certification card",
+    "detailTitle": "{date} · Week {week} challenge"
+  },
+  "DashboardMenu": {
+    "races": "Races"
+  },
+  "DashboardRaces": {
+    "title": "Races",
+    "race": "Race",
+    "schedule": "Schedule",
+    "location": "Location",
+    "registration": "Registration",
+    "interest": "Interested",
+    "certification": "Certified",
+    "empty": "No races.",
+    "edit": "Edit",
+    "total": "{count} total · includes past races",
+    "searchPlaceholder": "Search by race name · place"
+  },
+  "RaceFilter": {
+    "region": "Region"
+  },
+  "Intro": {
+    "login": "Log in",
+    "browse": "Browse",
+    "pageIndicator": "{current} of {total}",
+    "brand": {
+      "line1": "Same race,",
+      "line2": "running together",
+      "description": "A community of runners preparing",
+      "descriptionLead": "for races together. "
+    },
+    "raceSearch": {
+      "title": "Find the races\nyou want to run!",
+      "description": "See schedules · courses · registration info\nand runners' stories at a glance."
+    },
+    "challenge": {
+      "title": "Goals for everyone,\ncertify together!",
+      "description": "Certify today's run in each race's challenge\nand reach the runner goal together."
+    },
+    "card": {
+      "title": "Share your\nrun records!",
+      "description": "Keep your runs on certification cards\nand trade cheers with other runners."
+    },
+    "raceSearchVisual": {
+      "query": "Seoul Marathon",
+      "backRaceName": "2026 JTBC Seoul Marathon",
+      "status": "Open",
+      "raceName": "2026 MBN Seoul Marathon",
+      "raceMeta": "Nov 15 (Sun) · Gwanghwamun Plaza · 86 interested"
+    },
+    "challengeVisual": {
+      "label": "Challenge mission",
+      "mission": "Run 5km",
+      "certified": "47 certified",
+      "goal": "Goal: 50",
+      "runners": "+44 running together"
+    },
+    "cardVisual": {
+      "meta": "10.27 · MBN Seoul Marathon",
+      "badge": "✓ Challenge complete",
+      "cheer": "Cheers +21"
+    }
+  },
+  "DashboardRaceEdit": {
+    "title": "Edit race info",
+    "description": "Once saved, later CLRUNNERS race imports won't overwrite this race.",
+    "back": "← Race list",
+    "notFound": "Race not found.",
+    "name": "Race name",
+    "location": "Location",
+    "startAt": "Race date and time",
+    "registrationStartDate": "Registration start date",
+    "registrationEndDate": "Registration end date",
+    "registrationUrl": "Registration link",
+    "imageUrl": "Cover image URL",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "CertificationShareSheet": {
+    "title": "Share your certification card",
+    "description": "Show off today's run!"
+  },
+  "ImageShareSheet": {
+    "KAKAO": "KakaoTalk",
+    "INSTAGRAM": "Instagram",
+    "SAVE": "Save",
+    "close": "Close",
+    "saved": "Photo saved!",
+    "shareUnsupported": "This browser can't share directly, so the photo was saved instead.",
+    "failed": "Couldn't create the image. Please try again."
   }
 }
