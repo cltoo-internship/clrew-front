@@ -19,7 +19,7 @@ export const resolveScope = (
     ? stored
     : fallback;
 
-export const getScopeKey =(scope: CommunityScope) =>
+export const getScopeKey = (scope: CommunityScope) =>
   scope.kind === "RACE" ? `RACE:${scope.raceId}` : scope.kind;
 
 // 개별 이벤트를 고르면 어느 이벤트인지 이미 알아서 이벤트 태그를 숨긴다
