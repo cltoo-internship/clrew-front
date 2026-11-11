@@ -16,7 +16,7 @@ interface ChallengeCertifyFabProps {
 }
 
 // 함께 달려요 탭 오른쪽 아래 고정 버튼(704:1507).
-// 인증 가능하면 인증하러 가고, 오늘 이미 인증했으면 E4-2 모달을 띄운다.
+// 인증 가능하면 인증하러 가고, 오늘 이미 인증했으면 E4-2 모달을 띄워 내 인증카드로 보낸다.
 // 이번 주 성공·대회 당일만·시작 전은 문구만 바꿔 비활성으로, 인증이 마감되면 그리지 않는다
 export const ChallengeCertifyFab = ({
   challenge,
@@ -26,6 +26,7 @@ export const ChallengeCertifyFab = ({
   const router = useRouter();
   const [isCertifiedTodayOpen, setIsCertifiedTodayOpen] = useState(false);
   const state = getCertifyButtonState(challenge);
+  const todayCertificationId = challenge.currentWeek?.todayCertificationId;
 
   if (state === "CLOSED") return null;
 
@@ -58,8 +59,18 @@ export const ChallengeCertifyFab = ({
         onOpenChange={setIsCertifiedTodayOpen}
         title={t("certifiedTodayTitle")}
         cancelLabel={t("certifiedTodayCancel")}
-        confirmLabel={t("certifiedTodayConfirm")}
-        onConfirm={() => setIsCertifiedTodayOpen(false)}
+        // 오늘 올린 내 인증카드 상세(M1-2-2)로 보낸다. 응답에 todayCertificationId 가 없으면(백엔드 배포 전) [확인] 으로 닫기만 한다
+        confirmLabel={t(
+          todayCertificationId
+            ? "certifiedTodayViewCard"
+            : "certifiedTodayConfirm",
+        )}
+        onConfirm={() => {
+          setIsCertifiedTodayOpen(false);
+          if (todayCertificationId) {
+            router.push(`/my/certifications/${todayCertificationId}`);
+          }
+        }}
       >
         <p className="whitespace-pre-line text-center">
           {t("certifiedTodayDescription")}

@@ -221,6 +221,29 @@ describe("CommunityPage", () => {
     ).toBe("/certify?raceId=7");
   });
 
+  it("함께 달려요에서 오늘 인증했으면 [오늘 인증 완료] 로 내 인증카드 상세를 연다", () => {
+    useRaceChallenges.mockReturnValue({
+      raceChallenges: [
+        {
+          ...createChallengeItem(true),
+          currentWeek: createWeek({
+            certifiedTodayByMe: true,
+            certifiableToday: false,
+            todayCertificationId: 31,
+          }),
+        },
+      ],
+    });
+
+    renderPage("run");
+
+    expect(
+      screen
+        .getByRole("link", { name: "certifyButton.CERTIFIED_TODAY" })
+        .getAttribute("href"),
+    ).toBe("/my/certifications/31");
+  });
+
   it("함께 달려요는 참여하지 않은 이벤트에 구경하기 링크를 보여 준다", () => {
     useRaceChallenges.mockReturnValue({
       raceChallenges: [createChallengeItem(false)],
@@ -261,10 +284,7 @@ describe("CommunityPage", () => {
   it("관심 이벤트가 있으면 다가오는 대회를 부르지 않는다", () => {
     renderPage();
 
-    expect(useUpcomingRaces).toHaveBeenLastCalledWith(
-      expect.anything(),
-      false,
-    );
+    expect(useUpcomingRaces).toHaveBeenLastCalledWith(expect.anything(), false);
     fireEvent.click(screen.getByRole("button", { name: /scopeBookmarked/ }));
     expect(screen.queryByRole("radio", { name: /춘천마라톤/ })).toBeNull();
   });

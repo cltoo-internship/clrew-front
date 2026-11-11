@@ -1,3 +1,4 @@
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
@@ -13,7 +14,17 @@ import { cn } from "@/util/other-utils";
 const CERTIFY_BUTTON_CLASS_NAME =
   "rounded-12 disabled:bg-gray-100 disabled:text-white";
 
-const CertifyButton = ({ state }: { state: HomeCertifyButtonState }) => {
+// 어두운 카드 위 보조 버튼 (오늘 인증 완료, 챌린지 구경하기)
+const OUTLINE_BUTTON_CLASS_NAME =
+  "rounded-12 border border-brand-500 text-brand-500";
+
+interface CertifyButtonProps {
+  state: HomeCertifyButtonState;
+  // 오늘 올린 내 인증. 있으면 [오늘 인증 완료] 를 눌러 그 인증카드 상세(M1-2-2)로 간다
+  todayCertificationId?: number;
+}
+
+const CertifyButton = ({ state, todayCertificationId }: CertifyButtonProps) => {
   const t = useTranslations("MyRaces");
 
   if (state === "CERTIFIABLE") {
@@ -26,6 +37,23 @@ const CertifyButton = ({ state }: { state: HomeCertifyButtonState }) => {
         className={CERTIFY_BUTTON_CLASS_NAME}
       >
         <Link href="/certify">{t(`certifyButton.${state}`)}</Link>
+      </Button>
+    );
+  }
+
+  if (state === "CERTIFIED_TODAY" && todayCertificationId) {
+    return (
+      <Button
+        asChild
+        variant="ghost"
+        size="md"
+        fontSize="16_bold"
+        className={OUTLINE_BUTTON_CLASS_NAME}
+      >
+        <Link href={`/my/certifications/${todayCertificationId}`}>
+          {t(`certifyButton.${state}`)}
+          <ChevronRight size={18} aria-hidden="true" />
+        </Link>
       </Button>
     );
   }
@@ -64,6 +92,7 @@ export const MyRacesCard = ({ memberName, myRaces }: MyRacesCardProps) => {
     bookmarkedChallenges,
     isLoading,
     certifyButtonState,
+    todayCertificationId,
   } = myRaces;
   const slideCount =
     Number(challengeRaces.length > 0) + Number(bookmarkedChallenges.length > 0);
@@ -135,7 +164,10 @@ export const MyRacesCard = ({ memberName, myRaces }: MyRacesCardProps) => {
                   </li>
                 ))}
               </ul>
-              <CertifyButton state={certifyButtonState} />
+              <CertifyButton
+                state={certifyButtonState}
+                todayCertificationId={todayCertificationId}
+              />
             </section>
           </Card>
         )}
@@ -173,7 +205,7 @@ export const MyRacesCard = ({ memberName, myRaces }: MyRacesCardProps) => {
                 variant="ghost"
                 size="md"
                 fontSize="16_bold"
-                className="rounded-12 border border-brand-500 text-brand-500"
+                className={OUTLINE_BUTTON_CLASS_NAME}
               >
                 <Link href={`/races/${bookmarkedChallenges[0].raceId}?tab=run`}>
                   {t("browseChallenge")}

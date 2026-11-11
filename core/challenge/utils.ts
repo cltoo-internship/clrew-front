@@ -340,3 +340,8 @@ export const getHomeCertifyButtonState = (
     ? "CERTIFIED_TODAY"
     : "NOT_CERTIFIABLE";
 };
+
+// 홈 [오늘 인증 완료] 가 여는 내 인증카드. 오늘 여러 대회를 따로 인증했으면 목록에서 먼저 오는 대회의 카드다
+export const findTodayCertificationId = (
+  races: Pick<MyChallengeRace, "todayCertificationId">[],
+) => races.find(race => race.todayCertificationId)?.todayCertificationId;

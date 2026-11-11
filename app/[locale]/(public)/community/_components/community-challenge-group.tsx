@@ -25,7 +25,8 @@ interface CommunityChallengeGroupProps {
 }
 
 // 함께 달려요(E5-2): 관심 이벤트마다 이번 주 미션, 내 인증, 오늘 인증 인원과 인증 버튼.
-// 이벤트마다 버튼이 있어 이 화면에는 떠 있는 인증 버튼(FAB)을 두지 않는다
+// 이벤트마다 버튼이 있어 이 화면에는 떠 있는 인증 버튼(FAB)을 두지 않는다.
+// 오늘 인증했으면 [오늘 인증 완료 ›] 로 내 인증카드를 열고, 나머지 상태는 문구만 보여 주는 비활성 버튼이다
 export const CommunityChallengeGroup = ({
   group: { raceId, name, startAt, currentWeek },
   participating = true,
@@ -84,6 +85,26 @@ export const CommunityChallengeGroup = ({
             >
               <Link href={`/certify?raceId=${raceId}`}>
                 {t(`certifyButton.${state}`)}
+              </Link>
+            </Button>
+          ) : state === "CERTIFIED_TODAY" &&
+            currentWeek.todayCertificationId ? (
+            // 오늘 올린 내 인증카드 상세(M1-2-2)로 간다
+            <Button
+              asChild
+              variant="ghost"
+              size={null}
+              fontSize={null}
+              className={cn(
+                PILL_CLASS_NAME,
+                "gap-0.5 bg-[#f2f3ef] pr-3 font-medium text-[#6b6c66]",
+              )}
+            >
+              <Link
+                href={`/my/certifications/${currentWeek.todayCertificationId}`}
+              >
+                {t(`certifyButton.${state}`)}
+                <ChevronRight size={14} aria-hidden="true" />
               </Link>
             </Button>
           ) : (

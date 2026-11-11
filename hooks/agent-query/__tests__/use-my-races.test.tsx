@@ -71,6 +71,24 @@ describe("useMyRaces", () => {
     expect(result.current.certifyButtonState).toBe("CERTIFIED_TODAY");
   });
 
+  it("오늘 따로 인증한 대회가 여럿이면 목록에서 먼저 오는 대회의 인증카드를 연다", async () => {
+    const { result } = await renderLoaded([
+      race(1),
+      race(2, { certifiedTodayByMe: true, todayCertificationId: 31 }),
+      race(3, { certifiedTodayByMe: true, todayCertificationId: 32 }),
+    ]);
+
+    expect(result.current.todayCertificationId).toBe(31);
+  });
+
+  it("오늘 인증한 대회가 없으면 열 인증카드가 없다", async () => {
+    const { result } = await renderLoaded([
+      race(1, { certifiableToday: true }),
+    ]);
+
+    expect(result.current.todayCertificationId).toBeUndefined();
+  });
+
   it("주간 달성이거나 대회 당일 전이면 NOT_CERTIFIABLE 이다", async () => {
     const { result } = await renderLoaded([
       race(1, { weekAchievedByMe: true }),
