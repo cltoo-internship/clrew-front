@@ -7,8 +7,10 @@ export type RaceSummary = components["schemas"]["RaceSummaryResponse"];
 
 export type RaceDetail = components["schemas"]["RaceDetailResponse"];
 
-// keyword 는 대회명·장소 부분 일치. 오늘 이후 열리는 대회만 가까운 순으로 온다
-export interface RaceSearchParams extends Partial<ServerPagination> {
+// keyword 는 대회명·장소 부분 일치. 오늘 이후 열리는 대회만 가까운 순으로 온다.
+// sort 는 Spring Pageable 정렬(string[])이 아니라 대회 API 의 정렬 기준(RaceSort) 하나라서 ServerPagination 의 sort 를 뺀다
+export interface RaceSearchParams
+  extends Partial<Omit<ServerPagination, "sort">> {
   keyword?: string;
   sort?: RaceSort;
   interestKeywords?: RunningKeyword[];
