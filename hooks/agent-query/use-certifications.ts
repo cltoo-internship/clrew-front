@@ -18,6 +18,11 @@ const appendNewCertifications = (
   return [...current, ...next.filter(({ id }) => !currentIds.has(id))];
 };
 
+const isReactedByMe = (certification: Certification, emoji: CheerEmoji) =>
+  certification.reactions.some(
+    reaction => reaction.emoji === emoji && reaction.reactedByMe,
+  );
+
 export function useCertifications(raceId: number) {
   const { myProfile, sessionKey } = useMyProfile();
   const [certifications, setCertifications] = useState<Certification[]>([]);
@@ -79,6 +84,7 @@ export function useCertifications(raceId: number) {
     await fetchPage(nextPageRef.current);
   }, [hasMore, fetchPage]);
 
+  // 누르는 즉시 이모지 수와 응원 인원을 바꾸고(낙관적 반영), 서버가 거절하면 되돌린다
   const toggleReaction = async (certificationId: number, emoji: CheerEmoji) => {
     const target = certifications.find(({ id }) => id === certificationId);
     const pendingKey = `${certificationId}:${emoji}`;
@@ -86,30 +92,37 @@ export function useCertifications(raceId: number) {
       return;
     }
 
-    const reacted = target.reactions.some(
-      reaction => reaction.emoji === emoji && reaction.reactedByMe,
-    );
+    const reacted = isReactedByMe(target, emoji);
+    // 되돌릴 때 누르기 전 값으로 통째로 덮지 않고 지금 상태에 토글을 한 번 더 적용한다.
+    // 1번 요청(FIRE)이 실패해 되돌리는 사이 같은 카드의 2번 요청(CLAP)이 이미 반영돼 있을 수 있어서다.
+    // from 은 그사이 목록을 새로 받아 이 이모지 상태가 이미 달라졌으면 건드리지 않으려는 확인이다
+    const toggleFrom = (from: boolean) =>
+      setCertifications(current =>
+        current.map(certification =>
+          certification.id === certificationId &&
+          isReactedByMe(certification, emoji) === from
+            ? applyReactionToggle(certification, emoji, myProfile.name)
+            : certification,
+        ),
+      );
+
+    pendingReactionsRef.current.add(pendingKey);
+    toggleFrom(reacted);
 
     try {
-      pendingReactionsRef.current.add(pendingKey);
       const response = reacted
         ? await ChallengeAgent.removeReaction(certificationId, emoji)
         : await ChallengeAgent.addReaction(certificationId, emoji);
 
-      if (response.statusFlag) {
-        setCertifications(current =>
-          current.map(certification =>
-            certification.id === certificationId
-              ? applyReactionToggle(certification, emoji, myProfile.name)
-              : certification,
-          ),
-        );
+      if (!response.statusFlag) {
+        toggleFrom(!reacted);
       }
 
       if (response.error) {
         handleApiErrorToast(response.error);
       }
     } catch (error) {
+      toggleFrom(!reacted);
       handleApiErrorToast(error);
     } finally {
       pendingReactionsRef.current.delete(pendingKey);

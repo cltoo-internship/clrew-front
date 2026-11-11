@@ -1362,6 +1362,10 @@
             "format": "date",
             "type": "string"
           },
+          "todayCertificationId": {
+            "format": "int64",
+            "type": "integer"
+          },
           "todayCertifiedCount": {
             "format": "int64",
             "type": "integer"
@@ -2031,6 +2035,10 @@
           "startAt": {
             "format": "date-time",
             "type": "string"
+          },
+          "todayCertificationId": {
+            "format": "int64",
+            "type": "integer"
           },
           "weekAchievedByMe": {
             "type": "boolean"
