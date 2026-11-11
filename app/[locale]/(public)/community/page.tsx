@@ -18,18 +18,47 @@ import { Loading } from "@/components/loading";
 import { Button } from "@/components/ui/button";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { CommunityScope } from "@/core/community/types";
-import { getDefaultInfoScope, isSameScope } from "@/core/community/utils";
+import {
+  getDefaultInfoScope,
+  isSameScope,
+  resolveScope,
+} from "@/core/community/utils";
+import { RaceSortTypes } from "@/core/race/enums";
+import { RaceSearchParams } from "@/core/race/types";
 import { isReviewOpen, sortRacesUpcomingFirst } from "@/core/race/utils";
 import { useMyBookmarkedRaces } from "@/hooks/agent-query/use-my-bookmarked-races";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
 import { useRaceChallenges } from "@/hooks/agent-query/use-race-challenges";
+import { useUpcomingRaces } from "@/hooks/agent-query/use-upcoming-races";
 import { useCommunityFeed } from "@/hooks/use-community-feed";
 import { useCommunityFilters } from "@/hooks/use-community-filters";
 import { useRequireLogin } from "@/hooks/use-require-login";
 
 type CommunityTab = "info" | "run";
 
+// 범위 시트에 개별 이벤트로 올리는 대회 (관심 이벤트 · 다가오는 대회 · 챌린지 대회)
+interface ScopeRace {
+  raceId: number;
+  name: string;
+  startAt: string;
+}
+
 const ALL_SCOPE: CommunityScope = { kind: "ALL" };
+
+// 시트의 개별 이벤트는 D-day 가까운 순이다(E5-5)
+const UPCOMING_RACES_PARAMS: RaceSearchParams = {
+  sort: RaceSortTypes.DDAY.value,
+};
+
+const toRaceOption = ({
+  raceId,
+  name,
+  startAt,
+}: ScopeRace): CommunityScopeOption => ({
+  scope: { kind: "RACE", raceId },
+  label: name,
+  startAt,
+});
 
 // 하단 [커뮤니티] 탭(E5). 이벤트 범위와 말머리로 정보 나눠요 글과 함께 달려요 챌린지를 둘러본다
 const CommunityPage = () => {
@@ -49,12 +78,61 @@ const CommunityPage = () => {
     useMyBookmarkedRaces(isLoggedIn);
 
   const sortedBookmarkedRaces = sortRacesUpcomingFirst(myBookmarkedRaces);
-  const hasBookmarks = sortedBookmarkedRaces.length > 0;
-  const isReady = isLoaded && (!isLoggedIn || !isBookmarkedRacesLoading);
+  const hasBookmarks = isLoggedIn && sortedBookmarkedRaces.length > 0;
+  const isBookmarksReady =
+    isLoaded && (!isLoggedIn || !isBookmarkedRacesLoading);
 
-  const infoScope =
-    filters.infoScope ?? getDefaultInfoScope(isLoggedIn && hasBookmarks);
-  const runScope = filters.runScope ?? ALL_SCOPE;
+  // 관심 이벤트가 없으면(비로그인 포함) 범위 시트에 [전체 이벤트] 하나만 남아 칩이 쓸모없어진다.
+  // 그때는 다가오는 대회를 D-day 순으로 받아 개별 이벤트로 고를 수 있게 한다
+  const needsUpcomingRaces = isBookmarksReady && !hasBookmarks;
+  const { races: upcomingRaces, isLoading: isUpcomingRacesLoading } =
+    useUpcomingRaces(UPCOMING_RACES_PARAMS, needsUpcomingRaces);
+  // 다가오는 대회는 정보 나눠요 범위에만 쓰므로 함께 달려요는 기다리지 않는다
+  const isReady =
+    isBookmarksReady &&
+    (tab === "run" || !needsUpcomingRaces || !isUpcomingRacesLoading);
+
+  const infoRaces: ScopeRace[] = hasBookmarks
+    ? sortedBookmarkedRaces
+    : upcomingRaces.map(({ id, name, startAt }) => ({
+        raceId: id,
+        name,
+        startAt,
+      }));
+
+  const participatingChallenges = (raceChallenges ?? []).filter(
+    ({ participating }) => participating,
+  );
+  // 참여 중인 챌린지가 없으면 이번 주 챌린지가 열린 대회 전체를 고를 수 있게 한다.
+  // 함께 달려요 목록(CommunityRunList)이 currentWeek 가 있는 대회만 그리므로 같은 기준으로 거른다
+  const runRaces: ScopeRace[] =
+    participatingChallenges.length > 0
+      ? participatingChallenges
+      : (raceChallenges ?? []).filter(({ currentWeek }) => currentWeek);
+
+  const infoOptions: CommunityScopeOption[] = [
+    { scope: ALL_SCOPE, label: t("scopeAll") },
+    ...(hasBookmarks
+      ? [
+          {
+            scope: { kind: "BOOKMARKED" } as const,
+            label: t("scopeBookmarked"),
+          },
+        ]
+      : []),
+    ...infoRaces.map(toRaceOption),
+  ];
+  const runOptions: CommunityScopeOption[] = [
+    { scope: ALL_SCOPE, label: t("scopeAll") },
+    ...runRaces.map(toRaceOption),
+  ];
+
+  const infoScope = resolveScope(
+    filters.infoScope,
+    infoOptions,
+    getDefaultInfoScope(hasBookmarks),
+  );
+  const runScope = resolveScope(filters.runScope, runOptions, ALL_SCOPE);
   const scope = tab === "info" ? infoScope : runScope;
 
   const feed = useCommunityFeed({
@@ -63,34 +141,6 @@ const CommunityPage = () => {
     enabled: isReady && tab === "info",
   });
 
-  const participatingChallenges = (raceChallenges ?? []).filter(
-    ({ participating }) => participating,
-  );
-
-  const infoOptions: CommunityScopeOption[] = [
-    { scope: ALL_SCOPE, label: t("scopeAll") },
-    ...(isLoggedIn && hasBookmarks
-      ? [
-          {
-            scope: { kind: "BOOKMARKED" } as const,
-            label: t("scopeBookmarked"),
-          },
-        ]
-      : []),
-    ...sortedBookmarkedRaces.map(({ raceId, name, startAt }) => ({
-      scope: { kind: "RACE", raceId } as const,
-      label: name,
-      startAt,
-    })),
-  ];
-  const runOptions: CommunityScopeOption[] = [
-    { scope: ALL_SCOPE, label: t("scopeAll") },
-    ...participatingChallenges.map(({ raceId, name, startAt }) => ({
-      scope: { kind: "RACE", raceId } as const,
-      label: name,
-      startAt,
-    })),
-  ];
   const options = tab === "info" ? infoOptions : runOptions;
   const scopeLabel =
     options.find(option => isSameScope(option.scope, scope))?.label ??
@@ -98,7 +148,7 @@ const CommunityPage = () => {
 
   const scopeRaces =
     infoScope.kind === "RACE"
-      ? sortedBookmarkedRaces.filter(r => r.raceId === infoScope.raceId)
+      ? infoRaces.filter(r => r.raceId === infoScope.raceId)
       : infoScope.kind === "BOOKMARKED"
       ? sortedBookmarkedRaces
       : [];
