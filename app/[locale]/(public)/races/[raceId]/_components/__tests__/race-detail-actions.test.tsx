@@ -22,7 +22,6 @@ vi.mock("@/hooks/agent-query/use-my-race-bookmark", () => ({
   useMyRaceBookmark: (race: RaceDetail) => ({
     isRaceBookmarkedByMe: bookmark.isRaceBookmarkedByMe,
     bookmarkedMemberCount: race.bookmarkedMemberCount,
-    isTogglingBookmark: false,
     toggleMyRaceBookmark: bookmark.toggleMyRaceBookmark,
   }),
 }));
