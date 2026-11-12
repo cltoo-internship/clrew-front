@@ -1362,6 +1362,10 @@
             "format": "date",
             "type": "string"
           },
+          "todayCertificationId": {
+            "format": "int64",
+            "type": "integer"
+          },
           "todayCertifiedCount": {
             "format": "int64",
             "type": "integer"
@@ -2032,6 +2036,10 @@
             "format": "date-time",
             "type": "string"
           },
+          "todayCertificationId": {
+            "format": "int64",
+            "type": "integer"
+          },
           "weekAchievedByMe": {
             "type": "boolean"
           }
@@ -2686,6 +2694,9 @@
           "appliedByMe": {
             "type": "boolean"
           },
+          "bookmarkedByMe": {
+            "type": "boolean"
+          },
           "bookmarkedMemberCount": {
             "format": "int64",
             "type": "integer"
@@ -2763,6 +2774,7 @@
         },
         "required": [
           "appliedByMe",
+          "bookmarkedByMe",
           "bookmarkedMemberCount",
           "certifiedMemberCount",
           "communityId",

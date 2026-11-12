@@ -12,15 +12,28 @@ const {
   useRaceChallenges,
   useCommunityFeed,
   myBookmarks,
-} = vi.hoisted(() => ({
-  profile: { isLoaded: true, isLoggedIn: true },
-  searchParams: { value: new URLSearchParams() },
-  useRaceChallenges: vi.fn(),
-  useCommunityFeed: vi.fn(),
-  myBookmarks: {
-    races: [] as { raceId: number; name: string; startAt: string }[],
-  },
-}));
+  upcoming,
+  useUpcomingRaces,
+} = vi.hoisted(() => {
+  const upcoming = {
+    races: [] as { id: number; name: string; startAt: string }[],
+  };
+  return {
+    profile: { isLoaded: true, isLoggedIn: true },
+    searchParams: { value: new URLSearchParams() },
+    useRaceChallenges: vi.fn(),
+    useCommunityFeed: vi.fn(),
+    myBookmarks: {
+      races: [] as { raceId: number; name: string; startAt: string }[],
+    },
+    upcoming,
+    // enabled 가 false 면 부르지 않은 것처럼 빈 목록을 준다
+    useUpcomingRaces: vi.fn((_params: unknown, enabled: boolean) => ({
+      races: enabled ? upcoming.races : [],
+      isLoading: false,
+    })),
+  };
+});
 
 // 문구는 key 와 값으로 그리고, rich 의 태그 함수는 태그 이름을 넘겨 그린다
 vi.mock("next-intl", () => ({
@@ -65,6 +78,9 @@ vi.mock("@/hooks/agent-query/use-race-challenges", () => ({
 vi.mock("@/hooks/agent-query/use-my-bookmarked-races", () => ({
   useMyBookmarkedRaces: () => ({ races: myBookmarks.races, isLoading: false }),
 }));
+vi.mock("@/hooks/agent-query/use-upcoming-races", () => ({
+  useUpcomingRaces,
+}));
 vi.mock("@/hooks/use-community-feed", () => ({ useCommunityFeed }));
 vi.mock("@/hooks/use-require-login", () => ({
   useRequireLogin: () => (action?: () => void) => action?.(),
@@ -102,6 +118,12 @@ const createChallengeItem = (
   ended: false,
 });
 
+const UPCOMING_RACE = {
+  id: 11,
+  name: "춘천마라톤",
+  startAt: "2099-10-25T09:00:00",
+};
+
 const setLoggedIn = (hasBookmark: boolean) => {
   profile.isLoggedIn = true;
   myBookmarks.races = hasBookmark ? [BOOKMARKED_RACE] : [];
@@ -128,6 +150,7 @@ describe("CommunityPage", () => {
       loadMore: vi.fn(),
     });
     setLoggedIn(true);
+    upcoming.races = [UPCOMING_RACE];
   });
 
   afterEach(cleanup);
@@ -198,6 +221,29 @@ describe("CommunityPage", () => {
     ).toBe("/certify?raceId=7");
   });
 
+  it("함께 달려요에서 오늘 인증했으면 [오늘 인증 완료] 로 내 인증카드 상세를 연다", () => {
+    useRaceChallenges.mockReturnValue({
+      raceChallenges: [
+        {
+          ...createChallengeItem(true),
+          currentWeek: createWeek({
+            certifiedTodayByMe: true,
+            certifiableToday: false,
+            todayCertificationId: 31,
+          }),
+        },
+      ],
+    });
+
+    renderPage("run");
+
+    expect(
+      screen
+        .getByRole("link", { name: "certifyButton.CERTIFIED_TODAY" })
+        .getAttribute("href"),
+    ).toBe("/my/certifications/31");
+  });
+
   it("함께 달려요는 참여하지 않은 이벤트에 구경하기 링크를 보여 준다", () => {
     useRaceChallenges.mockReturnValue({
       raceChallenges: [createChallengeItem(false)],
@@ -220,5 +266,61 @@ describe("CommunityPage", () => {
     renderPage("run");
 
     expect(screen.getByText("scopeAll")).not.toBeNull();
+  });
+
+  it("관심 이벤트가 없으면 시트에서 다가오는 대회를 골라 피드를 그 대회로 거른다", () => {
+    profile.isLoggedIn = false;
+    myBookmarks.races = [];
+    useRaceChallenges.mockReturnValue({ raceChallenges: [] });
+
+    renderPage();
+    fireEvent.click(screen.getByRole("button", { name: /scopeAll/ }));
+    fireEvent.click(screen.getByRole("radio", { name: /춘천마라톤/ }));
+
+    expect(lastFeedOptions().scope).toEqual({ kind: "RACE", raceId: 11 });
+    expect(screen.getByRole("button", { name: /춘천마라톤/ })).not.toBeNull();
+  });
+
+  it("관심 이벤트가 있으면 다가오는 대회를 부르지 않는다", () => {
+    renderPage();
+
+    expect(useUpcomingRaces).toHaveBeenLastCalledWith(expect.anything(), false);
+    fireEvent.click(screen.getByRole("button", { name: /scopeBookmarked/ }));
+    expect(screen.queryByRole("radio", { name: /춘천마라톤/ })).toBeNull();
+  });
+
+  it("참여 중인 챌린지가 없으면 함께 달려요 시트에 이번 주 챌린지가 열린 대회를 보여 준다", () => {
+    useRaceChallenges.mockReturnValue({
+      raceChallenges: [
+        createChallengeItem(false),
+        {
+          ...createChallengeItem(false),
+          raceId: 8,
+          name: "끝난 마라톤",
+          currentWeek: undefined,
+          ended: true,
+        },
+      ],
+    });
+
+    renderPage("run");
+    fireEvent.click(screen.getByRole("button", { name: /scopeAll/ }));
+
+    expect(screen.getByRole("radio", { name: /서울마라톤/ })).not.toBeNull();
+    expect(screen.queryByRole("radio", { name: /끝난 마라톤/ })).toBeNull();
+  });
+
+  it("세션에 남은 범위가 지금 고를 수 없는 대회면 기본 범위로 돌린다", () => {
+    window.sessionStorage.setItem(
+      "clrew:community-filters",
+      JSON.stringify({ infoScope: { kind: "RACE", raceId: 99 } }),
+    );
+
+    renderPage();
+
+    expect(lastFeedOptions().scope).toEqual({ kind: "BOOKMARKED" });
+    expect(
+      screen.getByRole("button", { name: /scopeBookmarked/ }),
+    ).not.toBeNull();
   });
 });

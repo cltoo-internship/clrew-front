@@ -22,6 +22,7 @@ const { myRaces } = vi.hoisted(() => {
     }[];
     isLoading: boolean;
     certifyButtonState: string;
+    todayCertificationId?: number;
   } = {
     challengeRaces: [],
     bookmarkedRaces: [],
@@ -51,8 +52,12 @@ vi.mock("@/hooks/use-race-formatter", () => ({
   useRaceFormatter: () => ({ formatDday: () => "D-5" }),
 }));
 
-const renderWithState = (state: HomeCertifyButtonState) => {
+const renderWithState = (
+  state: HomeCertifyButtonState,
+  todayCertificationId?: number,
+) => {
   myRaces.certifyButtonState = state;
+  myRaces.todayCertificationId = todayCertificationId;
   return render(
     <MyRacesCard
       memberName="하늘"
@@ -135,8 +140,19 @@ describe("MyRacesCard", () => {
     expect(container.querySelectorAll("[data-indicator-dot]").length).toBe(0);
   });
 
+  it("오늘 인증했으면 [오늘 인증 완료] 를 눌러 내 인증카드 상세로 간다", () => {
+    renderWithState("CERTIFIED_TODAY", 31);
+
+    expect(
+      screen
+        .getByRole("link", { name: "certifyButton.CERTIFIED_TODAY" })
+        .getAttribute("href"),
+    ).toBe("/my/certifications/31");
+  });
+
+  // CERTIFIED_TODAY 인데 인증 id 가 없는 건 백엔드가 todayCertificationId 를 주기 전 응답이다
   it.each<HomeCertifyButtonState>(["CERTIFIED_TODAY", "NOT_CERTIFIABLE"])(
-    "%s 는 비활성 버튼이다",
+    "인증카드 id 없이 %s 면 비활성 버튼이다",
     state => {
       renderWithState(state);
 

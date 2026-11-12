@@ -43,6 +43,7 @@ const createRace = (
   raceId,
   name: `대회 ${raceId}`,
   startAt: "2026-11-15T08:00:00",
+  certificationClosedAt: "2026-11-15T23:59:00",
   myCertificationCount: 0,
   requiredCount: 3,
   certifiedTodayByMe: false,

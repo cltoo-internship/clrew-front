@@ -22,7 +22,6 @@ vi.mock("@/hooks/agent-query/use-my-race-bookmark", () => ({
   useMyRaceBookmark: (race: RaceDetail) => ({
     isRaceBookmarkedByMe: bookmark.isRaceBookmarkedByMe,
     bookmarkedMemberCount: race.bookmarkedMemberCount,
-    isTogglingBookmark: false,
     toggleMyRaceBookmark: bookmark.toggleMyRaceBookmark,
   }),
 }));
@@ -36,9 +35,12 @@ const createRace = (overrides: Partial<RaceDetail> = {}): RaceDetail => ({
   startAt: "2026-11-15T08:00:00",
   registrationUrl: REGISTRATION_URL,
   bookmarkedMemberCount: 12,
+  certifiedMemberCount: 0,
   communityId: 3,
   courses: [],
   registrationStatus: "OPEN",
+  appliedByMe: false,
+  bookmarkedByMe: false,
   ...overrides,
 });
 

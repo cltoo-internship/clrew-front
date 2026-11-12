@@ -18,12 +18,8 @@ export const RaceDetailActions = ({ race }: { race: RaceDetail }) => {
   const tLogin = useTranslations("LoginSheet");
   const tStatus = useTranslations("Enums.RaceRegistrationStatus");
   const requireLogin = useRequireLogin(tLogin("reason"));
-  const {
-    isRaceBookmarkedByMe,
-    bookmarkedMemberCount,
-    isTogglingBookmark,
-    toggleMyRaceBookmark,
-  } = useMyRaceBookmark(race);
+  const { isRaceBookmarkedByMe, bookmarkedMemberCount, toggleMyRaceBookmark } =
+    useMyRaceBookmark(race);
   const registrationClosed =
     race.registrationStatus === RaceRegistrationStatusTypes.CLOSED.value;
 
@@ -76,7 +72,7 @@ export const RaceDetailActions = ({ race }: { race: RaceDetail }) => {
             size="cta"
             aria-pressed={isRaceBookmarkedByMe}
             aria-label={t(isRaceBookmarkedByMe ? "bookmarked" : "bookmark")}
-            disabled={isTogglingBookmark}
+            // 누르면 바로 바뀌므로 요청 중에도 비활성(회색)으로 두지 않는다. 겹친 클릭은 useMyRaceBookmark 가 무시한다
             onClick={() => requireLogin(toggleMyRaceBookmark)}
             className={cn(
               "w-[52px] shrink-0 px-0",

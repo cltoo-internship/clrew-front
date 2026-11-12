@@ -71,7 +71,30 @@ describe("ChallengeCertifyFab", () => {
     expect(push).toHaveBeenCalledWith("/certify?raceId=7");
   });
 
-  it("오늘 이미 인증했으면 누를 수 있고, 누르면 E4-2 모달을 띄운다", () => {
+  it("오늘 이미 인증했으면 E4-2 모달에서 내 인증카드 상세로 간다", () => {
+    renderFab(
+      createChallenge({
+        currentWeek: createWeek({
+          certifiedTodayByMe: true,
+          certifiableToday: false,
+          todayCertificationId: 31,
+        }),
+      }),
+    );
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "certifyFab.CERTIFIED_TODAY" }),
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: "certifiedTodayViewCard" }),
+    );
+
+    expect(push).toHaveBeenCalledWith("/my/certifications/31");
+    expect(screen.queryByText("certifiedTodayTitle")).toBeNull();
+  });
+
+  // 인증 id 가 없는 건 백엔드가 todayCertificationId 를 주기 전 응답이다
+  it("오늘 이미 인증했는데 인증 id 가 없으면 E4-2 모달을 [확인] 으로 닫기만 한다", () => {
     const { requireLogin } = renderFab(
       createChallenge({
         currentWeek: createWeek({

@@ -58,6 +58,9 @@ vi.mock("@/hooks/agent-query/use-my-certification", () => ({
 
 const CERTIFICATION: MyCertification = {
   id: 3,
+  raceId: 7,
+  raceName: "서울마라톤",
+  weekNumber: 6,
   card: { template: "BASIC", colorIndex: 0, stickers: [] },
   runDate: "2026-10-27",
   distanceKm: 5.2,

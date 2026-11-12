@@ -4,7 +4,10 @@ import {
   BookmarkedRaceChallenge,
   MyChallengeRace,
 } from "@/core/challenge/types";
-import { getHomeCertifyButtonState } from "@/core/challenge/utils";
+import {
+  findTodayCertificationId,
+  getHomeCertifyButtonState,
+} from "@/core/challenge/utils";
 import { MyBookmarkedRace } from "@/core/race/types";
 import { ChallengeAgent } from "@/lib/agent/wrapper/challenge/challenge-agent";
 import { RaceAgent } from "@/lib/agent/wrapper/race/race-agent";
@@ -75,5 +78,6 @@ export function useMyRaces(enabled = true) {
       .slice(0, MAX_BOOKMARKED_CHALLENGES),
     isLoading,
     certifyButtonState: getHomeCertifyButtonState(challengeRaces),
+    todayCertificationId: findTodayCertificationId(challengeRaces),
   };
 }

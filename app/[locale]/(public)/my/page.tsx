@@ -32,7 +32,9 @@ const MyPage = () => {
     return <Loading className="flex-1" />;
   }
 
-  // 챌린지 인증 내역과 겹치는 이벤트는 챌린지 인증 내역에만 보인다
+  // 챌린지 인증 내역과 겹치는 이벤트는 챌린지 인증 내역에만 보인다.
+  // 러닝 인증을 하면 그 대회가 관심 이벤트에 자동 등록되므로, 요약 카드의 관심 이벤트 수도 이 목록 수로 맞춰야
+  // 아래 [관심 이벤트] 섹션 수와 어긋나지 않는다
   const challengeRaceIds = new Set(challengeRaces.map(r => r.raceId));
   const visibleBookmarkedRaces = sortRacesUpcomingFirst(
     bookmarkedRaces.filter(r => !challengeRaceIds.has(r.raceId)),
@@ -54,7 +56,7 @@ const MyPage = () => {
   const stats = [
     {
       label: t("bookmarkedCount"),
-      value: t("items", { count: bookmarkedRaces.length }),
+      value: t("items", { count: visibleBookmarkedRaces.length }),
     },
     {
       label: t("certificationCount"),

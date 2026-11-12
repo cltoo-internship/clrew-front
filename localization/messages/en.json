@@ -260,6 +260,7 @@
     "certifiedTodayDescription": "You can certify a challenge once a day.\nSee you tomorrow!",
     "certifiedTodayCancel": "Cancel",
     "certifiedTodayConfirm": "OK",
+    "certifiedTodayViewCard": "View my card",
     "feedTitle": "Challenge feed",
     "feedAllView": "View all",
     "emptyTitle": "No certifications yet",

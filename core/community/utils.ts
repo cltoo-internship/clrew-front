@@ -8,6 +8,17 @@ export const isSameScope = (a: CommunityScope, b: CommunityScope) =>
 export const getDefaultInfoScope = (hasBookmarks: boolean): CommunityScope =>
   hasBookmarks ? { kind: "BOOKMARKED" } : { kind: "ALL" };
 
+// 세션에 남은 범위가 지금 고를 수 있는 목록에 없으면(로그인 전에 고른 대회, 관심 해제한 대회 등) 기본 범위를 쓴다.
+// 그대로 두면 칩은 [전체 이벤트] 로 보이는데 피드는 그 대회로만 걸러진다
+export const resolveScope = (
+  stored: CommunityScope | null,
+  options: { scope: CommunityScope }[],
+  fallback: CommunityScope,
+): CommunityScope =>
+  stored && options.some(option => isSameScope(option.scope, stored))
+    ? stored
+    : fallback;
+
 export const getScopeKey = (scope: CommunityScope) =>
   scope.kind === "RACE" ? `RACE:${scope.raceId}` : scope.kind;
 

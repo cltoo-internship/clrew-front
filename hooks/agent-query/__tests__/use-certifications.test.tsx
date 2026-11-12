@@ -257,7 +257,67 @@ describe("useCertifications", () => {
     expect(result.current.certifications[0].reactorCount).toBe(1);
   });
 
-  it("실패하면 상태를 유지하고 토스트로 알린다", async () => {
+  it("응답을 기다리지 않고 누르는 즉시 반영한다", async () => {
+    const { result } = await renderLoaded();
+    let resolveAdd: (value: { statusFlag: boolean }) => void = () => {};
+    addReaction.mockReturnValueOnce(
+      new Promise(resolve => {
+        resolveAdd = resolve;
+      }),
+    );
+
+    let pending: Promise<void> = Promise.resolve();
+    act(() => {
+      pending = result.current.toggleReaction(1, "FIRE");
+    });
+
+    expect(result.current.certifications[0].reactions).toEqual([
+      { emoji: "FIRE", count: 1, reactedByMe: true },
+    ]);
+    expect(result.current.certifications[0].reactorCount).toBe(1);
+
+    await act(async () => {
+      resolveAdd({ statusFlag: true });
+      await pending;
+    });
+
+    expect(result.current.certifications[0].reactorCount).toBe(1);
+  });
+
+  it("서버가 거절하면 되돌리고 에러를 알린다", async () => {
+    const { result } = await renderLoaded();
+    const error = { errorCode: "E001", errorMessage: "없는 인증" };
+    addReaction.mockResolvedValueOnce({ statusFlag: false, error });
+
+    await act(async () => {
+      await result.current.toggleReaction(1, "FIRE");
+    });
+
+    expect(handleApiErrorToast).toHaveBeenCalledWith(error);
+    expect(result.current.certifications[0].reactions).toEqual([]);
+    expect(result.current.certifications[0].reactorCount).toBe(0);
+  });
+
+  it("한 이모지가 실패해 되돌려도 같은 카드에 먼저 반영된 다른 이모지는 남긴다", async () => {
+    const { result } = await renderLoaded();
+    addReaction
+      .mockResolvedValueOnce({ statusFlag: true })
+      .mockRejectedValueOnce(new Error("network"));
+
+    await act(async () => {
+      await Promise.all([
+        result.current.toggleReaction(1, "CLAP"),
+        result.current.toggleReaction(1, "FIRE"),
+      ]);
+    });
+
+    expect(result.current.certifications[0].reactions).toEqual([
+      { emoji: "CLAP", count: 1, reactedByMe: true },
+    ]);
+    expect(result.current.certifications[0].reactorCount).toBe(1);
+  });
+
+  it("실패하면 되돌리고 토스트로 알린 뒤 다시 누를 수 있다", async () => {
     const { result } = await renderLoaded();
     const error = new Error("network");
     addReaction.mockRejectedValueOnce(error);
