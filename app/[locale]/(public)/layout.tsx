@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { useRecoilValue } from "recoil";
 
+import GoogleAnalytics from "@/components/google-analytics";
 import { LoginSheet } from "@/components/layout/login-sheet";
 import { LoadingFullPage } from "@/components/loading";
 import { useLoadMyProfile } from "@/hooks/agent-query/use-load-my-profile";
@@ -20,6 +21,7 @@ const PublicLayout = ({ children }: { children: React.ReactNode }) => {
         {children}
       </div>
       <LoginSheet />
+      <GoogleAnalytics />
       {globalLoading && <LoadingFullPage />}
     </div>
   );
