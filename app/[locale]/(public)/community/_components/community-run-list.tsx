@@ -15,7 +15,7 @@ interface CommunityRunListProps {
   raceChallenges: RaceChallengeListItem[] | null;
 }
 
-// 함께 달려요(E5-2). 서버가 참여 중 → 미참여 → 종료 순으로 준다. 종료된 이벤트는 이번 주 챌린지가 없어 그리지 않는다
+// 함께 달려요(E5-2''). 서버가 참여 중 → 미참여 → 종료 순으로 준다. 종료된 이벤트는 이번 주 챌린지가 없어 그리지 않는다
 export const CommunityRunList = ({
   scope,
   raceChallenges,

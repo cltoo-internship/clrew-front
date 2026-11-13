@@ -23,7 +23,10 @@ const isReactedByMe = (certification: Certification, emoji: CheerEmoji) =>
     reaction => reaction.emoji === emoji && reaction.reactedByMe,
   );
 
-export function useCertifications(raceId: number) {
+export function useCertifications(
+  raceId: number,
+  pageSize = CERTIFICATION_PAGE_SIZE,
+) {
   const { myProfile, sessionKey } = useMyProfile();
   const [certifications, setCertifications] = useState<Certification[]>([]);
   const [totalCount, setTotalCount] = useState(0);
@@ -46,7 +49,7 @@ export function useCertifications(raceId: number) {
         setIsLoading(true);
         const response = await ChallengeAgent.getCertifications(raceId, {
           page,
-          size: CERTIFICATION_PAGE_SIZE,
+          size: pageSize,
         });
         if (!isLatest()) return;
 
@@ -72,7 +75,7 @@ export function useCertifications(raceId: number) {
         }
       }
     },
-    [raceId],
+    [raceId, pageSize],
   );
 
   useEffect(() => {

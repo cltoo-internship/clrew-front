@@ -1,0 +1,74 @@
+import { ChevronRight } from "lucide-react";
+import Link from "next/link";
+import { useTranslations } from "next-intl";
+
+import { CertificationCard } from "@/components/challenge/card/certification-card";
+import { Avatar } from "@/components/ui/avatar";
+import { CheerEmojiTypes } from "@/core/challenge/enums";
+import { Certification } from "@/core/challenge/types";
+import {
+  getTopReactions,
+  getTotalReactionCount,
+} from "@/core/challenge/utils";
+
+interface CommunityCertificationCarouselProps {
+  certifications: Certification[];
+  // 카드와 [전체 보기] 모두 이벤트 상세 함께 달려요 탭으로 간다
+  href: string;
+}
+
+// 함께 달려요(E5-2''): 이벤트별 최근 인증카드를 가로로 넘겨 보고, 끝에 [전체 보기 ›] 를 둔다
+export const CommunityCertificationCarousel = ({
+  certifications,
+  href,
+}: CommunityCertificationCarouselProps) => {
+  const t = useTranslations("CommunityHome");
+
+  return (
+    <div className="scrollbar-hide flex snap-x snap-mandatory scroll-px-5 gap-2.5 overflow-x-auto overscroll-x-contain px-5">
+      {certifications.map(certification => {
+        const { id, memberName, reactions } = certification;
+        const [topReaction] = getTopReactions(reactions, 1);
+
+        return (
+          <Link
+            key={id}
+            href={href}
+            aria-label={t("openCertification", { name: memberName ?? "" })}
+            className="flex w-[132px] shrink-0 snap-start flex-col gap-1.5"
+          >
+            <CertificationCard
+              certification={certification}
+              ratio="FEED"
+              className="overflow-hidden rounded-[12px]"
+            />
+            <span className="flex items-center justify-between gap-1">
+              <span className="flex min-w-0 items-center gap-[5px]">
+                <Avatar
+                  name={memberName ?? null}
+                  className="size-5 text-[9px] font-bold text-gray-950"
+                />
+                <span className="truncate text-body-medium-12 text-gray-950">
+                  {memberName}
+                </span>
+              </span>
+              {topReaction && (
+                <span className="shrink-0 text-caption-regular-11 tabular-nums text-gray-500">
+                  {CheerEmojiTypes[topReaction.emoji].optionLabel}{" "}
+                  {getTotalReactionCount(reactions)}
+                </span>
+              )}
+            </span>
+          </Link>
+        );
+      })}
+      <Link
+        href={href}
+        className="flex h-[165px] w-24 shrink-0 snap-start items-center justify-center rounded-[12px] border border-gray-100 text-body-medium-12 text-gray-500"
+      >
+        {t("viewAll")}
+        <ChevronRight size={14} aria-hidden="true" />
+      </Link>
+    </div>
+  );
+};
