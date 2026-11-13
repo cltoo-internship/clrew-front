@@ -20,6 +20,7 @@ import {
   toCertificationRequest,
 } from "@/core/challenge/utils";
 import { ChallengeAgent } from "@/lib/agent/wrapper/challenge/challenge-agent";
+import { trackEvent } from "@/util/analytics-util";
 import {
   ApiRequestError,
   isNetworkFetchError,
@@ -75,7 +76,8 @@ export function useCreateCertification(presetRaceId: number | null) {
     [t],
   );
 
-  const failSubmit = (description: string) => {
+  const failSubmit = (description: string, failReason: string) => {
+    trackEvent("certify_fail", { fail_reason: failReason });
     setHasFailed(true);
     failureToastIdRef.current = showActionToast({
       tone: "error",
@@ -113,18 +115,21 @@ export function useCreateCertification(presetRaceId: number | null) {
 
     if (isNetworkFetchError(error)) {
       hadNetworkFailureRef.current = true;
-      failSubmit(tCertify("submitFailedNetwork"));
+      failSubmit(tCertify("submitFailedNetwork"), "network");
       return;
     }
 
     if (isCertificationClosedError(error)) {
-      failSubmit(tCertify("closedMessage"));
+      failSubmit(tCertify("closedMessage"), CERTIFICATION_CLOSED_ERROR_CODE);
+      return;
+    }
+    if (isConflictError(error)) {
+      failSubmit(tCertify("submitFailedConflict"), "conflict");
       return;
     }
     failSubmit(
-      isConflictError(error)
-        ? tCertify("submitFailedConflict")
-        : tApiError("unexpected"),
+      tApiError("unexpected"),
+      (error instanceof ApiRequestError && error.errorCode) || "unknown",
     );
   };
 
@@ -144,16 +149,32 @@ export function useCreateCertification(presetRaceId: number | null) {
       );
 
       if (response.data) {
+        trackEvent("certify_run", {
+          race_count: values.raceIds.length,
+          distance_km: Number(values.distanceKm),
+        });
+        trackEvent("certify_success", {
+          event_ids: response.data.races.map(({ raceId }) => raceId).join(","),
+          week_no: response.data.weekNumber,
+          weekly_count: response.data.races
+            .map(
+              ({ myCertificationCount, requiredCount }) =>
+                `${myCertificationCount}/${requiredCount}`,
+            )
+            .join(","),
+        });
         setResult(response.data);
         setHasFailed(false);
       }
 
       if (response.error) {
         logErrorSafely(response.error);
+        const { errorCode } = response.error;
         failSubmit(
-          response.error.errorCode === CERTIFICATION_CLOSED_ERROR_CODE
+          errorCode === CERTIFICATION_CLOSED_ERROR_CODE
             ? tCertify("closedMessage")
             : tApiError("unexpected"),
+          errorCode || "unknown",
         );
       }
     } catch (error) {

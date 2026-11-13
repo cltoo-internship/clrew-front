@@ -10,6 +10,7 @@ import {
   CommunityCommentRequest,
 } from "@/core/community/types";
 import { CommunityAgent } from "@/lib/agent/wrapper/community/community-agent";
+import { trackEvent } from "@/util/analytics-util";
 import { handleApiErrorToast } from "@/util/error-utils";
 
 export function useCommunityComments(
@@ -70,6 +71,11 @@ export function useCommunityComments(
         );
 
         if (response.data) {
+          trackEvent("create_comment", {
+            community_id: communityId,
+            post_id: postId,
+          });
+          trackEvent("comment_submit", { post_id: postId });
           resetForm();
           await fetchComments(communityId);
         }

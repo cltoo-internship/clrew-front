@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 
 import { useFormik } from "formik";
 import { StatusCodes } from "http-status-codes";
@@ -16,8 +16,13 @@ import {
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
 import { AuthAgent } from "@/lib/agent/wrapper/auth/auth-agent";
 import { MemberAgent } from "@/lib/agent/wrapper/member/member-agent";
+import { trackEvent } from "@/util/analytics-util";
 import { handleApiErrorToast } from "@/util/error-utils";
 import { changeFormikField } from "@/util/formik-util";
+import {
+  peekPendingAnalyticsContext,
+  takePendingAnalyticsContext,
+} from "@/util/sessionstorage/analytics-sessionstorage";
 
 // 가입하면 같은 계정으로 바로 로그인하고 맞춤 대회 찾기(S3)로 보낸다
 export function useSignUp(redirect: string | null) {
@@ -25,6 +30,12 @@ export function useSignUp(redirect: string | null) {
   const tSignUp = useTranslations("SignUp");
   const router = useRouter();
   const { signIn } = useMyProfile();
+
+  useEffect(() => {
+    trackEvent("signup_start", {
+      entry: peekPendingAnalyticsContext("signupEntry") ?? "S1",
+    });
+  }, []);
 
   const signUpSchema = useMemo(() => {
     const passwordLength = t("passwordLength", {
@@ -86,6 +97,11 @@ export function useSignUp(redirect: string | null) {
           handleApiErrorToast(signupResponse.error, signupStatusMessages);
           return;
         }
+
+        trackEvent("sign_up", { method: "email" });
+        trackEvent("signup_complete", {
+          entry: takePendingAnalyticsContext("signupEntry") ?? "S1",
+        });
 
         const loginResponse = await AuthAgent.login({ email, password });
 

@@ -32,7 +32,14 @@ import { useRaceChallenges } from "@/hooks/agent-query/use-race-challenges";
 import { useUpcomingRaces } from "@/hooks/agent-query/use-upcoming-races";
 import { useCommunityFeed } from "@/hooks/use-community-feed";
 import { useCommunityFilters } from "@/hooks/use-community-filters";
+import {
+  toAnalyticsCategory,
+  toAnalyticsScope,
+  useCommunityTabViewTracking,
+} from "@/hooks/use-community-tab-view-tracking";
 import { useRequireLogin } from "@/hooks/use-require-login";
+import { trackEvent } from "@/util/analytics-util";
+import { savePendingAnalyticsContext } from "@/util/sessionstorage/analytics-sessionstorage";
 
 type CommunityTab = "info" | "run";
 
@@ -134,6 +141,7 @@ const CommunityPage = () => {
   );
   const runScope = resolveScope(filters.runScope, runOptions, ALL_SCOPE);
   const scope = tab === "info" ? infoScope : runScope;
+  useCommunityTabViewTracking({ tab, scope, enabled: isReady });
 
   const feed = useCommunityFeed({
     scope: infoScope,
@@ -158,8 +166,29 @@ const CommunityPage = () => {
       scroll: false,
     });
 
-  const selectScope = (next: CommunityScope) =>
+  const selectScope = (next: CommunityScope) => {
+    trackEvent("scope_change", {
+      tab,
+      from: toAnalyticsScope(scope),
+      to: toAnalyticsScope(next),
+    });
     updateFilters(tab === "info" ? { infoScope: next } : { runScope: next });
+  };
+
+  const selectCategory = (category: string | null) => {
+    trackEvent("category_filter", {
+      from: toAnalyticsCategory(filters.infoCategory),
+      to: toAnalyticsCategory(category),
+    });
+    updateFilters({ infoCategory: category });
+  };
+
+  const startWriting = (raceId: number) =>
+    requireLogin(() => {
+      trackEvent("post_create_start", { entry: "E5-1-1", event_id: raceId });
+      savePendingAnalyticsContext("postCreateEntry", "E5-1-1");
+      router.push(`/races/${raceId}/posts/new`);
+    }, "write");
 
   const tabs: { value: CommunityTab; label: string }[] = [
     { value: "info", label: t("infoTab") },
@@ -202,9 +231,7 @@ const CommunityPage = () => {
           onOpenScope={() => setIsScopeSheetOpen(true)}
           category={filters.infoCategory}
           showCategories={tab === "info"}
-          onSelectCategory={category =>
-            updateFilters({ infoCategory: category })
-          }
+          onSelectCategory={selectCategory}
         />
       </div>
       <main className="flex flex-1 flex-col">{renderContent()}</main>
@@ -224,11 +251,7 @@ const CommunityPage = () => {
               variant="ink"
               size="icon"
               aria-label={t("write")}
-              onClick={() =>
-                requireLogin(() =>
-                  router.push(`/races/${infoScope.raceId}/posts/new`),
-                )
-              }
+              onClick={() => startWriting(infoScope.raceId)}
               className="size-14 shadow-[0_6px_16px_0_rgba(0,0,0,0.2)]"
             >
               <Plus size={26} strokeWidth={2.4} className="text-brand-500" />

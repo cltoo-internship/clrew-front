@@ -30,6 +30,21 @@ describe("useCertifyFlow", () => {
     expect(pushState).toHaveBeenCalledWith({ certifyStep: "record" }, "");
   });
 
+  it("goTo 로 이동한 단계를 GA4 이벤트로 보낸다", () => {
+    const gtag = vi.fn();
+    window.gtag = gtag;
+    const { result } = renderHook(() => useCertifyFlow());
+
+    act(() => result.current.goTo("record"));
+
+    expect(gtag).toHaveBeenCalledWith(
+      "event",
+      "certify_step",
+      expect.objectContaining({ step: "record" }),
+    );
+    delete window.gtag;
+  });
+
   it("뒤로가기로 이전 단계에 돌아온다", () => {
     const { result } = renderHook(() => useCertifyFlow());
 

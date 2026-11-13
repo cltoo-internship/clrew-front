@@ -14,6 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ImageShareTargetTypes } from "@/core/share/enums";
 import { useElementImageShare } from "@/hooks/use-element-image-share";
+import { CardShareScreen } from "@/util/analytics-util";
 import { cn } from "@/util/other-utils";
 
 interface ImageShareSheetProps {
@@ -23,6 +24,7 @@ interface ImageShareSheetProps {
   description?: string;
   fileName: string;
   imageWidth?: number;
+  screen: CardShareScreen;
   // 미리보기 영역 너비 · 그림자 등. 이 영역이 그대로 이미지가 된다
   previewClassName?: string;
   children: React.ReactNode;
@@ -36,6 +38,7 @@ export const ImageShareSheet = ({
   description,
   fileName,
   imageWidth,
+  screen,
   previewClassName,
   children,
 }: ImageShareSheetProps) => {
@@ -44,6 +47,7 @@ export const ImageShareSheet = ({
   const { pendingTarget, share } = useElementImageShare(previewRef, {
     fileName,
     imageWidth,
+    screen,
   });
 
   return (

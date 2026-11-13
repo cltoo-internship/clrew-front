@@ -69,6 +69,7 @@ const CommunityPostNewPage = ({ params }: { params: { raceId: string } }) => {
     communityId: race?.communityId,
     reviewCategoryId: reviewCategory?.id,
     initialCategoryId,
+    categories,
   });
 
   if (!isReady || !race) {

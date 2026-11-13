@@ -15,10 +15,12 @@ import { isReviewOpen, isRaceEnded } from "@/core/race/utils";
 import { useCommunityPostCategories } from "@/hooks/agent-query/use-community-post-categories";
 import { useCommunityPosts } from "@/hooks/agent-query/use-community-posts";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
+import { LoginPromptTrigger, trackEvent } from "@/util/analytics-util";
+import { savePendingAnalyticsContext } from "@/util/sessionstorage/analytics-sessionstorage";
 
 interface CommunityInfoTabProps {
   race: RaceDetail;
-  requireLogin: (action?: () => void) => void;
+  requireLogin: (action?: () => void, trigger?: LoginPromptTrigger) => void;
 }
 
 export const CommunityInfoTab = ({
@@ -86,11 +88,16 @@ export const CommunityInfoTab = ({
               fontSize="14_bold"
               className="mt-3"
               onClick={() =>
-                requireLogin(() =>
+                requireLogin(() => {
+                  trackEvent("post_create_start", {
+                    entry: "E6",
+                    event_id: race.id,
+                  });
+                  savePendingAnalyticsContext("postCreateEntry", "E6");
                   router.push(
                     `/races/${race.id}/posts/new?categoryId=${reviewCategory.id}`,
-                  ),
-                )
+                  );
+                }, "write")
               }
             >
               {t("writeReview", { category: reviewCategory.name })}

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { BookmarkedRaceChallenge } from "@/core/challenge/types";
 import { getCurrentWeekCertifyState } from "@/core/challenge/utils";
 import { useCertifications } from "@/hooks/agent-query/use-certifications";
+import { trackEvent } from "@/util/analytics-util";
 
 // 캐러셀은 가로로 몇 장만 넘겨 보므로 첫 페이지를 작게 받는다
 const CAROUSEL_SIZE = 10;
@@ -42,7 +43,12 @@ export const CommunityChallengeGroup = ({
           fontSize={null}
           className="h-auto shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold leading-normal"
         >
-          <Link href={`/certify?raceId=${raceId}`}>
+          <Link
+            href={`/certify?raceId=${raceId}`}
+            onClick={() =>
+              trackEvent("certify_entry", { source: "E5", event_id: raceId })
+            }
+          >
             {t(`certifyButton.${state}`)}
           </Link>
         </Button>
@@ -72,6 +78,7 @@ export const CommunityChallengeGroup = ({
     <section className="flex flex-col gap-3 pb-[22px] pt-[18px]">
       <div className="flex flex-col gap-1.5 px-5">
         <CommunityRaceHeader
+          raceId={raceId}
           name={name}
           startAt={startAt}
           moreHref={runTabHref}
@@ -95,6 +102,7 @@ export const CommunityChallengeGroup = ({
       </div>
       {certifications.length > 0 && (
         <CommunityCertificationCarousel
+          raceId={raceId}
           certifications={certifications}
           href={runTabHref}
         />

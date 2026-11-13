@@ -14,7 +14,9 @@ import {
   REVIEW_POST_IMAGE_MIN_COUNT,
 } from "@/core/community/types";
 import { CommunityAgent } from "@/lib/agent/wrapper/community/community-agent";
+import { trackEvent } from "@/util/analytics-util";
 import { logErrorSafely } from "@/util/error-utils";
+import { takePendingAnalyticsContext } from "@/util/sessionstorage/analytics-sessionstorage";
 
 // E2-1: 등록 완료 토스트는 2초 뒤 사라지고 누르면 바로 닫힌다
 const CREATED_TOAST_DURATION_MS = 2000;
@@ -24,6 +26,8 @@ interface CreateCommunityPostOptions {
   communityId: number | undefined;
   reviewCategoryId: number | undefined;
   initialCategoryId: number | null;
+  // GA 에 말머리 이름으로 보낸다
+  categories?: { id: number; name: string }[];
 }
 
 export function useCreateCommunityPost({
@@ -31,6 +35,7 @@ export function useCreateCommunityPost({
   communityId,
   reviewCategoryId,
   initialCategoryId,
+  categories = [],
 }: CreateCommunityPostOptions) {
   const t = useTranslations("Validation");
   const tPost = useTranslations("PostNew");
@@ -101,6 +106,19 @@ export function useCreateCommunityPost({
         });
 
         if (response.data) {
+          trackEvent("create_post", {
+            race_id: raceId,
+            category_id: communityPostCategoryId,
+          });
+          trackEvent("post_submit", {
+            category:
+              categories.find(({ id }) => id === communityPostCategoryId)
+                ?.name ?? String(communityPostCategoryId),
+            photo_count:
+              communityPostCategoryId === reviewCategoryId ? images.length : 0,
+            entry: takePendingAnalyticsContext("postCreateEntry") ?? "E1",
+            event_id: raceId,
+          });
           // sonner 는 루트 레이아웃에 있어 상세로 이동한 뒤에도 토스트가 남는다
           showActionToast({
             tone: "success",

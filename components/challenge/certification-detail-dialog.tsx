@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { DialogOverlay } from "@/components/ui/dialog-overlay";
 import { CheerEmoji } from "@/core/challenge/enums";
 import { Certification } from "@/core/challenge/types";
+import { LoginPromptTrigger } from "@/util/analytics-util";
 import { formatMonthDayWithWeekday } from "@/util/date-util";
 
 interface CertificationDetailDialogProps {
@@ -19,7 +20,7 @@ interface CertificationDetailDialogProps {
   onClose: () => void;
   onShare: () => void;
   onToggleReaction: (emoji: CheerEmoji) => void;
-  requireLogin: (action?: () => void) => void;
+  requireLogin: (action?: () => void, trigger?: LoginPromptTrigger) => void;
 }
 
 // 공개 단건 API 가 없어 목록의 인증을 그대로 받는다. 응원 상태는 목록을 가진 탭에서 내려 받아 항상 같다

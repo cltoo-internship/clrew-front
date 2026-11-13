@@ -10,6 +10,7 @@ import { RaceDetail } from "@/core/race/types";
 import { isRaceEnded } from "@/core/race/utils";
 import { useMyRaceBookmark } from "@/hooks/agent-query/use-my-race-bookmark";
 import { useRequireLogin } from "@/hooks/use-require-login";
+import { trackEvent } from "@/util/analytics-util";
 import { cn } from "@/util/other-utils";
 
 // 관심 러너 수는 관심 등록·해제에 따라 바뀌어서 버튼과 같은 useMyRaceBookmark 상태로 그린다
@@ -52,9 +53,10 @@ export const RaceDetailActions = ({ race }: { race: RaceDetail }) => {
         variant="ink"
         size="cta"
         onClick={() =>
-          requireLogin(() =>
-            window.open(registrationUrl, "_blank", "noopener,noreferrer"),
-          )
+          requireLogin(() => {
+            trackEvent("apply_click", { event_id: race.id });
+            window.open(registrationUrl, "_blank", "noopener,noreferrer");
+          }, "apply")
         }
       >
         {t("register")}
@@ -73,7 +75,7 @@ export const RaceDetailActions = ({ race }: { race: RaceDetail }) => {
             aria-pressed={isRaceBookmarkedByMe}
             aria-label={t(isRaceBookmarkedByMe ? "bookmarked" : "bookmark")}
             // 누르면 바로 바뀌므로 요청 중에도 비활성(회색)으로 두지 않는다. 겹친 클릭은 useMyRaceBookmark 가 무시한다
-            onClick={() => requireLogin(toggleMyRaceBookmark)}
+            onClick={() => requireLogin(toggleMyRaceBookmark, "bookmark")}
             className={cn(
               "w-[52px] shrink-0 px-0",
               isRaceBookmarkedByMe && "border-gray-950",

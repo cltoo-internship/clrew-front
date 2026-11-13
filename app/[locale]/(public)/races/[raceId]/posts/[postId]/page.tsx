@@ -16,6 +16,7 @@ import { useCommunityComments } from "@/hooks/agent-query/use-community-comments
 import { useCommunityPostDetail } from "@/hooks/agent-query/use-community-post-detail";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
 import { useRaceDetail } from "@/hooks/agent-query/use-race-detail";
+import { usePostViewTracking } from "@/hooks/use-post-view-tracking";
 import { useRelativeTimeFormatter } from "@/hooks/use-relative-time-formatter";
 import { useRequireLogin } from "@/hooks/use-require-login";
 import { useScrollToHash } from "@/hooks/use-scroll-to-hash";
@@ -38,6 +39,12 @@ const CommunityPostPage = ({
   const { comments, formik } = useCommunityComments(race?.communityId, postId);
   useScrollToHash(comments.length > 0);
   const requireLogin = useRequireLogin(t("loginReason"));
+  usePostViewTracking({
+    postId,
+    raceId: Number(params.raceId),
+    category: post?.communityPostCategoryName,
+    enabled: !!post,
+  });
 
   if (!post) {
     return (
@@ -158,7 +165,7 @@ const CommunityPostPage = ({
           <Button
             variant="secondary"
             fontSize={null}
-            onClick={() => requireLogin()}
+            onClick={() => requireLogin(undefined, "comment")}
             className="h-11 flex-1 justify-start rounded-8 bg-gray-25 px-3.5 py-0 text-body-regular-14 text-gray-400"
           >
             {t("loginToComment")}

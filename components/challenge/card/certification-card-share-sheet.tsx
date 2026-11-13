@@ -29,6 +29,7 @@ export const CertificationCardShareSheet = ({
       title={t("title")}
       description={t("description")}
       fileName={CERTIFICATION_CARD_FILE_NAME}
+      screen="V7"
       previewClassName="w-[180px] drop-shadow-[0px_8px_9px_rgba(0,0,0,0.18)]"
     >
       <CertificationCard certification={certification} ratio="STORY" />

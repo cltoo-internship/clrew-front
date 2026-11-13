@@ -10,6 +10,7 @@ import { Chip } from "@/components/ui/chip";
 import { CheerEmoji, CheerEmojiTypes } from "@/core/challenge/enums";
 import { Certification } from "@/core/challenge/types";
 import { getTopReactions } from "@/core/challenge/utils";
+import { LoginPromptTrigger } from "@/util/analytics-util";
 import { cn } from "@/util/other-utils";
 
 const CHEER_EMOJIS = Object.values(CheerEmojiTypes).map(({ value }) => value);
@@ -25,7 +26,7 @@ interface CheerReactionsProps
     "reactions" | "firstReactorName" | "reactorCount"
   > {
   onToggle: (emoji: CheerEmoji) => void;
-  requireLogin: (action?: () => void) => void;
+  requireLogin: (action?: () => void, trigger?: LoginPromptTrigger) => void;
   // overlay 는 사진 위에 얹는 반투명 막대다. 최초 응원자 문구 없이 앞 3개쯤 보이고 밀어서 나머지를 본다
   tone?: "default" | "overlay";
   // 인증이 마감된 대회는 응원을 보내거나 취소할 수 없다
@@ -51,7 +52,7 @@ export const CheerReactions = ({
 
   const handlePickerOpenChange = (open: boolean) => {
     if (open) {
-      requireLogin(() => setIsPickerOpen(true));
+      requireLogin(() => setIsPickerOpen(true), "cheer");
       return;
     }
     setIsPickerOpen(false);

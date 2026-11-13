@@ -12,6 +12,10 @@ import { Input } from "@/components/ui/input";
 import { useSignIn } from "@/hooks/agent-query/use-sign-in";
 import { changeFormikField, getFormikFieldError } from "@/util/formik-util";
 import { getAuthPath } from "@/util/redirect-util";
+import {
+  peekPendingAnalyticsContext,
+  savePendingAnalyticsContext,
+} from "@/util/sessionstorage/analytics-sessionstorage";
 
 // 로그인 버튼이 form 밖 하단 바에 있어 form 속성으로 연결한다
 const SIGN_IN_FORM_ID = "signin-form";
@@ -61,6 +65,11 @@ const SignInPage = () => {
 
         <Link
           href={getAuthPath("/signup", redirect)}
+          onClick={() => {
+            if (!peekPendingAnalyticsContext("signupEntry")) {
+              savePendingAnalyticsContext("signupEntry", "S1");
+            }
+          }}
           className="mt-4 block text-center text-label-semibold-12 text-gray-700"
         >
           {t("signup")}

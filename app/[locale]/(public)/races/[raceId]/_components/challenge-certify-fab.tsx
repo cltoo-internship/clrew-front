@@ -8,11 +8,12 @@ import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { ChallengeSummary } from "@/core/challenge/types";
 import { getCertifyButtonState } from "@/core/challenge/utils";
+import { LoginPromptTrigger, trackEvent } from "@/util/analytics-util";
 
 interface ChallengeCertifyFabProps {
   challenge: ChallengeSummary;
   // 비로그인이면 로그인 안내(V0)를 띄우고, 로그인돼 있으면 action 을 실행한다
-  requireLogin: (action?: () => void) => void;
+  requireLogin: (action?: () => void, trigger?: LoginPromptTrigger) => void;
 }
 
 // 함께 달려요 탭 오른쪽 아래 고정 버튼(704:1507).
@@ -35,9 +36,16 @@ export const ChallengeCertifyFab = ({
   const certify = () => {
     if (state === "CERTIFIED_TODAY") {
       setIsCertifiedTodayOpen(true);
+      trackEvent("certify_duplicate_blocked", {
+        source: "E4-2",
+        event_id: challenge.raceId,
+      });
       return;
     }
-    requireLogin(() => router.push(`/certify?raceId=${challenge.raceId}`));
+    requireLogin(() => {
+      trackEvent("certify_entry", { source: "E4", event_id: challenge.raceId });
+      router.push(`/certify?raceId=${challenge.raceId}`);
+    }, "certify");
   };
 
   return (

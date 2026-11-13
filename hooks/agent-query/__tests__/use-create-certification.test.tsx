@@ -10,17 +10,20 @@ const {
   getCertifiableRaces,
   showActionToast,
   dismissActionToast,
+  trackEvent,
 } = vi.hoisted(() => ({
   createCertification: vi.fn(),
   getCertifiableRaces: vi.fn(),
   showActionToast: vi.fn(),
   dismissActionToast: vi.fn(),
+  trackEvent: vi.fn(),
 }));
 
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 vi.mock("@/lib/agent/wrapper/challenge/challenge-agent", () => ({
   ChallengeAgent: { createCertification, getCertifiableRaces },
 }));
+vi.mock("@/util/analytics-util", () => ({ trackEvent }));
 vi.mock("@/components/ui/action-toast", () => ({
   showActionToast,
   dismissActionToast,
@@ -110,6 +113,11 @@ describe("useCreateCertification", () => {
     });
     expect(result.current.result).toEqual(SUCCESS.data);
     expect(result.current.hasFailed).toBe(false);
+    expect(trackEvent).toHaveBeenCalledWith("certify_success", {
+      event_ids: "1",
+      week_no: 6,
+      weekly_count: "2/3",
+    });
   });
 
   it("네트워크 실패면 안내하고 카드를 유지한다", async () => {
@@ -126,6 +134,9 @@ describe("useCreateCertification", () => {
     expect(result.current.result).toBeNull();
     expect(result.current.hasFailed).toBe(true);
     expect(result.current.formik.values.draft.template).toBe("BASIC");
+    expect(trackEvent).toHaveBeenCalledWith("certify_fail", {
+      fail_reason: "network",
+    });
   });
 
   it("네트워크 실패 없이 받은 409 는 서버 문구 대신 고정 문구로 실패 처리한다", async () => {

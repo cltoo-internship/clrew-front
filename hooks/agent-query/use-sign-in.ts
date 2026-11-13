@@ -9,6 +9,7 @@ import * as yup from "yup";
 import { LoginRequest } from "@/core/auth/types";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
 import { AuthAgent } from "@/lib/agent/wrapper/auth/auth-agent";
+import { trackEvent } from "@/util/analytics-util";
 import { handleApiErrorToast } from "@/util/error-utils";
 import { getSafeRedirect } from "@/util/redirect-util";
 
@@ -40,6 +41,7 @@ export function useSignIn(redirect: string | null) {
         const response = await AuthAgent.login(values);
 
         if (response.data) {
+          trackEvent("login", { method: "email" });
           await signIn(response.data);
           router.replace(getSafeRedirect(redirect));
         }

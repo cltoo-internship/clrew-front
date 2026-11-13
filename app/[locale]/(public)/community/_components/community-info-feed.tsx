@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { CommunityFeedPost, CommunityScope } from "@/core/community/types";
 import { shouldShowEventTag } from "@/core/community/utils";
+import { trackEvent } from "@/util/analytics-util";
 
 const REVIEW_CATEGORY_NAME = "후기";
 
@@ -95,6 +96,12 @@ export const CommunityInfoFeed = ({
       {scope.kind === "RACE" && (
         <Link
           href={`/races/${scope.raceId}?from=community`}
+          onClick={() =>
+            trackEvent("event_link_click", {
+              link: "E5-1-2",
+              event_id: scope.raceId,
+            })
+          }
           className="flex items-center justify-center py-5 text-label-semibold-13 text-gray-600"
         >
           {t("eventBoard")}

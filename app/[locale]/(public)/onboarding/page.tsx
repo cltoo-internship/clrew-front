@@ -41,6 +41,7 @@ const OnboardingPage = () => {
   const {
     formik,
     leaveOnboardingWithoutSaving,
+    completeKeywordStep,
     saveOnboardingWithoutRunningPace,
   } = useSaveOnboarding(useSearchParams().get("redirect"));
   const [step, setStep] = useState<1 | 2>(1);
@@ -176,7 +177,10 @@ const OnboardingPage = () => {
             variant="ink"
             size="cta"
             disabled={values.interestKeywords.length === 0}
-            onClick={() => setStep(2)}
+            onClick={() => {
+              completeKeywordStep(values.interestKeywords);
+              setStep(2);
+            }}
           >
             {t("next")}
           </Button>

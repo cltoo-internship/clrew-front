@@ -18,6 +18,7 @@ import {
   formatPace,
   parseDuration,
 } from "@/core/challenge/utils";
+import { trackEvent } from "@/util/analytics-util";
 import { formatMonthDayWithWeekday } from "@/util/date-util";
 import { changeFormikField, getFormikFieldError } from "@/util/formik-util";
 
@@ -56,10 +57,18 @@ export const RunRecordStep = ({
   const t = useTranslations("Certify");
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   const { values } = formik;
-  const pace = formatPace(
-    Number(values.distanceKm) || 0,
-    parseDuration(values.duration) ?? 0,
-  );
+  const distanceKm = Number(values.distanceKm) || 0;
+  const durationSeconds = parseDuration(values.duration) ?? 0;
+  const pace = formatPace(distanceKm, durationSeconds);
+
+  const openConfirm = () => {
+    trackEvent("certify_record_input", {
+      distance: distanceKm,
+      duration: durationSeconds,
+      pace: distanceKm > 0 ? Math.round(durationSeconds / distanceKm) : 0,
+    });
+    setIsConfirmOpen(true);
+  };
   const distanceError = getFormikFieldError(formik, "distanceKm");
   const durationError = getFormikFieldError(formik, "duration");
 
@@ -131,10 +140,7 @@ export const RunRecordStep = ({
       </main>
 
       <BottomActionBar className="border-t-0">
-        <CertifyCtaButton
-          disabled={!formik.isValid}
-          onClick={() => setIsConfirmOpen(true)}
-        >
+        <CertifyCtaButton disabled={!formik.isValid} onClick={openConfirm}>
           {t("nextStep")}
         </CertifyCtaButton>
       </BottomActionBar>
@@ -145,7 +151,11 @@ export const RunRecordStep = ({
         title={t("recordConfirmTitle")}
         cancelLabel={t("recordConfirmCancel")}
         confirmLabel={t("nextStep")}
+        onCancel={() =>
+          trackEvent("certify_confirm_modal", { action: "recheck" })
+        }
         onConfirm={() => {
+          trackEvent("certify_confirm_modal", { action: "next" });
           setIsConfirmOpen(false);
           onNext();
         }}

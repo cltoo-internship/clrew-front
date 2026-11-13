@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { CategoryTag } from "@/components/community/category-tag";
 import { CommunityFeedPost } from "@/core/community/types";
 import { useRelativeTimeFormatter } from "@/hooks/use-relative-time-formatter";
+import { savePendingAnalyticsContext } from "@/util/sessionstorage/analytics-sessionstorage";
 
 interface CommunityFeedRowProps {
   post: CommunityFeedPost;
@@ -21,6 +22,7 @@ export const CommunityFeedRow = ({
   return (
     <Link
       href={`/races/${post.raceId}/posts/${post.id}`}
+      onClick={() => savePendingAnalyticsContext("postViewSource", "E5")}
       className="flex flex-col items-start gap-1.5 border-b border-[#eee] py-3.5"
     >
       <div className="flex w-full items-center gap-1.5">

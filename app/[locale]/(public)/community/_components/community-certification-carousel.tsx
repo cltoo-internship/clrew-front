@@ -10,8 +10,10 @@ import {
   getTopReactions,
   getTotalReactionCount,
 } from "@/core/challenge/utils";
+import { trackEventCardClick } from "@/util/event-card-analytics-util";
 
 interface CommunityCertificationCarouselProps {
+  raceId: number;
   certifications: Certification[];
   // 카드와 [전체 보기] 모두 이벤트 상세 함께 달려요 탭으로 간다
   href: string;
@@ -19,10 +21,12 @@ interface CommunityCertificationCarouselProps {
 
 // 함께 달려요(E5-2''): 이벤트별 최근 인증카드를 가로로 넘겨 보고, 끝에 [전체 보기 ›] 를 둔다
 export const CommunityCertificationCarousel = ({
+  raceId,
   certifications,
   href,
 }: CommunityCertificationCarouselProps) => {
   const t = useTranslations("CommunityHome");
+  const trackCardClick = () => trackEventCardClick(raceId, "community");
 
   return (
     <div className="scrollbar-hide flex snap-x snap-mandatory scroll-px-5 gap-2.5 overflow-x-auto overscroll-x-contain px-5">
@@ -34,6 +38,7 @@ export const CommunityCertificationCarousel = ({
           <Link
             key={id}
             href={href}
+            onClick={trackCardClick}
             aria-label={t("openCertification", { name: memberName ?? "" })}
             className="flex w-[132px] shrink-0 snap-start flex-col gap-1.5"
           >
@@ -64,6 +69,7 @@ export const CommunityCertificationCarousel = ({
       })}
       <Link
         href={href}
+        onClick={trackCardClick}
         className="flex h-[165px] w-24 shrink-0 snap-start items-center justify-center rounded-[12px] border border-gray-100 text-body-medium-12 text-gray-500"
       >
         {t("viewAll")}

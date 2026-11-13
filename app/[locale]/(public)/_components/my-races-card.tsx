@@ -9,6 +9,8 @@ import { HomeCertifyButtonState } from "@/core/challenge/types";
 import { useMyRaces } from "@/hooks/agent-query/use-my-races";
 import { useRaceFormatter } from "@/hooks/use-race-formatter";
 import { useSnapCarouselIndex } from "@/hooks/use-snap-carousel-index";
+import { trackEvent } from "@/util/analytics-util";
+import { trackEventCardClick } from "@/util/event-card-analytics-util";
 import { cn } from "@/util/other-utils";
 
 const CERTIFY_BUTTON_CLASS_NAME =
@@ -36,7 +38,12 @@ const CertifyButton = ({ state, todayCertificationId }: CertifyButtonProps) => {
         fontSize="16_bold"
         className={CERTIFY_BUTTON_CLASS_NAME}
       >
-        <Link href="/certify">{t(`certifyButton.${state}`)}</Link>
+        <Link
+          href="/certify"
+          onClick={() => trackEvent("certify_entry", { source: "H2" })}
+        >
+          {t(`certifyButton.${state}`)}
+        </Link>
       </Button>
     );
   }
@@ -149,6 +156,7 @@ export const MyRacesCard = ({ memberName, myRaces }: MyRacesCardProps) => {
                   <li key={race.raceId}>
                     <Link
                       href={`/races/${race.raceId}?tab=run`}
+                      onClick={() => trackEventCardClick(race.raceId, "home")}
                       className="flex items-center gap-2 py-1.5"
                     >
                       <DdayBadge>{formatDday(race.startAt)}</DdayBadge>
@@ -187,6 +195,7 @@ export const MyRacesCard = ({ memberName, myRaces }: MyRacesCardProps) => {
                   <li key={race.raceId}>
                     <Link
                       href={`/races/${race.raceId}?tab=run`}
+                      onClick={() => trackEventCardClick(race.raceId, "home")}
                       className="flex items-center gap-2 py-1.5"
                     >
                       <DdayBadge>{formatDday(race.startAt)}</DdayBadge>
@@ -207,7 +216,12 @@ export const MyRacesCard = ({ memberName, myRaces }: MyRacesCardProps) => {
                 fontSize="16_bold"
                 className={OUTLINE_BUTTON_CLASS_NAME}
               >
-                <Link href={`/races/${bookmarkedChallenges[0].raceId}?tab=run`}>
+                <Link
+                  href={`/races/${bookmarkedChallenges[0].raceId}?tab=run`}
+                  onClick={() =>
+                    trackEventCardClick(bookmarkedChallenges[0].raceId, "home")
+                  }
+                >
                   {t("browseChallenge")}
                 </Link>
               </Button>

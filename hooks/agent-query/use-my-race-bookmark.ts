@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { RaceDetail } from "@/core/race/types";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
 import { RaceAgent } from "@/lib/agent/wrapper/race/race-agent";
+import { trackEvent } from "@/util/analytics-util";
 import { handleApiErrorToast } from "@/util/error-utils";
 
 // 관심 이벤트 등록 상태와 관심 러너 수. 등록 여부는 대회 상세 응답의 bookmarkedByMe 로 시작한다.
@@ -48,6 +49,10 @@ export function useMyRaceBookmark(race: RaceDetail) {
         : await RaceAgent.unbookmarkRace(race.id);
 
       if (response.statusFlag) {
+        trackEvent(next ? "join_challenge" : "leave_challenge", {
+          race_id: race.id,
+        });
+        trackEvent("bookmark_toggle", { event_id: race.id, on: next });
         toast(t(next ? "raceBookmarked" : "raceUnbookmarked"));
       } else {
         rollback();

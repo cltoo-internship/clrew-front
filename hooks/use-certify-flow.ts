@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { trackEvent } from "@/util/analytics-util";
+
 export type CertifyStep = "select" | "record" | "card" | "decorate";
 
 type BackGuard = () => boolean;
@@ -38,6 +40,7 @@ export function useCertifyFlow() {
   const goTo = useCallback(
     (next: CertifyStep) => {
       window.history.pushState({ certifyStep: next }, "");
+      trackEvent("certify_step", { step: next });
       changeStep(next);
     },
     [changeStep],

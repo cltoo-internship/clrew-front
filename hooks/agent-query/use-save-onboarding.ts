@@ -1,10 +1,12 @@
 import { useFormik } from "formik";
 import { useRouter } from "next/navigation";
 
+import { RunningKeyword } from "@/core/member/enums";
 import { OnboardingFormValues } from "@/core/member/types";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
 import { useSaveGuestOnboarding } from "@/hooks/use-guest-onboarding";
 import { MemberAgent } from "@/lib/agent/wrapper/member/member-agent";
+import { trackEvent } from "@/util/analytics-util";
 import { handleApiErrorToast } from "@/util/error-utils";
 import { getSafeRedirect } from "@/util/redirect-util";
 
@@ -17,12 +19,38 @@ export function useSaveOnboarding(redirect: string | null) {
 
   const leaveOnboarding = () => router.replace(getSafeRedirect(redirect));
 
-  const saveOnboarding = async ({
+  const skipOnboarding = () => {
+    trackEvent("onboarding_skip", {});
+    trackEvent("personalization_skip", { step: "S3" });
+    leaveOnboarding();
+  };
+
+  const completeKeywordStep = (interestKeywords: RunningKeyword[]) =>
+    trackEvent("personalization_complete", {
+      step: "S3",
+      keywords: interestKeywords.join(","),
+      pace: "",
+    });
+
+  // 러닝 수준(S4)을 건너뛰면 키워드만 저장하고 S4 건너뛰기로 남긴다
+  const trackPaceStep = ({
     interestKeywords,
     runningPace,
-  }: OnboardingFormValues) => {
+  }: OnboardingFormValues) =>
+    runningPace === null
+      ? trackEvent("personalization_skip", { step: "S4" })
+      : trackEvent("personalization_complete", {
+          step: "S4",
+          keywords: interestKeywords.join(","),
+          pace: runningPace,
+        });
+
+  const saveOnboarding = async (values: OnboardingFormValues) => {
+    const { interestKeywords, runningPace } = values;
     if (!isLoggedIn) {
       saveGuestOnboarding({ interestKeywords, runningPace });
+      trackEvent("onboarding_complete", { has_pace: runningPace !== null });
+      trackPaceStep(values);
       leaveOnboarding();
       return;
     }
@@ -34,6 +62,8 @@ export function useSaveOnboarding(redirect: string | null) {
       });
 
       if (response.statusFlag) {
+        trackEvent("onboarding_complete", { has_pace: runningPace !== null });
+        trackPaceStep(values);
         await reloadMyProfile();
         leaveOnboarding();
       }
@@ -62,7 +92,8 @@ export function useSaveOnboarding(redirect: string | null) {
 
   return {
     formik,
-    leaveOnboardingWithoutSaving: leaveOnboarding,
+    leaveOnboardingWithoutSaving: skipOnboarding,
+    completeKeywordStep,
     saveOnboardingWithoutRunningPace,
   };
 }

@@ -38,7 +38,7 @@ export const RaceListSection = () => {
           ? Array.from({ length: HOME_RACE_COUNT }, (_, i) => (
               <Skeleton key={i} className="my-2 h-20 bg-gray-100" />
             ))
-          : races.map(race => <RaceRow key={race.id} race={race} />)}
+          : races.map(race => <RaceRow key={race.id} race={race} source="home" />)}
       </div>
 
       {!isLoading && races.length === 0 && (

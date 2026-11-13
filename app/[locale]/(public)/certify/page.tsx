@@ -21,6 +21,7 @@ import { useCertifyFlow } from "@/hooks/use-certify-flow";
 import { useObjectUrl } from "@/hooks/use-object-url";
 import { usePresetWeekSelection } from "@/hooks/use-preset-week-selection";
 import { useRequireLoginPage } from "@/hooks/use-require-login-page";
+import { trackEvent } from "@/util/analytics-util";
 import { changeFormikField } from "@/util/formik-util";
 
 const CertifyPage = () => {
@@ -68,7 +69,14 @@ const CertifyPage = () => {
         weeks={weeks}
         raceIds={raceIds}
         onRaceIdsChange={changeRaceIds}
-        onNext={() => goTo("record")}
+        onNext={() => {
+          trackEvent("certify_week_select", {
+            week_no:
+              findInitialWeek(weeks, raceIds[0] ?? null)?.weekNumber ?? 0,
+            event_count: raceIds.length,
+          });
+          goTo("record");
+        }}
       />
     );
   }

@@ -9,7 +9,9 @@ import {
   shouldConfirmDecorationExit,
   StickerGesture,
 } from "@/core/challenge/sticker-transform";
+import { isStickerKey, STICKER_CATALOG } from "@/core/challenge/stickers";
 import { CertificationCardDraft } from "@/core/challenge/types";
+import { trackEvent } from "@/util/analytics-util";
 
 export type CardDecorationSelection =
   | { kind: "record" }
@@ -63,6 +65,12 @@ export function useCardDecoration({
 
     commit({ ...current, stickers });
     setSelection({ kind: "sticker", index: stickers.length - 1 });
+    trackEvent("card_sticker_add", {
+      category: isStickerKey(stickerKey)
+        ? STICKER_CATALOG[stickerKey].category
+        : "DATE",
+      sticker_count: stickers.length,
+    });
     return true;
   };
 
@@ -108,11 +116,17 @@ export function useCardDecoration({
 
   // 초기화한 뒤 history 를 한 칸 되돌리면 guard 를 통과해 카드 단계로 간다
   const confirmExit = () => {
+    trackEvent("decorate_exit", { action: "exit" });
     isExitingRef.current = true;
     commit(resetCardDecoration(draftRef.current));
     setSelection(null);
     setIsExitConfirmOpen(false);
     window.history.back();
+  };
+
+  const keepDecorating = () => {
+    trackEvent("decorate_exit", { action: "continue" });
+    setIsExitConfirmOpen(false);
   };
 
   return {
@@ -125,5 +139,6 @@ export function useCardDecoration({
     isExitConfirmOpen,
     setIsExitConfirmOpen,
     confirmExit,
+    keepDecorating,
   };
 }

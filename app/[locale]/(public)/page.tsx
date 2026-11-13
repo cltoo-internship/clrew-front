@@ -8,11 +8,17 @@ import { TabBar } from "@/components/layout/tab-bar";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
 import { useMyRaces } from "@/hooks/agent-query/use-my-races";
 import { useRedirectToIntroOnFirstVisit } from "@/hooks/use-intro-seen";
+import { useTrackHomeView } from "@/hooks/use-track-home-view";
 
 const HomePage = () => {
-  const { myProfile } = useMyProfile();
+  const { myProfile, isLoaded } = useMyProfile();
   const myRaces = useMyRaces(!!myProfile);
   useRedirectToIntroOnFirstVisit();
+  useTrackHomeView(isLoaded && !myRaces.isLoading, {
+    isLoggedIn: !!myProfile,
+    challengeRaceCount: myRaces.challengeRaces.length,
+    bookmarkedChallengeCount: myRaces.bookmarkedChallenges.length,
+  });
 
   return (
     <>

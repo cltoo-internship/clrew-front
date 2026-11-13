@@ -9,17 +9,20 @@ const {
   showActionToast,
   downloadBlob,
   shareImageFile,
+  trackEvent,
 } = vi.hoisted(() => ({
   createElementImageBlob: vi.fn(),
   toast: vi.fn(),
   showActionToast: vi.fn(),
   downloadBlob: vi.fn(),
   shareImageFile: vi.fn(),
+  trackEvent: vi.fn(),
 }));
 
 vi.mock("@/util/element-image-util", () => ({ createElementImageBlob }));
 vi.mock("@/util/share-util", () => ({ downloadBlob, shareImageFile }));
 vi.mock("sonner", () => ({ toast }));
+vi.mock("@/util/analytics-util", () => ({ trackEvent }));
 vi.mock("@/components/ui/action-toast", () => ({ showActionToast }));
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 
@@ -30,7 +33,10 @@ const renderShareHook = () => {
   return {
     node,
     ...renderHook(() =>
-      useElementImageShare({ current: node }, { fileName: FILE_NAME }),
+      useElementImageShare(
+        { current: node },
+        { fileName: FILE_NAME, screen: "V6" },
+      ),
     ),
   };
 };
@@ -45,8 +51,24 @@ describe("useElementImageShare", () => {
       showActionToast,
       downloadBlob,
       shareImageFile,
+      trackEvent,
     ].forEach(fn => fn.mockReset());
     createElementImageBlob.mockResolvedValue(blob);
+  });
+
+  it("저장은 card_save, 카톡·인스타는 card_share 로 화면과 함께 보낸다", async () => {
+    shareImageFile.mockResolvedValue("shared");
+    const { result } = renderShareHook();
+
+    await act(() => result.current.share("SAVE"));
+    await act(() => result.current.share("KAKAO"));
+    await act(() => result.current.share("INSTAGRAM"));
+
+    expect(trackEvent.mock.calls).toEqual([
+      ["card_save", { screen: "V6" }],
+      ["card_share", { screen: "V6", channel: "kakao" }],
+      ["card_share", { screen: "V6", channel: "instagram" }],
+    ]);
   });
 
   it("저장하기는 ref 요소를 이미지로 만들어 내려받고 안내한다", async () => {

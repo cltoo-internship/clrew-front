@@ -20,6 +20,7 @@ import { getChallengePhase } from "@/core/challenge/utils";
 import { RaceDetail } from "@/core/race/types";
 import { useCertifications } from "@/hooks/agent-query/use-certifications";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
+import { LoginPromptTrigger, trackEvent } from "@/util/analytics-util";
 
 const FeedLoadMoreTrigger = ({ onVisible }: { onVisible: () => void }) => {
   const { ref } = useInView({
@@ -36,7 +37,7 @@ interface ChallengeRunTabProps {
   race: RaceDetail;
   // 탭 바의 인증 FAB 도 같은 값을 쓰므로 페이지에서 한 번 받아 넘긴다
   challenge: ChallengeSummary | null;
-  requireLogin: (action?: () => void) => void;
+  requireLogin: (action?: () => void, trigger?: LoginPromptTrigger) => void;
 }
 
 export const ChallengeRunTab = ({
@@ -57,12 +58,21 @@ export const ChallengeRunTab = ({
   const selected = certifications.find(({ id }) => id === selectedId) ?? null;
 
   const handleToggleReaction = (certificationId: number, emoji: CheerEmoji) =>
-    requireLogin(() => toggleReaction(certificationId, emoji));
+    requireLogin(() => toggleReaction(certificationId, emoji), "cheer");
 
   // 로그인 안내 시트가 상세 다이얼로그와 겹치지 않게 먼저 닫는다
-  const requireLoginInDetail = (action?: () => void) => {
+  const requireLoginInDetail = (
+    action?: () => void,
+    trigger?: LoginPromptTrigger,
+  ) => {
     if (!isLoggedIn) setSelectedId(null);
-    requireLogin(action);
+    requireLogin(action, trigger);
+  };
+
+  const toggleFeedView = () => {
+    const next = feedView === "ALL" ? "LATEST" : "ALL";
+    trackEvent("feed_view_mode", { mode: next, event_id: race.id });
+    setFeedView(next);
   };
 
   // 아래 여백은 탭 바 위에 떠 있는 인증 FAB(46px + 위 간격 26px)에 마지막 피드가 가리지 않게 둔다
@@ -72,7 +82,7 @@ export const ChallengeRunTab = ({
         <ChallengeWeekCard
           challenge={challenge}
           isLoggedIn={isLoggedIn}
-          onLogin={() => requireLogin()}
+          onLogin={() => requireLogin(undefined, "certify")}
         />
       )}
 
@@ -91,9 +101,7 @@ export const ChallengeRunTab = ({
             fontSize={null}
             aria-label={t("feedAllView")}
             aria-pressed={feedView === "ALL"}
-            onClick={() =>
-              setFeedView(view => (view === "ALL" ? "LATEST" : "ALL"))
-            }
+            onClick={toggleFeedView}
             className="-m-2 p-2 text-[#d9d9d9] aria-pressed:text-gray-500"
           >
             <Icons.feedGrid className="size-[13px]" />
@@ -134,7 +142,10 @@ export const ChallengeRunTab = ({
         onShare={() => setIsShareOpen(true)}
         onToggleReaction={emoji =>
           selected &&
-          requireLoginInDetail(() => toggleReaction(selected.id, emoji))
+          requireLoginInDetail(
+            () => toggleReaction(selected.id, emoji),
+            "cheer",
+          )
         }
         requireLogin={requireLoginInDetail}
       />

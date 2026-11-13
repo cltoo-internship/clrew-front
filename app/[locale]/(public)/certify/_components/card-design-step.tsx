@@ -19,6 +19,7 @@ import {
   toCertificationPayload,
   validateCardImage,
 } from "@/core/challenge/utils";
+import { trackEvent } from "@/util/analytics-util";
 import { changeFormikField } from "@/util/formik-util";
 import { cn } from "@/util/other-utils";
 
@@ -75,15 +76,24 @@ export const CardDesignStep = ({
   const selectTemplate = (template: CertificationTemplate) => {
     // 같은 타일이면 캐러셀 위치가 그대로라, 색을 0번으로 되돌리면 미리보기와 저장값이 어긋난다
     if (draft.template === template) return;
+    trackEvent("card_background_select", {
+      type: "template",
+      template,
+      color: 0,
+    });
     changeFormikField(formik, "draft", { ...draft, template, colorIndex: 0 });
   };
 
   const selectImage = (file: File) => {
     const validation = validateCardImage(file);
     if (validation !== "OK") {
+      trackEvent("certify_fail", {
+        fail_reason: `image_${validation.toLowerCase()}`,
+      });
       toast(t(validation === "TOO_LARGE" ? "imageTooLarge" : "imageNotImage"));
       return;
     }
+    trackEvent("card_background_select", { type: "photo" });
     changeFormikField(formik, "image", file);
     changeFormikField(formik, "draft", { ...draft, template: "PHOTO" });
   };
@@ -97,9 +107,16 @@ export const CardDesignStep = ({
             key={draft.template}
             template={draft.template}
             data={previewData}
-            onColorChange={colorIndex =>
-              changeFormikField(formik, "draft", { ...draft, colorIndex })
-            }
+            onColorChange={colorIndex => {
+              if (colorIndex !== draft.colorIndex) {
+                trackEvent("card_background_select", {
+                  type: "template",
+                  template: draft.template ?? undefined,
+                  color: colorIndex,
+                });
+              }
+              changeFormikField(formik, "draft", { ...draft, colorIndex });
+            }}
           />
         ) : isPhoto ? (
           <CertificationCard

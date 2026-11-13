@@ -38,6 +38,7 @@ const MyCertificationPage = ({
   const cardRef = useRef<HTMLDivElement>(null);
   const { pendingTarget, share } = useElementImageShare(cardRef, {
     fileName: CERTIFICATION_CARD_FILE_NAME,
+    screen: "M1-2-2",
   });
 
   if (!certification) {

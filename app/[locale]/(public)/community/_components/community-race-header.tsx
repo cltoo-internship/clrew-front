@@ -3,8 +3,10 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { DdayBadge } from "@/components/race/dday-badge";
+import { trackEventCardClick } from "@/util/event-card-analytics-util";
 
 interface CommunityRaceHeaderProps {
+  raceId: number;
   name: string;
   startAt: string;
   // 누른 탭과 같은 탭이 열린 이벤트 상세로 간다
@@ -13,6 +15,7 @@ interface CommunityRaceHeaderProps {
 
 // 커뮤니티 탭의 관심 이벤트 묶음 머리줄: D-day · 이벤트명 · 더보기
 export const CommunityRaceHeader = ({
+  raceId,
   name,
   startAt,
   moreHref,
@@ -27,6 +30,7 @@ export const CommunityRaceHeader = ({
       </h2>
       <Link
         href={moreHref}
+        onClick={() => trackEventCardClick(raceId, "community")}
         className="flex shrink-0 items-center text-label-regular-13 text-gray-500"
       >
         {t("more")}

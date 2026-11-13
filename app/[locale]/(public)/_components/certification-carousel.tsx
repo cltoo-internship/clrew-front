@@ -8,7 +8,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { HomeCertifyButtonState } from "@/core/challenge/types";
 import { useHomeCertificationFeed } from "@/hooks/agent-query/use-home-certification-feed";
 import { useSnapCarouselIndex } from "@/hooks/use-snap-carousel-index";
+import { trackEvent } from "@/util/analytics-util";
 import { cn } from "@/util/other-utils";
+import { trackEventCardClick } from "@/util/event-card-analytics-util";
 
 // 카드 크기는 바깥 요소가 정한다. 시안 카드 너비 243px ÷ 콘텐츠 너비 350px
 const CARD_WIDTH_CLASS_NAME = "w-[69.43%] shrink-0";
@@ -43,7 +45,10 @@ const FirstCertifyPrompt = ({ state }: { state: HomeCertifyButtonState }) => {
             fontSize="16_bold"
             className="mt-4 rounded-12"
           >
-            <Link href="/certify">
+            <Link
+              href="/certify"
+              onClick={() => trackEvent("certify_entry", { source: "H2-2" })}
+            >
               <Camera size={18} />
               {t("emptyCertify")}
             </Link>
@@ -103,6 +108,9 @@ export const CertificationCarousel = ({
                   feed?.personalized
                     ? `/races/${certification.raceId}?tab=run`
                     : `/races/${certification.raceId}`
+                }
+                onClick={() =>
+                  trackEventCardClick(certification.raceId, "home")
                 }
                 className={cn(CARD_WIDTH_CLASS_NAME, "snap-start")}
               >

@@ -30,6 +30,7 @@ vi.mock("@/hooks/agent-query/use-save-onboarding", () => ({
       setFieldValue: vi.fn(),
     },
     leaveOnboardingWithoutSaving: vi.fn(),
+    completeKeywordStep: vi.fn(),
     saveOnboardingWithoutRunningPace: vi.fn(),
   }),
 }));

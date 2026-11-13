@@ -9,6 +9,10 @@ import {
 } from "@/core/challenge/types";
 import { useCardDecoration } from "@/hooks/use-card-decoration";
 
+const { trackEvent } = vi.hoisted(() => ({ trackEvent: vi.fn() }));
+
+vi.mock("@/util/analytics-util", () => ({ trackEvent }));
+
 const sticker: CardSticker = {
   stickerKey: "PROUD_1",
   x: 50,
@@ -42,6 +46,7 @@ const renderDecoration = (draft = createDraft()) => {
 describe("useCardDecoration", () => {
   afterEach(() => {
     vi.restoreAllMocks();
+    trackEvent.mockReset();
   });
 
   it("처음에는 기록을 선택한 상태로 시작한다", () => {
@@ -59,6 +64,10 @@ describe("useCardDecoration", () => {
 
     expect(lastDraft().stickers).toHaveLength(1);
     expect(result.current.selection).toEqual({ kind: "sticker", index: 0 });
+    expect(trackEvent).toHaveBeenCalledWith("card_sticker_add", {
+      category: "WILL",
+      sticker_count: 1,
+    });
   });
 
   it("개수가 넘치면 추가하지 않고 false 를 돌려준다", () => {
@@ -72,6 +81,7 @@ describe("useCardDecoration", () => {
 
     expect(added).toBe(false);
     expect(onDraftChange).not.toHaveBeenCalled();
+    expect(trackEvent).not.toHaveBeenCalled();
     expect(result.current.selection).toEqual({ kind: "record" });
   });
 
@@ -196,6 +206,28 @@ describe("useCardDecoration", () => {
     expect(result.current.isExitConfirmOpen).toBe(false);
     expect(back).toHaveBeenCalledOnce();
     expect(guard()()).toBe(true);
+    expect(trackEvent).toHaveBeenCalledWith("decorate_exit", {
+      action: "exit",
+    });
+  });
+
+  it("계속 꾸미기를 고르면 확인창만 닫는다", () => {
+    const { result, guard, onDraftChange } = renderDecoration(
+      createDraft([sticker]),
+    );
+
+    act(() => {
+      guard()();
+    });
+    act(() => {
+      result.current.keepDecorating();
+    });
+
+    expect(result.current.isExitConfirmOpen).toBe(false);
+    expect(onDraftChange).not.toHaveBeenCalled();
+    expect(trackEvent).toHaveBeenCalledWith("decorate_exit", {
+      action: "continue",
+    });
   });
 
   it("언마운트하면 guard 를 해제한다", () => {

@@ -17,6 +17,7 @@ import { RaceSort, RaceSortTypes } from "@/core/race/enums";
 import { isRegistrationOpen } from "@/core/race/utils";
 import { useUpcomingRaces } from "@/hooks/agent-query/use-upcoming-races";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
+import { useTrackRaceSearch } from "@/hooks/use-track-race-search";
 
 const RaceSearchPage = () => {
   const t = useTranslations("RaceSearch");
@@ -30,6 +31,12 @@ const RaceSearchPage = () => {
     sort,
   });
   const visibleRaces = isOpenOnly ? races.filter(isRegistrationOpen) : races;
+  useTrackRaceSearch({
+    query: debouncedKeyword,
+    sort,
+    resultCount: totalRaceCount,
+    isLoading,
+  });
 
   return (
     <>
@@ -99,7 +106,7 @@ const RaceSearchPage = () => {
         )}
         <div className="mt-2">
           {visibleRaces.map(race => (
-            <RaceRow key={race.id} race={race} />
+            <RaceRow key={race.id} race={race} source="search" />
           ))}
         </div>
         {!isLoading && visibleRaces.length === 0 && (

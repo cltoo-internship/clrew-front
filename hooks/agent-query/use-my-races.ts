@@ -24,6 +24,12 @@ export function useMyRaces(enabled = true) {
     BookmarkedRaceChallenge[]
   >([]);
   const [isLoading, setIsLoading] = useState(enabled);
+  // 로그인 정보를 받아 enabled 가 켜진 첫 렌더부터 불러오는 중으로 둔다. 빈 목록을 다 불러온 것으로 읽지 않게 한다
+  const [prevEnabled, setPrevEnabled] = useState(enabled);
+  if (enabled !== prevEnabled) {
+    setPrevEnabled(enabled);
+    setIsLoading(enabled);
+  }
 
   const fetchMyRaces = useCallback(async () => {
     try {

@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 
 import { CommunityRaceHeader } from "@/app/[locale]/(public)/community/_components/community-race-header";
 import { BookmarkedRaceCommunityPosts } from "@/core/community/types";
+import { savePendingAnalyticsContext } from "@/util/sessionstorage/analytics-sessionstorage";
 
 interface CommunityPostGroupProps {
   group: BookmarkedRaceCommunityPosts;
@@ -17,6 +18,7 @@ export const CommunityPostGroup = ({
   return (
     <section className="flex flex-col gap-1 px-5 pb-3 pt-5">
       <CommunityRaceHeader
+        raceId={raceId}
         name={name}
         startAt={startAt}
         // 이벤트 상세 탭 바에서 [커뮤니티] 를 활성으로 유지한다
@@ -28,6 +30,9 @@ export const CommunityPostGroup = ({
             <li key={post.communityPostId}>
               <Link
                 href={`/races/${raceId}/posts/${post.communityPostId}`}
+                onClick={() =>
+                  savePendingAnalyticsContext("postViewSource", "E5")
+                }
                 className="flex items-center gap-3 border-b border-[#eee] py-3"
               >
                 <span className="min-w-0 flex-1 truncate text-body-regular-14 leading-[1.4]">

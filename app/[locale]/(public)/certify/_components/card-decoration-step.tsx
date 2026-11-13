@@ -155,6 +155,7 @@ export const CardDecorationStep = ({
     isExitConfirmOpen,
     setIsExitConfirmOpen,
     confirmExit,
+    keepDecorating,
   } = useCardDecoration({
     draft,
     // 꾸미기 값은 검증 대상이 아닌데 제스처로 자주 바뀌므로 검증을 돌리지 않는다
@@ -353,7 +354,7 @@ export const CardDecorationStep = ({
         cancelLabel={t("exitLeave")}
         confirmLabel={t("exitContinue")}
         onCancel={confirmExit}
-        onConfirm={() => setIsExitConfirmOpen(false)}
+        onConfirm={keepDecorating}
       >
         <p className="whitespace-pre-line text-center">
           {t("exitDescription")}

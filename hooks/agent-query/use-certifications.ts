@@ -5,6 +5,7 @@ import { Certification } from "@/core/challenge/types";
 import { applyReactionToggle } from "@/core/challenge/utils";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
 import { ChallengeAgent } from "@/lib/agent/wrapper/challenge/challenge-agent";
+import { trackEvent } from "@/util/analytics-util";
 import { handleApiErrorToast } from "@/util/error-utils";
 
 const CERTIFICATION_PAGE_SIZE = 20;
@@ -117,7 +118,13 @@ export function useCertifications(
         ? await ChallengeAgent.removeReaction(certificationId, emoji)
         : await ChallengeAgent.addReaction(certificationId, emoji);
 
-      if (!response.statusFlag) {
+      if (response.statusFlag) {
+        trackEvent("emoji_react", {
+          card_id: certificationId,
+          emoji,
+          action: reacted ? "remove" : "add",
+        });
+      } else {
         toggleFrom(!reacted);
       }
 

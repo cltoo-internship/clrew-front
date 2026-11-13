@@ -24,6 +24,7 @@ import { useRaceDetail } from "@/hooks/agent-query/use-race-detail";
 import { useElementOutOfView } from "@/hooks/use-element-out-of-view";
 import { useRequireLogin } from "@/hooks/use-require-login";
 import { useScrollTabContentToTop } from "@/hooks/use-scroll-tab-content-to-top";
+import { useTrackEventDetailView } from "@/hooks/use-track-event-detail-view";
 
 // NavBar 높이(h-12). 탭도 sticky top-12 로 이 아래에 붙는다
 const NAV_BAR_HEIGHT = 48;
@@ -38,6 +39,7 @@ const RaceDetailPage = ({ params }: { params: { raceId: string } }) => {
   const tab: RaceDetailTab = searchParams.get("tab") === "run" ? "run" : "info";
   // 들어온 하단 탭(홈 · 커뮤니티 · 마이)을 탭 바에서 활성으로 유지한다
   const enteredFrom = parseTabBarItem(searchParams.get("from"));
+  useTrackEventDetailView(raceId, searchParams.get("from"));
   const { race, isLoading } = useRaceDetail(raceId);
   // 함께 달려요 탭의 대시보드와 탭 바의 인증 FAB 가 같이 쓴다
   const { challenge } = useChallenge(raceId, tab === "run");
@@ -115,7 +117,11 @@ const RaceDetailPage = ({ params }: { params: { raceId: string } }) => {
         active={enteredFrom}
         floatingAction={
           tab === "info" ? (
-            <CommunityWriteFab raceId={race.id} requireLogin={requireLogin} />
+            <CommunityWriteFab
+              raceId={race.id}
+              ended={ended}
+              requireLogin={requireLogin}
+            />
           ) : (
             challenge && (
               <ChallengeCertifyFab

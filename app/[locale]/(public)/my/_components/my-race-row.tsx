@@ -13,6 +13,7 @@ interface MyRaceRowProps {
   name: string;
   startAt: string;
   certificationCount?: number;
+  onClick?: () => void;
 }
 
 export const MyRaceRow = ({
@@ -20,11 +21,12 @@ export const MyRaceRow = ({
   name,
   startAt,
   certificationCount,
+  onClick,
 }: MyRaceRowProps) => {
   const t = useTranslations("My");
   const ended = isRaceEnded(startAt);
   return (
-    <Link href={href} className="flex items-center gap-3 py-3">
+    <Link href={href} onClick={onClick} className="flex items-center gap-3 py-3">
       {ended ? (
         <Tag className="h-auto px-1.5 py-px text-caption-semibold-11 text-gray-600">
           {t("ended")}

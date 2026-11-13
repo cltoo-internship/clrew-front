@@ -71,6 +71,7 @@ export const CertificationCompletion = ({
   const [isShareSheetOpen, setIsShareSheetOpen] = useState(false);
   const { pendingTarget, share } = useElementImageShare(cardRef, {
     fileName: CERTIFICATION_CARD_FILE_NAME,
+    screen: "V6",
   });
   const { weekNumber, races } = result;
   const [firstRace] = races;

@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
@@ -14,6 +16,7 @@ import { Wordmark } from "@/components/layout/wordmark";
 import { Button } from "@/components/ui/button";
 import { useMarkIntroSeen } from "@/hooks/use-intro-seen";
 import { useSnapCarouselIndex } from "@/hooks/use-snap-carousel-index";
+import { OnboardingPage, trackEvent } from "@/util/analytics-util";
 import { cn } from "@/util/other-utils";
 
 const FEATURE_SLIDES = [
@@ -24,12 +27,19 @@ const FEATURE_SLIDES = [
 
 const SLIDE_COUNT = FEATURE_SLIDES.length + 1;
 
+const ONBOARDING_PAGES: OnboardingPage[] = ["O1", "O2", "O3", "O4"];
+
 const IntroPage = () => {
   const t = useTranslations("Intro");
   const markIntroSeen = useMarkIntroSeen();
   const { containerRef, index, handleScroll } =
     useSnapCarouselIndex(SLIDE_COUNT);
   const isBrandSlide = index === 0;
+  const page = ONBOARDING_PAGES[index];
+
+  useEffect(() => {
+    trackEvent("onboarding_view", { page });
+  }, [page]);
 
   return (
     <div className="relative isolate flex min-h-dvh flex-col bg-gray-25">
@@ -123,7 +133,13 @@ const IntroPage = () => {
           fontSize="16_bold"
           className="mt-12 rounded-12"
         >
-          <Link href="/signin" onClick={markIntroSeen}>
+          <Link
+            href="/signin"
+            onClick={() => {
+              trackEvent("onboarding_cta_click", { page, cta: "login" });
+              markIntroSeen();
+            }}
+          >
             {/* 네온 버튼 위에서는 로고의 연두색 번개가 묻혀 단색 번개로 대신한다 */}
             {isBrandSlide ? (
               <Icons.cardBolt className="w-[14px] text-gray-950" />
@@ -143,7 +159,13 @@ const IntroPage = () => {
             isBrandSlide ? "text-gray-200" : "text-gray-700",
           )}
         >
-          <Link href="/onboarding" onClick={markIntroSeen}>
+          <Link
+            href="/onboarding"
+            onClick={() => {
+              trackEvent("onboarding_cta_click", { page, cta: "browse" });
+              markIntroSeen();
+            }}
+          >
             {t("browse")}
           </Link>
         </Button>

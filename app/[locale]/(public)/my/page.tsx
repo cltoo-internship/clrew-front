@@ -16,6 +16,7 @@ import { useMyCertifiedRaces } from "@/hooks/agent-query/use-my-certified-races"
 import { useMyCommunityActivity } from "@/hooks/agent-query/use-my-community-activity";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
 import { useRequireLoginPage } from "@/hooks/use-require-login-page";
+import { trackEventCardClick } from "@/util/event-card-analytics-util";
 import { joinWithMiddleDot } from "@/util/value-util";
 
 const MyPage = () => {
@@ -141,6 +142,7 @@ const MyPage = () => {
                   <MyRaceRow
                     // 이벤트 상세 탭 바에서 [마이] 를 활성으로 유지한다
                     href={`/races/${race.raceId}?from=my`}
+                    onClick={() => trackEventCardClick(race.raceId, "my")}
                     name={race.name}
                     startAt={race.startAt}
                   />

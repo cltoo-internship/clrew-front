@@ -5,12 +5,13 @@ import { CheerReactions } from "@/components/challenge/cheer-reactions";
 import { Avatar } from "@/components/ui/avatar";
 import { CheerEmoji } from "@/core/challenge/enums";
 import { Certification } from "@/core/challenge/types";
+import { LoginPromptTrigger } from "@/util/analytics-util";
 import { formatMonthDayWithWeekday } from "@/util/date-util";
 
 interface CertificationFeedItemProps {
   certification: Certification;
   onToggleReaction: (certificationId: number, emoji: CheerEmoji) => void;
-  requireLogin: (action?: () => void) => void;
+  requireLogin: (action?: () => void, trigger?: LoginPromptTrigger) => void;
   readOnly?: boolean;
 }
 

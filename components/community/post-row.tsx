@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { CategoryTag } from "@/components/community/category-tag";
 import { CommunityPostSummary } from "@/core/community/types";
 import { useRelativeTimeFormatter } from "@/hooks/use-relative-time-formatter";
+import { savePendingAnalyticsContext } from "@/util/sessionstorage/analytics-sessionstorage";
 
 interface PostRowProps {
   raceId: number;
@@ -16,6 +17,7 @@ export const PostRow = ({ raceId, post }: PostRowProps) => {
   return (
     <Link
       href={`/races/${raceId}/posts/${post.id}`}
+      onClick={() => savePendingAnalyticsContext("postViewSource", "E1")}
       className="flex flex-col items-start gap-1.5 py-3.5"
     >
       <CategoryTag name={post.communityPostCategoryName} />

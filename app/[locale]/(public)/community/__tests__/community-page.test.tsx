@@ -82,6 +82,9 @@ vi.mock("@/hooks/agent-query/use-upcoming-races", () => ({
   useUpcomingRaces,
 }));
 vi.mock("@/hooks/use-community-feed", () => ({ useCommunityFeed }));
+vi.mock("@/hooks/agent-query/use-certifications", () => ({
+  useCertifications: () => ({ certifications: [] }),
+}));
 vi.mock("@/hooks/use-require-login", () => ({
   useRequireLogin: () => (action?: () => void) => action?.(),
 }));
@@ -211,9 +214,10 @@ describe("CommunityPage", () => {
     renderPage("run");
 
     expect(
-      screen.getByText('weekSummary:{"week":6,"count":2,"required":3}'),
+      screen.getByText(
+        'missionSummary:{"week":6,"mission":"대회 당일 장비로 달려보기","count":2,"required":3}',
+      ),
     ).not.toBeNull();
-    expect(screen.getByText('todayCertified:{"count":47}')).not.toBeNull();
     expect(
       screen
         .getByRole("link", { name: "certifyButton.CERTIFIABLE" })
@@ -221,30 +225,7 @@ describe("CommunityPage", () => {
     ).toBe("/certify?raceId=7");
   });
 
-  it("함께 달려요에서 오늘 인증했으면 [오늘 인증 완료] 로 내 인증카드 상세를 연다", () => {
-    useRaceChallenges.mockReturnValue({
-      raceChallenges: [
-        {
-          ...createChallengeItem(true),
-          currentWeek: createWeek({
-            certifiedTodayByMe: true,
-            certifiableToday: false,
-            todayCertificationId: 31,
-          }),
-        },
-      ],
-    });
-
-    renderPage("run");
-
-    expect(
-      screen
-        .getByRole("link", { name: "certifyButton.CERTIFIED_TODAY" })
-        .getAttribute("href"),
-    ).toBe("/my/certifications/31");
-  });
-
-  it("함께 달려요는 참여하지 않은 이벤트에 구경하기 링크를 보여 준다", () => {
+  it("함께 달려요는 참여하지 않은 이벤트에 내 인증과 인증 버튼을 보여 주지 않는다", () => {
     useRaceChallenges.mockReturnValue({
       raceChallenges: [createChallengeItem(false)],
     });
@@ -252,8 +233,10 @@ describe("CommunityPage", () => {
     renderPage("run");
 
     expect(
-      screen.getByRole("link", { name: /browse/ }).getAttribute("href"),
-    ).toBe("/races/7?tab=run&from=community");
+      screen.getByText(
+        'missionLabel:{"week":6,"mission":"대회 당일 장비로 달려보기"}',
+      ),
+    ).not.toBeNull();
     expect(screen.queryByRole("link", { name: /certifyButton/ })).toBeNull();
   });
 
