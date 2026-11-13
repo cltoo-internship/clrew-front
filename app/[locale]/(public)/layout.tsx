@@ -6,6 +6,7 @@ import { useRecoilValue } from "recoil";
 
 import GoogleAnalytics from "@/components/google-analytics";
 import { LoginSheet } from "@/components/layout/login-sheet";
+import MicrosoftClarity from "@/components/microsoft-clarity";
 import { LoadingFullPage } from "@/components/loading";
 import { useLoadMyProfile } from "@/hooks/agent-query/use-load-my-profile";
 import { globalLoadingState } from "@/recoil/global";
@@ -22,6 +23,7 @@ const PublicLayout = ({ children }: { children: React.ReactNode }) => {
       </div>
       <LoginSheet />
       <GoogleAnalytics />
+      <MicrosoftClarity />
       {globalLoading && <LoadingFullPage />}
     </div>
   );

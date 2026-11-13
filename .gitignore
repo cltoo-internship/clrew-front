@@ -38,3 +38,4 @@ node_modules/
 /.claude/agents/
 /.claude/settings.local.json
 /CLAUDE.local.md
+.vercel
