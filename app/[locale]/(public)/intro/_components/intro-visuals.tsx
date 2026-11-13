@@ -54,9 +54,9 @@ export const RaceSearchVisual = () => {
 };
 
 const AVATARS = [
-  { name: "수", className: "bg-gray-950 text-white" },
-  { name: "도", className: "bg-gray-700 text-white" },
-  { name: "하", className: "bg-brand-500 text-gray-950" },
+  { name: "수", className: "bg-brand-500" },
+  { name: "도", className: "bg-white" },
+  { name: "하", className: "bg-gray-200" },
 ];
 
 export const ChallengeVisual = () => {
@@ -65,27 +65,42 @@ export const ChallengeVisual = () => {
     <div className="relative mx-auto h-[250px] w-[326px]">
       <div className="absolute inset-x-0 top-[118px] h-[60px] rounded-[30px] bg-brand-500" />
       <div
-        className={`absolute left-6 top-[30px] h-[182px] w-[278px] rounded-16 bg-white px-[18px] pt-4 ${CARD_SHADOW}`}
+        className={`absolute left-6 top-11 flex w-[278px] flex-col items-start gap-2 rounded-16 bg-black px-[18px] py-4 ${CARD_SHADOW}`}
       >
-        <p className="text-caption-regular-12 text-gray-500">{t("label")}</p>
-        <p className="text-title-bold-20">{t("mission")}</p>
-        <div className="mt-3 h-2.5 rounded-full bg-gray-100">
-          <div className="h-full w-[93%] rounded-full bg-brand-500" />
+        <span className="rounded-[10px] bg-white/15 px-2 py-[3px] text-[11px] font-medium text-gray-200">
+          {t("week")}
+        </span>
+        <p className="text-title-bold-18 text-brand-500">{t("mission")}</p>
+        <div className="flex items-center gap-2.5">
+          <span className="relative h-[22px] w-[66px] shrink-0">
+            <img
+              src="/images/intro/weekly-bolts.svg"
+              alt=""
+              width={74}
+              height={30}
+              className="absolute -left-1 -top-0.5 max-w-none"
+            />
+          </span>
+          <span>
+            <span className="block text-[14px] font-bold text-white">
+              {t("progress")}
+            </span>
+            <span className="block text-caption-regular-11 text-gray-200">
+              {t("remaining")}
+            </span>
+          </span>
         </div>
-        <div className="mt-2 flex justify-between text-[13px] leading-normal">
-          <span className="font-bold">{t("certified")}</span>
-          <span className="text-gray-500">{t("goal")}</span>
-        </div>
-        <div className="mt-3 flex items-center">
+        <div className="h-px w-full bg-white/15" />
+        <div className="flex items-center">
           {AVATARS.map(({ name, className }) => (
             <span
               key={name}
-              className={`-mr-2.5 flex size-[30px] items-center justify-center rounded-full border-2 border-white text-caption-semibold-12 ${className}`}
+              className={`-mr-2 flex size-[26px] items-center justify-center rounded-full border-2 border-black text-[11px] font-bold text-black ${className}`}
             >
               {name}
             </span>
           ))}
-          <span className="ml-3.5 text-label-medium-13 text-gray-700">
+          <span className="ml-[18px] text-caption-regular-11 text-gray-200">
             {t("runners")}
           </span>
         </div>

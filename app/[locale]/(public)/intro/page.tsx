@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { HalftoneBackdrop } from "@/app/[locale]/(public)/intro/_components/halftone-backdrop";
 import {
   CertificationCardVisual,
   ChallengeVisual,
   RaceSearchVisual,
 } from "@/app/[locale]/(public)/intro/_components/intro-visuals";
+import { HalftoneBackdrop } from "@/app/[locale]/(public)/intro/_components/halftone-backdrop";
+import { Icons } from "@/components/icons";
 import { Wordmark } from "@/components/layout/wordmark";
 import { Button } from "@/components/ui/button";
 import { useMarkIntroSeen } from "@/hooks/use-intro-seen";
@@ -39,8 +40,16 @@ const IntroPage = () => {
           !isBrandSlide && "opacity-0",
         )}
       />
-      <header className="px-5 pt-5">
-        <Wordmark height={21} tone={isBrandSlide ? "light" : "default"} />
+      <header className="flex items-center gap-1.5 px-5 pt-5">
+        <Wordmark height={15} tone={isBrandSlide ? "light" : "default"} />
+        <span
+          className={cn(
+            "text-[14px] font-bold leading-[1.5] transition-colors",
+            isBrandSlide && "text-white",
+          )}
+        >
+          Together, CLRUNNERS!
+        </span>
       </header>
 
       <div
@@ -61,13 +70,8 @@ const IntroPage = () => {
               className="ml-2 inline-block"
             />
           </h1>
-          <p className="mt-5 text-body-regular-16 text-gray-200">
+          <p className="mt-5 whitespace-pre-line text-body-regular-16 text-gray-200">
             {t("brand.description")}
-            <br />
-            {t("brand.descriptionLead")}
-            <span className="font-medium text-brand-500">
-              Together, CLRUNNERS!
-            </span>
           </p>
         </section>
 
@@ -120,6 +124,12 @@ const IntroPage = () => {
           className="mt-12 rounded-12"
         >
           <Link href="/signin" onClick={markIntroSeen}>
+            {/* 네온 버튼 위에서는 로고의 연두색 번개가 묻혀 단색 번개로 대신한다 */}
+            {isBrandSlide ? (
+              <Icons.cardBolt className="w-[14px] text-gray-950" />
+            ) : (
+              <Wordmark height={15} tone="light" />
+            )}
             {t("login")}
           </Link>
         </Button>
