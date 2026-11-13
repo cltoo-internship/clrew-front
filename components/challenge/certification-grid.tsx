@@ -35,10 +35,7 @@ export const CertificationGrid = ({
             <CertificationCard certification={certification} ratio="STORY" />
 
             <span className="absolute left-1.5 top-1.5 flex max-w-[calc(100%-12px)] items-center gap-1 rounded-full bg-[rgba(0,0,0,0.55)] py-[3px] pl-[3px] pr-[7px]">
-              <Avatar
-                name={memberName ?? null}
-                className="size-4 text-[8px] font-bold text-gray-950"
-              />
+              <Avatar name={memberName ?? null} size={16} />
               <span className="truncate text-[10px] font-bold text-white">
                 {memberName}
               </span>

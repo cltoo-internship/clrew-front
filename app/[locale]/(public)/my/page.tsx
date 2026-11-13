@@ -89,7 +89,7 @@ const MyPage = () => {
       </header>
       <main className="flex-1 px-5 pb-8">
         <section className="flex items-center gap-3 pt-2">
-          <Avatar name={myProfile.name} className="size-14 text-xl" />
+          <Avatar name={myProfile.name} size={56} />
           <div className="min-w-0">
             <p className="text-title-bold-18">{myProfile.name}</p>
             {profileMeta && (

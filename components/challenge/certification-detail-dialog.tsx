@@ -61,10 +61,7 @@ export const CertificationDetailDialog = ({
           <CertificationCard certification={certification} ratio="STORY" />
 
           <div className="absolute left-3 top-3 flex max-w-[calc(100%-72px)] items-center gap-2 rounded-full bg-[rgba(0,0,0,0.55)] py-1.5 pl-1.5 pr-3.5">
-            <Avatar
-              name={memberName ?? null}
-              className="size-8 text-title-bold-16 text-gray-950"
-            />
+            <Avatar name={memberName ?? null} size={32} />
             <div className="min-w-0">
               <Dialog.Title className="truncate text-title-bold-16 text-white">
                 {memberName}

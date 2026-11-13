@@ -28,10 +28,7 @@ export const CertificationFeedItem = ({
   return (
     <article className="py-4">
       <div className="mb-3 flex items-center gap-2">
-        <Avatar
-          name={memberName ?? null}
-          className="size-8 text-title-semibold-14 font-bold text-gray-950"
-        />
+        <Avatar name={memberName ?? null} size={32} />
         <span className="min-w-0 flex-1 truncate text-title-semibold-14 font-bold">
           {memberName}
         </span>

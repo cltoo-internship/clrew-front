@@ -43,10 +43,7 @@ export const RootHeader = () => {
               aria-label={t("myMenu")}
               className="rounded-full p-1"
             >
-              <Avatar
-                name={myProfile.name}
-                className="size-8 text-label-semibold-13"
-              />
+              <Avatar name={myProfile.name} size={32} />
             </DropdownMenu.Trigger>
             <DropdownMenu.Portal>
               <DropdownMenu.Content

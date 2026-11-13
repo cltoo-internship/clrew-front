@@ -165,8 +165,7 @@ describe("ChallengeWeekCard", () => {
     );
 
     expect(screen.getByText('peopleCount:{"count":50}')).not.toBeNull();
-    expect(container.textContent).toContain("수");
-    expect(container.textContent).toContain("도");
+    expect(container.querySelectorAll("[data-avatar]")).toHaveLength(2);
     // 아바타는 4명까지라 인원 수는 todayCertifiedCount 로 그린다
     expect(screen.getByText('todayCertified:{"count":47}')).not.toBeNull();
   });

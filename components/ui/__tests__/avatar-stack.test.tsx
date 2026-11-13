@@ -34,15 +34,12 @@ describe("AvatarStack", () => {
     expect(findAvatars(container)).toHaveLength(2);
   });
 
-  it("탈퇴 회원처럼 memberName 이 없으면 ? 로 그린다", () => {
+  it("탈퇴 회원처럼 memberName 이 없어도 아바타를 그린다", () => {
     const { container } = render(
       <AvatarStack members={[{ memberId: 1 }, ...createMembers(1)]} />,
     );
 
-    expect(findAvatars(container).map(avatar => avatar.textContent)).toEqual([
-      "?",
-      "러",
-    ]);
+    expect(findAvatars(container)).toHaveLength(2);
   });
 
   it("앞사람(가장 최근에 인증한 사람)이 위로 겹친다", () => {

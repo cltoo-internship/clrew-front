@@ -69,10 +69,7 @@ export const CommunityCertificationCarousel = ({
             />
             <span className="flex items-center justify-between gap-1">
               <span className="flex min-w-0 items-center gap-[5px]">
-                <Avatar
-                  name={memberName ?? null}
-                  className="size-5 text-[9px] font-bold text-gray-950"
-                />
+                <Avatar name={memberName ?? null} size={20} />
                 <span className="truncate text-body-medium-12 text-gray-950">
                   {memberName}
                 </span>
