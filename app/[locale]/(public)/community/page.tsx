@@ -130,7 +130,7 @@ const CommunityPage = () => {
     ...infoRaces.map(toRaceOption),
   ];
   const runOptions: CommunityScopeOption[] = [
-    { scope: ALL_SCOPE, label: t("scopeAll") },
+    { scope: ALL_SCOPE, label: t("scopeAllChallenges") },
     ...runRaces.map(toRaceOption),
   ];
 

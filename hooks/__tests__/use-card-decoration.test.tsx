@@ -93,7 +93,7 @@ describe("useCardDecoration", () => {
       result.current.applyGesture({ type: "drag", dxPercent: 5, dyPercent: 0 });
     });
 
-    expect(lastDraft().record.x).toBe(60);
+    expect(lastDraft().record?.x).toBe(60);
   });
 
   it("선택한 스티커만 움직인다", () => {
@@ -141,6 +141,48 @@ describe("useCardDecoration", () => {
 
     expect(lastDraft().stickers).toEqual([]);
     expect(result.current.selection).toBeNull();
+  });
+
+  it("기록을 지우면 선택을 해제한다", () => {
+    const { result, lastDraft } = renderDecoration();
+
+    act(() => {
+      result.current.removeRecord();
+    });
+
+    expect(lastDraft().record).toBeNull();
+    expect(result.current.selection).toBeNull();
+  });
+
+  it("기록이 없으면 기록 제스처를 무시한다", () => {
+    const { result, onDraftChange } = renderDecoration({
+      ...createDraft(),
+      record: null,
+    });
+
+    act(() => {
+      result.current.applyGesture({ type: "drag", dxPercent: 5, dyPercent: 5 });
+    });
+
+    expect(onDraftChange).not.toHaveBeenCalled();
+  });
+
+  it("지운 기록은 스타일을 고르면 기본 위치로 다시 붙는다", () => {
+    const { result, lastDraft } = renderDecoration({
+      ...createDraft(),
+      record: null,
+    });
+
+    act(() => {
+      result.current.changeRecordStyle(2, "BLACK");
+    });
+
+    expect(lastDraft().record).toEqual({
+      ...DEFAULT_CARD_RECORD,
+      style: 2,
+      color: "BLACK",
+    });
+    expect(result.current.selection).toEqual({ kind: "record" });
   });
 
   it("기록 스타일을 바꿔도 위치를 유지하고 기록을 선택한다", () => {

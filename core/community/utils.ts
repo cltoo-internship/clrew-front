@@ -1,4 +1,5 @@
 import { CommunityScope } from "@/core/community/types";
+import { MyProfile } from "@/core/member/types";
 
 export const isSameScope = (a: CommunityScope, b: CommunityScope) =>
   a.kind === b.kind &&
@@ -25,3 +26,18 @@ export const getScopeKey = (scope: CommunityScope) =>
 // 개별 이벤트를 고르면 어느 이벤트인지 이미 알아서 이벤트 태그를 숨긴다
 export const shouldShowEventTag = (scope: CommunityScope) =>
   scope.kind !== "RACE";
+
+// 작성자는 지우기만, 남은 신고만 할 수 있다. 관리자는 남의 글도 관리자 API 로 지운다. 비로그인은 신고를 누르면 로그인을 띄운다
+export const getCommunityContentPermission = (
+  authorId: number,
+  myProfile: Pick<MyProfile, "id" | "role"> | null,
+) => {
+  const isAuthor = myProfile?.id === authorId;
+  const isAdmin = myProfile?.role === "ADMIN";
+
+  return {
+    canDelete: isAuthor || isAdmin,
+    deleteAsAdmin: !isAuthor && isAdmin,
+    canReport: !isAuthor,
+  };
+};

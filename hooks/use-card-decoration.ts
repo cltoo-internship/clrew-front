@@ -10,7 +10,10 @@ import {
   StickerGesture,
 } from "@/core/challenge/sticker-transform";
 import { isStickerKey, STICKER_CATALOG } from "@/core/challenge/stickers";
-import { CertificationCardDraft } from "@/core/challenge/types";
+import {
+  CertificationCardDraft,
+  DEFAULT_CARD_RECORD,
+} from "@/core/challenge/types";
 import { trackEvent } from "@/util/analytics-util";
 
 export type CardDecorationSelection =
@@ -84,10 +87,19 @@ export function useCardDecoration({
     setSelection(null);
   };
 
+  const removeRecord = () => {
+    commit({ ...draftRef.current, record: null });
+    setSelection(null);
+  };
+
+  // 지운 기록은 스타일을 고르면 기본 위치로 다시 붙는다
   const changeRecordStyle = (style: number, color: CardRecordColor) => {
     const current = draftRef.current;
 
-    commit({ ...current, record: { ...current.record, style, color } });
+    commit({
+      ...current,
+      record: { ...(current.record ?? DEFAULT_CARD_RECORD), style, color },
+    });
     setSelection({ kind: "record" });
   };
 
@@ -97,6 +109,8 @@ export function useCardDecoration({
     const current = draftRef.current;
 
     if (selection.kind === "record") {
+      if (!current.record) return;
+
       commit({
         ...current,
         record: applyStickerGesture(current.record, gesture),
@@ -134,6 +148,7 @@ export function useCardDecoration({
     select: setSelection,
     addSticker,
     removeSticker,
+    removeRecord,
     changeRecordStyle,
     applyGesture,
     isExitConfirmOpen,

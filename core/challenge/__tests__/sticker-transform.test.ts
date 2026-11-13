@@ -152,6 +152,18 @@ describe("꾸미기 나가기", () => {
     ).toBe(true);
   });
 
+  it("기록을 지웠으면 확인한다", () => {
+    expect(shouldConfirmDecorationExit(createDraft({ record: null }))).toBe(
+      true,
+    );
+  });
+
+  it("기록을 지웠으면 나갈 때 기본 기록으로 돌린다", () => {
+    expect(resetCardDecoration(createDraft({ record: null })).record).toEqual(
+      DEFAULT_CARD_RECORD,
+    );
+  });
+
   it.each([{ x: 40 }, { y: 40 }, { scale: 1.5 }, { rotation: 10 }])(
     "기록의 %o 가 바뀌었으면 확인한다",
     changed => {

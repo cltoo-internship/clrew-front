@@ -89,5 +89,9 @@ export function useCommunityComments(
     },
   });
 
-  return { comments, formik };
+  const reloadComments = useCallback(async () => {
+    if (communityId) await fetchComments(communityId);
+  }, [communityId, fetchComments]);
+
+  return { comments, formik, reloadComments };
 }

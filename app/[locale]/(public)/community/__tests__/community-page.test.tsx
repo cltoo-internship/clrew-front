@@ -248,7 +248,7 @@ describe("CommunityPage", () => {
 
     renderPage("run");
 
-    expect(screen.getByText("scopeAll")).not.toBeNull();
+    expect(screen.getByText("scopeAllChallenges")).not.toBeNull();
   });
 
   it("관심 이벤트가 없으면 시트에서 다가오는 대회를 골라 피드를 그 대회로 거른다", () => {
@@ -287,7 +287,7 @@ describe("CommunityPage", () => {
     });
 
     renderPage("run");
-    fireEvent.click(screen.getByRole("button", { name: /scopeAll/ }));
+    fireEvent.click(screen.getByRole("button", { name: /scopeAllChallenges/ }));
 
     expect(screen.getByRole("radio", { name: /서울마라톤/ })).not.toBeNull();
     expect(screen.queryByRole("radio", { name: /끝난 마라톤/ })).toBeNull();

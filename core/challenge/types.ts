@@ -137,7 +137,7 @@ export interface CertificationRequest {
 export interface CertificationCardDraft {
   template: CertificationTemplate | null;
   colorIndex: number;
-  record: CardRecord;
+  record: CardRecord | null;
   stickers: CardSticker[];
 }
 

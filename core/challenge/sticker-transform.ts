@@ -85,12 +85,13 @@ export const addCardSticker = (
 export const removeCardSticker = (stickers: CardSticker[], index: number) =>
   stickers.filter((_, stickerIndex) => stickerIndex !== index);
 
-// 기록 스타일은 위치가 아니므로 바꾸기만 했으면 확인하지 않는다
+// 기록 스타일은 위치가 아니므로 바꾸기만 했으면 확인하지 않는다. 기록을 지운 것도 꾸민 것이다
 export const shouldConfirmDecorationExit = ({
   stickers,
   record,
 }: CertificationCardDraft) =>
   stickers.length > 0 ||
+  record === null ||
   record.x !== DEFAULT_CARD_RECORD.x ||
   record.y !== DEFAULT_CARD_RECORD.y ||
   record.scale !== DEFAULT_CARD_RECORD.scale ||
@@ -101,9 +102,11 @@ export const resetCardDecoration = (
 ): CertificationCardDraft => ({
   ...draft,
   stickers: [],
-  record: {
-    ...DEFAULT_CARD_RECORD,
-    style: draft.record.style,
-    color: draft.record.color,
-  },
+  record: draft.record
+    ? {
+        ...DEFAULT_CARD_RECORD,
+        style: draft.record.style,
+        color: draft.record.color,
+      }
+    : DEFAULT_CARD_RECORD,
 });

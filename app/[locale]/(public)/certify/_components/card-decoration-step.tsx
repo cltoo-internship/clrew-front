@@ -150,6 +150,7 @@ export const CardDecorationStep = ({
     select,
     addSticker,
     removeSticker,
+    removeRecord,
     changeRecordStyle,
     applyGesture,
     isExitConfirmOpen,
@@ -221,13 +222,17 @@ export const CardDecorationStep = ({
                   </CanvasItem>
                 ) : null,
               )}
-              <CanvasItem
-                item={draft.record}
-                selected={selection?.kind === "record"}
-                onSelect={() => select({ kind: "record" })}
-              >
-                <CardRecordContent record={draft.record} data={previewData} />
-              </CanvasItem>
+              {draft.record && (
+                <CanvasItem
+                  item={draft.record}
+                  selected={selection?.kind === "record"}
+                  onSelect={() => select({ kind: "record" })}
+                  removeLabel={t("removeRecord")}
+                  onRemove={removeRecord}
+                >
+                  <CardRecordContent record={draft.record} data={previewData} />
+                </CanvasItem>
+              )}
               {SAFE_AREA_LINES.map(({ name, position }) => (
                 <div
                   key={name}

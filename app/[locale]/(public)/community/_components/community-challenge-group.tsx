@@ -2,7 +2,10 @@ import { Check, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { CommunityCertificationCarousel } from "@/app/[locale]/(public)/community/_components/community-certification-carousel";
+import {
+  CommunityCertificationCarousel,
+  CommunityCertificationCarouselSkeleton,
+} from "@/app/[locale]/(public)/community/_components/community-certification-carousel";
 import { CommunityRaceHeader } from "@/app/[locale]/(public)/community/_components/community-race-header";
 import { Button } from "@/components/ui/button";
 import { BookmarkedRaceChallenge } from "@/core/challenge/types";
@@ -27,7 +30,7 @@ export const CommunityChallengeGroup = ({
   participating = true,
 }: CommunityChallengeGroupProps) => {
   const t = useTranslations("CommunityHome");
-  const { certifications } = useCertifications(raceId, CAROUSEL_SIZE);
+  const { certifications, isLoading } = useCertifications(raceId, CAROUSEL_SIZE);
   const state = getCurrentWeekCertifyState(currentWeek);
   // 누른 탭과 같은 탭이 열리고, 이벤트 상세 탭 바에서 [커뮤니티] 를 활성으로 유지한다
   const runTabHref = `/races/${raceId}?tab=run&from=community`;
@@ -100,6 +103,9 @@ export const CommunityChallengeGroup = ({
           {renderCertifyStatus()}
         </div>
       </div>
+      {isLoading && certifications.length === 0 && (
+        <CommunityCertificationCarouselSkeleton />
+      )}
       {certifications.length > 0 && (
         <CommunityCertificationCarousel
           raceId={raceId}

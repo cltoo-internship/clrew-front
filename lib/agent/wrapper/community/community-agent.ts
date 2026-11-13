@@ -5,7 +5,11 @@ import {
   CommunityPostSearchParams,
   MyCommunityActivitySearchParams,
 } from "@/core/community/types";
-import { typeSafeGet, typeSafePost } from "@/lib/agent/type-safe-agent";
+import {
+  typeSafeDelete,
+  typeSafeGet,
+  typeSafePost,
+} from "@/lib/agent/type-safe-agent";
 
 export const CommunityAgent = {
   getMyActivity: () =>
@@ -73,5 +77,33 @@ export const CommunityAgent = {
       "/api/v1/client/communities/{communityId}/posts/{communityPostId}/comments",
       body,
       { communityId, communityPostId: postId },
+    ),
+
+  deletePost: (communityId: number, postId: number) =>
+    typeSafeDelete(
+      "/api/v1/client/communities/{communityId}/posts/{communityPostId}",
+      { communityId, communityPostId: postId },
+    ),
+
+  deleteComment: (communityId: number, postId: number, commentId: number) =>
+    typeSafeDelete(
+      "/api/v1/client/communities/{communityId}/posts/{communityPostId}/comments/{communityCommentId}",
+      { communityId, communityPostId: postId, communityCommentId: commentId },
+    ),
+
+  deletePostAsAdmin: (communityId: number, postId: number) =>
+    typeSafeDelete(
+      "/api/v1/admin/communities/{communityId}/posts/{communityPostId}",
+      { communityId, communityPostId: postId },
+    ),
+
+  deleteCommentAsAdmin: (
+    communityId: number,
+    postId: number,
+    commentId: number,
+  ) =>
+    typeSafeDelete(
+      "/api/v1/admin/communities/{communityId}/posts/{communityPostId}/comments/{communityCommentId}",
+      { communityId, communityPostId: postId, communityCommentId: commentId },
     ),
 };

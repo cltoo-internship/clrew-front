@@ -3022,6 +3022,95 @@
   },
   "openapi": "3.0.1",
   "paths": {
+    "/api/v1/admin/communities/{communityId}/posts/{communityPostId}": {
+      "delete": {
+        "operationId": "deleteCommunityPost_1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "communityId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "communityPostId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "community-post-admin-controller"
+        ]
+      }
+    },
+    "/api/v1/admin/communities/{communityId}/posts/{communityPostId}/comments/{communityCommentId}": {
+      "delete": {
+        "operationId": "deleteCommunityComment_1",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "communityId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "communityPostId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "communityCommentId",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseObject"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "community-comment-admin-controller"
+        ]
+      }
+    },
     "/api/v1/admin/races": {
       "get": {
         "operationId": "getRaces",

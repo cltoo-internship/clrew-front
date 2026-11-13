@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 
 import { CertificationCard } from "@/components/challenge/card/certification-card";
 import { Avatar } from "@/components/ui/avatar";
+import { Skeleton } from "@/components/ui/skeleton";
 import { CheerEmojiTypes } from "@/core/challenge/enums";
 import { Certification } from "@/core/challenge/types";
 import {
@@ -11,6 +12,25 @@ import {
   getTotalReactionCount,
 } from "@/core/challenge/utils";
 import { trackEventCardClick } from "@/util/event-card-analytics-util";
+
+const SKELETON_CARD_COUNT = 3;
+
+export const CommunityCertificationCarouselSkeleton = () => (
+  <div
+    aria-hidden="true"
+    className="flex gap-2.5 overflow-x-hidden px-5"
+  >
+    {Array.from({ length: SKELETON_CARD_COUNT }, (_, i) => (
+      <div key={i} className="flex w-[132px] shrink-0 flex-col gap-1.5">
+        <Skeleton className="aspect-[4/5] rounded-[12px] bg-gray-100" />
+        <span className="flex items-center gap-[5px]">
+          <Skeleton className="size-5 rounded-full bg-gray-100" />
+          <Skeleton className="h-3.5 w-14 bg-gray-100" />
+        </span>
+      </div>
+    ))}
+  </div>
+);
 
 interface CommunityCertificationCarouselProps {
   raceId: number;

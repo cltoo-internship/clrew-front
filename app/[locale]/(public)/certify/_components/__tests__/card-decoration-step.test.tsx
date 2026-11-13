@@ -94,15 +94,31 @@ describe("CardDecorationStep", () => {
     vi.restoreAllMocks();
   });
 
-  it("스티커는 선택하면 지울 수 있고 기록은 지울 수 없다", () => {
+  it("선택한 항목만 지우기 버튼을 보여 준다", () => {
     const { container } = renderStep();
     const [stickerItem, recordItem] = findItems(container);
 
     fireEvent.pointerDown(recordItem, { isPrimary: true, pointerId: 1 });
+    expect(screen.queryByLabelText("removeRecord")).not.toBeNull();
     expect(screen.queryByLabelText("removeSticker")).toBeNull();
 
     fireEvent.pointerDown(stickerItem, { isPrimary: true, pointerId: 2 });
     expect(screen.queryByLabelText("removeSticker")).not.toBeNull();
+    expect(screen.queryByLabelText("removeRecord")).toBeNull();
+  });
+
+  it("기록을 지우면 캔버스에서 빠지고 스타일을 고르면 다시 붙는다", () => {
+    const { container } = renderStep();
+    const [, recordItem] = findItems(container);
+
+    fireEvent.pointerDown(recordItem, { isPrimary: true, pointerId: 1 });
+    fireEvent.click(screen.getByLabelText("removeRecord"));
+    expect(findItems(container)).toHaveLength(1);
+
+    fireEvent.click(
+      screen.getByLabelText(`recordStyle:${JSON.stringify({ number: 1 })}`),
+    );
+    expect(findItems(container)).toHaveLength(2);
   });
 
   it("빈 곳을 누르면 선택을 해제한다", () => {

@@ -2,20 +2,13 @@
 
 import { Share } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { shareUrl } from "@/util/share-util";
+import { useShareCurrentPage } from "@/hooks/use-share-current-page";
 
-// 지금 보고 있는 페이지 주소를 공유한다
 export const ShareCurrentPageButton = ({ title }: { title: string }) => {
   const t = useTranslations("ShareCurrentPageButton");
-
-  const shareCurrentPage = async () => {
-    if ((await shareUrl(window.location.href, title)) === "copied") {
-      toast(t("linkCopied"));
-    }
-  };
+  const shareCurrentPage = useShareCurrentPage(title);
 
   return (
     <Button
