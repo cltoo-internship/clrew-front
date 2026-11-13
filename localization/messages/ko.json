@@ -273,12 +273,12 @@
     "more": "더보기",
     "commentCount": "댓글 {count}",
     "noPosts": "아직 글이 없어요",
-    "weekSummary": "{week}주차 챌린지 · 내 인증 {count}/{required}",
-    "todayCertified": "오늘 <b>{count}명</b> 인증",
+    "missionSummary": "{week}주차 · {mission} · 내 인증 {count}/{required}",
+    "openCertification": "{name}님의 인증",
     "certifyButton": {
       "CERTIFIABLE": "인증하기",
       "CERTIFIED_TODAY": "오늘 인증 완료",
-      "WEEK_ACHIEVED": "다음 챌린지도 함께 달려요!",
+      "WEEK_ACHIEVED": "이번 주 완료",
       "RACE_DAY_ONLY": "대회 당일에 인증할 수 있어요"
     },
     "guestTitle": "로그인하고 관심 이벤트 소식을 모아보세요",
@@ -299,8 +299,8 @@
     "reviewNotOpen": "후기는 대회 당일부터 쓸 수 있어요",
     "eventBoard": "이벤트 상세 게시판 보기",
     "write": "글쓰기",
-    "browse": "구경하기",
-    "weekLabel": "{week}주차 챌린지",
+    "viewAll": "전체 보기",
+    "missionLabel": "{week}주차 · {mission}",
     "postMeta": "{name} · {time} · 댓글 {commentCount}"
   },
   "ChallengeWeekCard": {
@@ -678,18 +678,17 @@
     "browse": "둘러보기",
     "pageIndicator": "{total}장 중 {current}번째",
     "brand": {
-      "line1": "같은 대회,",
-      "line2": "같이 달리다",
-      "description": "러닝 대회를 함께 준비하는",
-      "descriptionLead": "러너 커뮤니티, "
+      "line1": "대회 날까지,",
+      "line2": "함께 달려요",
+      "description": "같은 대회를 준비하는 러너들과\n오늘의 러닝을 인증하고 서로 응원해요"
     },
     "raceSearch": {
       "title": "가고 싶은 대회,\n함께 찾고!",
       "description": "관심 대회의 일정 · 코스 · 접수 정보와\n러너들의 이야기를 한눈에 봐요."
     },
     "challenge": {
-      "title": "목표는 다 같이,\n함께 인증!",
-      "description": "대회별 챌린지에 오늘의 러닝을 인증하고\n다른 러너와 목표 인원을 채워요."
+      "title": "주차별 미션으로\n대회까지 함께!",
+      "description": "대회 8주 전부터 주차별 미션이 열려요.\n주 3번 러닝을 인증하고 서로 응원해요."
     },
     "card": {
       "title": "달린 기록은\n함께 나누고!",
@@ -703,11 +702,11 @@
       "raceMeta": "11.15(일) · 광화문광장 · 관심 86"
     },
     "challengeVisual": {
-      "label": "챌린지 미션",
-      "mission": "5km 달리기",
-      "certified": "47명 인증",
-      "goal": "목표 50명",
-      "runners": "+44명 함께 달리는 중"
+      "week": "6주차 미션",
+      "mission": "대회 당일 장비로 달려보기",
+      "progress": "이번 주 2/3",
+      "remaining": "한 번만 더 하면 달성!",
+      "runners": "47명이 이번 주 함께 인증했어요"
     },
     "cardVisual": {
       "meta": "10.27 · MBN 서울마라톤",

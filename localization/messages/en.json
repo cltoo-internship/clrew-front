@@ -273,12 +273,12 @@
     "more": "More",
     "commentCount": "{count} comments",
     "noPosts": "No posts yet",
-    "weekSummary": "Week {week} challenge · My certifications {count}/{required}",
-    "todayCertified": "<b>{count, plural, one {# runner} other {# runners}}</b> certified today",
+    "missionSummary": "Week {week} · {mission} · My certifications {count}/{required}",
+    "openCertification": "{name}'s certification",
     "certifyButton": {
       "CERTIFIABLE": "Certify",
       "CERTIFIED_TODAY": "Certified today",
-      "WEEK_ACHIEVED": "See you at the next challenge!",
+      "WEEK_ACHIEVED": "Done this week",
       "RACE_DAY_ONLY": "Certify on race day"
     },
     "guestTitle": "Log in to collect news from your bookmarked events",
@@ -299,8 +299,8 @@
     "reviewNotOpen": "Reviews open on race day",
     "eventBoard": "Go to the event board",
     "write": "Write",
-    "browse": "Take a look",
-    "weekLabel": "Week {week} challenge",
+    "viewAll": "View all",
+    "missionLabel": "Week {week} · {mission}",
     "postMeta": "{name} · {time} · {commentCount} comments"
   },
   "ChallengeWeekCard": {
@@ -678,18 +678,17 @@
     "browse": "Browse",
     "pageIndicator": "{current} of {total}",
     "brand": {
-      "line1": "Same race,",
-      "line2": "running together",
-      "description": "A community of runners preparing",
-      "descriptionLead": "for races together. "
+      "line1": "Until race day,",
+      "line2": "run together",
+      "description": "Certify today's run with runners\npreparing for the same race and cheer each other on"
     },
     "raceSearch": {
       "title": "Find the races\nyou want to run!",
       "description": "See schedules · courses · registration info\nand runners' stories at a glance."
     },
     "challenge": {
-      "title": "Goals for everyone,\ncertify together!",
-      "description": "Certify today's run in each race's challenge\nand reach the runner goal together."
+      "title": "Weekly missions\nall the way to race day!",
+      "description": "Weekly missions open 8 weeks before the race.\nCertify 3 runs a week and cheer each other on."
     },
     "card": {
       "title": "Share your\nrun records!",
@@ -703,11 +702,11 @@
       "raceMeta": "Nov 15 (Sun) · Gwanghwamun Plaza · 86 interested"
     },
     "challengeVisual": {
-      "label": "Challenge mission",
-      "mission": "Run 5km",
-      "certified": "47 certified",
-      "goal": "Goal: 50",
-      "runners": "+44 running together"
+      "week": "Week 6 mission",
+      "mission": "Run in your race-day gear",
+      "progress": "This week 2/3",
+      "remaining": "Just one more to go!",
+      "runners": "47 runners certified together this week"
     },
     "cardVisual": {
       "meta": "10.27 · MBN Seoul Marathon",

@@ -20,6 +20,6 @@ export default createMiddleware({
 });
 
 export const config = {
-  // 정적 파일·_next·api 라우트는 제외. (api 는 app/[locale]/api 아래에 두면 locale redirect 를 거쳐 도달한다)
-  matcher: ["/((?!_next|.*\\..*).*)"],
+  // 정적 파일·_next·백엔드 API(/api/v1)·로컬 S3 프록시(/media-proxy)는 제외. (Next api 라우트는 app/[locale]/api 아래에 두면 locale redirect 를 거쳐 도달한다)
+  matcher: ["/((?!api/v1|media-proxy|_next|.*\\..*).*)"],
 };
