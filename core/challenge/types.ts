@@ -85,8 +85,12 @@ export type CertificationResultView = Pick<
   "weekNumber" | "races"
 >;
 
+// 최근 인증 대회 순. totalCertificationCount 는 여러 대회를 함께 인증한 카드를 한 번만 센다
 export type MyCertifiedRaces =
   components["schemas"]["MyCertifiedRacesResponse"];
+
+// latestWeek 는 이 대회에서 가장 최근 인증이 속한 주차다
+export type MyCertifiedRace = components["schemas"]["MyCertifiedRaceResponse"];
 
 export type MyRaceCertifications =
   components["schemas"]["MyRaceCertificationsResponse"];

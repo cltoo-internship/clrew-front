@@ -22,9 +22,15 @@ export const CommunityRunList = ({
 }: CommunityRunListProps) => {
   if (raceChallenges === null) return <Loading className="flex-1" />;
 
+  // BOOKMARKED 는 함께 달려요에서 "참여중인 챌린지"다
+  const isInScope = (raceId: number, participating: boolean) =>
+    scope.kind === "ALL" ||
+    (scope.kind === "BOOKMARKED" && participating) ||
+    (scope.kind === "RACE" && raceId === scope.raceId);
+
   const rows = raceChallenges.flatMap(
     ({ currentWeek, participating, ...race }) =>
-      currentWeek && (scope.kind !== "RACE" || race.raceId === scope.raceId)
+      currentWeek && isInScope(race.raceId, participating)
         ? [{ group: { ...race, currentWeek }, participating }]
         : [],
   );

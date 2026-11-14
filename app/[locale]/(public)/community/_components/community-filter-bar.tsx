@@ -25,16 +25,16 @@ export const CommunityFilterBar = ({
 
   return (
     <div className="scrollbar-hide flex items-center gap-2 overflow-x-auto bg-white px-5 py-3">
-      <Chip variant="outline" size="xs" selected onClick={onOpenScope}>
+      <Chip variant="dropdown" size={null} onClick={onOpenScope}>
         <span className="max-w-[160px] truncate">{scopeLabel}</span>
-        <ChevronDown size={14} aria-hidden="true" />
+        <ChevronDown size={14} strokeWidth={2.4} aria-hidden="true" />
       </Chip>
       {showCategories && (
         <>
-          <span aria-hidden="true" className="h-4 w-px shrink-0 bg-gray-200" />
+          <span aria-hidden="true" className="h-4 w-px shrink-0 bg-[#ddd]" />
           <Chip
-            variant="outline"
-            size="xs"
+            variant="filter"
+            size={null}
             selected={category === null}
             onClick={() => onSelectCategory(null)}
           >
@@ -43,8 +43,8 @@ export const CommunityFilterBar = ({
           {COMMUNITY_FEED_CATEGORY_NAMES.map(name => (
             <Chip
               key={name}
-              variant="outline"
-              size="xs"
+              variant="filter"
+              size={null}
               selected={category === name}
               onClick={() => onSelectCategory(name)}
             >

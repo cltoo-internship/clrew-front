@@ -1,11 +1,28 @@
-import { Tag, TagTone } from "@/components/ui/tag";
+import { Tag } from "@/components/ui/tag";
 
-// 말머리는 커뮤니티별 데이터라 enum 이 아니다. 기본 말머리 이름에만 색을 주고 나머지는 회색.
-const TONE_BY_CATEGORY_NAME: Record<string, TagTone> = {
-  "대회 정보": "blue",
-  잡담: "purple",
-  후기: "ink",
+const REVIEW_CATEGORY_NAME = "후기";
+
+interface CategoryTagProps {
+  name: string | null;
+  // 게시글 상세(E2 · E5-1-2)는 말머리와 관계없이 라임이다
+  highlighted?: boolean;
+}
+
+// 말머리는 커뮤니티별 데이터라 enum 이 아니다. 목록(E1 · E6)에서는 후기만 라임, 나머지는 회색
+export const CategoryTag = ({
+  name,
+  highlighted = false,
+}: CategoryTagProps) => {
+  if (!name) return null;
+
+  const isLime = highlighted || name === REVIEW_CATEGORY_NAME;
+  return (
+    <Tag
+      size="sm"
+      tone={isLime ? "lime" : "gray"}
+      className={isLime ? undefined : "text-gray-600"}
+    >
+      {name}
+    </Tag>
+  );
 };
-
-export const CategoryTag = ({ name }: { name: string | null }) =>
-  name ? <Tag tone={TONE_BY_CATEGORY_NAME[name] ?? "gray"}>{name}</Tag> : null;

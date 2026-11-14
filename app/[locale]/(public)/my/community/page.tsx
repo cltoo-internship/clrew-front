@@ -47,6 +47,7 @@ const MyCommunityPage = () => {
           label: t(`tab.${value}`, { count: counts[value] ?? "" }).trim(),
         }))}
         value={tab}
+        size="sm"
         onChange={next =>
           router.replace(`${pathname}?tab=${next}`, { scroll: false })
         }
@@ -59,12 +60,12 @@ const MyCommunityPage = () => {
             title={t(`empty.${tab}`)}
             action={
               <Button asChild variant="ink" size="sm" fontSize="14_bold">
-                <Link href="/races/search">{t("browseCommunity")}</Link>
+                <Link href="/community">{t("browseCommunity")}</Link>
               </Button>
             }
           />
         ) : (
-          <ul className="divide-y divide-gray-50">
+          <ul className="divide-y divide-gray-100 border-b border-gray-100 pt-1">
             {rows.map(post => (
               <li key={post.communityPostId}>
                 <MyPostRow post={post} />

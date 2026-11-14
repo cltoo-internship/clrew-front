@@ -26,10 +26,10 @@ export const RaceSearchVisual = () => {
         <span className="text-label-medium-14 text-gray-500">{t("query")}</span>
       </div>
       <div className="absolute left-[42px] top-[63px] h-[92px] w-[260px] rotate-[5deg] rounded-16 border border-gray-100 bg-white p-[15px]">
-        <span className="rounded-6 bg-gray-100 px-2 py-0.5 text-caption-semibold-12 text-gray-700">
+        <span className="rounded-6 bg-gray-100 px-2 py-0.5 text-[12px] font-bold text-gray-700">
           D-5
         </span>
-        <p className="mt-2.5 text-title-bold-16 text-gray-400">
+        <p className="mt-2 text-[15px] font-bold leading-[1.5] text-gray-400">
           {t("backRaceName")}
         </p>
       </div>
@@ -37,10 +37,10 @@ export const RaceSearchVisual = () => {
         className={`absolute left-3.5 top-[136px] h-[104px] w-[298px] rounded-16 bg-white p-4 ${CARD_SHADOW}`}
       >
         <div className="flex items-center justify-between">
-          <span className="rounded-6 bg-gray-950 px-2 py-0.5 text-caption-semibold-12 text-brand-500">
+          <span className="rounded-6 bg-gray-950 px-2 py-0.5 text-[12px] font-bold text-brand-500">
             D-19
           </span>
-          <span className="rounded-6 bg-brand-100 px-2 py-0.5 text-caption-semibold-11 text-gray-950">
+          <span className="rounded-6 bg-brand-100 px-2 py-0.5 text-[11px] font-bold text-gray-950">
             {t("status")}
           </span>
         </div>
@@ -115,7 +115,9 @@ export const CertificationCardVisual = () => {
     <div className="relative mx-auto h-[250px] w-[326px]">
       <div className="absolute left-[184px] top-[-9px] size-[150px] -rotate-12 rounded-[28px] bg-brand-500" />
       <div className="absolute left-7 top-[50px] h-[214px] w-[206px] rotate-6 rounded-20 bg-gray-950 p-[18px]">
-        <p className="text-caption-semibold-11 text-brand-500">CLRUNNERS RUN</p>
+        <p className="text-[11px] font-bold leading-[1.5] text-brand-500">
+          CLRUNNERS RUN
+        </p>
         <p className="text-caption-regular-11 text-gray-300">{t("meta")}</p>
         <p className="mt-7 flex items-baseline gap-2 text-white">
           <span className="text-[46px] font-bold tabular-nums leading-[1.1]">
@@ -126,7 +128,7 @@ export const CertificationCardVisual = () => {
         <p className="mt-2 text-label-medium-13 tabular-nums text-gray-200">
           00:29:48 · 5&apos;44&quot;/km
         </p>
-        <span className="mt-3 inline-block rounded-full bg-brand-500 px-3 py-[3px] text-caption-semibold-12 text-gray-950">
+        <span className="mt-3 inline-block rounded-full bg-brand-500 px-3 py-[3px] text-[12px] font-bold text-gray-950">
           {t("badge")}
         </span>
       </div>

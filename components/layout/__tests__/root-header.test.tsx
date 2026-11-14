@@ -26,7 +26,7 @@ vi.mock("next/link", () => ({
   ),
 }));
 vi.mock("@/hooks/agent-query/use-my-profile", () => ({
-  useMyProfile: () => ({ ...profile, signOut: vi.fn() }),
+  useMyProfile: () => profile,
 }));
 
 afterEach(() => {
@@ -47,14 +47,17 @@ describe("RootHeader", () => {
     ).toBe("/signin");
   });
 
-  it("로그인이면 검색 링크와 내 메뉴를 함께 그린다", () => {
-    profile.myProfile = { name: "러너" };
+  it("로그인이면 프로필 아이콘이 닉네임 첫 글자로 마이(M1)에 바로 연결된다", () => {
+    profile.myProfile = { name: "하늘" };
     render(<RootHeader />);
 
     expect(
       screen.getByRole("link", { name: "search" }).getAttribute("href"),
     ).toBe("/races/search");
-    expect(screen.queryByRole("button", { name: "myMenu" })).not.toBeNull();
+    const myLink = screen.getByRole("link", { name: "my" });
+    expect(myLink.getAttribute("href")).toBe("/my");
+    expect(myLink.textContent).toBe("하");
+    expect(screen.queryByRole("button", { name: "myMenu" })).toBeNull();
     expect(screen.queryByRole("link", { name: "login" })).toBeNull();
   });
 

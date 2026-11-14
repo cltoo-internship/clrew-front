@@ -34,6 +34,8 @@ const race = (
   currentWeekNumber: 6,
   missionTitle: "대회 당일 장비로 달려보기",
   certifiedTodayByMe: false,
+  myCertificationCountInWeek: 0,
+  requiredCount: 3,
   weekAchievedByMe: false,
   certifiableToday: false,
   ...overrides,

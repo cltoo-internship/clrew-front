@@ -81,16 +81,8 @@ const WeekGroup = ({ week, raceIds, onRaceIdsChange }: WeekGroupProps) => {
   const isDimmed =
     selectableRaceIds.length === 0 || (raceIds.length > 0 && !isSelected);
 
+  // 주차 단위로만 고르고, 고른 주차의 대회는 개별 해제할 수 없다
   const selectWeek = () => onRaceIdsChange(selectableRaceIds);
-
-  // 최소 1개는 선택된 상태로 둔다
-  const toggleRace = (raceId: number) => {
-    if (!raceIds.includes(raceId)) {
-      onRaceIdsChange([...raceIds, raceId]);
-    } else if (raceIds.length > 1) {
-      onRaceIdsChange(raceIds.filter(id => id !== raceId));
-    }
-  };
 
   return (
     <section
@@ -126,7 +118,7 @@ const WeekGroup = ({ week, raceIds, onRaceIdsChange }: WeekGroupProps) => {
           key={race.raceId}
           race={race}
           checked={raceIds.includes(race.raceId)}
-          onClick={() => (isSelected ? toggleRace(race.raceId) : selectWeek())}
+          onClick={selectWeek}
         />
       ))}
       {isSelected && <div className="h-px bg-[#e0e0e0]" />}

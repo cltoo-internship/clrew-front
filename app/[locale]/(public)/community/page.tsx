@@ -13,6 +13,7 @@ import {
   CommunityScopeOption,
   CommunityScopeSheet,
 } from "@/app/[locale]/(public)/community/_components/community-scope-sheet";
+import { CommunityWriteSheet } from "@/app/[locale]/(public)/community/_components/community-write-sheet";
 import { TabBar } from "@/components/layout/tab-bar";
 import { Loading } from "@/components/loading";
 import { Button } from "@/components/ui/button";
@@ -38,7 +39,7 @@ import {
   useCommunityTabViewTracking,
 } from "@/hooks/use-community-tab-view-tracking";
 import { useRequireLogin } from "@/hooks/use-require-login";
-import { trackEvent } from "@/util/analytics-util";
+import { PostCreateEntry, trackEvent } from "@/util/analytics-util";
 import { savePendingAnalyticsContext } from "@/util/sessionstorage/analytics-sessionstorage";
 
 type CommunityTab = "info" | "run";
@@ -79,6 +80,7 @@ const CommunityPage = () => {
   const requireLogin = useRequireLogin(tLogin("reason"));
   const { filters, updateFilters } = useCommunityFilters();
   const [isScopeSheetOpen, setIsScopeSheetOpen] = useState(false);
+  const [isWriteSheetOpen, setIsWriteSheetOpen] = useState(false);
 
   const { raceChallenges } = useRaceChallenges();
   const { races: myBookmarkedRaces, isLoading: isBookmarkedRacesLoading } =
@@ -129,8 +131,17 @@ const CommunityPage = () => {
       : []),
     ...infoRaces.map(toRaceOption),
   ];
+  // 함께 달려요의 BOOKMARKED 는 "참여중인 챌린지"다. 참여한 챌린지는 자동으로 관심 이벤트가 된다(E5)
   const runOptions: CommunityScopeOption[] = [
     { scope: ALL_SCOPE, label: t("scopeAllChallenges") },
+    ...(participatingChallenges.length > 0
+      ? [
+          {
+            scope: { kind: "BOOKMARKED" } as const,
+            label: t("scopeParticipating"),
+          },
+        ]
+      : []),
     ...runRaces.map(toRaceOption),
   ];
 
@@ -150,6 +161,15 @@ const CommunityPage = () => {
   });
 
   const options = tab === "info" ? infoOptions : runOptions;
+  // 관심 이벤트 · 참여 챌린지가 없어 다가오는 대회 · 챌린지 전체를 늘어놓을 때는 라벨을 달지 않는다
+  const raceSectionLabel =
+    tab === "info"
+      ? hasBookmarks
+        ? t("bookmarkedSection", { count: infoRaces.length })
+        : undefined
+      : participatingChallenges.length > 0
+      ? t("participatingSection", { count: runRaces.length })
+      : undefined;
   const scopeLabel =
     options.find(option => isSameScope(option.scope, scope))?.label ??
     t("scopeAll");
@@ -183,11 +203,20 @@ const CommunityPage = () => {
     updateFilters({ infoCategory: category });
   };
 
-  const startWriting = (raceId: number) =>
+  const goToWrite = (raceId: number, entry: PostCreateEntry) => {
+    trackEvent("post_create_start", { entry, event_id: raceId });
+    savePendingAnalyticsContext("postCreateEntry", entry);
+    router.push(`/races/${raceId}/posts/new`);
+  };
+
+  // 개별 이벤트를 골랐으면 그 이벤트로 바로, 전체 · 관심 이벤트면 글을 쓸 이벤트부터 고른다(E5-1-3)
+  const startWriting = () =>
     requireLogin(() => {
-      trackEvent("post_create_start", { entry: "E5-1-1", event_id: raceId });
-      savePendingAnalyticsContext("postCreateEntry", "E5-1-1");
-      router.push(`/races/${raceId}/posts/new`);
+      if (infoScope.kind === "RACE") {
+        goToWrite(infoScope.raceId, "E5-1-1");
+      } else {
+        setIsWriteSheetOpen(true);
+      }
     }, "write");
 
   const tabs: { value: CommunityTab; label: string }[] = [
@@ -238,20 +267,27 @@ const CommunityPage = () => {
       <CommunityScopeSheet
         open={isScopeSheetOpen}
         onOpenChange={setIsScopeSheetOpen}
+        title={t(tab === "info" ? "scopeSheetTitle" : "runScopeSheetTitle")}
         options={options}
+        raceSectionLabel={raceSectionLabel}
         selected={scope}
         onSelect={selectScope}
+      />
+      <CommunityWriteSheet
+        open={isWriteSheetOpen}
+        onOpenChange={setIsWriteSheetOpen}
+        bookmarkedRaces={hasBookmarks ? sortedBookmarkedRaces : []}
+        onSelect={raceId => goToWrite(raceId, "E5-1-3")}
       />
       <TabBar
         active="community"
         floatingAction={
-          tab === "info" &&
-          infoScope.kind === "RACE" && (
+          tab === "info" && (
             <Button
               variant="ink"
               size="icon"
               aria-label={t("write")}
-              onClick={() => startWriting(infoScope.raceId)}
+              onClick={startWriting}
               className="size-14 shadow-[0_6px_16px_0_rgba(0,0,0,0.2)]"
             >
               <Plus size={26} strokeWidth={2.4} className="text-brand-500" />

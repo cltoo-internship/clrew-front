@@ -12,6 +12,7 @@ export function useUpcomingRaces(
     sort,
     interestKeywords,
     runningPace,
+    openOnly,
     size = RACE_PAGE_SIZE,
   }: RaceSearchParams,
   enabled = true,
@@ -28,6 +29,7 @@ export function useUpcomingRaces(
         sort,
         interestKeywords,
         runningPace,
+        openOnly,
         page: 0,
         size,
       });
@@ -45,7 +47,7 @@ export function useUpcomingRaces(
     } finally {
       setIsLoading(false);
     }
-  }, [keyword, sort, interestKeywords, runningPace, size]);
+  }, [keyword, sort, interestKeywords, runningPace, openOnly, size]);
 
   useEffect(() => {
     if (enabled) loadUpcomingRaces();

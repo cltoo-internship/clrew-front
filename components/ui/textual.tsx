@@ -36,6 +36,7 @@ export const TEXT_SIZE_VARIANTS = {
   "12_bold_mobile_11": "text-[11px] font-bold mobile:text-[12px]",
   "12_bold_to_16": "text-[12px] tablet:text-[16px] font-bold",
   "12_normal_to_16": "text-[12px] tablet:text-[16px] font-normal",
+  "12_medium_150%": "text-[12px] font-medium leading-[150%]",
   "12_normal_150%": "text-[12px] font-normal leading-[150%]",
   "12_normal": "text-[12px] font-normal",
 };

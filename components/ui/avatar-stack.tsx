@@ -1,5 +1,4 @@
 import { Avatar } from "@/components/ui/avatar";
-import { TodayCertifiedMember } from "@/core/challenge/types";
 import { cn } from "@/util/other-utils";
 
 // 크기는 시안 그대로다
@@ -13,16 +12,29 @@ const AVATAR_SIZES = {
   },
   // 커뮤니티 탭 함께 달려요(E5-2)
   md: { size: 26, borderSize: 2, borderColor: "#ffffff", overlap: "-ml-1.5" },
+  // 이벤트 상세 "N명이 함께 달리는 중!"(E1)
+  lg: {
+    size: 27,
+    borderSize: 1,
+    borderColor: "#f7f7f7",
+    overlap: "-ml-[8.5px]",
+  },
 };
 
+// 오늘 인증한 회원(TodayCertifiedMember) · 대회 인증 회원(RaceCertifiedMember) 모두 이 모양이다
+interface AvatarStackMember {
+  memberId: number;
+  memberName?: string | null;
+}
+
 interface AvatarStackProps {
-  members: TodayCertifiedMember[];
+  members: AvatarStackMember[];
   max?: number;
   size?: keyof typeof AVATAR_SIZES;
   className?: string;
 }
 
-// 오늘 인증한 회원 프로필을 겹쳐 그린다. 옆의 "오늘 N명 인증" 문구가 내용을 전하므로 읽어 주지 않는다
+// 인증한 회원 프로필을 겹쳐 그린다. 옆의 "오늘 N명 인증" 문구가 내용을 전하므로 읽어 주지 않는다
 export const AvatarStack = ({
   members,
   max = 4,

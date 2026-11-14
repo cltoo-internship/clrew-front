@@ -70,6 +70,12 @@
       "FROM_5_TO_6": "5'00\" ~ 6'00\"",
       "UNDER_5": "Under 5'00\"",
       "UNKNOWN": "Not sure yet"
+    },
+    "RaceCourse": {
+      "FIVE_KM": "5K",
+      "TEN_KM": "10K",
+      "HALF": "Half",
+      "FULL": "Full"
     }
   },
   "RelativeTime": {
@@ -119,9 +125,6 @@
   },
   "RootHeader": {
     "search": "Search",
-    "myMenu": "My menu",
-    "memberName": "{name}",
-    "logout": "Log out",
     "my": "My"
   },
   "TabBar": {
@@ -192,12 +195,11 @@
     "inputLabel": "Search events",
     "placeholder": "Search by event name · place · region",
     "resultCount": "{count, plural, one {# event} other {# events}} for ''{keyword}''",
-    "openOnly": "Open for registration only",
     "emptyTitle": "No matching events yet",
     "emptyDescription": "Only races and events listed on CLRUNNERS are shown for now.",
-    "sort": {
-      "RECOMMENDED": "Recommended",
-      "DDAY": "Nearest D-day"
+    "filter": {
+      "ALL": "All",
+      "BOOKMARKED": "Bookmarked"
     }
   },
   "RaceDetail": {
@@ -243,7 +245,8 @@
     "reviewPromptDescription": "It really helps the next runner!",
     "writeReview": "Write a {category}",
     "emptyTitle": "No posts yet",
-    "emptyDescription": "Ask what you're curious about. Fellow runners will answer."
+    "emptyDescription": "Ask what you're curious about. Fellow runners will answer.",
+    "reviewOpensOnRaceDay": "Reviews open at 00:00 on race day"
   },
   "PostRow": {
     "meta": "{name} · {time} · {viewCount} views · {commentCount} comments"
@@ -256,8 +259,8 @@
       "RACE_DAY_ONLY": "Certify on race day",
       "BEFORE_START": "The challenge hasn't started yet"
     },
-    "certifiedTodayTitle": "Already certified!",
-    "certifiedTodayDescription": "You can certify a challenge once a day.\nSee you tomorrow!",
+    "certifiedTodayTitle": "You already checked in today!",
+    "certifiedTodayDescription": "You can check in to challenges once a day.\nSee you tomorrow!",
     "certifiedTodayCancel": "Cancel",
     "certifiedTodayConfirm": "OK",
     "certifiedTodayViewCard": "View my card",
@@ -302,7 +305,15 @@
     "write": "Write",
     "viewAll": "View all",
     "missionLabel": "Week {week} · {mission}",
-    "postMeta": "{name} · {time} · {commentCount} comments"
+    "postMeta": "{name} · {time} · {commentCount} comments",
+    "scopeParticipating": "My challenges",
+    "runScopeSheetTitle": "Select challenge",
+    "bookmarkedSection": "Saved events {count}",
+    "participatingSection": "My challenges {count}",
+    "writeSheetTitle": "Which event are you posting to?",
+    "writeSheetDescription": "Your post goes to the event's Share Info board",
+    "writeSheetSearch": "Search by event name",
+    "writeSheetNoResult": "No matching events"
   },
   "ChallengeWeekCard": {
     "weekLabel": "Week {week} challenge",
@@ -379,7 +390,8 @@
     "reported": "Report submitted",
     "postDeleted": "Post deleted",
     "commentDeleted": "Comment deleted",
-    "alreadyDeleted": "This post or comment was already deleted"
+    "alreadyDeleted": "This post or comment was already deleted",
+    "moreInfo": "More info"
   },
   "Certify": {
     "title": "Certify a challenge run",
@@ -392,7 +404,7 @@
     "raceProgress": "{count}/{required} · {dday}",
     "certifiedToday": "Certified today",
     "weekAchieved": "Goal met this week",
-    "weekStepNotice": "You can certify the same race once a day.\nCertify challenges from other weeks separately.",
+    "weekStepNotice": "You can certify once a day.\nCertify challenges from other weeks on another day.",
     "nextStep": "Next",
     "selectedChip": "Week {weekNumber} · {count, plural, one {# race} other {# races}}",
     "recordTitle": "Shall we log\ntoday's run?",
@@ -440,7 +452,6 @@
     "recordStyle": "Record style {number}",
     "addSticker": "Add sticker",
     "removeSticker": "Remove sticker",
-    "removeRecord": "Remove record",
     "stickerLimit": "You can add up to {max} stickers.",
     "submit": "Certify with this card",
     "exitTitle": "Stop decorating?",
@@ -450,9 +461,7 @@
   },
   "CertificationCompletion": {
     "title": "Certified!",
-    "progress": "Week {weekNumber}: {count}/{required} certified",
-    "oneMore": "Week {weekNumber}: {count}/{required} certified · one more to go!",
-    "achieved": "You hit this week's goal!",
+    "description": "Challenge certified!",
     "save": "Save",
     "share": "Share",
     "moreRaces": "+{count}",
@@ -622,19 +631,16 @@
     "pace": "Avg pace {pace}",
     "keywords": "Interests: {keywords}",
     "bookmarkedCount": "Bookmarked events",
-    "certificationCount": "Total certifications",
-    "challengeRaceCount": "Events I ran together",
-    "times": "{count, plural, one {# time} other {# times}}",
     "items": "{count}",
-    "communityTitle": "My community activity",
-    "myPosts": "Posts I wrote",
-    "myCommentedPosts": "Posts I commented on",
-    "bookmarkedTitle": "Bookmarked events",
-    "challengeTitle": "Certification history",
-    "ended": "Ended",
-    "expand": "Expand {title}",
-    "collapse": "Collapse {title}",
-    "myCertificationCount": "My certifications: {count}"
+    "myPosts": "My posts",
+    "myCommentedPosts": "Commented posts",
+    "challengeTitle": "Challenge records",
+    "latestCertificationFirst": "Latest first",
+    "emptyChallengeTitle": "No challenge certifications yet",
+    "emptyChallengeDescription": "Join a race and certify your first run.\nCloony will run with you for 8 weeks!",
+    "findRace": "Find a race to join",
+    "certifyFirstRun": "Certify your first run",
+    "logout": "Log out"
   },
   "MyCommunity": {
     "title": "My community activity",
@@ -761,5 +767,14 @@
     "saved": "Photo saved!",
     "shareUnsupported": "This browser can't share directly, so the photo was saved instead.",
     "failed": "Couldn't create the image. Please try again."
+  },
+  "MyChallengeCard": {
+    "caption": "My challenge",
+    "week": "Week {week}",
+    "achieved": "Done!",
+    "certifiedCount": "runs",
+    "more": "More ›",
+    "certify": "Certify",
+    "certifiedToday": "Certified today"
   }
 }

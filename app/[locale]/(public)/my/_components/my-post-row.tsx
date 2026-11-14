@@ -20,11 +20,17 @@ export const MyPostRow = ({ post }: MyPostRowProps) => {
 
   return (
     <Link href={href} className="flex flex-col items-start gap-1.5 py-4">
-      <Tag className="max-w-full truncate">
+      <Tag
+        tone="muted"
+        size="sm"
+        className="block max-w-full truncate rounded-6 py-[3px]"
+      >
         {joinWithMiddleDot(post.raceName, post.communityPostCategoryName)}
       </Tag>
-      <p className="w-full truncate text-title-bold-16">{post.title}</p>
-      <p className="line-clamp-2 text-body-regular-14 text-gray-600">
+      <p className="w-full truncate text-[15px] font-bold leading-normal text-black">
+        {post.title}
+      </p>
+      <p className="line-clamp-2 text-[13px] leading-normal text-gray-700">
         {post.contentPreview}
       </p>
       {myComment && (
@@ -32,7 +38,7 @@ export const MyPostRow = ({ post }: MyPostRowProps) => {
           {t("myComment", { content: myComment.myCommentContent })}
         </p>
       )}
-      <p className="text-body-regular-12 tabular-nums text-gray-500">
+      <p className="text-[11px] tabular-nums leading-normal text-gray-500">
         {joinWithMiddleDot(
           formatMonthDayWithWeekday(post.createdAt),
           t("commentCount", { count: post.commentCount }),

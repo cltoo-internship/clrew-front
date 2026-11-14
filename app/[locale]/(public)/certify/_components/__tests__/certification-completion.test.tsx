@@ -61,12 +61,10 @@ describe("CertificationCompletion", () => {
     cleanup();
   });
 
-  it("대표 대회의 주차 진행 문구를 보여 준다", () => {
+  it("인증 성공 문구와 대표 대회 하나를 보여 준다", () => {
     renderCompletion([race(1, "첫 대회"), race(2, "둘째 대회")]);
 
-    expect(
-      screen.queryByText('oneMore:{"weekNumber":6,"count":2,"required":3}'),
-    ).not.toBeNull();
+    expect(screen.queryByText("description")).not.toBeNull();
     expect(screen.queryByText("첫 대회")).not.toBeNull();
     expect(screen.queryByText("둘째 대회")).toBeNull();
   });

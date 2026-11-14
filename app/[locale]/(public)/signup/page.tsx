@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { PASSWORD_MIN_LENGTH } from "@/core/auth/types";
 import { useSignUp } from "@/hooks/agent-query/use-sign-up";
 import { changeFormikField, getFormikFieldError } from "@/util/formik-util";
+import { cn } from "@/util/other-utils";
 
 const AGREEMENTS = ["agreeTerms", "marketingAgreed"] as const;
 // 가입 버튼이 form 밖 하단 바에 있어 form 속성으로 연결한다
@@ -32,11 +33,12 @@ const SignUpPage = () => {
       <form
         id={SIGN_UP_FORM_ID}
         onSubmit={formik.handleSubmit}
-        className="grid flex-1 content-start gap-4 px-5 pb-8"
+        className="grid flex-1 content-start gap-3.5 px-5 pb-8 pt-4"
       >
-        <h2 className="pt-2 text-title-bold-22">{t("headline")}</h2>
+        <h2 className="text-title-bold-22">{t("headline")}</h2>
         <Input
           id="email"
+          variant="field"
           label={t("email")}
           type="email"
           autoComplete="email"
@@ -47,6 +49,7 @@ const SignUpPage = () => {
         />
         <Input
           id="password"
+          variant="field"
           label={t("password")}
           type="password"
           autoComplete="new-password"
@@ -57,6 +60,7 @@ const SignUpPage = () => {
         />
         <Input
           id="passwordConfirm"
+          variant="field"
           label={t("passwordConfirm")}
           type="password"
           autoComplete="new-password"
@@ -69,6 +73,7 @@ const SignUpPage = () => {
         />
         <Input
           id="name"
+          variant="field"
           label={t("name")}
           autoComplete="nickname"
           placeholder={t("namePlaceholder")}
@@ -85,24 +90,32 @@ const SignUpPage = () => {
               fontSize="14_bold"
               disabled={!formik.values.name.trim() || formik.values.nameChecked}
               onClick={checkName}
-              className="h-[50px] rounded-8 px-4 py-0"
+              className="ml-1 h-12 rounded-12 px-4 py-0"
             >
               {t(formik.values.nameChecked ? "nameChecked" : "checkName")}
             </Button>
           }
         />
 
-        <div className="border-t border-gray-100 pt-2">
+        <div className="grid gap-3.5 border-t border-gray-100 pt-3.5">
           {AGREEMENTS.map(field => (
-            <div key={field} className="flex items-center gap-2.5 py-2">
+            <div key={field} className="flex items-center gap-2.5">
               <label className="flex flex-1 items-center gap-2.5">
                 <Checkbox
+                  className="size-5 rounded-4 border-[1.5px] border-gray-300"
                   checked={formik.values[field]}
                   onChange={e =>
                     changeFormikField(formik, field, e.target.checked)
                   }
                 />
-                <span className="text-body-regular-14">{t(field)}</span>
+                <span
+                  className={cn(
+                    "text-[14px] leading-[1.5] text-gray-800",
+                    field === "agreeTerms" ? "font-medium" : "font-normal",
+                  )}
+                >
+                  {t(field)}
+                </span>
               </label>
               {/* label 밖에 둬서 누를 때 체크가 토글되지 않게 한다 */}
               {field === "agreeTerms" && (

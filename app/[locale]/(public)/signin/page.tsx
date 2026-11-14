@@ -27,20 +27,28 @@ const SignInPage = () => {
   return (
     <>
       <NavBar title={t("title")} />
-      <main className="flex-1 px-5 pt-3">
-        <Wordmark height={40} />
-        <h2 className="mb-2 mt-4 text-title-bold-22">
+      <main className="flex-1 px-5 pt-4">
+        <div className="flex items-center gap-1.5">
+          <Wordmark height={15} />
+          <span className="text-[14px] font-bold leading-[1.5]">
+            Together, CLRUNNERS!
+          </span>
+        </div>
+        <h2 className="mt-3.5 text-[28px] font-bold leading-[1.5]">
           {t.rich("headline", { br: () => <br /> })}
         </h2>
-        <p className="text-body-regular-14 text-gray-500">{t("description")}</p>
+        <p className="mt-3.5 text-body-regular-14 text-gray-600">
+          {t("description")}
+        </p>
 
         <form
           id={SIGN_IN_FORM_ID}
           onSubmit={formik.handleSubmit}
-          className="mt-6 grid gap-4"
+          className="mt-[18px] grid gap-3.5"
         >
           <Input
             id="email"
+            variant="field"
             label={t("email")}
             type="email"
             autoComplete="email"
@@ -51,6 +59,7 @@ const SignInPage = () => {
           />
           <Input
             id="password"
+            variant="field"
             label={t("password")}
             type="password"
             autoComplete="current-password"
@@ -70,7 +79,7 @@ const SignInPage = () => {
               savePendingAnalyticsContext("signupEntry", "S1");
             }
           }}
-          className="mt-4 block text-center text-label-semibold-12 text-gray-700"
+          className="mt-3.5 block text-center text-[14px] font-bold leading-[1.5] text-gray-950"
         >
           {t("signup")}
         </Link>

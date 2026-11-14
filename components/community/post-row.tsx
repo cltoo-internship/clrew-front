@@ -18,10 +18,12 @@ export const PostRow = ({ raceId, post }: PostRowProps) => {
     <Link
       href={`/races/${raceId}/posts/${post.id}`}
       onClick={() => savePendingAnalyticsContext("postViewSource", "E1")}
-      className="flex flex-col items-start gap-1.5 py-3.5"
+      className="flex flex-col items-start gap-1.5 py-4"
     >
       <CategoryTag name={post.communityPostCategoryName} />
-      <p className="w-full truncate text-title-bold-16">{post.title}</p>
+      <p className="w-full truncate text-[15px] font-bold leading-normal">
+        {post.title}
+      </p>
       <p className="text-body-regular-12 tabular-nums text-gray-500">
         {t("meta", {
           name: post.memberName ?? "",

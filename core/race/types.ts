@@ -7,6 +7,10 @@ export type RaceSummary = components["schemas"]["RaceSummaryResponse"];
 
 export type RaceDetail = components["schemas"]["RaceDetailResponse"];
 
+// 이벤트 상세 "N명이 함께 달리는 중!" 옆 겹친 프로필. 탈퇴 회원은 memberName 이 없다
+export type RaceCertifiedMember =
+  components["schemas"]["RaceCertifiedMemberResponse"];
+
 // keyword 는 대회명·장소 부분 일치. 오늘 이후 열리는 대회만 가까운 순으로 온다.
 // sort 는 Spring Pageable 정렬(string[])이 아니라 대회 API 의 정렬 기준(RaceSort) 하나라서 ServerPagination 의 sort 를 뺀다
 export interface RaceSearchParams
@@ -15,6 +19,8 @@ export interface RaceSearchParams
   sort?: RaceSort;
   interestKeywords?: RunningKeyword[];
   runningPace?: RunningPace;
+  // 주지 않으면 추천 정렬일 때만 접수 중인 대회로 거른다
+  openOnly?: boolean;
 }
 
 // 이벤트 상세 탭. info 정보 나눠요(기본, 쿼리 없음) / run 함께 달려요(?tab=run)

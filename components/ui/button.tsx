@@ -29,7 +29,7 @@ const buttonVariants = cva(
         secondary: "bg-gray-50 text-gray-950 hover:bg-gray-100",
         line: "border border-gray-200 bg-white text-gray-950 hover:bg-gray-25",
         option:
-          "justify-start gap-3 whitespace-normal rounded-12 border border-gray-100 bg-white text-left text-gray-950 disabled:bg-gray-25 disabled:text-gray-400 aria-checked:border-brand-500 aria-checked:bg-brand-50",
+          "justify-start gap-2.5 whitespace-normal rounded-12 border border-transparent bg-gray-25 px-3.5 py-3 text-left text-gray-950 disabled:text-gray-400 aria-checked:border-brand-500 aria-checked:bg-brand-50",
       },
       size: {
         default: "px-10 py-5",

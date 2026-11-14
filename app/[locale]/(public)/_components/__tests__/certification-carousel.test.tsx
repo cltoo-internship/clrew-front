@@ -6,6 +6,7 @@ import {
   Certification,
   HomeCertificationFeed,
   HomeCertifyButtonState,
+  MyChallengeRace,
 } from "@/core/challenge/types";
 
 const { home } = vi.hoisted(() => {
@@ -17,7 +18,8 @@ const { home } = vi.hoisted(() => {
 });
 
 vi.mock("next-intl", () => ({
-  useTranslations: () => (key: string) => key,
+  useTranslations: () => (key: string, values?: Record<string, unknown>) =>
+    values ? `${key}:${JSON.stringify(values)}` : key,
 }));
 vi.mock("next/link", () => ({
   default: ({
@@ -50,16 +52,30 @@ const certification = (id: number): Certification => ({
   createdAt: "2026-10-27T09:00:00",
 });
 
+const challengeRace = (raceId: number): MyChallengeRace => ({
+  raceId,
+  name: `챌린지 대회 ${raceId}`,
+  startAt: "2026-11-15T08:00:00",
+  currentWeekNumber: 5,
+  missionTitle: "미션",
+  certifiedTodayByMe: false,
+  myCertificationCountInWeek: 2,
+  requiredCount: 3,
+  weekAchievedByMe: false,
+  certifiableToday: true,
+});
+
 const renderWithFeed = (
   feed: HomeCertificationFeed | null,
   isLoading = false,
-  firstCertifyState?: HomeCertifyButtonState,
+  myChallenge?: {
+    races: MyChallengeRace[];
+    certifyButtonState: HomeCertifyButtonState;
+  },
 ) => {
   home.feed = feed;
   home.isLoading = isLoading;
-  return render(
-    <CertificationCarousel firstCertifyState={firstCertifyState} />,
-  );
+  return render(<CertificationCarousel myChallenge={myChallenge} />);
 };
 
 describe("CertificationCarousel", () => {
@@ -131,27 +147,47 @@ describe("CertificationCarousel", () => {
     expect(container.firstChild).toBeNull();
   });
 
-  it("참여 챌린지가 있는데 카드가 없으면 첫 인증을 유도한다", () => {
-    renderWithFeed(
-      { personalized: true, certifications: [] },
+  it("참여 챌린지가 있으면 내 챌린지 카드를 첫 카드로 보여 준다 (H2)", () => {
+    const { container } = renderWithFeed(
+      { personalized: true, certifications: [certification(1)] },
       false,
-      "CERTIFIABLE",
+      { races: [challengeRace(7)], certifyButtonState: "CERTIFIABLE" },
     );
 
-    expect(screen.getByText("emptyTitle")).not.toBeNull();
+    expect(screen.getByText("personalizedTitle")).not.toBeNull();
+    expect(screen.getByText("caption")).not.toBeNull();
+    expect(screen.getByText("2/3")).not.toBeNull();
     expect(
-      screen.getByRole("link", { name: /emptyCertify/ }).getAttribute("href"),
+      screen.getByRole("link", { name: /챌린지 대회 7/ }).getAttribute("href"),
+    ).toBe("/my/challenges/7");
+    expect(
+      screen.getByRole("link", { name: "certify" }).getAttribute("href"),
     ).toBe("/certify");
+    expect(container.querySelectorAll("[data-indicator-dot]").length).toBe(2);
   });
 
-  it("오늘 이미 인증했으면 인증 버튼 대신 기다리는 안내를 보여 준다", () => {
-    renderWithFeed(
-      { personalized: true, certifications: [] },
-      false,
-      "CERTIFIED_TODAY",
-    );
+  it("인증카드가 없어도 내 챌린지 카드는 보여 준다", () => {
+    renderWithFeed({ personalized: true, certifications: [] }, false, {
+      races: [challengeRace(7)],
+      certifyButtonState: "CERTIFIABLE",
+    });
 
-    expect(screen.getByText("emptyCertifiedToday")).not.toBeNull();
-    expect(screen.queryByRole("link", { name: /emptyCertify/ })).toBeNull();
+    expect(screen.getByText("caption")).not.toBeNull();
+  });
+
+  it("챌린지는 2개까지 보여 주고 3개 이상이면 더보기로 함께 달려요 탭을 연다", () => {
+    renderWithFeed({ personalized: true, certifications: [] }, false, {
+      races: [challengeRace(1), challengeRace(2), challengeRace(3)],
+      certifyButtonState: "NOT_CERTIFIABLE",
+    });
+
+    expect(screen.queryByText("챌린지 대회 3")).toBeNull();
+    expect(
+      screen.getByRole("link", { name: "more" }).getAttribute("href"),
+    ).toBe("/community?tab=run");
+    expect(
+      (screen.getByRole("button", { name: "certify" }) as HTMLButtonElement)
+        .disabled,
+    ).toBe(true);
   });
 });

@@ -18,7 +18,7 @@ export type CardShareChannel = "kakao" | "instagram";
 
 export type PostViewSource = "E1" | "E5";
 
-export type PostCreateEntry = "E1" | "E5-1-1" | "E6";
+export type PostCreateEntry = "E1" | "E5-1-1" | "E5-1-3" | "E6";
 
 export type LoginPromptTrigger =
   | "bookmark"

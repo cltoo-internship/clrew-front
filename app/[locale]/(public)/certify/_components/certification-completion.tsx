@@ -19,7 +19,6 @@ import {
   CertificationCardData,
   CertificationResultView,
 } from "@/core/challenge/types";
-import { getWeekProgressKey } from "@/core/challenge/utils";
 import { useElementImageShare } from "@/hooks/use-element-image-share";
 import { truncateText } from "@/util/value-util";
 
@@ -73,7 +72,7 @@ export const CertificationCompletion = ({
     fileName: CERTIFICATION_CARD_FILE_NAME,
     screen: "V6",
   });
-  const { weekNumber, races } = result;
+  const { races } = result;
   const [firstRace] = races;
   const moreRaceCount = races.length - 1;
 
@@ -85,13 +84,7 @@ export const CertificationCompletion = ({
       <NavBar left="close" onBack={exit} />
       <main className="flex flex-1 flex-col items-center gap-4 px-5 pb-6 pt-4 text-center">
         <h2 className="text-display-bold-28">{t("title")}</h2>
-        <p className="text-body-regular-14 text-gray-600">
-          {t(getWeekProgressKey(firstRace), {
-            weekNumber,
-            count: firstRace.myCertificationCount,
-            required: firstRace.requiredCount,
-          })}
-        </p>
+        <p className="text-body-regular-14 text-gray-600">{t("description")}</p>
 
         <div ref={cardRef} className="w-[46.15%]">
           <CertificationCard certification={certification} ratio="STORY" />

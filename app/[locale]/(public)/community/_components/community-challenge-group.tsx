@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { Check, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -7,14 +9,18 @@ import {
   CommunityCertificationCarouselSkeleton,
 } from "@/app/[locale]/(public)/community/_components/community-certification-carousel";
 import { CommunityRaceHeader } from "@/app/[locale]/(public)/community/_components/community-race-header";
+import { CertificationCardShareSheet } from "@/components/challenge/card/certification-card-share-sheet";
+import { CertificationDetailDialog } from "@/components/challenge/certification-detail-dialog";
 import { Button } from "@/components/ui/button";
 import { BookmarkedRaceChallenge } from "@/core/challenge/types";
 import { getCurrentWeekCertifyState } from "@/core/challenge/utils";
 import { useCertifications } from "@/hooks/agent-query/use-certifications";
-import { trackEvent } from "@/util/analytics-util";
+import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
+import { useRequireLogin } from "@/hooks/use-require-login";
+import { LoginPromptTrigger, trackEvent } from "@/util/analytics-util";
 
-// 캐러셀은 가로로 몇 장만 넘겨 보므로 첫 페이지를 작게 받는다
-const CAROUSEL_SIZE = 10;
+// 이벤트당 최신 인증카드 최대 5장(E5-2'')
+const CAROUSEL_SIZE = 5;
 
 interface CommunityChallengeGroupProps {
   group: BookmarkedRaceChallenge;
@@ -30,7 +36,25 @@ export const CommunityChallengeGroup = ({
   participating = true,
 }: CommunityChallengeGroupProps) => {
   const t = useTranslations("CommunityHome");
-  const { certifications, isLoading } = useCertifications(raceId, CAROUSEL_SIZE);
+  const tLogin = useTranslations("LoginSheet");
+  const { isLoggedIn } = useMyProfile();
+  const requireLogin = useRequireLogin(tLogin("reason"));
+  const { certifications, isLoading, toggleReaction } = useCertifications(
+    raceId,
+    CAROUSEL_SIZE,
+  );
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [isShareOpen, setIsShareOpen] = useState(false);
+  const selected = certifications.find(({ id }) => id === selectedId) ?? null;
+
+  // 로그인 안내 시트가 상세 다이얼로그와 겹치지 않게 먼저 닫는다
+  const requireLoginInDetail = (
+    action?: () => void,
+    trigger?: LoginPromptTrigger,
+  ) => {
+    if (!isLoggedIn) setSelectedId(null);
+    requireLogin(action, trigger);
+  };
   const state = getCurrentWeekCertifyState(currentWeek);
   // 누른 탭과 같은 탭이 열리고, 이벤트 상세 탭 바에서 [커뮤니티] 를 활성으로 유지한다
   const runTabHref = `/races/${raceId}?tab=run&from=community`;
@@ -110,7 +134,29 @@ export const CommunityChallengeGroup = ({
         <CommunityCertificationCarousel
           raceId={raceId}
           certifications={certifications}
+          onSelect={setSelectedId}
           href={runTabHref}
+        />
+      )}
+      <CertificationDetailDialog
+        certification={selected}
+        open={!isShareOpen}
+        onClose={() => setSelectedId(null)}
+        onShare={() => setIsShareOpen(true)}
+        onToggleReaction={emoji =>
+          selected &&
+          requireLoginInDetail(
+            () => toggleReaction(selected.id, emoji),
+            "cheer",
+          )
+        }
+        requireLogin={requireLoginInDetail}
+      />
+      {selected?.mine && (
+        <CertificationCardShareSheet
+          open={isShareOpen}
+          onOpenChange={setIsShareOpen}
+          certification={selected}
         />
       )}
     </section>

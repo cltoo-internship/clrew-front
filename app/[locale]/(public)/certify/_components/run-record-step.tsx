@@ -139,10 +139,13 @@ export const RunRecordStep = ({
         </p>
       </main>
 
-      <BottomActionBar className="border-t-0">
+      <BottomActionBar className="flex-col border-t-0">
         <CertifyCtaButton disabled={!formik.isValid} onClick={openConfirm}>
           {t("nextStep")}
         </CertifyCtaButton>
+        <p className="text-center text-body-regular-12 text-gray-500">
+          {t("recordConfirmFooter")}
+        </p>
       </BottomActionBar>
 
       <ConfirmDialog
@@ -160,23 +163,8 @@ export const RunRecordStep = ({
           onNext();
         }}
       >
-        <dl className="grid grid-cols-3 rounded-12 bg-gray-25 py-3 text-center tabular-nums">
-          {[
-            { label: t("distance"), value: values.distanceKm },
-            { label: t("duration"), value: values.duration },
-            { label: t("pace"), value: pace ? `${pace}/km` : "-" },
-          ].map(({ label, value }) => (
-            <div key={label}>
-              <dd className="text-title-semibold-14 text-gray-950">{value}</dd>
-              <dt className="text-body-regular-12 text-gray-500">{label}</dt>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-3 whitespace-pre-line text-center">
+        <p className="whitespace-pre-line text-center">
           {t("recordConfirmDescription")}
-        </p>
-        <p className="mt-2 text-center text-body-regular-12 text-gray-400">
-          {t("recordConfirmFooter")}
         </p>
       </ConfirmDialog>
     </>

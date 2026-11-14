@@ -150,7 +150,6 @@ export const CardDecorationStep = ({
     select,
     addSticker,
     removeSticker,
-    removeRecord,
     changeRecordStyle,
     applyGesture,
     isExitConfirmOpen,
@@ -227,8 +226,6 @@ export const CardDecorationStep = ({
                   item={draft.record}
                   selected={selection?.kind === "record"}
                   onSelect={() => select({ kind: "record" })}
-                  removeLabel={t("removeRecord")}
-                  onRemove={removeRecord}
                 >
                   <CardRecordContent record={draft.record} data={previewData} />
                 </CanvasItem>

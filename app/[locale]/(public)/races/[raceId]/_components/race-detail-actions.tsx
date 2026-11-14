@@ -65,7 +65,7 @@ export const RaceDetailActions = ({ race }: { race: RaceDetail }) => {
   };
 
   return (
-    <div className="grid gap-3 px-5 pt-4">
+    <div className="grid gap-4 px-5 pt-4">
       {/* 끝난 대회는 버튼 줄 전체를 그리지 않는다 */}
       {!isRaceEnded(race.startAt) && (
         <div className="flex gap-2">
@@ -92,6 +92,7 @@ export const RaceDetailActions = ({ race }: { race: RaceDetail }) => {
       <RaceRunnerCount
         bookmarkedCount={bookmarkedMemberCount}
         certifiedCount={race.certifiedMemberCount}
+        certifiedMembers={race.certifiedMembers}
         ended={isRaceEnded(race.startAt)}
       />
     </div>

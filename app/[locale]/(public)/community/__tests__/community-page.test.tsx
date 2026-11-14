@@ -7,6 +7,7 @@ import CommunityPage from "@/app/[locale]/(public)/community/page";
 import { ChallengeWeek, RaceChallengeListItem } from "@/core/challenge/types";
 
 const {
+  push,
   profile,
   searchParams,
   useRaceChallenges,
@@ -19,6 +20,7 @@ const {
     races: [] as { id: number; name: string; startAt: string }[],
   };
   return {
+    push: vi.fn(),
     profile: { isLoaded: true, isLoggedIn: true },
     searchParams: { value: new URLSearchParams() },
     useRaceChallenges: vi.fn(),
@@ -64,7 +66,7 @@ vi.mock("next-intl", () => ({
   },
 }));
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
+  useRouter: () => ({ push, replace: vi.fn() }),
   usePathname: () => "/community",
   useSearchParams: () => searchParams.value,
 }));
@@ -198,16 +200,47 @@ describe("CommunityPage", () => {
     expect(lastFeedOptions().categoryName).toBe("잡담");
   });
 
-  it("이벤트 선택 시트에서 개별 이벤트를 고르면 시트가 닫히고 글쓰기 버튼이 나온다", () => {
+  it("이벤트 선택 시트에서 개별 이벤트를 고르면 시트가 닫히고 그 이벤트 글쓰기로 바로 간다", () => {
     renderPage();
-    expect(screen.queryByRole("button", { name: "write" })).toBeNull();
 
     fireEvent.click(screen.getByRole("button", { name: /scopeBookmarked/ }));
     fireEvent.click(screen.getByRole("radio", { name: /서울마라톤/ }));
 
     expect(lastFeedOptions().scope).toEqual({ kind: "RACE", raceId: 7 });
     expect(screen.queryByText("scopeSheetTitle")).toBeNull();
-    expect(screen.getByRole("button", { name: "write" })).not.toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "write" }));
+
+    expect(push).toHaveBeenCalledWith("/races/7/posts/new");
+    expect(screen.queryByText("writeSheetTitle")).toBeNull();
+  });
+
+  it("전체 · 관심 이벤트 범위에서 글쓰기를 누르면 글을 쓸 이벤트를 고르는 시트를 연다", () => {
+    renderPage();
+
+    fireEvent.click(screen.getByRole("button", { name: "write" }));
+    expect(screen.getByText("writeSheetTitle")).not.toBeNull();
+    expect(screen.getByText('bookmarkedSection:{"count":1}')).not.toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: /서울마라톤/ }));
+
+    expect(push).toHaveBeenCalledWith("/races/7/posts/new");
+    expect(screen.queryByText("writeSheetTitle")).toBeNull();
+  });
+
+  it("함께 달려요 챌린지 선택 시트는 참여중인 챌린지 묶음과 개별 목록을 보여 준다", () => {
+    renderPage("run");
+
+    fireEvent.click(screen.getByRole("button", { name: /scopeAllChallenges/ }));
+
+    expect(
+      screen.getByRole("dialog", { name: "runScopeSheetTitle" }),
+    ).not.toBeNull();
+    expect(
+      screen.getByRole("radio", { name: "scopeParticipating" }),
+    ).not.toBeNull();
+    expect(screen.getByText('participatingSection:{"count":1}')).not.toBeNull();
+    expect(screen.getByRole("radio", { name: /서울마라톤/ })).not.toBeNull();
   });
 
   it("함께 달려요는 참여 중인 이벤트에 인증 버튼을 보여 준다", () => {

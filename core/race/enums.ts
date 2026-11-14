@@ -2,12 +2,12 @@ import { EnumObject } from "@/util/enum-utils";
 
 export const RaceRegistrationStatusTypes = {
   UPCOMING: { value: "UPCOMING", tagClassName: "bg-gray-50 text-gray-700" },
-  OPEN: { value: "OPEN", tagClassName: "bg-green-50 text-green-800" },
+  OPEN: { value: "OPEN", tagClassName: "bg-brand-500 text-gray-950" },
   CLOSING_SOON: {
     value: "CLOSING_SOON",
-    tagClassName: "bg-red-50 text-red-700",
+    tagClassName: "bg-red-50 text-red-500",
   },
-  CLOSED: { value: "CLOSED", tagClassName: "bg-gray-50 text-gray-700" },
+  CLOSED: { value: "CLOSED", tagClassName: "bg-red-50 text-red-500" },
   FINISHED: { value: "FINISHED", tagClassName: "bg-gray-50 text-gray-700" },
 } as const satisfies EnumObject;
 
@@ -29,3 +29,13 @@ export const RaceSortTypes = {
 } as const satisfies EnumObject;
 
 export type RaceSort = keyof typeof RaceSortTypes;
+
+// 서버 courses 의 정해진 거리. 그 밖의 값은 클투에 직접 적힌 거리 문구라 그대로 보여 준다
+export const RaceCourseTypes = {
+  FIVE_KM: { value: "FIVE_KM" },
+  TEN_KM: { value: "TEN_KM" },
+  HALF: { value: "HALF" },
+  FULL: { value: "FULL" },
+} as const satisfies EnumObject;
+
+export type RaceCourse = keyof typeof RaceCourseTypes;

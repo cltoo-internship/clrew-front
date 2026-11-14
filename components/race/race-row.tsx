@@ -22,17 +22,22 @@ export const RaceRow = ({ race, source }: RaceRowProps) => {
       onClick={() => trackEventCardClick(race.id, source)}
       className="flex items-center gap-3 py-2"
     >
-      <div className="relative size-20 shrink-0 overflow-hidden rounded-8 bg-gray-100">
+      <div className="relative size-[76px] shrink-0 overflow-hidden rounded-8 bg-gray-100">
         <img
           src={race.imageUrl ?? undefined}
           alt=""
           loading="lazy"
           className="size-full object-cover"
         />
-        <DdayBadge startAt={race.startAt} className="absolute left-1 top-1" />
+        <DdayBadge
+          startAt={race.startAt}
+          className="absolute left-0 top-0 rounded-4 px-1.5 py-0.5 text-[11px] font-bold leading-normal"
+        />
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <p className="truncate text-title-bold-16">{race.name}</p>
+        <p className="truncate text-[15px] font-bold leading-normal">
+          {race.name}
+        </p>
         <p className="truncate text-body-regular-12 tabular-nums text-gray-500">
           {joinWithMiddleDot(
             formatMonthDayWithWeekday(race.startAt),

@@ -41,6 +41,19 @@ export const getRaceDetailTabHref = (
   return query ? `${pathname}?${query}` : pathname;
 };
 
+// 이벤트 상세 정보 나눠요 게시판으로 바로 가는 주소(E5-1-2 [정보 더 보기]).
+// 탭이 헤더 아래 붙은 위치(E1-2)로 스크롤되고, 넘긴 말머리가 골라진 채 열린다. 커뮤니티 탭에서만 쓰므로 from=community 다
+export const RACE_BOARD_VIEW = "board";
+
+export const getRaceBoardHref = (raceId: number, categoryId?: number) => {
+  const params = new URLSearchParams({
+    from: "community",
+    view: RACE_BOARD_VIEW,
+  });
+  if (categoryId !== undefined) params.set("categoryId", String(categoryId));
+  return `/races/${raceId}?${params.toString()}`;
+};
+
 // 후기는 대회 당일 00시부터 쓸 수 있다
 export const isReviewOpen = (startAt: string, today: Date = new Date()) =>
   getDaysUntilRace(startAt, today) <= 0;

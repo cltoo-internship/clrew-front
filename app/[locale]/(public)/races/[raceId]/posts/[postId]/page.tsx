@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 
+import { ChevronRight } from "lucide-react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
@@ -20,6 +23,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { COMMUNITY_COMMENT_MAX_LENGTH } from "@/core/community/types";
 import { getCommunityContentPermission } from "@/core/community/utils";
+import { getRaceBoardHref } from "@/core/race/utils";
 import { useCommunityComments } from "@/hooks/agent-query/use-community-comments";
 import { useCommunityPostDetail } from "@/hooks/agent-query/use-community-post-detail";
 import { useDeleteCommunityContent } from "@/hooks/agent-query/use-delete-community-content";
@@ -50,6 +54,7 @@ const CommunityPostPage = ({
   const formatRelativeTime = useRelativeTimeFormatter();
   const raceId = Number(params.raceId);
   const postId = Number(params.postId);
+  const enteredFromCommunity = useSearchParams().get("from") === "community";
   const { isLoggedIn, myProfile } = useMyProfile();
   const { race, isLoading: isRaceLoading } = useRaceDetail(raceId);
   const { post, isLoading } = useCommunityPostDetail(race?.communityId, postId);
@@ -157,59 +162,70 @@ const CommunityPostPage = ({
         }
       />
       <main className="flex-1">
-        <article className="px-5 pt-2">
-          <CategoryTag name={post.communityPostCategoryName} />
-          <div className="mt-2.5 flex items-center gap-2">
-            <Avatar name={post.memberName} />
-            <span className="text-title-semibold-14">{post.memberName}</span>
-            <span className="text-body-regular-12 tabular-nums text-gray-500">
-              {t("meta", {
-                time: formatDateTimeCompact(post.createdAt),
-                viewCount: post.viewCount,
-              })}
-            </span>
+        <article className="grid justify-items-start gap-3.5 px-5 pt-4">
+          <CategoryTag name={post.communityPostCategoryName} highlighted />
+          <div className="flex items-center gap-2">
+            <Avatar name={post.memberName} size={32} />
+            <div className="grid">
+              <span className="text-[14px] font-bold leading-normal">
+                {post.memberName}
+              </span>
+              <span className="text-caption-regular-11 tabular-nums text-gray-400">
+                {t("meta", {
+                  time: formatDateTimeCompact(post.createdAt),
+                  viewCount: post.viewCount,
+                })}
+              </span>
+            </div>
           </div>
-          <h2 className="mt-2.5 text-title-bold-20">{post.title}</h2>
-          <p className="mt-4 whitespace-pre-line text-body-regular-16">
+          <h2 className="text-title-bold-20">{post.title}</h2>
+          <p className="w-full whitespace-pre-line break-words text-body-regular-14 text-gray-800">
             {post.content}
           </p>
           {post.imageUrls.length > 0 && (
-            <div className="mt-4 grid grid-cols-2 gap-2">
+            <div className="scrollbar-hide -mx-5 flex w-[calc(100%+40px)] gap-2 overflow-x-auto px-5">
               {post.imageUrls.map(url => (
                 <img
                   key={url}
                   src={url}
                   alt=""
-                  className="aspect-square w-full rounded-8 bg-gray-100 object-cover"
+                  className="aspect-square w-[calc((100%-8px)/2)] shrink-0 rounded-12 bg-gray-100 object-cover"
                 />
               ))}
             </div>
           )}
+          {/* 커뮤니티 탭(E5-1 · E5-1-2)에서 들어온 글만 이벤트 게시판으로 가는 링크를 둔다 */}
+          {enteredFromCommunity && (
+            <Link
+              href={getRaceBoardHref(raceId, post.communityPostCategoryId)}
+              className="flex items-center gap-0.5 justify-self-end text-body-medium-12 text-gray-500"
+            >
+              {t("moreInfo")}
+              <ChevronRight size={14} aria-hidden="true" />
+            </Link>
+          )}
         </article>
 
-        <div className="mt-6 h-2 bg-gray-25" />
-
-        <section className="px-5 pb-6 pt-4">
-          <h3 className="mb-1 text-title-semibold-14 tabular-nums">
+        <section className="mx-5 mt-3.5 border-t border-gray-100 pb-6 pt-3.5">
+          <h3 className="text-[14px] font-bold tabular-nums leading-normal">
             {t("comments", { count: comments.length })}
           </h3>
           {comments.map(comment => (
             <div
               key={comment.id}
               id={`comment-${comment.id}`}
-              className="flex items-start gap-2.5 border-t border-gray-50 py-3"
+              className="flex items-start gap-2 pb-3 pt-3.5"
             >
-              <Avatar name={comment.memberName} />
-              <div className="min-w-0 flex-1">
+              <div className="grid min-w-0 flex-1 gap-1">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-title-semibold-14">
+                  <span className="text-[14px] font-bold leading-normal">
                     {comment.memberName}
                   </span>
-                  <span className="text-body-regular-12 text-gray-500">
+                  <span className="text-caption-regular-11 text-gray-400">
                     {formatRelativeTime(comment.createdAt)}
                   </span>
                 </div>
-                <p className="mt-0.5 whitespace-pre-line break-words text-body-regular-14">
+                <p className="whitespace-pre-line break-words text-body-regular-14 text-gray-800">
                   {comment.content}
                 </p>
               </div>
@@ -243,14 +259,14 @@ const CommunityPostPage = ({
               placeholder={t("commentPlaceholder")}
               aria-label={t("commentLabel")}
               containerClassName="min-w-0 flex-1"
-              className="h-11"
+              className="h-11 rounded-12 text-body-regular-14"
             />
             <Button
               type="submit"
               variant="ink"
-              fontSize="14_bold"
+              fontSize="16_bold"
               disabled={!canSubmit}
-              className="h-11 rounded-8 px-4 py-0"
+              className="h-11 w-16 rounded-12 px-4 py-0"
             >
               {t("submit")}
             </Button>
@@ -260,7 +276,7 @@ const CommunityPostPage = ({
             variant="secondary"
             fontSize={null}
             onClick={() => requireLogin(undefined, "comment")}
-            className="h-11 flex-1 justify-start rounded-8 bg-gray-25 px-3.5 py-0 text-body-regular-14 text-gray-400"
+            className="h-11 flex-1 justify-start rounded-12 bg-gray-25 px-3.5 py-0 text-body-regular-14 text-gray-400"
           >
             {t("loginToComment")}
           </Button>

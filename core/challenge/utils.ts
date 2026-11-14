@@ -5,7 +5,6 @@ import {
 } from "@/core/challenge/enums";
 import {
   CardFigures,
-  CertifiableRace,
   CertifiableWeek,
   Certification,
   CertificationCardData,
@@ -255,18 +254,6 @@ export const findCertifiedTodayResult = (
     : null;
 };
 
-export const getWeekProgressKey = ({
-  myCertificationCount,
-  requiredCount,
-  weekAchievedByMe,
-}: Pick<
-  CertifiableRace,
-  "myCertificationCount" | "requiredCount" | "weekAchievedByMe"
->): "achieved" | "oneMore" | "progress" => {
-  if (weekAchievedByMe) return "achieved";
-  return requiredCount - myCertificationCount === 1 ? "oneMore" : "progress";
-};
-
 // 함께 달려요 대시보드 "이번 주 내 인증" 타일의 독려 문구. 0회는 참여 유도, 1번 남으면 한 번만 더, 그 외는 남은 횟수
 export const getWeekCheerKey = ({
   myCertificationCount,
@@ -341,7 +328,7 @@ export const getHomeCertifyButtonState = (
     : "NOT_CERTIFIABLE";
 };
 
-// 홈 [오늘 인증 완료] 가 여는 내 인증카드. 오늘 여러 대회를 따로 인증했으면 목록에서 먼저 오는 대회의 카드다
+// 홈 [오늘 인증 완료] 가 여는 내 인증카드. 인증은 하루 1번이라 모든 대회가 같은 카드를 가리킨다
 export const findTodayCertificationId = (
   races: Pick<MyChallengeRace, "todayCertificationId">[],
 ) => races.find(race => race.todayCertificationId)?.todayCertificationId;

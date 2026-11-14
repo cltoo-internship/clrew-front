@@ -1,30 +1,32 @@
 "use client";
 
-import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { Search } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { Wordmark } from "@/components/layout/wordmark";
-import { Avatar } from "@/components/ui/avatar";
+import { InitialAvatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
 
 export const RootHeader = () => {
   const t = useTranslations("RootHeader");
   const tCommon = useTranslations("Common");
-  const { myProfile, isLoaded, signOut } = useMyProfile();
+  const { myProfile, isLoaded } = useMyProfile();
 
   return (
-    <header className="flex min-h-14 items-center justify-between py-1.5 pl-5 pr-3">
+    <header className="flex h-12 items-center justify-between pl-5 pr-3">
       <Button
         variant="ghost"
         size="sm"
         fontSize={null}
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        className="-ml-3.5"
+        className="-ml-3 gap-1.5 px-3"
       >
-        <Wordmark />
+        <Wordmark height={15} />
+        <span className="text-[14px] font-bold leading-normal text-gray-950">
+          Together, CLRUNNERS!
+        </span>
       </Button>
       <div className="flex items-center gap-2">
         <Button asChild variant="ghost" size="icon-sm" fontSize={null}>
@@ -33,42 +35,28 @@ export const RootHeader = () => {
           </Link>
         </Button>
         {isLoaded && !myProfile && (
-          <Button asChild variant="line" size="sm" fontSize="14_bold">
+          <Button
+            asChild
+            variant="line"
+            size="sm"
+            fontSize="12_bold"
+            className="h-7 w-[60px] rounded-8 px-3"
+          >
             <Link href="/signin">{tCommon("login")}</Link>
           </Button>
         )}
         {myProfile && (
-          <DropdownMenu.Root>
-            <DropdownMenu.Trigger
-              aria-label={t("myMenu")}
-              className="rounded-full p-1"
-            >
-              <Avatar name={myProfile.name} size={32} />
-            </DropdownMenu.Trigger>
-            <DropdownMenu.Portal>
-              <DropdownMenu.Content
-                align="end"
-                sideOffset={4}
-                className="z-50 min-w-36 rounded-12 bg-white p-1 shadow-lg"
-              >
-                <DropdownMenu.Label className="px-3 py-2 text-label-semibold-12 text-gray-500">
-                  {t("memberName", { name: myProfile.name })}
-                </DropdownMenu.Label>
-                <DropdownMenu.Item
-                  asChild
-                  className="block cursor-pointer rounded-8 px-3 py-2 text-label-medium-14 outline-none data-[highlighted]:bg-gray-50"
-                >
-                  <Link href="/my">{t("my")}</Link>
-                </DropdownMenu.Item>
-                <DropdownMenu.Item
-                  onSelect={signOut}
-                  className="cursor-pointer rounded-8 px-3 py-2 text-label-medium-14 outline-none data-[highlighted]:bg-gray-50"
-                >
-                  {t("logout")}
-                </DropdownMenu.Item>
-              </DropdownMenu.Content>
-            </DropdownMenu.Portal>
-          </DropdownMenu.Root>
+          <Link
+            href="/my"
+            aria-label={t("my")}
+            className="rounded-full p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <InitialAvatar
+              name={myProfile.name}
+              size={30}
+              className="text-[13px]"
+            />
+          </Link>
         )}
       </div>
     </header>

@@ -143,17 +143,6 @@ describe("useCardDecoration", () => {
     expect(result.current.selection).toBeNull();
   });
 
-  it("기록을 지우면 선택을 해제한다", () => {
-    const { result, lastDraft } = renderDecoration();
-
-    act(() => {
-      result.current.removeRecord();
-    });
-
-    expect(lastDraft().record).toBeNull();
-    expect(result.current.selection).toBeNull();
-  });
-
   it("기록이 없으면 기록 제스처를 무시한다", () => {
     const { result, onDraftChange } = renderDecoration({
       ...createDraft(),
@@ -167,7 +156,7 @@ describe("useCardDecoration", () => {
     expect(onDraftChange).not.toHaveBeenCalled();
   });
 
-  it("지운 기록은 스타일을 고르면 기본 위치로 다시 붙는다", () => {
+  it("기록이 없는 초안은 스타일을 고르면 기본 위치로 붙는다", () => {
     const { result, lastDraft } = renderDecoration({
       ...createDraft(),
       record: null,

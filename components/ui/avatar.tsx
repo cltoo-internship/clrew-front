@@ -38,3 +38,27 @@ export const Avatar = ({
     />
   </span>
 );
+
+interface InitialAvatarProps {
+  name: string;
+  size: number;
+  className?: string;
+}
+
+// 내 프로필(H2 헤더 · M1)은 노란 원 안에 닉네임 첫 글자를 그린다. 글자 크기는 className 으로 정한다
+export const InitialAvatar = ({
+  name,
+  size,
+  className,
+}: InitialAvatarProps) => (
+  <span
+    aria-hidden="true"
+    style={{ width: size, height: size }}
+    className={cn(
+      "inline-flex shrink-0 items-center justify-center rounded-full bg-yellow-100 font-bold text-gray-950",
+      className,
+    )}
+  >
+    {Array.from(name)[0]}
+  </span>
+);

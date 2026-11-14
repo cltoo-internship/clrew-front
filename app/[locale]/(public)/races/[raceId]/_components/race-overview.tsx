@@ -6,19 +6,20 @@ import { RaceDetail } from "@/core/race/types";
 import { isRaceEnded } from "@/core/race/utils";
 import { useRaceFormatter } from "@/hooks/use-race-formatter";
 import { formatMonthDay, formatMonthDayWithWeekday } from "@/util/date-util";
-import { joinWithMiddleDot } from "@/util/value-util";
 
 interface RaceOverviewProps {
   race: RaceDetail;
+  // 정보 나눠요 탭에서만 대표 이미지와 정보 칸(일정 · 장소 · 코스 · 접수 기간)을 그린다. 끝난 대회도 같다(422:2984)
   showDetails: boolean;
 }
 
 export const RaceOverview = ({ race, showDetails }: RaceOverviewProps) => {
   const t = useTranslations("RaceOverview");
-  const { formatRegistrationPeriod } = useRaceFormatter();
+  const { formatRegistrationPeriod, formatCourses } = useRaceFormatter();
   const rows = [
     { label: t("schedule"), value: formatMonthDayWithWeekday(race.startAt) },
     { label: t("location"), value: race.location },
+    { label: t("course"), value: formatCourses(race.courses) },
     { label: t("registration"), value: formatRegistrationPeriod(race) },
   ].filter(({ value }) => value?.trim());
 
@@ -32,31 +33,27 @@ export const RaceOverview = ({ race, showDetails }: RaceOverviewProps) => {
         />
       )}
       <div className="px-5 pt-4">
-        <p className="flex items-center gap-2 text-body-regular-12 tabular-nums text-gray-500">
-          {isRaceEnded(race.startAt) ? (
-            <span className="rounded-6 bg-gray-100 px-1.5 py-px text-caption-semibold-11 text-gray-600">
-              {t("endedAt", { date: formatMonthDay(race.startAt) })}
-            </span>
-          ) : (
-            <DdayBadge startAt={race.startAt} />
-          )}
-          {joinWithMiddleDot(
-            formatMonthDayWithWeekday(race.startAt),
-            race.location,
-          )}
-        </p>
-        <h2 className="mt-2 text-title-bold-22">{race.name}</h2>
+        {isRaceEnded(race.startAt) ? (
+          <span className="inline-block rounded-4 bg-gray-100 px-1.5 py-0.5 text-[11px] font-medium leading-normal text-gray-700">
+            {t("endedAt", { date: formatMonthDay(race.startAt) })}
+          </span>
+        ) : (
+          <DdayBadge startAt={race.startAt} className="inline-block" />
+        )}
+        <h2 className="mt-4 text-title-bold-22">{race.name}</h2>
       </div>
 
       {showDetails && (
-        <Card asChild radius="12" padding="none">
-          <dl className="mx-5 mt-4 px-4 py-1.5">
+        <Card asChild radius="12" padding="md">
+          <dl className="mx-5 mt-4 grid gap-2">
             {rows.map(({ label, value }) => (
-              <div key={label} className="flex items-baseline gap-4 py-1.5">
-                <dt className="w-14 shrink-0 text-body-regular-12 text-gray-500">
+              <div key={label} className="flex items-start gap-3">
+                <dt className="w-[60px] shrink-0 text-body-medium-12 leading-[20px] text-gray-500">
                   {label}
                 </dt>
-                <dd className="text-body-regular-14 tabular-nums">{value}</dd>
+                <dd className="min-w-0 flex-1 text-body-regular-14 tabular-nums text-gray-900">
+                  {value}
+                </dd>
               </div>
             ))}
           </dl>

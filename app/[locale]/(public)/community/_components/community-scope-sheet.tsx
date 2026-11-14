@@ -1,7 +1,9 @@
+import { Fragment } from "react";
+
 import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { DdayBadge } from "@/components/race/dday-badge";
+import { CommunityRaceOptionLabel } from "@/app/[locale]/(public)/community/_components/community-race-option";
 import {
   BottomSheet,
   BottomSheetContent,
@@ -9,10 +11,8 @@ import {
   BottomSheetTitle,
 } from "@/components/ui/bottom-sheet";
 import { Button } from "@/components/ui/button";
-import { Tag } from "@/components/ui/tag";
 import { CommunityScope } from "@/core/community/types";
 import { isSameScope } from "@/core/community/utils";
-import { isRaceEnded } from "@/core/race/utils";
 
 export interface CommunityScopeOption {
   scope: CommunityScope;
@@ -24,20 +24,27 @@ export interface CommunityScopeOption {
 interface CommunityScopeSheetProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  // 정보 나눠요 "이벤트 선택"(E5-5), 함께 달려요 "챌린지 선택"(991:53)
+  title: string;
   options: CommunityScopeOption[];
+  // 개별 이벤트 목록 위 라벨("관심 이벤트 3"). 없으면 그리지 않는다
+  raceSectionLabel?: string;
   selected: CommunityScope;
   onSelect: (scope: CommunityScope) => void;
 }
 
-// 이벤트 선택 시트(E5-5). 고르면 바로 닫힌다
+// 이벤트 범위 선택 시트. 고르면 바로 닫힌다
 export const CommunityScopeSheet = ({
   open,
   onOpenChange,
+  title,
   options,
+  raceSectionLabel,
   selected,
   onSelect,
 }: CommunityScopeSheetProps) => {
   const t = useTranslations("CommunityHome");
+  const firstRaceIndex = options.findIndex(({ startAt }) => startAt);
 
   const select = (scope: CommunityScope) => {
     onSelect(scope);
@@ -46,41 +53,53 @@ export const CommunityScopeSheet = ({
 
   return (
     <BottomSheet open={open} onOpenChange={onOpenChange}>
-      <BottomSheetContent className="max-h-[70dvh] overflow-y-auto">
-        <BottomSheetTitle className="py-3 text-title-bold-18">
-          {t("scopeSheetTitle")}
+      <BottomSheetContent className="max-h-[70dvh] overflow-y-auto rounded-t-20">
+        <BottomSheetTitle className="pb-1.5 text-[17px] font-bold leading-normal">
+          {title}
         </BottomSheetTitle>
         <BottomSheetDescription className="sr-only">
-          {t("scopeSheetTitle")}
+          {title}
         </BottomSheetDescription>
         <ul role="radiogroup">
-          {options.map(({ scope, label, startAt }) => {
+          {options.map(({ scope, label, startAt }, index) => {
             const isSelected = isSameScope(scope, selected);
             return (
-              <li
+              <Fragment
                 key={`${scope.kind}-${"raceId" in scope ? scope.raceId : ""}`}
               >
-                <Button
-                  variant="ghost"
-                  size="row"
-                  fontSize={null}
-                  role="radio"
-                  aria-checked={isSelected}
-                  onClick={() => select(scope)}
-                  className="gap-2 text-label-medium-14 aria-checked:font-bold"
-                >
-                  {startAt &&
-                    (isRaceEnded(startAt) ? (
-                      <Tag className="h-auto px-1.5 py-px text-caption-semibold-11 text-gray-600">
-                        {t("ended")}
-                      </Tag>
+                {index === firstRaceIndex && raceSectionLabel && (
+                  <li
+                    aria-hidden="true"
+                    className="pb-1 pt-4 text-body-regular-12 text-gray-400"
+                  >
+                    {raceSectionLabel}
+                  </li>
+                )}
+                <li>
+                  <Button
+                    variant="ghost"
+                    size="row"
+                    fontSize={null}
+                    role="radio"
+                    aria-checked={isSelected}
+                    onClick={() => select(scope)}
+                    className="gap-2 border-b border-[#eee] text-[15px] font-normal leading-normal aria-checked:font-bold"
+                  >
+                    {startAt ? (
+                      <CommunityRaceOptionLabel
+                        name={label}
+                        startAt={startAt}
+                        endedLabel={t("ended")}
+                      />
                     ) : (
-                      <DdayBadge startAt={startAt} />
-                    ))}
-                  <span className="min-w-0 flex-1 truncate">{label}</span>
-                  {isSelected && <Check size={18} aria-hidden="true" />}
-                </Button>
-              </li>
+                      <span className="min-w-0 flex-1 truncate text-left">
+                        {label}
+                      </span>
+                    )}
+                    {isSelected && <Check size={20} aria-hidden="true" />}
+                  </Button>
+                </li>
+              </Fragment>
             );
           })}
         </ul>

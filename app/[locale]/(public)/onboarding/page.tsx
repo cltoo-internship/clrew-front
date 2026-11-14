@@ -71,7 +71,7 @@ const OnboardingPage = () => {
                 ? leaveOnboardingWithoutSaving
                 : saveOnboardingWithoutRunningPace
             }
-            className="text-label-semibold-13 text-gray-500"
+            className="text-label-medium-14 text-gray-600"
           >
             {t("skip")}
           </Button>
@@ -80,34 +80,43 @@ const OnboardingPage = () => {
       <form
         id={ONBOARDING_FORM_ID}
         onSubmit={formik.handleSubmit}
-        className="flex flex-1 flex-col px-5 pb-8"
+        className="flex flex-1 flex-col px-5 pb-8 pt-4"
       >
         <OnboardingProgress step={step} />
 
         {step === 1 ? (
           <>
-            <Card asChild tone="tint" radius="12" padding="sm" className="mt-5">
+            <Card
+              asChild
+              tone="tint"
+              radius="12"
+              padding="none"
+              className="mt-4 border border-brand-500 px-4 py-3.5"
+            >
               <div>
-                <p className="text-title-semibold-14">{t("introTitle")}</p>
+                <p className="text-[15px] font-bold leading-[1.5]">
+                  {t("introTitle")}
+                </p>
                 <p className="mt-0.5 text-body-regular-12 text-gray-600">
                   {t("introDescription")}
                 </p>
               </div>
             </Card>
-            <h2 className="mt-5 text-title-bold-22">{t("keywordTitle")}</h2>
-            <p className="mt-1 text-body-regular-14 text-gray-500">
+            <h2 className="mt-4 text-title-bold-22">{t("keywordTitle")}</h2>
+            <p className="mt-4 text-body-regular-14 text-gray-600">
               {t("keywordDescription")}
             </p>
             {KEYWORD_GROUPS.map(group => (
-              <section key={group} className="mt-5">
-                <h3 className="text-title-semibold-14">
+              <section key={group} className="mt-4">
+                <h3 className="text-[13px] font-bold text-gray-600">
                   {t(`keywordGroup.${group}`)}
                 </h3>
-                <div className="mt-2 flex flex-wrap gap-2">
+                <div className="mt-2.5 flex flex-wrap gap-2">
                   {KEYWORDS_BY_GROUP[group].map(keyword => (
                     <Chip
                       key={keyword}
-                      variant="outline"
+                      variant="keyword"
+                      size={null}
                       selected={values.interestKeywords.includes(keyword)}
                       onClick={() => toggleKeyword(keyword)}
                     >
@@ -120,7 +129,7 @@ const OnboardingPage = () => {
             {values.interestKeywords.some(k =>
               RUN_TRIP_KEYWORDS.includes(k),
             ) && (
-              <p className="mt-4 flex gap-2 rounded-8 bg-gray-25 px-3 py-2.5 text-body-regular-12 text-gray-600">
+              <p className="mt-4 flex gap-2 rounded-12 bg-gray-25 p-3 text-body-regular-12 text-gray-700">
                 <Plane size={14} className="mt-0.5 shrink-0" />
                 {t("travelNotice")}
               </p>
@@ -128,14 +137,16 @@ const OnboardingPage = () => {
           </>
         ) : (
           <>
-            <h2 className="mt-5 text-title-bold-22">{t("paceTitle")}</h2>
-            <div role="radiogroup" className="mt-4 grid gap-2">
+            <h2 className="mt-3 text-title-bold-22">{t("paceTitle")}</h2>
+            <div role="radiogroup" className="mt-3 grid gap-3">
               {PACES.map(pace => {
                 const selected = values.runningPace === pace;
                 return (
                   <Button
                     key={pace}
                     variant="option"
+                    size={null}
+                    fontSize={null}
                     role="radio"
                     aria-checked={selected}
                     onClick={() =>
@@ -144,14 +155,18 @@ const OnboardingPage = () => {
                   >
                     <span
                       className={cn(
-                        "size-5 shrink-0 rounded-full border-2",
+                        "flex size-[18px] shrink-0 items-center justify-center rounded-8",
                         selected
-                          ? "border-gray-950 bg-gray-950 ring-2 ring-inset ring-white"
-                          : "border-gray-300 bg-white",
+                          ? "bg-gray-950"
+                          : "border-[1.5px] border-gray-300",
                       )}
-                    />
-                    <span>
-                      <span className="block text-title-semibold-14">
+                    >
+                      {selected && (
+                        <span className="size-1.5 rounded-full bg-brand-500" />
+                      )}
+                    </span>
+                    <span className="leading-[1.5]">
+                      <span className="block text-[14px] font-bold">
                         {tEnums(`RunningPace.${pace}`)}
                       </span>
                       {pace !== "UNKNOWN" && (

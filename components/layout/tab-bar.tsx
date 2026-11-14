@@ -33,18 +33,18 @@ export const TabBar = ({ active, floatingAction }: TabBarProps) => {
           {floatingAction}
         </div>
       )}
-      <nav className="grid grid-cols-3 border-t border-gray-100 pb-[env(safe-area-inset-bottom)]">
+      <nav className="grid grid-cols-3 border-t border-gray-100 px-1 pb-[env(safe-area-inset-bottom)] pt-1.5">
         {TABS.map(({ value, href, icon: Icon }) => (
           <Link
             key={value}
             href={href}
             aria-current={active === value ? "page" : undefined}
             className={cn(
-              "flex h-14 flex-col items-center justify-center gap-0.5 text-caption-semibold-11",
-              active === value ? "text-gray-950" : "text-gray-400",
+              "flex h-[50px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium leading-normal",
+              active === value ? "text-gray-950" : "text-gray-500",
             )}
           >
-            <Icon size={22} strokeWidth={active === value ? 2.2 : 1.8} />
+            <Icon size={24} strokeWidth={active === value ? 2.2 : 1.8} />
             {t(value)}
           </Link>
         ))}

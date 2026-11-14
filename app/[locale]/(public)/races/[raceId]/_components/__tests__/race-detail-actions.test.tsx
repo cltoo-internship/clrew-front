@@ -36,6 +36,7 @@ const createRace = (overrides: Partial<RaceDetail> = {}): RaceDetail => ({
   registrationUrl: REGISTRATION_URL,
   bookmarkedMemberCount: 12,
   certifiedMemberCount: 0,
+  certifiedMembers: [],
   communityId: 3,
   courses: [],
   registrationStatus: "OPEN",

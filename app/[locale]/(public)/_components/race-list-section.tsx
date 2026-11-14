@@ -26,8 +26,8 @@ export const RaceListSection = () => {
     .slice(0, HOME_RACE_COUNT);
 
   return (
-    <section className="px-5 pt-7">
-      <div className="mb-3 flex items-baseline justify-between">
+    <section className="px-5 pt-5">
+      <div className="mb-1.5 flex items-baseline justify-between">
         <h2 className="text-title-bold-18">{t("title")}</h2>
         <span className="text-body-regular-12 text-gray-500">
           {t("caption")}
@@ -38,7 +38,9 @@ export const RaceListSection = () => {
           ? Array.from({ length: HOME_RACE_COUNT }, (_, i) => (
               <Skeleton key={i} className="my-2 h-20 bg-gray-100" />
             ))
-          : races.map(race => <RaceRow key={race.id} race={race} source="home" />)}
+          : races.map(race => (
+              <RaceRow key={race.id} race={race} source="home" />
+            ))}
       </div>
 
       {!isLoading && races.length === 0 && (
@@ -53,7 +55,7 @@ export const RaceListSection = () => {
         variant="line"
         size="md"
         fontSize="14_bold"
-        className="mt-3"
+        className="mt-3 h-11 rounded-12"
       >
         <Link href="/races/search">
           {t("more")} <ChevronRight size={16} />

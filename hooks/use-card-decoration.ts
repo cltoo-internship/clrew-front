@@ -87,12 +87,7 @@ export function useCardDecoration({
     setSelection(null);
   };
 
-  const removeRecord = () => {
-    commit({ ...draftRef.current, record: null });
-    setSelection(null);
-  };
-
-  // 지운 기록은 스타일을 고르면 기본 위치로 다시 붙는다
+  // 기록이 없는 초안이면 스타일을 고를 때 기본 위치로 붙인다
   const changeRecordStyle = (style: number, color: CardRecordColor) => {
     const current = draftRef.current;
 
@@ -148,7 +143,6 @@ export function useCardDecoration({
     select: setSelection,
     addSticker,
     removeSticker,
-    removeRecord,
     changeRecordStyle,
     applyGesture,
     isExitConfirmOpen,

@@ -3,13 +3,12 @@
 import { useTranslations } from "next-intl";
 
 import { WeekCertificationThumb } from "@/app/[locale]/(public)/my/_components/week-certification-thumb";
+import { WeekProgressTag } from "@/app/[locale]/(public)/my/_components/week-progress-tag";
 import { NavBar } from "@/components/layout/nav-bar";
 import { Loading } from "@/components/loading";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Tag } from "@/components/ui/tag";
 import { useMyRaceCertifications } from "@/hooks/agent-query/use-my-race-certifications";
 import { useRequireLoginPage } from "@/hooks/use-require-login-page";
-import { cn } from "@/util/other-utils";
 
 const MyChallengeRecordPage = ({ params }: { params: { raceId: string } }) => {
   const t = useTranslations("MyChallenge");
@@ -51,18 +50,7 @@ const MyChallengeRecordPage = ({ params }: { params: { raceId: string } }) => {
                   mission: week.missionTitle,
                 })}
               </h3>
-              <Tag
-                tone={week.weekAchievedByMe ? "neon" : "gray"}
-                className={cn(
-                  "h-[19px] shrink-0 rounded-full text-caption-semibold-11 tabular-nums",
-                  !week.weekAchievedByMe && "bg-gray-100 text-gray-700",
-                )}
-              >
-                {t(week.weekAchievedByMe ? "weekAchieved" : "weekProgress", {
-                  count: week.myCertificationCount,
-                  goal: week.requiredCount,
-                })}
-              </Tag>
+              <WeekProgressTag week={week} />
             </div>
             <ul className="mt-2.5 grid grid-cols-3 gap-1">
               {week.certifications.map(certification => (

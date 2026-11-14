@@ -18,11 +18,16 @@ import { Loading } from "@/components/loading";
 import { EmptyState } from "@/components/ui/empty-state";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { RaceDetailTab } from "@/core/race/types";
-import { getRaceDetailTabHref, isRaceEnded } from "@/core/race/utils";
+import {
+  getRaceDetailTabHref,
+  isRaceEnded,
+  RACE_BOARD_VIEW,
+} from "@/core/race/utils";
 import { useChallenge } from "@/hooks/agent-query/use-challenge";
 import { useRaceDetail } from "@/hooks/agent-query/use-race-detail";
 import { useElementOutOfView } from "@/hooks/use-element-out-of-view";
 import { useRequireLogin } from "@/hooks/use-require-login";
+import { useScrollPastElementOnEntry } from "@/hooks/use-scroll-past-element-on-entry";
 import { useScrollTabContentToTop } from "@/hooks/use-scroll-tab-content-to-top";
 import { useTrackEventDetailView } from "@/hooks/use-track-event-detail-view";
 
@@ -49,6 +54,13 @@ const RaceDetailPage = ({ params }: { params: { raceId: string } }) => {
   const isOverviewHidden = useElementOutOfView(overview, {
     topOffset: NAV_BAR_HEIGHT,
   });
+  // 커뮤니티 게시글 [정보 더 보기](E5-1-2)로 들어오면 탭이 헤더 아래 붙은 위치에서 시작한다
+  useScrollPastElementOnEntry({
+    element: overview,
+    topOffset: NAV_BAR_HEIGHT,
+    enabled: tab === "info" && searchParams.get("view") === RACE_BOARD_VIEW,
+  });
+  const initialCategoryId = Number(searchParams.get("categoryId")) || undefined;
   useScrollTabContentToTop({
     tab,
     anchor: overview,
@@ -93,7 +105,7 @@ const RaceDetailPage = ({ params }: { params: { raceId: string } }) => {
       <main className="flex-1">
         {/* 탭과의 간격을 탭의 margin 이 아니라 이 영역의 padding 으로 둬야 영역 끝이 곧 탭 위치가 된다 */}
         <div ref={setOverview} className="pb-4">
-          <RaceOverview race={race} showDetails={tab === "info" && !ended} />
+          <RaceOverview race={race} showDetails={tab === "info"} />
           {tab === "info" && <RaceDetailActions race={race} />}
         </div>
 
@@ -103,15 +115,22 @@ const RaceDetailPage = ({ params }: { params: { raceId: string } }) => {
           onChange={changeTab}
           className="sticky top-12 z-10"
         />
-        {tab === "info" ? (
-          <CommunityInfoTab race={race} requireLogin={requireLogin} />
-        ) : (
-          <ChallengeRunTab
-            race={race}
-            challenge={challenge}
-            requireLogin={requireLogin}
-          />
-        )}
+        {/* 탭이 헤더 아래 붙은 상태(E1-2)로 시작하거나 탭을 바꿀 때 콘텐츠가 짧아도 그 위치까지 스크롤할 수 있게 화면 높이만큼은 둔다 */}
+        <div className="min-h-[calc(100dvh-96px)]">
+          {tab === "info" ? (
+            <CommunityInfoTab
+              race={race}
+              initialCategoryId={initialCategoryId}
+              requireLogin={requireLogin}
+            />
+          ) : (
+            <ChallengeRunTab
+              race={race}
+              challenge={challenge}
+              requireLogin={requireLogin}
+            />
+          )}
+        </div>
       </main>
       <TabBar
         active={enteredFrom}

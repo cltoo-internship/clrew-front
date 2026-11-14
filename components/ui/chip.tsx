@@ -16,6 +16,13 @@ const chipVariants = cva(
           "border border-transparent bg-gray-25 tabular-nums text-gray-700",
         cheerOverlay: "border border-transparent tabular-nums text-white",
         soft: "rounded-16 bg-gray-25 text-gray-600",
+        keyword:
+          "rounded-16 border border-transparent bg-gray-25 px-3.5 py-[9px] text-label-medium-14 text-gray-600",
+        // 커뮤니티 탭 필터 줄(E5): 말머리 칩 / 맨 앞 이벤트 범위 드롭다운 칩
+        filter:
+          "border border-transparent bg-[#f4f4f4] px-3 py-[7px] text-[13px] leading-normal text-[#6b6c66]",
+        dropdown:
+          "border border-transparent bg-gray-950 py-[7px] pl-3.5 pr-3 text-[13px] font-bold leading-normal text-brand-500",
       },
       size: {
         md: "h-[33px] px-3.5 text-label-semibold-15",
@@ -42,6 +49,16 @@ const chipVariants = cva(
         variant: "soft",
         selected: true,
         className: "bg-gray-950 font-bold text-white",
+      },
+      {
+        variant: "filter",
+        selected: true,
+        className: "bg-gray-950 font-medium text-white",
+      },
+      {
+        variant: "keyword",
+        selected: true,
+        className: "border-brand-500 bg-brand-50 font-bold text-gray-950",
       },
       {
         variant: "cheer",
