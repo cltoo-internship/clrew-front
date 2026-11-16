@@ -14,8 +14,10 @@ import { trackEventCardClick } from "@/util/event-card-analytics-util";
 // 시안(H2) 기준 최대 2개까지 보이고, 3개 이상일 때만 [더보기] 로 함께 달려요 탭을 연다
 const MAX_VISIBLE_CHALLENGES = 2;
 
+// 글자 크기는 min(cqw, px) 로 쓴다. 390 화면의 카드 너비(243px)에서 px 값이 되고, 그보다 좁으면 카드와 같이 줄어
+// 4:5 안에 들어가며, 넓은 화면(최대 480px, 카드 305px)에서는 px 에서 멈춰 홈의 다른 글자(대회명 15px, 메타 12px)보다 커지지 않는다
 const CERTIFY_BUTTON_CLASS_NAME =
-  "mt-auto h-[21.33cqw] w-full rounded-[5.33cqw] px-0 text-[8cqw] font-bold";
+  "mt-auto h-[min(21.33cqw,52px)] w-full rounded-[5.33cqw] px-0 text-[min(6.58cqw,16px)] font-bold";
 
 interface CertifyButtonProps {
   state: HomeCertifyButtonState;
@@ -83,26 +85,26 @@ const ChallengeSummary = ({ race }: { race: MyChallengeRace }) => {
     >
       <span className="flex min-w-0 items-center gap-[2.67cqw]">
         {race.currentWeekNumber && (
-          <span className="shrink-0 rounded-[1.33cqw] bg-white/[0.14] px-[2cqw] py-[0.67cqw] text-[4.67cqw] font-bold text-brand-500">
+          <span className="shrink-0 rounded-[1.33cqw] bg-white/[0.14] px-[2cqw] py-[0.67cqw] text-[min(4.53cqw,11px)] font-bold text-brand-500">
             {t("week", { week: race.currentWeekNumber })}
           </span>
         )}
-        <span className="truncate text-[6.67cqw] font-bold text-white">
+        <span className="truncate text-[min(6.17cqw,15px)] font-bold text-white">
           {race.name}
         </span>
         <span
           aria-hidden="true"
-          className="shrink-0 text-[5.56cqw] font-bold text-gray-500"
+          className="shrink-0 text-[min(5.76cqw,14px)] font-bold text-gray-500"
         >
           ›
         </span>
       </span>
       {race.requiredCount && (
         <span className="flex items-baseline gap-[1.33cqw]">
-          <span className="text-[11.33cqw] font-black tabular-nums leading-[1.1] text-brand-500">
+          <span className="text-[min(9.88cqw,24px)] font-black tabular-nums leading-[1.1] text-brand-500">
             {race.myCertificationCountInWeek}/{race.requiredCount}
           </span>
-          <span className="text-[4.67cqw] font-bold text-white">
+          <span className="text-[min(4.94cqw,12px)] font-bold text-white">
             {t(race.weekAchievedByMe ? "achieved" : "certifiedCount")}
           </span>
         </span>
@@ -134,10 +136,10 @@ export const MyChallengeCard = ({
           height={33}
           className="absolute right-[6.11%] top-[4.79%] w-[14.56%]"
         />
-        <h3 className="font-card-mono text-[4cqw] font-bold text-brand-500">
+        <h3 className="font-card-mono text-[min(4cqw,10px)] font-bold text-brand-500">
           MY CHALLENGE
         </h3>
-        <div className="mt-[11.33cqw]">
+        <div className="mt-[9.33cqw]">
           {races.slice(0, MAX_VISIBLE_CHALLENGES).map((race, index) => (
             <Fragment key={race.raceId}>
               {index > 0 && <hr className="my-[6.67cqw] border-white/15" />}
@@ -146,9 +148,10 @@ export const MyChallengeCard = ({
           ))}
         </div>
         {races.length > MAX_VISIBLE_CHALLENGES && (
+          // mb 는 버튼과의 최소 간격이다. 버튼의 mt-auto 는 남는 공간이 없으면 0 이 되어 둘이 붙는다
           <Link
             href="/community?tab=run"
-            className="ml-auto mt-[2cqw] text-[5.56cqw] font-bold text-gray-500"
+            className="mb-[4cqw] ml-auto mt-[2cqw] text-[min(4.94cqw,12px)] font-bold text-gray-500"
           >
             {t("more")}
           </Link>
