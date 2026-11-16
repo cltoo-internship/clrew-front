@@ -256,7 +256,7 @@
       "CERTIFIABLE": "챌린지 인증하기",
       "CERTIFIED_TODAY": "챌린지 인증하기",
       "WEEK_ACHIEVED": "다음 챌린지도 함께 달려요!",
-      "RACE_DAY_ONLY": "대회 당일에 인증할 수 있어요",
+      "NOT_CERTIFIABLE": "지금은 인증할 수 없어요",
       "BEFORE_START": "챌린지 시작 전이에요"
     },
     "certifiedTodayTitle": "오늘은 이미 인증했어요!",
@@ -282,7 +282,7 @@
       "CERTIFIABLE": "인증하기",
       "CERTIFIED_TODAY": "오늘 인증 완료",
       "WEEK_ACHIEVED": "이번 주 완료",
-      "RACE_DAY_ONLY": "대회 당일에 인증할 수 있어요"
+      "NOT_CERTIFIABLE": "지금은 인증할 수 없어요"
     },
     "guestTitle": "로그인하고 관심 이벤트 소식을 모아보세요",
     "guestDescription": "관심 이벤트의 게시판과 챌린지를\n한곳에서 볼 수 있어요",

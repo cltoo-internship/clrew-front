@@ -24,13 +24,10 @@ import {
   isSameScope,
   resolveScope,
 } from "@/core/community/utils";
-import { RaceSortTypes } from "@/core/race/enums";
-import { RaceSearchParams } from "@/core/race/types";
 import { isReviewOpen, sortRacesUpcomingFirst } from "@/core/race/utils";
 import { useMyBookmarkedRaces } from "@/hooks/agent-query/use-my-bookmarked-races";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
 import { useRaceChallenges } from "@/hooks/agent-query/use-race-challenges";
-import { useUpcomingRaces } from "@/hooks/agent-query/use-upcoming-races";
 import { useCommunityFeed } from "@/hooks/use-community-feed";
 import { useCommunityFilters } from "@/hooks/use-community-filters";
 import {
@@ -44,7 +41,7 @@ import { savePendingAnalyticsContext } from "@/util/sessionstorage/analytics-ses
 
 type CommunityTab = "info" | "run";
 
-// 범위 시트에 개별 이벤트로 올리는 대회 (관심 이벤트 · 다가오는 대회 · 챌린지 대회)
+// 범위 시트에 개별 이벤트로 올리는 대회 (관심 이벤트 · 참여중인 챌린지)
 interface ScopeRace {
   raceId: number;
   name: string;
@@ -52,11 +49,6 @@ interface ScopeRace {
 }
 
 const ALL_SCOPE: CommunityScope = { kind: "ALL" };
-
-// 시트의 개별 이벤트는 D-day 가까운 순이다(E5-5)
-const UPCOMING_RACES_PARAMS: RaceSearchParams = {
-  sort: RaceSortTypes.DDAY.value,
-};
 
 const toRaceOption = ({
   raceId,
@@ -88,36 +80,13 @@ const CommunityPage = () => {
 
   const sortedBookmarkedRaces = sortRacesUpcomingFirst(myBookmarkedRaces);
   const hasBookmarks = isLoggedIn && sortedBookmarkedRaces.length > 0;
-  const isBookmarksReady =
-    isLoaded && (!isLoggedIn || !isBookmarkedRacesLoading);
+  const isReady = isLoaded && (!isLoggedIn || !isBookmarkedRacesLoading);
 
-  // 관심 이벤트가 없으면(비로그인 포함) 범위 시트에 [전체 이벤트] 하나만 남아 칩이 쓸모없어진다.
-  // 그때는 다가오는 대회를 D-day 순으로 받아 개별 이벤트로 고를 수 있게 한다
-  const needsUpcomingRaces = isBookmarksReady && !hasBookmarks;
-  const { races: upcomingRaces, isLoading: isUpcomingRacesLoading } =
-    useUpcomingRaces(UPCOMING_RACES_PARAMS, needsUpcomingRaces);
-  // 다가오는 대회는 정보 나눠요 범위에만 쓰므로 함께 달려요는 기다리지 않는다
-  const isReady =
-    isBookmarksReady &&
-    (tab === "run" || !needsUpcomingRaces || !isUpcomingRacesLoading);
-
-  const infoRaces: ScopeRace[] = hasBookmarks
-    ? sortedBookmarkedRaces
-    : upcomingRaces.map(({ id, name, startAt }) => ({
-        raceId: id,
-        name,
-        startAt,
-      }));
-
-  const participatingChallenges = (raceChallenges ?? []).filter(
+  // 개별 이벤트는 관심 이벤트 · 참여중인 챌린지만 올린다. 둘 다 없으면(비로그인 포함) 시트에는 [전체] 하나만 남는다
+  const infoRaces: ScopeRace[] = hasBookmarks ? sortedBookmarkedRaces : [];
+  const runRaces: ScopeRace[] = (raceChallenges ?? []).filter(
     ({ participating }) => participating,
   );
-  // 참여 중인 챌린지가 없으면 이번 주 챌린지가 열린 대회 전체를 고를 수 있게 한다.
-  // 함께 달려요 목록(CommunityRunList)이 currentWeek 가 있는 대회만 그리므로 같은 기준으로 거른다
-  const runRaces: ScopeRace[] =
-    participatingChallenges.length > 0
-      ? participatingChallenges
-      : (raceChallenges ?? []).filter(({ currentWeek }) => currentWeek);
 
   const infoOptions: CommunityScopeOption[] = [
     { scope: ALL_SCOPE, label: t("scopeAll") },
@@ -131,10 +100,11 @@ const CommunityPage = () => {
       : []),
     ...infoRaces.map(toRaceOption),
   ];
-  // 함께 달려요의 BOOKMARKED 는 "참여중인 챌린지"다. 참여한 챌린지는 자동으로 관심 이벤트가 된다(E5)
+  // 함께 달려요의 BOOKMARKED 는 "참여중인 챌린지"다. 참여중은 서버 participating(한 번이라도 인증한 대회)이고,
+  // 관심 이벤트로만 등록한 대회는 들어가지 않는다. 인증하면 그 대회가 관심 이벤트에도 자동으로 들어간다(E5)
   const runOptions: CommunityScopeOption[] = [
     { scope: ALL_SCOPE, label: t("scopeAllChallenges") },
-    ...(participatingChallenges.length > 0
+    ...(runRaces.length > 0
       ? [
           {
             scope: { kind: "BOOKMARKED" } as const,
@@ -161,15 +131,11 @@ const CommunityPage = () => {
   });
 
   const options = tab === "info" ? infoOptions : runOptions;
-  // 관심 이벤트 · 참여 챌린지가 없어 다가오는 대회 · 챌린지 전체를 늘어놓을 때는 라벨을 달지 않는다
+  // 개별 이벤트 목록 위 라벨. 개별 이벤트가 없으면 시트가 그리지 않는다
   const raceSectionLabel =
     tab === "info"
-      ? hasBookmarks
-        ? t("bookmarkedSection", { count: infoRaces.length })
-        : undefined
-      : participatingChallenges.length > 0
-      ? t("participatingSection", { count: runRaces.length })
-      : undefined;
+      ? t("bookmarkedSection", { count: infoRaces.length })
+      : t("participatingSection", { count: runRaces.length });
   const scopeLabel =
     options.find(option => isSameScope(option.scope, scope))?.label ??
     t("scopeAll");

@@ -256,7 +256,7 @@
       "CERTIFIABLE": "Certify a run",
       "CERTIFIED_TODAY": "Certify a run",
       "WEEK_ACHIEVED": "See you at the next challenge!",
-      "RACE_DAY_ONLY": "Certify on race day",
+      "NOT_CERTIFIABLE": "Not available right now",
       "BEFORE_START": "The challenge hasn't started yet"
     },
     "certifiedTodayTitle": "You already checked in today!",
@@ -282,7 +282,7 @@
       "CERTIFIABLE": "Certify",
       "CERTIFIED_TODAY": "Certified today",
       "WEEK_ACHIEVED": "Done this week",
-      "RACE_DAY_ONLY": "Certify on race day"
+      "NOT_CERTIFIABLE": "Not available right now"
     },
     "guestTitle": "Log in to collect news from your bookmarked events",
     "guestDescription": "See the boards and challenges of your\nbookmarked events in one place",

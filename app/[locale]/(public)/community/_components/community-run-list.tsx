@@ -22,7 +22,7 @@ export const CommunityRunList = ({
 }: CommunityRunListProps) => {
   if (raceChallenges === null) return <Loading className="flex-1" />;
 
-  // BOOKMARKED 는 함께 달려요에서 "참여중인 챌린지"다
+  // BOOKMARKED 는 함께 달려요에서 "참여중인 챌린지"(인증한 적 있는 대회)다
   const isInScope = (raceId: number, participating: boolean) =>
     scope.kind === "ALL" ||
     (scope.kind === "BOOKMARKED" && participating) ||

@@ -388,12 +388,12 @@ describe("getCertifyButtonState", () => {
     expect(getCertifyButtonState(createChallenge(), NOW)).toBe("CERTIFIABLE");
   });
 
-  it("모두 false 이고 certifiableToday 도 false 면 대회 당일만 가능하다", () => {
+  it("모두 false 이고 certifiableToday 도 false 면 인증할 수 없다", () => {
     const challenge = createChallenge({
       currentWeek: createChallengeWeek({ certifiableToday: false }),
     });
 
-    expect(getCertifyButtonState(challenge, NOW)).toBe("RACE_DAY_ONLY");
+    expect(getCertifyButtonState(challenge, NOW)).toBe("NOT_CERTIFIABLE");
   });
 });
 
@@ -409,9 +409,9 @@ describe("getCurrentWeekCertifyState", () => {
     ],
     [{ certifiedTodayByMe: true, certifiableToday: false }, "CERTIFIED_TODAY"],
     [{ certifiableToday: true }, "CERTIFIABLE"],
-    [{ certifiableToday: false }, "RACE_DAY_ONLY"],
+    [{ certifiableToday: false }, "NOT_CERTIFIABLE"],
   ] as const)(
-    "성공 > 오늘 인증 > 인증 가능 > 대회 당일만 순으로 고른다 (%o → %s)",
+    "성공 > 오늘 인증 > 인증 가능 > 인증 불가 순으로 고른다 (%o → %s)",
     (overrides, state) => {
       expect(getCurrentWeekCertifyState(createChallengeWeek(overrides))).toBe(
         state,

@@ -26,14 +26,16 @@ export type CertificationFeedView = "LATEST" | "ALL";
 
 export type ChallengePhase = "BEFORE_START" | "IN_PROGRESS" | "CLOSED";
 
-// 함께 달려요 탭의 인증 버튼 상태
+// 함께 달려요 탭의 인증 버튼 상태.
+// NOT_CERTIFIABLE 은 진행 중인데 서버가 인증 불가(certifiableToday false)로 주거나 이번 주 값이 없을 때다.
+// 8주차도 다른 주차처럼 기간 안 아무 날이나 인증하므로 "대회 당일만" 상태는 없다
 export type CertifyButtonState =
   | "CLOSED"
   | "BEFORE_START"
   | "WEEK_ACHIEVED"
   | "CERTIFIED_TODAY"
   | "CERTIFIABLE"
-  | "RACE_DAY_ONLY";
+  | "NOT_CERTIFIABLE";
 
 // 진행 중인 주차 하나만 보고 정하는 인증 상태. 커뮤니티 탭(E5)처럼 마감·시작 전 대회가 오지 않는 곳에서 쓴다
 export type CurrentWeekCertifyState = Exclude<
