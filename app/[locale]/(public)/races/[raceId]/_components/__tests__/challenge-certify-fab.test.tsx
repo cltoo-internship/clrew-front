@@ -150,9 +150,9 @@ describe("ChallengeCertifyFab", () => {
       createChallenge({ startDate: "2026-10-28", currentWeek: undefined }),
     ],
     [
-      "RACE_DAY_ONLY",
+      "NOT_CERTIFIABLE",
       createChallenge({
-        currentWeek: createWeek({ weekNumber: 8, certifiableToday: false }),
+        currentWeek: createWeek({ certifiableToday: false }),
       }),
     ],
   ])("%s 이면 그 상태 문구로 비활성이다", (state, challenge) => {

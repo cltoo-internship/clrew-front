@@ -20,7 +20,8 @@ paths:
 - 달성 횟수 `requiredCount`, 주차 `weekNumber`, 마감 `certificationClosedAt`, 인증 가능 `certifiableToday` 를 프론트 상수로 두지 마.
 - 8주 진행 바처럼 칸 수만 필요한 곳은 `CHALLENGE_WEEK_COUNT` 를 쓴다.
 - 함께 달려요 탭의 상태는 `getChallengePhase`, `getCertifyButtonState` 로 판단한다. `currentWeek === null` 로 진행 여부를 판단하지 마. 시작 전과 종료 모두 null 이다.
-- 진행 중인 주차 하나만 볼 때(커뮤니티 탭처럼 마감·시작 전 대회가 오지 않는 곳)는 `getCurrentWeekCertifyState(currentWeek)` 를 쓴다. 우선순위는 이번 주 성공 > 오늘 인증 > 인증 가능 > 대회 당일만이다.
+- 진행 중인 주차 하나만 볼 때(커뮤니티 탭처럼 마감·시작 전 대회가 오지 않는 곳)는 `getCurrentWeekCertifyState(currentWeek)` 를 쓴다. 우선순위는 이번 주 성공 > 오늘 인증 > 인증 가능 > 인증 불가(`NOT_CERTIFIABLE`)다.
+- 8주차(D-6 ~ 대회 당일)도 다른 주차처럼 기간 안 아무 날이나 인증한다. 횟수는 `requiredCount`(8주차는 1번)를 따르고, "대회 당일만" 같은 주차별 예외를 프론트에 두지 마.
 - 오늘 인증 인원 수는 `todayCertifiedCount` 로 그린다. `todayCertifiedMembers` 는 최근 인증 순 4명까지라 길이로 세지 마. 탈퇴 회원은 `memberName` 이 없어 `AvatarStack` 이 "?" 로 그린다.
 - `startDate` 처럼 시간이 없는 값은 `new Date` 로 바꾸지 말고 `dateToYmdStr(now)` 와 문자열로 비교한다. UTC 자정으로 읽혀 하루 경계가 어긋난다.
 
@@ -41,8 +42,9 @@ paths:
 
 ## 함께 달려요 · 커뮤니티 탭 데이터
 - 이벤트 상세는 페이지(`races/[raceId]/page.tsx`)에서 `useChallenge(raceId, tab === "run")` 로 챌린지를 한 번 받아 함께 달려요 탭과 탭 바 인증 FAB(`TabBar` 의 `floatingAction`)에 같이 넘긴다. 탭 안에서 다시 부르지 마.
-- 커뮤니티 탭(`/community`)은 `useBookmarkedRaceCommunityPosts`(`GET /api/v1/client/members/me/race-bookmarks/community-posts`)와 `useBookmarkedRaceChallenges`(`…/race-bookmarks/challenges`)를 쓴다. 로그인 API 라 비로그인이면 `enabled=false` 로 부르지 않는다.
-- 커뮤니티 함께 달려요 목록은 진행 중 주차가 있는 관심 대회만 온다. 비어 있어도 관심 이벤트가 없다는 뜻이 아니므로, 정보 나눠요 목록으로 관심 이벤트 유무를 가린다.
+- 커뮤니티 탭(`/community`) 정보 나눠요는 `useCommunityFeed`(`GET /api/v1/public/community-posts`), 함께 달려요는 `useRaceChallenges`(`GET /api/v1/public/races/challenges`)를 쓴다. 둘 다 비로그인도 받는다. 함께 달려요 목록은 `currentWeek` 가 있는 대회만 그린다.
+- 함께 달려요 "챌린지 선택"의 [참여중인 챌린지]는 응답 `participating`(한 번이라도 인증한 대회)으로 거른다. 관심 이벤트(race_bookmark)만 등록한 대회는 참여중이 아니다. 인증하면 그 대회가 관심 이벤트에도 자동으로 들어가므로, 관심 이벤트 목록으로 참여 여부를 가리지 마.
+- 범위 시트("이벤트 선택", "챌린지 선택")의 개별 이벤트는 관심 이벤트, 참여중인 챌린지만 올린다. 둘 다 없으면(비로그인 포함) [전체 이벤트]/[전체 챌린지] 하나만 둔다. 다가오는 대회나 진행 중인 챌린지 전체로 목록을 채우지 마.
 
 ## 응원
 - 낙관적으로 먼저 바꾸지 말고 서버 성공 후 `applyReactionToggle` 로 반영한다. 응원 인원 `reactorCount` 는 회원 수라 내 첫 응원과 마지막 취소에서만 변한다.

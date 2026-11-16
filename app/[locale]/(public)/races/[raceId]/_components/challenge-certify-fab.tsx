@@ -18,7 +18,7 @@ interface ChallengeCertifyFabProps {
 
 // 함께 달려요 탭 오른쪽 아래 고정 버튼(704:1507).
 // 인증 가능하면 인증하러 가고, 오늘 이미 인증했으면 E4-2 모달을 띄워 내 인증카드로 보낸다.
-// 이번 주 성공·대회 당일만·시작 전은 문구만 바꿔 비활성으로, 인증이 마감되면 그리지 않는다
+// 이번 주 성공·인증 불가·시작 전은 문구만 바꿔 비활성으로, 인증이 마감되면 그리지 않는다
 export const ChallengeCertifyFab = ({
   challenge,
   requireLogin,

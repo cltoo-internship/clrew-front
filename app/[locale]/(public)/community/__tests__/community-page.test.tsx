@@ -284,46 +284,35 @@ describe("CommunityPage", () => {
     expect(screen.getByText("scopeAllChallenges")).not.toBeNull();
   });
 
-  it("관심 이벤트가 없으면 시트에서 다가오는 대회를 골라 피드를 그 대회로 거른다", () => {
-    profile.isLoggedIn = false;
-    myBookmarks.races = [];
-    useRaceChallenges.mockReturnValue({ raceChallenges: [] });
+  it.each([
+    ["비로그인", false],
+    ["관심 이벤트 없는 회원", true],
+  ])("%s 이면 이벤트 선택 시트에 [전체 이벤트]만 있다", (_, isLoggedIn) => {
+    setLoggedIn(false);
+    profile.isLoggedIn = isLoggedIn;
 
     renderPage();
     fireEvent.click(screen.getByRole("button", { name: /scopeAll/ }));
-    fireEvent.click(screen.getByRole("radio", { name: /춘천마라톤/ }));
 
-    expect(lastFeedOptions().scope).toEqual({ kind: "RACE", raceId: 11 });
-    expect(screen.getByRole("button", { name: /춘천마라톤/ })).not.toBeNull();
+    const radios = screen.getAllByRole("radio");
+    expect(radios).toHaveLength(1);
+    expect(radios[0].textContent).toBe("scopeAll");
+    expect(screen.queryByText(/bookmarkedSection/)).toBeNull();
   });
 
-  it("관심 이벤트가 있으면 다가오는 대회를 부르지 않는다", () => {
-    renderPage();
-
-    expect(useUpcomingRaces).toHaveBeenLastCalledWith(expect.anything(), false);
-    fireEvent.click(screen.getByRole("button", { name: /scopeBookmarked/ }));
-    expect(screen.queryByRole("radio", { name: /춘천마라톤/ })).toBeNull();
-  });
-
-  it("참여 중인 챌린지가 없으면 함께 달려요 시트에 이번 주 챌린지가 열린 대회를 보여 준다", () => {
+  it("참여중인 챌린지가 없으면 챌린지 선택 시트에 [전체 챌린지]만 있다", () => {
+    // 관심 이벤트로만 등록한 대회(participating false)는 개별 챌린지로 올리지 않는다
     useRaceChallenges.mockReturnValue({
-      raceChallenges: [
-        createChallengeItem(false),
-        {
-          ...createChallengeItem(false),
-          raceId: 8,
-          name: "끝난 마라톤",
-          currentWeek: undefined,
-          ended: true,
-        },
-      ],
+      raceChallenges: [createChallengeItem(false)],
     });
 
     renderPage("run");
     fireEvent.click(screen.getByRole("button", { name: /scopeAllChallenges/ }));
 
-    expect(screen.getByRole("radio", { name: /서울마라톤/ })).not.toBeNull();
-    expect(screen.queryByRole("radio", { name: /끝난 마라톤/ })).toBeNull();
+    const radios = screen.getAllByRole("radio");
+    expect(radios).toHaveLength(1);
+    expect(radios[0].textContent).toBe("scopeAllChallenges");
+    expect(screen.queryByText(/participatingSection/)).toBeNull();
   });
 
   it("세션에 남은 범위가 지금 고를 수 없는 대회면 기본 범위로 돌린다", () => {
