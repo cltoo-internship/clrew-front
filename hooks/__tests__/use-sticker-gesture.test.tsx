@@ -19,12 +19,91 @@ const pointer = (
 
 describe("useStickerGesture", () => {
   const onChange = vi.fn();
+  const onTap = vi.fn();
 
   const renderGesture = () =>
-    renderHook(() => useStickerGesture({ current: container }, onChange));
+    renderHook(() =>
+      useStickerGesture({ current: container }, onChange, onTap),
+    );
 
   beforeEach(() => {
     onChange.mockClear();
+    onTap.mockClear();
+  });
+
+  it("움직이지 않고 떼면 항목을 눌렀는지와 함께 누르기를 알린다", () => {
+    const { result } = renderGesture();
+
+    act(() => {
+      result.current.onPointerDown(pointer(1, 100, 100, item, true));
+      result.current.onPointerUp(pointer(1, 100, 100));
+      result.current.onPointerDown(pointer(2, 50, 50, container, true));
+      result.current.onPointerUp(pointer(2, 50, 50, container));
+    });
+
+    expect(onTap.mock.calls).toEqual([[true], [false]]);
+  });
+
+  it("손끝이 조금 흔들린 정도는 누르기로 본다", () => {
+    const { result } = renderGesture();
+
+    act(() => {
+      result.current.onPointerDown(pointer(1, 100, 100, item, true));
+      result.current.onPointerMove(pointer(1, 104, 104));
+      result.current.onPointerUp(pointer(1, 104, 104));
+    });
+
+    expect(onTap).toHaveBeenCalledWith(true);
+  });
+
+  it("끌고 나서 떼면 누르기로 보지 않는다", () => {
+    const { result } = renderGesture();
+
+    act(() => {
+      result.current.onPointerDown(pointer(1, 100, 100, item, true));
+      result.current.onPointerMove(pointer(1, 130, 100));
+      result.current.onPointerMove(pointer(1, 100, 100));
+      result.current.onPointerUp(pointer(1, 100, 100));
+    });
+
+    expect(onTap).not.toHaveBeenCalled();
+  });
+
+  it("사진 빈 곳에서 밀고 떼도 누르기로 보지 않는다", () => {
+    const { result } = renderGesture();
+
+    act(() => {
+      result.current.onPointerDown(pointer(1, 100, 100, container, true));
+      result.current.onPointerMove(pointer(1, 130, 100, container));
+      result.current.onPointerUp(pointer(1, 130, 100, container));
+    });
+
+    expect(onTap).not.toHaveBeenCalled();
+  });
+
+  it("두 손가락이 닿았으면 손을 떼도 누르기로 보지 않는다", () => {
+    const { result } = renderGesture();
+
+    act(() => {
+      result.current.onPointerDown(pointer(1, 0, 0, container, true));
+      result.current.onPointerDown(pointer(2, 100, 0, container));
+      result.current.onPointerUp(pointer(2, 100, 0, container));
+      result.current.onPointerUp(pointer(1, 0, 0, container));
+    });
+
+    expect(onTap).not.toHaveBeenCalled();
+  });
+
+  it("취소되면 누르기로 보지 않는다", () => {
+    const { result } = renderGesture();
+
+    act(() => {
+      result.current.onPointerDown(pointer(1, 0, 0, item, true));
+      result.current.onPointerCancel(pointer(1, 0, 0));
+      result.current.onPointerUp(pointer(1, 0, 0));
+    });
+
+    expect(onTap).not.toHaveBeenCalled();
   });
 
   it("한 손가락으로 움직이면 카드 비율로 이동량을 알린다", () => {

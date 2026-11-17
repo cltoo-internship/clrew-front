@@ -261,6 +261,58 @@ describe("useCardDecoration", () => {
     });
   });
 
+  it("크게 보기로 바꿔도 방금 고른 스티커 선택은 그대로 둔다", () => {
+    const { result } = renderDecoration();
+
+    act(() => {
+      result.current.addSticker("WILL_1");
+    });
+    act(() => {
+      result.current.zoomIn();
+    });
+
+    expect(result.current.isZoomed).toBe(true);
+    expect(result.current.selection).toEqual({ kind: "sticker", index: 0 });
+  });
+
+  it("크게 보기를 닫으면 선택을 푼다", () => {
+    const { result } = renderDecoration();
+
+    act(() => {
+      result.current.zoomIn();
+    });
+    act(() => {
+      result.current.zoomOut();
+    });
+
+    expect(result.current.isZoomed).toBe(false);
+    expect(result.current.selection).toBeNull();
+  });
+
+  it("크게 보는 중 뒤로가기는 작은 화면으로만 돌아가고 나가기 확인을 띄우지 않는다", () => {
+    const { result, guard } = renderDecoration(createDraft([sticker]));
+
+    act(() => {
+      result.current.zoomIn();
+    });
+
+    let allowed = true;
+    act(() => {
+      allowed = guard()();
+    });
+
+    expect(allowed).toBe(false);
+    expect(result.current.isZoomed).toBe(false);
+    expect(result.current.isExitConfirmOpen).toBe(false);
+
+    // 작은 화면에서 한 번 더 뒤로 가면 원래대로 나가기 확인을 띄운다
+    act(() => {
+      guard()();
+    });
+
+    expect(result.current.isExitConfirmOpen).toBe(true);
+  });
+
   it("언마운트하면 guard 를 해제한다", () => {
     const { unmount, setBackGuard } = renderDecoration();
 

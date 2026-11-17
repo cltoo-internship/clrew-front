@@ -77,6 +77,12 @@ const Harness = ({
 const findItems = (container: HTMLElement) =>
   Array.from(container.querySelectorAll<HTMLElement>("[data-card-item]"));
 
+// 움직이지 않고 한 손가락으로 눌렀다 뗀다
+const tap = (target: HTMLElement, pointerId: number) => {
+  fireEvent.pointerDown(target, { isPrimary: true, pointerId });
+  fireEvent.pointerUp(target, { pointerId });
+};
+
 const renderStep = () => {
   const setBackGuard = vi.fn<SetBackGuard>();
   const view = render(<Harness setBackGuard={setBackGuard} />);
@@ -105,15 +111,90 @@ describe("CardDecorationStep", () => {
     expect(screen.queryByLabelText("removeSticker")).not.toBeNull();
   });
 
-  it("빈 곳을 누르면 선택을 해제한다", () => {
+  it("작은 화면에서 스티커를 누르면 그 스티커를 고른 채 크게 보여 준다", () => {
     const { container } = renderStep();
     const [stickerItem] = findItems(container);
 
-    fireEvent.pointerDown(stickerItem, { isPrimary: true, pointerId: 1 });
-    fireEvent.pointerUp(stickerItem, { pointerId: 1 });
-    fireEvent.click(stickerItem.parentElement as HTMLElement);
+    tap(stickerItem, 1);
+
+    expect(screen.queryByText("zoomDone")).not.toBeNull();
+    expect(screen.queryByLabelText("removeSticker")).not.toBeNull();
+    // 크게 보는 동안 스티커 시트와 인증 버튼은 내려간다
+    expect(screen.queryByText("PROUD")).toBeNull();
+    expect(screen.queryByText("submit")).toBeNull();
+  });
+
+  it("작은 화면에서 사진 빈 곳을 눌러도 크게 보여 준다", () => {
+    const { container } = renderStep();
+    const [stickerItem] = findItems(container);
+
+    tap(stickerItem.parentElement as HTMLElement, 1);
+
+    expect(screen.queryByText("zoomDone")).not.toBeNull();
+  });
+
+  it("확대 버튼으로도 크게 본다", () => {
+    renderStep();
+
+    fireEvent.click(screen.getByLabelText("zoomIn"));
+
+    expect(screen.queryByText("zoomDone")).not.toBeNull();
+    expect(screen.queryByLabelText("zoomIn")).toBeNull();
+  });
+
+  it("작은 화면에서 스티커를 끌어 옮기면 크게 보지 않는다", () => {
+    const { container } = renderStep();
+    const [stickerItem] = findItems(container);
+
+    fireEvent.pointerDown(stickerItem, {
+      isPrimary: true,
+      pointerId: 1,
+      clientX: 0,
+      clientY: 0,
+    });
+    fireEvent.pointerMove(stickerItem, {
+      pointerId: 1,
+      clientX: 30,
+      clientY: 0,
+    });
+    fireEvent.pointerUp(stickerItem, { pointerId: 1, clientX: 30, clientY: 0 });
+
+    expect(screen.queryByText("zoomDone")).toBeNull();
+    expect(screen.queryByText("submit")).not.toBeNull();
+  });
+
+  it("크게 볼 때 빈 곳을 누르면 선택을 해제한다", () => {
+    const { container } = renderStep();
+    const [stickerItem] = findItems(container);
+
+    tap(stickerItem, 1);
+    tap(stickerItem.parentElement as HTMLElement, 2);
 
     expect(screen.queryByLabelText("removeSticker")).toBeNull();
+    expect(screen.queryByText("zoomDone")).not.toBeNull();
+  });
+
+  it("[완료]를 누르면 스티커 시트로 돌아오고 선택을 푼다", () => {
+    const { container } = renderStep();
+    const [stickerItem] = findItems(container);
+
+    tap(stickerItem, 1);
+    fireEvent.click(screen.getByText("zoomDone"));
+
+    expect(screen.queryByText("zoomDone")).toBeNull();
+    expect(screen.queryByText("submit")).not.toBeNull();
+    expect(screen.queryByLabelText("removeSticker")).toBeNull();
+  });
+
+  it("크게 볼 때 뒤로가기는 작은 화면으로만 돌아간다", () => {
+    const { container, openExitConfirm } = renderStep();
+    const [stickerItem] = findItems(container);
+
+    tap(stickerItem, 1);
+    openExitConfirm();
+
+    expect(screen.queryByText("zoomDone")).toBeNull();
+    expect(screen.queryByText("exitContinue")).toBeNull();
   });
 
   it("안전 영역 가이드를 표시한다", () => {

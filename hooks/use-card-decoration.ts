@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { CardRecordColor } from "@/core/challenge/enums";
 import {
@@ -38,6 +38,12 @@ export function useCardDecoration({
   const [isExitConfirmOpen, setIsExitConfirmOpen] = useState(false);
   const isExitingRef = useRef(false);
 
+  // 크게 보기: 스티커 시트를 내리고 캔버스를 화면에 꽉 차게 키운 상태.
+  // 폰에서는 작은 캔버스 위에 두 손가락을 올리기 어려워서 크기·회전은 크게 본 상태에서 고치게 한다.
+  // 뒤로가기 guard 는 effect 에서 한 번만 만드므로 최신 값을 ref 로도 들고 있는다
+  const [isZoomed, setIsZoomed] = useState(false);
+  const isZoomedRef = useRef(false);
+
   // 화면이 다시 그려지기 전에 pointermove 가 여러 번 와도 앞선 변경 위에 쌓는다
   const draftRef = useRef(draft);
   draftRef.current = draft;
@@ -47,8 +53,27 @@ export function useCardDecoration({
     onDraftChange(next);
   };
 
+  // 방금 붙인 스티커를 바로 키울 수 있도록 선택은 그대로 둔다
+  const zoomIn = () => {
+    isZoomedRef.current = true;
+    setIsZoomed(true);
+  };
+
+  // 돌아온 작은 화면에서 점선 테두리 없이 완성된 카드를 보도록 선택을 푼다.
+  // setState·ref 만 써서 참조가 바뀌지 않으므로 뒤로가기 guard effect 에서 그대로 부른다
+  const zoomOut = useCallback(() => {
+    isZoomedRef.current = false;
+    setIsZoomed(false);
+    setSelection(null);
+  }, []);
+
   useEffect(() => {
     setBackGuard(() => {
+      // 크게 보는 중이면 단계를 떠나지 않고 작은 화면으로만 돌아간다
+      if (isZoomedRef.current) {
+        zoomOut();
+        return false;
+      }
       if (
         isExitingRef.current ||
         !shouldConfirmDecorationExit(draftRef.current)
@@ -59,7 +84,7 @@ export function useCardDecoration({
       return false;
     });
     return () => setBackGuard(null);
-  }, [setBackGuard]);
+  }, [setBackGuard, zoomOut]);
 
   const addSticker = (stickerKey: string) => {
     const current = draftRef.current;
@@ -145,6 +170,9 @@ export function useCardDecoration({
     removeSticker,
     changeRecordStyle,
     applyGesture,
+    isZoomed,
+    zoomIn,
+    zoomOut,
     isExitConfirmOpen,
     setIsExitConfirmOpen,
     confirmExit,
