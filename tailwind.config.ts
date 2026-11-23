@@ -359,12 +359,40 @@ const config = {
           "0%": { opacity: "0", transform: "translateY(-10px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
+        // 인증 완료(V6) 카드 발급 모션. certification-completion.tsx 에서만 쓴다
+        "card-issue": {
+          from: {
+            opacity: "0",
+            transform: "translateY(16%) rotate(-5deg) scale(0.92)",
+          },
+          to: { opacity: "1", transform: "translateY(0) rotate(0) scale(1)" },
+        },
+        "card-shine": {
+          from: { transform: "translateX(-180%) skewX(-18deg)" },
+          to: { transform: "translateX(380%) skewX(-18deg)" },
+        },
+        // 불꽃 한 줄기가 카드 가장자리(--spark-from)에서 바깥(--spark-to)으로 뻗으며 사라진다
+        "spark-burst": {
+          "0%": {
+            opacity: "0",
+            transform: "translateY(calc(var(--spark-from) * -1)) scaleY(0.4)",
+          },
+          "30%": { opacity: "1" },
+          "100%": {
+            opacity: "0",
+            transform: "translateY(calc(var(--spark-to) * -1)) scaleY(1)",
+          },
+        },
       },
       animation: {
         "spin-slow": "spin-slow 2s linear infinite",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         fadeinDown: "fadeInDown 0.3s ease-in-out",
+        // 살짝 넘쳤다 돌아오는 곡선이라 카드가 착 내려앉는다
+        "card-issue": "card-issue 650ms cubic-bezier(0.34, 1.4, 0.64, 1) both",
+        "card-shine": "card-shine 800ms cubic-bezier(0.23, 1, 0.32, 1) both",
+        "spark-burst": "spark-burst 600ms cubic-bezier(0.23, 1, 0.32, 1) both",
       },
     },
   },

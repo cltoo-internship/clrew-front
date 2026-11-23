@@ -1,6 +1,6 @@
 "use client";
 
-import { Bookmark } from "lucide-react";
+import { Bookmark, ExternalLink } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { RaceRunnerCount } from "@/app/[locale]/(public)/races/[raceId]/_components/race-runner-count";
@@ -60,6 +60,8 @@ export const RaceDetailActions = ({ race }: { race: RaceDetail }) => {
         }
       >
         {t("register")}
+        {/* 클투 접수 페이지가 새 창으로 열린다는 표시 */}
+        <ExternalLink size={18} aria-hidden="true" />
       </Button>
     );
   };

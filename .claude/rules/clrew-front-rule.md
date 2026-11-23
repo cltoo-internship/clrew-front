@@ -82,6 +82,12 @@ const fetchSomething = async () => {
 - 금액 표시는 `util/value-util.ts` 의 `formatNumberWithCommasSafely` 를 쓴다.
 - 내가 준 규칙 외의 CSS나 패턴은 임의로 추가하지 말고, 기존 소스를 먼저 검증해서 따라.
 
+## 모바일 화면 폭
+- 시안은 390px 기준이지만 320 ~ 430px 폭(갤럭시는 대부분 360px)에서 그대로 보여야 한다. 화면 좌우 여백은 `px-5` 로 두고, 그 안은 고정 px 폭 대신 `w-full` · `flex-1` · `%` · `cqw` 로 채운다.
+- 꼭 고정 폭으로 그려야 하는 그림은 더 좁은 화면에서 비율대로 줄인다 (예: `intro/page.tsx` 의 326px 소개 그림).
+- iOS Safari 는 글자가 16px 보다 작은 입력칸에 포커스하면 화면을 확대하고 되돌리지 않는다. `globals.css` 가 iOS 에서만 입력칸을 16px 로 맞추므로 이 규칙을 지우지 마.
+- `viewportFit: "cover"`(`app/[locale]/layout.tsx`)라 화면이 노치 · 홈 인디케이터 영역까지 쓴다. 좌우는 `(public)/layout.tsx` 의 `env(safe-area-inset-left/right)`, 아래는 하단 바의 `pb-safe` 로 비운다. 하단에 고정되는 요소를 새로 만들면 `pb-safe` 를 준다.
+
 ## 클라이언트 에러 로그 정책
 - 전역 렌더링/JS 에러(`app/[locale]/error.tsx`, `components/global-error-listener.tsx`)는 프론트 내부 `/api/error-log`(route handler, console.error → Vercel/서버 로그)로만 보낸다. 노이즈 격리 + 백엔드 장애 시에도 기록 가능.
 - 비즈니스 로직이 얽혀 백엔드 로그와 상관관계 분석이 필요한 오류는 백엔드에 수집 API 를 따로 만들어 보낸다 (아직 없음).

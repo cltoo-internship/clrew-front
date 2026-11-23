@@ -106,10 +106,10 @@
     "commentRequired": "댓글을 입력해주세요.",
     "commentTooLong": "댓글은 {max}자 이하로 입력해주세요.",
     "raceRequired": "인증할 챌린지를 골라 주세요.",
-    "distanceRequired": "거리를 입력해주세요.",
-    "distanceInvalid": "거리를 확인해 주세요.",
-    "durationRequired": "시간을 입력해주세요.",
-    "durationInvalid": "시간은 00:30:00 처럼 시:분:초로 입력해 주세요. 분 · 초는 59까지예요.",
+    "distanceRequired": "달린 거리를 골라 주세요.",
+    "distanceInvalid": "달린 거리를 골라 주세요.",
+    "durationRequired": "달린 시간을 골라 주세요.",
+    "durationInvalid": "달린 시간을 골라 주세요.",
     "passwordCombination": "비밀번호는 영문과 숫자를 함께 써 주세요.",
     "passwordConfirmRequired": "비밀번호를 한 번 더 입력해 주세요.",
     "passwordMismatch": "비밀번호가 서로 달라요.",
@@ -127,6 +127,11 @@
     "search": "검색",
     "my": "마이"
   },
+  "BetaFeedbackBanner": {
+    "title": "이용하면서 아쉬웠던 점이 있나요?",
+    "description": "여러분의 의견을 기다리고 있어요.",
+    "action": "의견 남기기"
+  },
   "TabBar": {
     "home": "홈",
     "community": "커뮤니티",
@@ -142,7 +147,8 @@
     "certifiedMemberCount": "인증 {count}"
   },
   "CertificationFeedItem": {
-    "runDate": "{date} 러닝"
+    "runDate": "{date} 러닝",
+    "openDetail": "{name} 님의 인증카드 보기"
   },
   "CertificationGrid": {
     "openDetail": "{name} 님의 인증카드 보기"
@@ -226,7 +232,7 @@
   "RaceDetailActions": {
     "bookmarked": "관심 이벤트 등록됨",
     "bookmark": "관심 이벤트 등록",
-    "register": "참가 신청하기",
+    "register": "클투에서 대회 신청하기",
     "applied": "참가 신청 완료"
   },
   "RaceRunnerCount": {
@@ -417,6 +423,14 @@
     "browseRaces": "대회 둘러보기",
     "distance": "거리 (km)",
     "duration": "시간",
+    "distanceIntegerWheel": "거리 km",
+    "distanceFractionWheel": "거리 소수점 아래",
+    "hourWheel": "시간 시",
+    "minuteWheel": "시간 분",
+    "secondWheel": "시간 초",
+    "hourUnit": "시",
+    "minuteUnit": "분",
+    "secondUnit": "초",
     "pace": "평균 페이스",
     "autoCalculated": "자동 계산",
     "recordConfirmFooter": "인증 후에는 기록을 수정하거나 삭제할 수 없어요",
@@ -631,8 +645,6 @@
   },
   "My": {
     "title": "마이",
-    "pace": "평균 페이스 {pace}",
-    "keywords": "관심 {keywords}",
     "bookmarkedCount": "관심 이벤트",
     "items": "{count}개",
     "myPosts": "작성한 게시물",

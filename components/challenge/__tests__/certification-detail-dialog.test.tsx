@@ -35,6 +35,7 @@ const requireLogin = vi.fn<(action?: () => void) => void>(action => action?.());
 const renderDialog = (
   certification: Certification | null = CERTIFICATION,
   open = true,
+  readOnly = false,
 ) =>
   render(
     <CertificationDetailDialog
@@ -44,6 +45,7 @@ const renderDialog = (
       onShare={onShare}
       onToggleReaction={onToggleReaction}
       requireLogin={requireLogin}
+      readOnly={readOnly}
     />,
   );
 
@@ -94,6 +96,32 @@ describe("CertificationDetailDialog", () => {
     fireEvent.click(screen.getByRole("button", { name: "share" }));
 
     expect(onShare).toHaveBeenCalledTimes(1);
+  });
+
+  it("남의 카드에는 응원 버튼이 있고, 내 카드에는 없다", () => {
+    renderDialog();
+    expect(screen.queryByRole("button", { name: "cheer" })).not.toBeNull();
+    cleanup();
+
+    renderDialog({ ...CERTIFICATION, mine: true });
+    expect(screen.queryByRole("button", { name: "cheer" })).toBeNull();
+  });
+
+  it("내 카드는 받은 응원을 보기만 하고, 받은 응원이 없으면 공유 버튼만 둔다", () => {
+    renderDialog({ ...CERTIFICATION, mine: true });
+    expect(screen.queryByRole("button", { name: /🔥/ })).not.toBeNull();
+    cleanup();
+
+    renderDialog({ ...CERTIFICATION, mine: true, reactions: [] });
+    expect(
+      screen.getAllByRole("button").map(button => button.textContent),
+    ).toEqual(["share"]);
+  });
+
+  it("인증이 마감된 대회에서는 남의 카드에도 응원 버튼을 두지 않는다", () => {
+    renderDialog(CERTIFICATION, true, true);
+
+    expect(screen.queryByRole("button", { name: "cheer" })).toBeNull();
   });
 
   it("고른 인증이 없거나 닫힌 상태면 그리지 않는다", () => {

@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { CertificationCard } from "@/components/challenge/card/certification-card";
 import { CheerReactions } from "@/components/challenge/cheer-reactions";
 import { Avatar } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import { CheerEmoji } from "@/core/challenge/enums";
 import { Certification } from "@/core/challenge/types";
 import { LoginPromptTrigger } from "@/util/analytics-util";
@@ -10,6 +11,8 @@ import { formatMonthDayWithWeekday } from "@/util/date-util";
 
 interface CertificationFeedItemProps {
   certification: Certification;
+  // 카드를 누르면 상세(CertificationDetailDialog)를 연다
+  onSelect: (certificationId: number) => void;
   onToggleReaction: (certificationId: number, emoji: CheerEmoji) => void;
   requireLogin: (action?: () => void, trigger?: LoginPromptTrigger) => void;
   readOnly?: boolean;
@@ -17,6 +20,7 @@ interface CertificationFeedItemProps {
 
 export const CertificationFeedItem = ({
   certification,
+  onSelect,
   onToggleReaction,
   requireLogin,
   readOnly,
@@ -38,7 +42,16 @@ export const CertificationFeedItem = ({
           })}
         </span>
       </div>
-      <CertificationCard certification={certification} ratio="FEED" />
+      <Button
+        variant="ghost"
+        size={null}
+        fontSize={null}
+        aria-label={t("openDetail", { name: memberName ?? "" })}
+        onClick={() => onSelect(certification.id)}
+        className="block w-full whitespace-normal text-left"
+      >
+        <CertificationCard certification={certification} ratio="FEED" />
+      </Button>
       <div className="mt-3">
         <CheerReactions
           reactions={reactions}

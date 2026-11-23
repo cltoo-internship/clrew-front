@@ -21,9 +21,12 @@ interface CertificationDetailDialogProps {
   onShare: () => void;
   onToggleReaction: (emoji: CheerEmoji) => void;
   requireLogin: (action?: () => void, trigger?: LoginPromptTrigger) => void;
+  // 인증이 마감된 대회는 응원을 보내거나 취소할 수 없다
+  readOnly?: boolean;
 }
 
-// 공개 단건 API 가 없어 목록의 인증을 그대로 받는다. 응원 상태는 목록을 가진 탭에서 내려 받아 항상 같다
+// 공개 단건 API 가 없어 목록의 인증을 그대로 받는다. 응원 상태는 목록을 가진 탭에서 내려 받아 항상 같다.
+// 내 인증이면 [공유하기], 다른 러너의 인증이면 [＋ 응원] 을 둔다. 내 인증에서는 받은 응원을 보기만 한다
 export const CertificationDetailDialog = ({
   certification,
   open,
@@ -31,6 +34,7 @@ export const CertificationDetailDialog = ({
   onShare,
   onToggleReaction,
   requireLogin,
+  readOnly = false,
 }: CertificationDetailDialogProps) => {
   const t = useTranslations("CertificationDetailDialog");
 
@@ -44,6 +48,7 @@ export const CertificationDetailDialog = ({
     firstReactorName,
     reactorCount,
   } = certification;
+  const canCheer = !mine && !readOnly;
 
   return (
     <Dialog.Root
@@ -72,28 +77,34 @@ export const CertificationDetailDialog = ({
             </div>
           </div>
 
-          {mine && (
-            <Button
-              variant="ghost"
-              size="icon"
-              fontSize={null}
-              aria-label={t("share")}
-              onClick={onShare}
-              className="absolute right-3 top-3 bg-[rgba(0,0,0,0.55)] text-white"
-            >
-              <Share size={20} />
-            </Button>
-          )}
-
-          <div className="absolute inset-x-2 bottom-2">
-            <CheerReactions
-              tone="overlay"
-              reactions={reactions}
-              firstReactorName={firstReactorName}
-              reactorCount={reactorCount}
-              onToggle={onToggleReaction}
-              requireLogin={requireLogin}
-            />
+          <div className="absolute inset-x-2 bottom-2 flex items-center gap-1.5">
+            {/* 응원할 수 없고 받은 응원도 없으면 빈 막대만 남으므로 그리지 않는다 */}
+            {(canCheer || reactions.length > 0) && (
+              <div className="min-w-0 flex-1">
+                <CheerReactions
+                  tone="overlay"
+                  reactions={reactions}
+                  firstReactorName={firstReactorName}
+                  reactorCount={reactorCount}
+                  onToggle={onToggleReaction}
+                  requireLogin={requireLogin}
+                  readOnly={!canCheer}
+                />
+              </div>
+            )}
+            {mine && (
+              <Button
+                variant="line"
+                size={null}
+                fontSize={null}
+                onClick={onShare}
+                // 카드 색(연두 · 검정 · 사진)과 상관없이 보이도록 흰 바탕에 그림자를 둔다
+                className="ml-auto h-[38px] shrink-0 gap-1 rounded-full border-transparent px-3.5 text-[13px] font-bold leading-normal shadow-[0_2px_8px_rgba(0,0,0,0.25)]"
+              >
+                <Share size={16} strokeWidth={2.4} aria-hidden="true" />
+                {t("share")}
+              </Button>
+            )}
           </div>
         </Dialog.Content>
       </Dialog.Portal>

@@ -51,10 +51,13 @@ const CARD_FONT_VARIABLES = [
 const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
 // resizes-content: 키보드가 올라오면 레이아웃 높이가 줄어 하단 고정 버튼이 키보드 위로 올라온다 (Android Chrome, iOS Safari 는 미지원)
+// viewportFit cover: 노치 · 둥근 모서리 · 홈 인디케이터 영역까지 화면을 쓰고, 가려지는 만큼은 env(safe-area-inset-*) 여백으로 비운다.
+// 이 값이 없으면 env(safe-area-inset-*) 가 항상 0 이라 (public)/layout.tsx 의 좌우 여백과 하단 바의 pb-safe 가 동작하지 않는다
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   interactiveWidget: "resizes-content",
+  viewportFit: "cover",
 };
 
 const SITE_TITLE = "Together, CLRUNNERS!";

@@ -147,7 +147,10 @@ export interface CertificationCardDraft {
   stickers: CardSticker[];
 }
 
-// input 값이라 거리와 시간은 문자열이다
+// 기록 입력 휠 한 칸의 값. null 은 아직 고르지 않은 "--" 다
+export type RecordWheelValue = number | null;
+
+// 거리는 "5.20", 시간은 "00:28:51" 문자열로 둔다 (휠에서 고른 값을 joinDistanceWheelValues · joinDurationWheelValues 로 만든다)
 export interface CertificationFormValues {
   raceIds: number[];
   distanceKm: string;

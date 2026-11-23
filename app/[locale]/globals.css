@@ -167,3 +167,17 @@ body {
   /* 사파리에서 웹 모바일 화면에서 더블 클릭시 확대 방지 */
   -webkit-text-size-adjust: 100%;
 }
+
+/*
+ * iOS Safari 는 글자가 16px 보다 작은 입력칸에 포커스하면 화면을 확대하고, 입력이 끝나도 되돌리지 않는다
+ * (그래서 로그인 · 검색 · 글쓰기 뒤에 직접 축소해야 했다). iOS 에서만 입력칸 글자를 16px 로 맞춘다.
+ * -webkit-touch-callout 은 iOS Safari 만 지원하므로 다른 기기의 글자 크기는 그대로다.
+ * Input · Textarea 의 크기 클래스(text-body-regular-14 등)보다 우선해야 해서 !important 를 쓴다
+ */
+@supports (-webkit-touch-callout: none) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}

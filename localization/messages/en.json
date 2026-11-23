@@ -106,10 +106,10 @@
     "commentRequired": "Please enter a comment.",
     "commentTooLong": "Comments must be {max} characters or fewer.",
     "raceRequired": "Please choose a challenge to certify.",
-    "distanceRequired": "Please enter the distance.",
-    "distanceInvalid": "Please check the distance.",
-    "durationRequired": "Please enter the time.",
-    "durationInvalid": "Enter the time as hours:minutes:seconds, like 00:30:00. Minutes and seconds go up to 59.",
+    "distanceRequired": "Pick the distance you ran.",
+    "distanceInvalid": "Pick the distance you ran.",
+    "durationRequired": "Pick how long you ran.",
+    "durationInvalid": "Pick how long you ran.",
     "passwordCombination": "Use both letters and numbers in your password.",
     "passwordConfirmRequired": "Please re-enter your password.",
     "passwordMismatch": "The passwords don't match.",
@@ -127,6 +127,11 @@
     "search": "Search",
     "my": "My"
   },
+  "BetaFeedbackBanner": {
+    "title": "Anything we could do better?",
+    "description": "We'd love to hear your feedback.",
+    "action": "Give feedback"
+  },
   "TabBar": {
     "home": "Home",
     "community": "Community",
@@ -142,7 +147,8 @@
     "certifiedMemberCount": "{count} certified"
   },
   "CertificationFeedItem": {
-    "runDate": "{date} run"
+    "runDate": "{date} run",
+    "openDetail": "View {name}'s certification card"
   },
   "CertificationGrid": {
     "openDetail": "View {name}'s certification card"
@@ -226,7 +232,7 @@
   "RaceDetailActions": {
     "bookmarked": "Bookmarked",
     "bookmark": "Bookmark event",
-    "register": "Register",
+    "register": "Register on Cltoo",
     "applied": "Registered"
   },
   "RaceRunnerCount": {
@@ -417,6 +423,14 @@
     "browseRaces": "Browse races",
     "distance": "Distance (km)",
     "duration": "Time",
+    "distanceIntegerWheel": "Distance, kilometers",
+    "distanceFractionWheel": "Distance, decimals",
+    "hourWheel": "Time, hours",
+    "minuteWheel": "Time, minutes",
+    "secondWheel": "Time, seconds",
+    "hourUnit": "h",
+    "minuteUnit": "m",
+    "secondUnit": "s",
     "pace": "Avg pace",
     "autoCalculated": "auto-calculated",
     "recordConfirmFooter": "You can't edit or delete the record after certifying",
@@ -631,8 +645,6 @@
   },
   "My": {
     "title": "My",
-    "pace": "Avg pace {pace}",
-    "keywords": "Interests: {keywords}",
     "bookmarkedCount": "Bookmarked events",
     "items": "{count}",
     "myPosts": "My posts",

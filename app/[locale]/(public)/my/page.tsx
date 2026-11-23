@@ -14,11 +14,9 @@ import { useMyCertifiedRaces } from "@/hooks/agent-query/use-my-certified-races"
 import { useMyCommunityActivity } from "@/hooks/agent-query/use-my-community-activity";
 import { useMyProfile } from "@/hooks/agent-query/use-my-profile";
 import { useRequireLoginPage } from "@/hooks/use-require-login-page";
-import { joinWithMiddleDot } from "@/util/value-util";
 
 const MyPage = () => {
   const t = useTranslations("My");
-  const tEnums = useTranslations("Enums");
   const { isReady } = useRequireLoginPage();
   const { myProfile, signOut } = useMyProfile();
   const { races: bookmarkedRaces } = useMyBookmarkedRaces(isReady);
@@ -37,18 +35,6 @@ const MyPage = () => {
   const upcomingBookmarkedRaceCount = bookmarkedRaces.filter(
     race => !isRaceEnded(race.startAt),
   ).length;
-
-  const profileMeta = joinWithMiddleDot(
-    myProfile.runningPace &&
-      t("pace", { pace: tEnums(`RunningPace.${myProfile.runningPace}`) }),
-    myProfile.interestKeywords.length > 0
-      ? t("keywords", {
-          keywords: myProfile.interestKeywords
-            .map(keyword => tEnums(`RunningKeyword.${keyword}`))
-            .join(", "),
-        })
-      : null,
-  );
 
   const stats = [
     {
@@ -88,16 +74,9 @@ const MyPage = () => {
             size={56}
             className="text-[20px]"
           />
-          <div className="min-w-0">
-            <p className="truncate text-[18px] font-bold leading-normal text-gray-950">
-              {myProfile.name}
-            </p>
-            {profileMeta && (
-              <p className="text-body-regular-12 text-gray-500">
-                {profileMeta}
-              </p>
-            )}
-          </div>
+          <p className="min-w-0 truncate text-[18px] font-bold leading-normal text-gray-950">
+            {myProfile.name}
+          </p>
         </section>
 
         <ul className="mt-[18px] flex rounded-16 bg-gray-25 px-2 py-4">

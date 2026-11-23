@@ -90,7 +90,15 @@ const IntroPage = () => {
             key={key}
             className="flex w-full shrink-0 snap-start flex-col justify-center px-8"
           >
-            <Visual />
+            {/* 그림은 시안 폭 326px 고정이다. 더 좁은 화면(360px 폭 등)에서는 잘리거나 한쪽으로 쏠리므로 비율대로 줄여 가운데에 둔다.
+                tan(atan2(a, b)) 는 길이 둘을 나눈 배율(100cqw ÷ 326px)을 구하는 CSS 표현이다 */}
+            <div className="[container-type:inline-size]">
+              <div className="mx-auto h-[min(250px,76.69cqw)] w-[min(326px,100cqw)]">
+                <div className="w-[326px] origin-top-left [transform:scale(min(1,tan(atan2(100cqw,326px))))]">
+                  <Visual />
+                </div>
+              </div>
+            </div>
             <h2 className="mt-9 whitespace-pre-line text-center text-[26px] font-bold leading-[1.4]">
               {t(`${key}.title`)}
             </h2>

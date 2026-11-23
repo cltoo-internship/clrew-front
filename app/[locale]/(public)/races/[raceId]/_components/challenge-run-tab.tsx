@@ -118,6 +118,7 @@ export const ChallengeRunTab = ({
           <CertificationFeedItem
             key={certification.id}
             certification={certification}
+            onSelect={setSelectedId}
             onToggleReaction={handleToggleReaction}
             requireLogin={requireLogin}
             readOnly={closed}
@@ -148,6 +149,7 @@ export const ChallengeRunTab = ({
           )
         }
         requireLogin={requireLoginInDetail}
+        readOnly={closed}
       />
       {selected?.mine && (
         <CertificationCardShareSheet

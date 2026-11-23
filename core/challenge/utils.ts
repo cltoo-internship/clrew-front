@@ -21,6 +21,7 @@ import {
   CurrentWeekCertifyState,
   HomeCertifyButtonState,
   MyChallengeRace,
+  RecordWheelValue,
 } from "@/core/challenge/types";
 import { dateToYmdStr, pad2 } from "@/util/date-util";
 
@@ -33,19 +34,34 @@ export const parseDuration = (value: string): number | null => {
   return totalSeconds > 0 ? totalSeconds : null;
 };
 
-// 숫자만 받아 시:분:초 자리에 콜론을 넣는다. "1234" → "12:34", "002848" → "00:28:48"
-export const formatDurationInput = (value: string) =>
-  value
-    .replace(/\D/g, "")
-    .slice(0, 6)
-    .replace(/(\d{2})(?=\d)/g, "$1:");
+// 시 · 분 · 초 휠 → "00:28:51". 하나도 고르지 않았으면 "" 이고, 일부만 골랐으면 고르지 않은 칸은 0 으로 센다
+export const joinDurationWheelValues = (values: RecordWheelValue[]) =>
+  values.every(value => value === null)
+    ? ""
+    : values.map(value => pad2(value ?? 0)).join(":");
 
-// 숫자와 소수점 하나만 남기고 소수 둘째 자리까지 자른다. "5.205" → "5.20", "1..5" → "1.5"
-export const formatDistanceInput = (value: string) => {
-  const [integer, ...fractions] = value.replace(/[^\d.]/g, "").split(".");
-  return fractions.length === 0
-    ? integer
-    : `${integer}.${fractions.join("").slice(0, 2)}`;
+// "00:28:51" → [0, 28, 51]. 비어 있으면 세 칸 모두 고르지 않은 상태다
+export const splitDurationWheelValues = (
+  duration: string,
+): RecordWheelValue[] =>
+  duration ? duration.split(":").map(Number) : [null, null, null];
+
+// km 정수 · 소수 둘째 자리 휠 → "5.20"
+export const joinDistanceWheelValues = ([
+  integer,
+  fraction,
+]: RecordWheelValue[]) =>
+  integer === null && fraction === null
+    ? ""
+    : `${integer ?? 0}.${pad2(fraction ?? 0)}`;
+
+// "5.20" → [5, 20], "5.2" → [5, 20]
+export const splitDistanceWheelValues = (
+  distanceKm: string,
+): RecordWheelValue[] => {
+  if (!distanceKm) return [null, null];
+  const [integer, fraction = ""] = distanceKm.split(".");
+  return [Number(integer), Number(fraction.padEnd(2, "0").slice(0, 2))];
 };
 
 // 1788 → "29:48", 4120 → "1:08:40"
